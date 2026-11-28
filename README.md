@@ -1,3 +1,15 @@
+# v0.16.0 – Gruplu menü ve açık/koyu tema
+
+- 20 sekmelik düz menü **6 ana başlığa** toplandı: Genel, Batarya & Şarj, Bakım & Servis, Güvence & Belgeler, Bilgi, Ayarlar. Masaüstünde açılır menü, telefonda alt çubuk ve açılır sayfa listesi kullanılır.
+- **Açık / Koyu / Sistem** tema seçeneği eklendi (üst çubuktaki tema düğmesi). Seçim yalnız bu cihazda (`t10xTheme`) saklanır, Firebase'e yazılmaz.
+- Üst çubuk yenilendi: bulut durumu, tema düğmesi ve **Veri** menüsü (JSON yedekle / geri yükle).
+- Sayfa mantığı, veri şeması ve Firebase kuralları **değişmedi**; şema 21 aynı kalır. Tüm sekme kimlikleri (`data-tab`) korunur.
+- Yeni dosyalar: `theme.css`, `nav.js`. Değişenler: `index.html`, `app.css` (sabit renkler tema değişkenlerine bağlandı), `sw.js`.
+
+**Güncelleme:** GitHub Pages köküne `index.html`, `app.css`, `theme.css`, `nav.js` ve `sw.js` dosyalarını birlikte yükleyin. Önce uygulamadan JSON yedeği alın. Eski önbellek nedeniyle ilk açılışta sayfayı bir kez yenilemeniz gerekebilir.
+
+---
+
 # v0.15.1 – Servis süreç geçmişinde kronolojik sıralama
 
 - Servis dosyasındaki şikâyet, görüşme, randevu, parça talebi, ziyaret, müdahale ve takip olaylarına **isteğe bağlı saat (HH:mm)** eklendi.

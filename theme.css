@@ -1,0 +1,147 @@
+/* T10X v0.16.0 — Tema katmanı: açık/koyu tema, gruplanmış menü, modern bileşenler.
+   app.css'ten SONRA yüklenir. Renkler --c-* değişkenlerinden gelir. */
+
+:root{
+  --c-bg:#eef1f4;--c-surface:#ffffff;--c-surface-2:#f6f8fa;--c-surface-3:#edf0f3;
+  --c-text:#13202b;--c-text-2:#3a4956;--c-muted:#667683;
+  --c-line:#e1e6eb;--c-line-strong:#cbd3da;
+  --c-accent:#0b7a8a;--c-accent-ink:#ffffff;--c-accent-soft:#e1f2f4;
+  --c-info-bg:#e6f0fb;--c-info-fg:#1b5fb3;
+  --c-good-bg:#e5f5ec;--c-good-fg:#18704a;
+  --c-warn-bg:#fdf1de;--c-warn-fg:#9a5b00;
+  --c-bad-bg:#fce9e7;--c-bad-fg:#b3261e;
+  --c-shadow:0 1px 2px rgba(19,32,43,.05),0 6px 20px rgba(19,32,43,.06);
+  --c-pop-shadow:0 12px 36px rgba(19,32,43,.18);
+  --radius:14px;
+  /* eski değişkenleri yeni sisteme bağla */
+  --bg:var(--c-bg);--card:var(--c-surface);--text:var(--c-text);--muted:var(--c-muted);
+  --line:var(--c-line);--accent:var(--c-accent);--panel:var(--c-surface-2);
+  --good:var(--c-good-fg);--warn:var(--c-warn-fg);--bad:var(--c-bad-fg);--shadow:var(--c-shadow);
+  color-scheme:light;
+}
+html[data-theme="dark"]{
+  --c-bg:#0c1216;--c-surface:#141c22;--c-surface-2:#192229;--c-surface-3:#212c34;
+  --c-text:#e8eef2;--c-text-2:#b7c3cc;--c-muted:#8b9aa6;
+  --c-line:#26333c;--c-line-strong:#34444f;
+  --c-accent:#46c6d6;--c-accent-ink:#03222a;--c-accent-soft:#12323a;
+  --c-info-bg:#12263d;--c-info-fg:#7db4f2;
+  --c-good-bg:#12301f;--c-good-fg:#6fd19b;
+  --c-warn-bg:#3a2a0e;--c-warn-fg:#f0b254;
+  --c-bad-bg:#3b1815;--c-bad-fg:#f28b82;
+  --c-shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.28);
+  --c-pop-shadow:0 14px 40px rgba(0,0,0,.55);
+  color-scheme:dark;
+}
+
+html,body{background:var(--c-bg);color:var(--c-text)}
+body{font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Inter,Roboto,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+:focus-visible{outline:2px solid var(--c-accent);outline-offset:2px}
+::selection{background:var(--c-accent-soft)}
+
+/* ---- Genel bileşenler ---- */
+button,.button{color:var(--c-accent-ink);border-radius:10px;transition:filter .15s ease,background .15s ease}
+button:hover,.button:hover{filter:brightness(1.06)}
+.danger{color:#fff}
+.secondary{background:var(--c-surface-3);color:var(--c-text-2);border:1px solid var(--c-line-strong)}
+.card,.form-card,.metric,.table-wrap{background:var(--c-surface);border:1px solid var(--c-line);border-radius:var(--radius);box-shadow:var(--c-shadow)}
+.metric .value,td,th{font-variant-numeric:tabular-nums}
+input,select,textarea{background:var(--c-surface);color:var(--c-text);border:1px solid var(--c-line-strong);border-radius:10px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--c-accent);outline-offset:0;border-color:var(--c-accent)}
+input::placeholder,textarea::placeholder{color:var(--c-muted)}
+input:disabled,select:disabled,textarea:disabled{background:var(--c-surface-3);color:var(--c-muted)}
+th{background:var(--c-surface-2);color:var(--c-text-2)}
+td,th{border-color:var(--c-line)}
+tr:hover td{background:var(--c-surface-2)}
+h1,h2,h3{color:var(--c-text)}
+.muted,.section-title p{color:var(--c-muted)}
+.info-box{background:var(--c-info-bg);color:var(--c-text);border:1px solid var(--c-line)}
+details>summary{color:var(--c-text)}
+hr{border-color:var(--c-line)}
+a{color:var(--c-accent)}
+footer{color:var(--c-muted)}
+.badge.good,.badge.ok{background:var(--c-good-bg);color:var(--c-good-fg)}
+.badge.warn,.badge.warning{background:var(--c-warn-bg);color:var(--c-warn-fg)}
+.badge.bad,.badge.danger{background:var(--c-bad-bg);color:var(--c-bad-fg)}
+.badge.info{background:var(--c-info-bg);color:var(--c-info-fg)}
+.badge.neutral{background:var(--c-surface-3);color:var(--c-text-2)}
+
+/* ---- Üst çubuk ---- */
+.appbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 24px;background:var(--c-surface);border-bottom:1px solid var(--c-line)}
+.brand{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none;min-width:0}
+.brand-mark{width:38px;height:38px;border-radius:11px;background:var(--c-accent);color:var(--c-accent-ink);display:grid;place-items:center;flex:none}
+.brand-mark svg{width:22px;height:22px}
+.brand-text{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.brand-text strong{font-size:18px;font-weight:750;letter-spacing:-.02em;color:var(--c-text)}
+.brand-text small{font-size:12.5px;color:var(--c-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.appbar-actions{display:flex;align-items:center;gap:8px;position:relative}
+.appbar .cloud-pill{min-height:34px;padding:0 12px;font-size:12.5px;font-weight:700;border:1px solid var(--c-line);box-shadow:none;background:var(--c-surface-3);color:var(--c-text-2)}
+.appbar .cloud-pill.online{background:var(--c-good-bg);color:var(--c-good-fg);border-color:transparent}
+.appbar .cloud-pill.connecting{background:var(--c-warn-bg);color:var(--c-warn-fg);border-color:transparent}
+.appbar .cloud-pill.error{background:var(--c-bad-bg);color:var(--c-bad-fg);border-color:transparent}
+.icon-btn{width:38px;height:38px;padding:0;display:grid;place-items:center;background:var(--c-surface-3);color:var(--c-text-2);border:1px solid var(--c-line);border-radius:10px}
+.icon-btn svg{width:20px;height:20px;display:none}
+#themeToggle[data-pref="system"] .i-system,#themeToggle[data-pref="light"] .i-light,#themeToggle[data-pref="dark"] .i-dark{display:block}
+.data-menu{position:relative}
+.data-menu>summary{list-style:none;cursor:pointer;height:38px;padding:0 14px;display:flex;align-items:center;gap:6px;border-radius:10px;background:var(--c-surface-3);color:var(--c-text-2);border:1px solid var(--c-line);font-size:14px;font-weight:650}
+.data-menu>summary::-webkit-details-marker{display:none}
+.data-menu[open]>summary{background:var(--c-accent-soft);color:var(--c-text)}
+.data-pop{position:absolute;right:0;top:calc(100% + 8px);min-width:220px;display:grid;gap:8px;padding:12px;background:var(--c-surface);border:1px solid var(--c-line);border-radius:var(--radius);box-shadow:var(--c-pop-shadow);z-index:80}
+.data-pop .muted{margin:0;font-size:12px;line-height:1.4}
+.data-pop button,.data-pop .button{width:100%;text-align:center}
+
+/* ---- Gruplanmış ana menü (masaüstü) ---- */
+.appnav{position:sticky;top:0;z-index:50;display:flex;align-items:stretch;gap:2px;padding:0 20px;background:var(--c-surface);border-bottom:1px solid var(--c-line)}
+.nav-group{position:relative;display:flex}
+.nav-trigger,.appnav>.tab{display:flex;align-items:center;gap:8px;padding:0 14px;min-height:50px;border-radius:0;background:transparent;color:var(--c-text-2);border:0;border-bottom:2px solid transparent;font-size:14.5px;font-weight:650;box-shadow:none;filter:none}
+.nav-trigger svg,.appnav>.tab svg{width:19px;height:19px;flex:none}
+.nav-trigger .chev{width:14px;height:14px;opacity:.6;transition:transform .15s ease}
+.nav-group.open .chev{transform:rotate(180deg)}
+.nav-trigger:hover,.appnav>.tab:hover{background:var(--c-surface-2);color:var(--c-text)}
+.nav-group.active>.nav-trigger,.appnav>.tab.active{color:var(--c-text);border-bottom-color:var(--c-accent);background:transparent}
+.nav-group.open>.nav-trigger{background:var(--c-surface-2);color:var(--c-text)}
+.appnav>.tab.nav-direct{margin-left:auto}
+.lbl-short{display:none}
+.nav-menu{display:none;position:absolute;top:100%;left:0;min-width:250px;padding:6px;gap:2px;background:var(--c-surface);border:1px solid var(--c-line);border-radius:var(--radius);box-shadow:var(--c-pop-shadow);z-index:70}
+.nav-group.open>.nav-menu{display:grid}
+.nav-menu .tab{width:100%;text-align:left;justify-content:flex-start;padding:10px 12px;border-radius:9px;background:transparent;color:var(--c-text-2);font-size:14.5px;font-weight:600;box-shadow:none;min-height:0;border:0;filter:none}
+.nav-menu .tab:hover{background:var(--c-surface-2);color:var(--c-text)}
+.nav-menu .tab.active{background:var(--c-accent-soft);color:var(--c-text);box-shadow:inset 3px 0 0 var(--c-accent)}
+.nav-scrim{display:none}
+
+/* ---- Koyu tema küçük düzeltmeler ---- */
+.soc-progress{background:var(--c-surface-3)}
+.range-track{background:var(--c-surface-3)}
+.range-period-btn.active{background:var(--c-surface);color:var(--c-good-fg)}
+input[type=range]{accent-color:var(--c-accent)}
+
+main{max-width:1440px}
+
+/* ---- Mobil: alt çubuk + açılır sayfa listesi ---- */
+@media(max-width:700px){
+  body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  .appbar{padding:calc(10px + env(safe-area-inset-top)) 14px 10px;position:sticky;top:0;z-index:40}
+  .brand-mark{width:34px;height:34px}
+  .brand-text small{display:none}
+  .appbar .cloud-pill{font-size:11.5px;padding:0 9px;min-height:32px}
+  .icon-btn,.data-menu>summary{height:36px}
+  .icon-btn{width:36px}
+  .data-menu>summary{padding:0 11px;font-size:13px}
+
+  .appnav{position:fixed;top:auto;bottom:0;left:0;right:0;padding:6px 6px calc(6px + env(safe-area-inset-bottom));justify-content:space-around;gap:0;border-bottom:0;border-top:1px solid var(--c-line);background:transparent;z-index:60}
+  .appnav::before{content:"";position:absolute;inset:0;background:var(--c-surface);opacity:.94;-webkit-backdrop-filter:saturate(160%) blur(18px);backdrop-filter:saturate(160%) blur(18px);z-index:-1}
+  .nav-group{position:static;flex:1}
+  .nav-trigger,.appnav>.tab{flex-direction:column;justify-content:center;gap:3px;width:100%;flex:1;min-height:52px;padding:4px 2px;border-bottom:0;border-radius:12px;font-size:11px;font-weight:650;position:relative}
+  .appnav>.tab.nav-direct{margin-left:0;flex:1}
+  .nav-trigger svg,.appnav>.tab svg{width:22px;height:22px}
+  .nav-trigger .chev{display:none}
+  .lbl-long{display:none}.lbl-short{display:inline}
+  .nav-group.active>.nav-trigger,.appnav>.tab.active{color:var(--c-accent);background:var(--c-accent-soft);border-bottom:0}
+  .nav-group.open>.nav-trigger{background:var(--c-surface-3)}
+  .nav-menu{position:fixed;left:10px;right:10px;top:auto;bottom:calc(74px + env(safe-area-inset-bottom));min-width:0;max-height:62vh;overflow:auto;padding:8px;z-index:70}
+  .nav-menu .tab{padding:14px 14px;font-size:15.5px;min-height:48px}
+  .nav-scrim{position:fixed;inset:0;background:rgba(5,10,14,.45);z-index:55}
+  body.nav-open .nav-scrim{display:block}
+  main{max-width:100%}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media print{.appbar,.appnav,.nav-scrim{display:none!important}}
