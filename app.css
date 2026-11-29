@@ -881,3 +881,23 @@ input[type="time"]::-webkit-datetime-edit{
 .monthly-energy-table td:first-child{font-weight:600}
 .monthly-energy-message.warn{color:#ad6412}
 @media(max-width:540px){.monthly-energy-form button{flex:1 1 140px}.monthly-energy-bar-row{grid-template-columns:1fr;gap:4px}.monthly-energy-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.monthly-energy-kpi strong{font-size:1.05rem}.monthly-energy-table-wrap{margin-left:0}}
+/* TOSUN v0.21.0 - Ownership costs. Matches light/dark theme and iPhone width. */
+.ownership-cost-panel{--oc-line:var(--line)}
+.oc-period-form,.oc-filters{display:flex;align-items:end;flex-wrap:wrap;gap:12px;margin-bottom:12px}
+.oc-period-form label,.oc-filters label{min-width:170px;flex:1}
+.oc-date-pair{display:flex;align-items:end;flex:2;gap:12px}
+.oc-date-pair label{min-width:130px;flex:1}
+.oc-period-form button{min-height:42px}
+.oc-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:15px 0}
+.oc-kpi{border:1px solid var(--line);background:var(--c-surface-2);border-radius:13px;padding:14px;display:flex;flex-direction:column;gap:7px;min-width:0}
+.oc-kpi small,.oc-kpi span{font-size:12px;color:var(--muted);line-height:1.4}.oc-kpi strong{font-size:clamp(16px,1.8vw,23px);line-height:1.2;overflow-wrap:anywhere;color:var(--text)}
+.oc-info{border-left:3px solid var(--accent);padding:11px 14px;background:var(--c-surface-2);color:var(--c-text-2);font-size:13px;border-radius:8px}
+.oc-bars{max-height:340px;overflow-y:auto}.oc-bar-row{margin:12px 0;min-width:0}.oc-bar-row>div:first-child{display:flex;gap:8px;justify-content:space-between;align-items:flex-start;font-size:12px;flex-wrap:wrap}.oc-bar-row strong{color:var(--text)}.oc-bar-row span{color:var(--muted)}
+.oc-bar-track{height:9px;border-radius:99px;background:var(--c-surface-3);overflow:hidden;margin-top:7px}.oc-bar-track>span{display:block;height:100%;background:var(--accent);border-radius:99px}
+.oc-table-wrap{overflow:auto;max-width:100%;-webkit-overflow-scrolling:touch;margin-top:12px}.oc-table-wrap table{min-width:660px;width:100%}.oc-table-wrap th,.oc-table-wrap td{vertical-align:middle;white-space:normal}.oc-table-wrap td strong{font-size:13px}.oc-table-wrap td .muted{font-size:11px;margin-top:3px}
+.oc-row-excluded{opacity:.64}.oc-tag{display:inline-block;padding:5px 8px;font-size:11px;border-radius:99px;white-space:normal;line-height:1.35}.oc-tag.included{background:var(--c-good-bg);color:var(--good)}.oc-tag.excluded{background:var(--c-warn-bg);color:var(--warn)}
+.oc-row-actions{display:flex;gap:6px;flex-wrap:wrap}.oc-row-actions button{font-size:12px;padding:7px 9px;min-width:max-content}
+.oc-manual-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.oc-span{grid-column:1/-1}.oc-actions{display:flex;gap:10px}.oc-alert{padding:10px;border-radius:8px;font-size:13px}.oc-danger{color:var(--bad);background:var(--c-bad-bg)}.oc-success{color:var(--good);background:var(--c-good-bg)}
+.oc-home{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;padding:12px;background:var(--c-surface-2);border-radius:12px}.oc-home>div{display:flex;flex-direction:column;gap:3px}.oc-home small,.oc-home span{font-size:12px;color:var(--muted)}.oc-home strong{font-size:22px}
+@media(max-width:1100px){.oc-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.oc-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.oc-period-form,.oc-filters{flex-direction:column;align-items:stretch}.oc-date-pair{width:100%;flex-wrap:wrap}.oc-period-form label,.oc-filters label{min-width:0;width:100%}.oc-manual-form{grid-template-columns:1fr}.oc-home{align-items:flex-start;flex-direction:column}.oc-home button{width:100%}}

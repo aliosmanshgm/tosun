@@ -1,3 +1,7 @@
+## v0.21.0 özel notu
+
+`ownership-cost-model.js` ve `ownership-cost-ui.js` dosyalarını, güncel `index.html`, `app.js`, `app.css` ve `sw.js` ile birlikte kök dizine yükleyin. **Kökte eski bir dosyayı tutmayın.** Önce uygulamadaki Veri → JSON Yedekle işlevini kullanın. Yeni `costs` alanı v24'ten v25'e normalleştirilir; Firebase Realtime Database güvenlik kuralları değişmez. Kayıtları ilk kez gösterirken **Ayarlar → Sahiplik başlangıç tarihi** alanını doğrulayın.
+
 # TOSUN v0.19.0 – GitHub / Firebase güncelleme notu
 
 - Öncelikle mevcut v0.18.1 uygulamanızdan JSON yedeği alın.

@@ -1,3 +1,11 @@
+# TOSUN v0.21.0 – Sahiplik Maliyetleri
+
+Bu sürüm **yalnızca v0.20.1 – Aylık Enerji & Tüketim** paketini temel alır. Yeni **Genel → Sahiplik Maliyetleri** menüsünde tarihe göre filtre, aylık/yıllık gider, kategori dağılımı, mükerrerlik kontrolü, manuel gider, CSV ve sahiplik TL/km analizi bulunur. Ayrıntılar için `SAHIPLIK_MALIYETLERI_KILAVUZU.md` dosyasına bakın.
+
+**Güvenlik:** Yeni `costs` alanı, eski şarj, bakım, servis, garanti, lastik ve belgeleri değiştirmez. Önce JSON yedeği alın. Yeni `ownership-cost-model.js` ile `ownership-cost-ui.js` dosyalarını birlikte yükleyin. Firebase tek kullanıcı kuralları değişmez.
+
+---
+
 # TOSUN v0.19.0 — Akıllı Görev Merkezi
 
 > **Temel sürüm:** TOSUN v0.18.1. Mevcut lastik, servis, bakım, poliçe, garanti ve batarya işlevleri korunmuştur.

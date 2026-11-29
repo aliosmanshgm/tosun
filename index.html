@@ -12,7 +12,7 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
-  <title>TOSUN · T10X Araç & Batarya Takip v0.20.0 · Gelişmiş Lastik Yönetimi</title>
+  <title>TOSUN · T10X Araç & Batarya Takip v0.21.0 · Sahiplik Maliyetleri</title>
   <script>(function(){try{var p=localStorage.getItem("t10xTheme");var d=p==="dark"||(p!=="light"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-theme",d?"dark":"light")}catch(e){}})()</script>
   <link rel="stylesheet" href="app.css" />
   <link rel="stylesheet" href="theme.css" />
@@ -62,6 +62,7 @@
       <div class="nav-menu">
         <button type="button" class="tab active" data-tab="dashboard">Gösterge Paneli</button>
         <button type="button" class="tab" data-tab="reminders">Akıllı Görev Merkezi</button>
+        <button type="button" class="tab" data-tab="costs">Sahiplik Maliyetleri</button>
       </div>
     </div>
     <div class="nav-group" data-group="battery">
@@ -183,7 +184,7 @@
         </article>
         <article class="card">
           <div class="card-head"><h2>Sahiplik Dönemi</h2></div>
-          <div id="ownershipSummary"></div>
+          <div id="ownershipSummary"></div><div id="ownershipCostPreview"></div>
         </article>
       </div>
       <div class="grid two">
@@ -1347,6 +1348,41 @@
         <div id="p5ReportBody" aria-live="polite"></div></article>
     </section>
 
+    <section id="costs" class="panel ownership-cost-panel">
+      <div class="section-title"><div><h1>Araç Sahiplik Maliyetleri</h1><p>Şarj, sigorta, kasko, servis, bakım, lastikler ve muayene harcamalarının tek raporu</p></div></div>
+      <article class="card">
+        <form id="costPeriodForm" class="oc-period-form">
+          <label>Rapor dönemi<select id="costPeriodMode"><option value="all">Tüm sahiplik dönemi</option><option value="range">Seçtiğim tarih aralığı</option></select></label>
+          <div id="costDateRange" class="oc-date-pair" hidden><label>Başlangıç<input type="date" id="costFrom"></label><label>Bitiş<input type="date" id="costTo"></label></div>
+          <button type="submit">Raporu Hesapla</button><button type="button" class="secondary" id="costExportCsv">CSV İndir</button>
+        </form>
+        <p id="costOwnerNote" class="muted"></p>
+        <div class="oc-kpis" id="costSummary"></div>
+        <p id="costCaveat" class="muted"></p>
+        <div class="oc-info">Giderler yalnızca kaydettiğiniz tarihli tutarlardan hesaplanır. Şarj istasyonundan alınan kWh tutarı ile sürüş tüketim enerjisi ayrıca ücretlendirilmez. <strong>Araç satın alma fiyatı ayrı sermaye kalemidir;</strong> değer kaybı, kredi faizi ve enflasyon hesaba katılmaz. Poliçe primleri ve fatura bedelleri her zaman fiilen ödendiğini göstermez.</div>
+      </article>
+      <div class="grid two">
+        <article class="card"><h2>Giderlerin Kategori Dağılımı</h2><div id="costCategoryBars" class="oc-bars"></div></article>
+        <article class="card"><h2>Aylara Göre Kaydedilen Gider</h2><div id="costMonthlyBars" class="oc-bars"></div></article>
+      </div>
+      <article class="card"><h2>Yıllık Gider Özeti</h2><div class="oc-table-wrap"><table><thead><tr><th>Yıl</th><th>Gider kaydı</th><th>Nominal gider</th></tr></thead><tbody id="costYearRows"></tbody></table></div><p class="muted">Yıl bazında TL/km, ilgili yılda yeterli başlangıç ve bitiş kilometresi gözlemi olmadığında hesaplanmaz.</p></article>
+      <article class="card"><div class="card-head"><h2>Maliyet Kayıtları ve Mükerrerlik Kontrolü</h2><span id="costCount" class="muted"></span></div>
+        <div class="oc-filters"><label>Kategori<select id="costCategory"><option value="all">Tümü</option></select></label><label>Kayıt durumu<select id="costLedgerFilter"><option value="all">Tümü</option><option value="included">Dahil edilenler</option><option value="excluded">Hariç tutulanlar</option></select></label><label>Arama<input id="costSearch" type="search" placeholder="Sağlayıcı, kayıt adı…"></label></div>
+        <div class="oc-table-wrap"><table><thead><tr><th>Tarih</th><th>Kategori</th><th>Kaynak ve açıklama</th><th>Tutar</th><th>Durum</th><th>İşlem</th></tr></thead><tbody id="costLedgerRows"></tbody></table></div>
+        <p class="muted">"Hariç tut" yalnızca maliyet raporunu etkiler; servis, şarj veya fatura kaydı silinmez. Aynı tutarı birden çok modülde kaydettiyseniz bunlardan birini hariç tutun. Otomatik mükerrerlik kararını bilinçli olarak değiştirebilirsiniz.</p>
+      </article>
+      <article class="card"><h2>Manuel Harcama Kaydı</h2><p class="muted">Otopark, otoyol, MTV, yıkama veya diğer masraflarınızı ekleyin. Başka bir modüle zaten girilmiş masraf için aşağıdaki eşleştirmeyi kullanın.</p>
+        <form id="costManualForm" class="oc-manual-form"><input type="hidden" id="costManualId">
+          <label>Tarih<input id="costManualDate" type="date" required></label>
+          <label>Kategori<select id="costManualCategory" required></select></label>
+          <label>Açıklama<input id="costManualTitle" type="text" maxlength="180" placeholder="Örn. Otoyol geçişi" required></label>
+          <label>Ödediğim tutar (₺)<input id="costManualAmount" type="number" min="0" step="0.01" inputmode="decimal" required></label>
+          <label class="oc-span">Bu masraf başka kayıtta da var mı?<select id="costManualLinked"><option value="">— Ayrı, bağımsız harcama —</option></select></label>
+          <label class="oc-span">Not<textarea id="costManualNotes" rows="2" maxlength="1500"></textarea></label>
+          <div class="oc-actions oc-span"><button type="submit" id="costManualSave">Gideri Kaydet</button><button type="button" id="costManualReset" class="secondary">Temizle</button></div>
+        </form><p id="costFeedback" role="status" aria-live="polite"></p>
+      </article>
+    </section>
     <section id="reminders" class="panel task-center-panel">
       <div class="section-title"><div><h2>Akıllı Görev Merkezi</h2><p>Bakım, muayene, garantiler, poliçeler, servis takipleri ve lastikleri tek yerden izleyin. Tarih/km sınırları kaynak kayıtlardan otomatik gelir.</p></div></div>
       <article class="card tc-hero">
@@ -1455,13 +1491,14 @@
     </section>
   </main>
 
-  <footer>v0.20.1 · Aylık Enerji ve Tüketim Denetimi + Bireysel Lastik ve Konum Takibi + Akıllı Görev Merkezi + Veri Güvenliği + Lastikler · Gruplu menü + açık/koyu tema · Servis Süreç Yönetimi + Drive Belge Seçimi + Belgeler, Servis Raporları ve Takvim Hatırlatmaları + Kolay Günlük Kayıt · Engineer Edition · Tek kullanıcı giriş kapısı · Firebase Sync · GitHub Pages · iPhone uyumlu · km/SOC eksik geçmiş kayıt desteği · süre→ortalama güç/C-rate</footer>
+  <footer>v0.21.0 · Sahiplik Maliyetleri + Aylık Enerji ve Tüketim Denetimi + Bireysel Lastik ve Konum Takibi + Akıllı Görev Merkezi + Veri Güvenliği + Lastikler · Gruplu menü + açık/koyu tema · Servis Süreç Yönetimi + Drive Belge Seçimi + Belgeler, Servis Raporları ve Takvim Hatırlatmaları + Kolay Günlük Kayıt · Engineer Edition · Tek kullanıcı giriş kapısı · Firebase Sync · GitHub Pages · iPhone uyumlu · km/SOC eksik geçmiş kayıt desteği · süre→ortalama güç/C-rate</footer>
   </div>
 
   <script src="weather.js"></script>
   <script src="soc-model.js"></script>
   <script src="consumption-model.js"></script>
   <script src="monthly-energy-model.js"></script>
+  <script src="ownership-cost-model.js"></script>
   <script src="soh-model.js"></script>
   <script src="range-model.js"></script>
   <script src="seasonal-range.js"></script>
@@ -1476,6 +1513,7 @@
   <script src="task-center-model.js"></script>
   <script src="app.js"></script>
   <script src="monthly-energy-ui.js"></script>
+  <script src="ownership-cost-ui.js"></script>
   <script src="nav.js"></script>
   <script src="service-workflow-ui.js"></script>
   <script src="service-board-ui.js"></script>

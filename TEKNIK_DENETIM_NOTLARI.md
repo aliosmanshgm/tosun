@@ -1,3 +1,12 @@
+## v0.21.0 – Sahiplik Maliyetleri Denetimi
+
+- `ownership-cost-model.js`: ölçülü/ödenmiş olarak beyan edilen tutar ile ödeme bilgisi eksik prim/fatura bedellerini ayırır. 13 yeni birim testi eklenmiştir.
+- Aynı servis ziyareti altında müdahale kalemleri ve ilişkili bakım, aynı set içindeki kısa aralıklı tekil lastik fiyatları otomatik mükerrer sayılmaz; manuel tercihler kaynak kayıtları etkilemez.
+- `Tüm sahiplik` TL/km güncel kilometre ve sahiplik başlangıç kilometresine bağlıdır. Özel tarih aralığında yalnızca gözlem başlangıç/bitiş günleri arasındaki masraflar, o aralıkta ölçülen kilometreye bölünür. Eksik gözlemde `—` gösterilir.
+- Harcama eksiği, eksik tarih ve sahiplik başlangıç tarihi belirsizliği belirtilir. Yıllık/kategori/aylık özetler sadece kayıtlı bedellerdir; enflasyon ve değer kaybı hesaplanmaz.
+- Yeni veri modeli `costs.manual`, `costs.excluded`, `costs.includedAuto`, şema 25. Eski veriler korunur.
+- Canlı Firebase ve fiziksel Safari testi yapılmadı; yerel Chromium ve JS testleri ile doğrulandı.
+
 # v0.19.0 – Ek teknik kontrol notları
 
 - Kaynak: yalnızca v0.18.1. Yeni veri `tasks` içinde; asıl bakım, muayene, servis, garanti ve lastik kayıtları yerinde kalır.
