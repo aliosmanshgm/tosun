@@ -1,3 +1,18 @@
+# v0.17.0 – Servis: Arıza defteri, randevular ve sonuçlar
+
+Servis & Arızalar sayfası dört bölüme ayrıldı: **Arıza defteri · Randevular · Dosyalar & gelişmeler · Geçmiş & raporlar**.
+
+- **Arıza defteri:** Randevu olmadan, tek formla arıza (başlık, tarih, belirti, isteğe bağlı bileşen ve HTTPS fotoğraf/video bağlantısı) eklenir. Açık arızalar listelenir; randevusuz olanlar işaretlenip bir randevuya eklenebilir.
+- **Randevular:** Randevu oluşturulurken açık arızalar seçilerek eklenir. Her randevu kartı bağlı arızaları listeler; **“Arıza listesini kopyala”** servise götürülecek metni üretir.
+- **Randevu sonucu (arıza başına):** Sonuç bekleniyor · Çözüldü · Devam ediyor · Parça bekleniyor · Servis tekrarlayamadı · Kapsam dışı / ücretli · Yeniden randevu gerekli. Seçilen sonuç arızanın durum ve aşamasını günceller (Çözüldü ⇔ “Çözüldü / kapatıldı” tutarlılığı korunur). Aynı arıza birden fazla randevuda yer alabilir; daha yeni bir randevunun kararı, eski randevudaki kararla ezilmez.
+- Sonuçlar arızanın zaman çizelgesinde “Randevu sonucu” olarak görünür; CSV dışa aktarımına “Randevu bağlantısı” satırları eklendi.
+- **Veri uyumu:** Şema 21 aynı kalır. Yalnız eklemeli `service.visitIssues` alanı ve arızalarda isteğe bağlı `evidenceUrl` vardır. Eski `firstVisitId` bağlantıları randevu kartlarında otomatik görünür, hiçbir eski kayıt değiştirilmez. Bağlı bir randevu veya arıza silinemez.
+- Yeni dosya: `service-board-ui.js`. Değişenler: `service-model.js`, `service-workflow-ui.js`, `app.js`, `index.html`, `theme.css`, `sw.js`. Test: `node tests/service-board.test.js`.
+
+**Güncelleme:** Yukarıdaki dosyaları ve `tests/` klasörünü GitHub'a birlikte yükleyin. Önce JSON yedeği alın; ilk açılışta sayfayı bir kez yenileyin.
+
+---
+
 # v0.16.0 – Gruplu menü ve açık/koyu tema
 
 - 20 sekmelik düz menü **6 ana başlığa** toplandı: Genel, Batarya & Şarj, Bakım & Servis, Güvence & Belgeler, Bilgi, Ayarlar. Masaüstünde açılır menü, telefonda alt çubuk ve açılır sayfa listesi kullanılır.

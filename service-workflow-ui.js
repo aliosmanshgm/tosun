@@ -26,9 +26,9 @@ function render(){if(!$('svFlowCases'))return;
  const list=[...d.issues].filter(i=>filter==='all'||(filter==='closed'?i.status==='resolved':i.status!=='resolved')).sort((a,b)=>String(b.reportDate).localeCompare(String(a.reportDate)));
  $('svFlowCases').innerHTML=list.map(i=>{
  const pending=d.followUps.filter(f=>f.issueId===i.id&&f.status==='open');const next=[...pending].sort((a,b)=>a.dueDate.localeCompare(b.dueDate))[0];const parts=d.partOrders.filter(p=>p.issueId===i.id&&!['ready','installed','cancelled'].includes(p.status));
- const legacy=!i.stage;const stage=i.stage|| (i.status==='resolved'?'closed':i.status==='monitoring'?'monitoring':'reported');
- return `<div class="svc-case ${selected===i.id?'is-selected':''}"><div class="svc-case-head"><div><strong>${esc(i.title)}</strong><small>Başlangıç: ${fmt(i.reportDate)} · ${i.firstVisitId?'Servis ziyareti bağlantılı':'Randevu/ziyaret henüz yok'}</small></div><span class="service-pill ${i.status==='resolved'?'ok':'warn'}">${esc(M.STAGES[stage]||M.ISSUE_STATUS[i.status]||'Açık')}</span></div>
- <div class="svc-case-meta"><span>${pending.length} bekleyen takip</span><span>${parts.length} parça tedarik kaydı</span>${legacy?'<span>Eski kayıt · aşama henüz seçilmedi</span>':''}${next?`<span class="${next.dueDate<date()?'svc-overdue':''}">Sonraki takip: ${fmt(next.dueDate)}</span>`:''}</div>
+ const legacy=!i.stage;const links=(d.visitIssues||[]).filter(l=>l.issueId===i.id),lastDecided=[...links].filter(l=>l.outcome&&l.outcome!=='pending').sort((a,b)=>String(b.decidedDate).localeCompare(String(a.decidedDate)))[0];const stage=i.stage|| (i.status==='resolved'?'closed':i.status==='monitoring'?'monitoring':'reported');
+ return `<div class="svc-case ${selected===i.id?'is-selected':''}"><div class="svc-case-head"><div><strong>${esc(i.title)}</strong><small>Başlangıç: ${fmt(i.reportDate)} · ${(i.firstVisitId||links.length)?'Servis ziyareti bağlantılı':'Randevu/ziyaret henüz yok'}</small></div><span class="service-pill ${i.status==='resolved'?'ok':'warn'}">${esc(M.STAGES[stage]||M.ISSUE_STATUS[i.status]||'Açık')}</span></div>
+ <div class="svc-case-meta"><span>${pending.length} bekleyen takip</span><span>${parts.length} parça tedarik kaydı</span>${links.length?`<span>${links.length} randevu${lastDecided?' · son sonuç: '+esc(M.OUTCOMES[lastDecided.outcome]||''):''}</span>`:''}${legacy?'<span>Eski kayıt · aşama henüz seçilmedi</span>':''}${next?`<span class="${next.dueDate<date()?'svc-overdue':''}">Sonraki takip: ${fmt(next.dueDate)}</span>`:''}</div>
  <div class="svc-case-buttons"><button type="button" class="secondary" data-svc-open="${esc(i.id)}">${selected===i.id?'Zaman çizelgesi':'Dosyayı Aç / Gelişme Ekle'}</button><button type="button" class="secondary" data-svc-editcase="${esc(i.id)}">Dosyayı Düzenle</button></div></div>`;}).join('')||'<p class="muted">Bu filtrede servis dosyası yok. Randevu almadan da yeni şikâyet dosyası açabilirsiniz.</p>';
  const box=$('svFlowDetail');const issue=d.issues.find(i=>i.id===selected);if(!issue){box.hidden=true;return;}box.hidden=false;
  const timeline=M.timeline(d,selected);const items=timeline.map((x,index)=>{
@@ -36,7 +36,7 @@ function render(){if(!$('svFlowCases'))return;
  const position=sameDayUntimed.findIndex(y=>y.type===x.type&&y.id===x.id);
  const shift=position<0?'':`<button type="button" class="link-btn" title="Aynı gün, saatsiz kayıtlar arasında yukarı taşı" aria-label="Yukarı taşı" data-svc-move="up" data-svc-key="${esc(x.type+':'+x.id)}" data-svc-day="${esc(x.date)}" ${position===0?'disabled':''}>↑ Yukarı</button><button type="button" class="link-btn" title="Aynı gün, saatsiz kayıtlar arasında aşağı taşı" aria-label="Aşağı taşı" data-svc-move="down" data-svc-key="${esc(x.type+':'+x.id)}" data-svc-day="${esc(x.date)}" ${position===sameDayUntimed.length-1?'disabled':''}>↓ Aşağı</button>`;
  const actualType=x.type==='appointment'?'interaction':x.type;
- const edit=['interaction','part','follow'].includes(actualType)?`<button type="button" class="link-btn" data-svc-edit="${actualType}" data-svc-id="${esc(x.id)}">Düzenle</button><button type="button" class="link-btn maintenance-delete" data-svc-del="${actualType}" data-svc-id="${esc(x.id)}">Sil</button>`:`<button type="button" class="link-btn" data-svc-editlegacy="${esc(actualType)}" data-svc-id="${esc(x.id)}">Saat / kayıt düzenle</button>`;
+ const edit=actualType==='outcome'?'':['interaction','part','follow'].includes(actualType)?`<button type="button" class="link-btn" data-svc-edit="${actualType}" data-svc-id="${esc(x.id)}">Düzenle</button><button type="button" class="link-btn maintenance-delete" data-svc-del="${actualType}" data-svc-id="${esc(x.id)}">Sil</button>`:`<button type="button" class="link-btn" data-svc-editlegacy="${esc(actualType)}" data-svc-id="${esc(x.id)}">Saat / kayıt düzenle</button>`;
  return `<div class="svc-timeline-row"><div><small>${fmt(x.date)}${x.time?' · '+esc(x.time):' · Saat belirtilmedi'} · ${esc(x.label)}</small><p>${esc(x.description||'Açıklama bulunmuyor')}</p></div><div class="svc-time-actions">${shift}${edit}</div></div>`;
  }).join('');
  const upcoming=d.followUps.filter(x=>x.issueId===selected&&x.status==='open').sort((a,b)=>a.dueDate.localeCompare(b.dueDate));
@@ -72,5 +72,6 @@ function init(){if(!$('svFlowCases'))return;
  if(b.dataset.svcDel){const k=b.dataset.svcDel,id=b.dataset.svcId;if(!confirm('Bu gelişme kaydı silinsin mi? Servis dosyası ve diğer kayıtlar korunur.'))return;update(s=>{s[types[k]]=s[types[k]].filter(x=>x.id!==id);});return;}
  });render();
 }
-window.T10XServiceWorkflowUI={render};init();
+function openCase(id){selected=id;render();}
+window.T10XServiceWorkflowUI={render,openCase};init();
 })();

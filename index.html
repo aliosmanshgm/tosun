@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-title" content="T10X Araç" />
   <meta name="mobile-web-app-capable" content="yes" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>T10X Araç & Batarya Takip v0.16.0 · Gruplu Menü ve Tema</title>
+  <title>T10X Araç & Batarya Takip v0.17.0 · Arıza Defteri ve Randevular</title>
   <script>(function(){try{var p=localStorage.getItem("t10xTheme");var d=p==="dark"||(p!=="light"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-theme",d?"dark":"light")}catch(e){}})()</script>
   <link rel="stylesheet" href="app.css" />
   <link rel="stylesheet" href="theme.css" />
@@ -326,18 +326,46 @@
     </section>
 
     <section id="service" class="panel service-panel">
-      <div class="section-title"><div><h2>Yetkili Servis, Arıza & Parça Takibi</h2><p>Önce şikâyet dosyası açın; servisle görüşmeleri, kontrolü, parça teminini ve kalıcı çözümü aynı dosyada izleyin.</p></div><button id="serviceExportCsv" type="button" class="secondary">Servis / Arıza / İşlem CSV İndir</button></div>
-      <div class="info-box"><strong>Nasıl kullanılır?</strong> 1) Randevu olmasa da servis dosyası açın. 2) Her görüşme, ön kontrol ve parça gelişmesini dosyaya ekleyin. 3) Beklenen dönüş için takip tarihi belirleyin. 4) Gerçek ziyaret ve müdahaleleri gelişmiş kayıtlar bölümüne işleyin. Aynı açık arızaya ikinci kez gidiyorsanız yeni arıza açmayıp <strong>mevcut arızayı seçin</strong>. İşlemin garanti/kasko kapsamında karşılanması ayrı bir servis kararıdır; poliçe varlığı otomatik onay sayılmaz.</div>
+      <div class="section-title"><div><h2>Yetkili Servis, Arıza & Parça Takibi</h2><p>Arızaları deftere yazın, randevu alınca ekleyin, randevu sonunda her arıza için sonucu işaretleyin.</p></div><button id="serviceExportCsv" type="button" class="secondary">Servis / Arıza / İşlem CSV İndir</button></div>
+      <div class="info-box"><strong>Nasıl kullanılır?</strong> 1) <b>Arıza defteri:</b> arızayı fark ettiğinizde kısaca not edin; randevu gerekmez. 2) <b>Randevular:</b> randevu alınca oluşturup açık arızaları ekleyin; servise götürülecek listeyi kopyalayabilirsiniz. 3) Randevudan sonra her arıza için <b>sonucu</b> işaretleyin: çözüldü, devam ediyor, parça bekleniyor… Arızanın durumu buna göre güncellenir. 4) Görüşme, parça ve takip gibi ayrıntılar <b>Dosyalar &amp; gelişmeler</b> sekmesindedir. İşlemin garanti/kasko kapsamında karşılanması ayrı bir servis kararıdır; poliçe varlığı otomatik onay sayılmaz.</div>
+
       <div id="serviceOverview" class="service-overview" aria-live="polite"></div>
 
-      <article class="card svc-flow-board">
-        <div class="card-head"><div><h2>Servis dosyalarım ve bekleyen işler</h2><p class="muted">Şikâyetiniz randevu olmadan açılabilir. Gelişmeleri dosyaya ekleyin; geçmiş kayıtlar korunur.</p></div></div>
-        <div id="svFlowStats" class="service-overview"></div>
-        <label>Dosya filtresi <select id="svFlowFilter"><option value="open">Açık / takip edilen</option><option value="all">Tüm dosyalar</option><option value="closed">Çözülen</option></select></label>
-        <div id="svFlowCases" class="svc-flow-cases" aria-live="polite"></div>
-        <article id="svFlowDetail" class="svc-flow-detail" hidden><div id="svFlowTimeline"></div></article>
-      </article>
-      <div class="service-editor-grid">
+      <div class="svc-views" role="tablist" aria-label="Servis bölümleri">
+        <button type="button" role="tab" class="svc-view-btn active" data-svc-viewbtn="defter" aria-selected="true">Arıza defteri <span class="svb-count" id="svbTabDefter"></span></button>
+        <button type="button" role="tab" class="svc-view-btn" data-svc-viewbtn="randevu" aria-selected="false">Randevular <span class="svb-count" id="svbTabRandevu"></span></button>
+        <button type="button" role="tab" class="svc-view-btn" data-svc-viewbtn="dosya" aria-selected="false">Dosyalar &amp; gelişmeler</button>
+        <button type="button" role="tab" class="svc-view-btn" data-svc-viewbtn="gecmis" aria-selected="false">Geçmiş &amp; raporlar</button>
+      </div>
+      <div id="svbToast" class="svb-toast" role="status" aria-live="polite" hidden></div>
+
+      <div class="svc-view" data-svc-view="defter">
+        <article class="card svb-card">
+          <div class="card-head"><div><h2>Arıza defteri</h2><p class="muted">Arızayı fark ettiğinizde hızlıca not edin. Randevu almanız gerekmez; randevu alınca bu arızaları ekleyeceksiniz.</p></div></div>
+          <form id="svbQuickForm" class="svb-quick" novalidate>
+            <div class="form-grid maintenance-form-grid">
+              <label class="span-2">Arıza / belirti başlığı <input id="svbTitle" maxlength="160" placeholder="Örn. Kapıyı kapatırken tıkırtı sesi" required /></label>
+              <label>Tarih <input id="svbDate" type="date" required /></label>
+              <label>Saat (isteğe bağlı) <input id="svbTime" type="time" /></label>
+              <label class="span-2">Ayrıntı (ne zaman, hangi koşulda oluyor?) <textarea id="svbSymptom" rows="2" maxlength="4000"></textarea></label>
+              <label>İlgili bileşen (isteğe bağlı) <select id="svbComponent"><option value="">Belirtilmedi</option></select></label>
+              <label>Fotoğraf / video bağlantısı (HTTPS, isteğe bağlı) <input id="svbEvidence" type="url" placeholder="https://drive.google.com/..." /></label>
+            </div>
+            <div class="form-actions"><button type="submit">Arızayı Deftere Ekle</button></div>
+            <p id="svbQuickFeedback" class="maintenance-feedback" role="status"></p>
+          </form>
+        </article>
+        <article class="card svb-card">
+          <div class="card-head"><div><h2>Açık arızalar</h2><p class="muted" id="svbInboxHint">Randevuya eklemek istediklerinizi işaretleyin.</p></div><span id="svbInboxCount" class="badge neutral">0 arıza</span></div>
+          <div id="svbInbox" class="svb-list" aria-live="polite"></div>
+          <div id="svbAttachBar" class="svb-attachbar" hidden>
+            <strong id="svbSelCount"></strong>
+            <select id="svbAttachVisit" aria-label="Randevu seçin"></select>
+            <button id="svbAttachBtn" type="button">Randevuya ekle</button>
+          </div>
+        </article>
+        <details id="svIssuePanel" class="svc-form-panel"><summary>Ayrıntılı servis dosyası formu · aşama, bileşen, önceki arıza bağlantısı</summary>
+        <div class="service-editor-grid">
         <form id="serviceIssueForm" class="form-card">
           <h2 id="serviceIssueTitle">1. Yeni Şikâyet / Servis Dosyası</h2>
           <input id="svIssueId" type="hidden" />
@@ -360,62 +388,28 @@
           <p id="svIssueFeedback" class="maintenance-feedback" role="status"></p>
         </form>
 
-<details class="svc-form-panel" id="svInteractionPanel"><summary>Servisle Görüşme / Gelişme – formu aç / kapat</summary>
-        <form id="svInteractionForm" class="form-card">
-          <h2>2. Servis görüşmesi / gelişme ekle</h2><input id="svInteractionId" type="hidden" />
-          <div class="form-grid maintenance-form-grid">
-            <label class="span-2">İlgili servis dosyası <select id="svInteractionIssue" required></select></label>
-            <label>Tarih <input id="svInteractionDate" type="date" required /></label>
-            <label>Görüşme saati (isteğe bağlı) <input id="svInteractionTime" type="time" /></label>
-            <label>İletişim kanalı <select id="svInteractionChannel"><option value="phone">Telefon</option><option value="trumore">Trumore</option><option value="in_person">Yüz yüze</option><option value="email">E-posta</option><option value="other">Diğer</option></select></label>
-            <label>Gelişme türü <select id="svInteractionType"><option value="complaint">Şikâyet bildirimi</option><option value="response">Servis yanıtı</option><option value="inspection">Ön kontrol</option><option value="temporary">Geçici müdahale</option><option value="call">Görüşme / bilgi</option><option value="appointment">Randevu bilgisi</option><option value="other">Diğer</option></select></label>
-            <label>Görüşülen kişi / servis <input id="svInteractionContact" maxlength="150" placeholder="Opsiyonel" /></label>
-            <label>Verilen randevu tarihi (varsa) <input id="svInteractionAppointment" type="date" /></label>
-            <label>Randevu saati (isteğe bağlı) <input id="svInteractionAppointmentTime" type="time" /></label>
-            <label>Randevu türü <select id="svInteractionAppointmentType"><option value="inspection">Ön kontrol</option><option value="repair">Kesin onarım / parça değişimi</option><option value="other">Diğer</option></select></label>
-            <label class="span-2">Ne oldu / servis ne söyledi? <textarea id="svInteractionDescription" required maxlength="4000" rows="3" placeholder="Örn. Parça talep edildi, tedarik sonrası aranacağım."></textarea></label>
-            <label class="span-2">Belge / mesaj bağlantısı (isteğe bağlı) <input type="url" id="svInteractionDoc" placeholder="https://drive.google.com/..." /></label>
-          </div>
-          <div class="form-actions"><button type="submit">Gelişmeyi Kaydet</button><button id="svInteractionClear" type="button" class="secondary">Temizle</button></div><p id="svInteractionFeedback" class="maintenance-feedback" role="status"></p>
-        </form>
-</details>
+        </div>
+        </details>
       </div>
-      <div class="service-editor-grid">
-<details class="svc-form-panel" id="svPartPanel"><summary>Parça Temini – formu aç / kapat</summary>
-        <form id="svPartForm" class="form-card">
-          <h2>3. Parça temini / sipariş takibi</h2><input id="svPartId" type="hidden" />
-          <div class="form-grid maintenance-form-grid">
-            <label class="span-2">İlgili servis dosyası <select id="svPartIssue" required></select></label>
-            <label>Talep tarihi <input id="svPartDate" type="date" required /></label>
-            <label>Talep saati (isteğe bağlı) <input id="svPartTime" type="time" /></label>
-            <label>Durum <select id="svPartStatus"><option value="requested">Talep edildi</option><option value="ordered">Sipariş verildi</option><option value="waiting">Tedarik bekleniyor</option><option value="ready">Parça temin edildi</option><option value="installed">Takıldı</option><option value="cancelled">İptal</option></select></label>
-            <label>Bileşen <select id="svPartComponent"></select></label>
-            <label>Parça adı / numarası <input id="svPartNumber" maxlength="160" placeholder="Bilinmiyorsa bileşeni seçin" /></label>
-            <label>Beklenen temin tarihi <input id="svPartExpected" type="date" /></label>
-            <label>Temin edildiği tarih <input id="svPartReady" type="date" /></label>
-            <label>Servis sipariş numarası <input id="svPartOrderNo" maxlength="120" /></label>
-            <label class="span-2">Açıklama <textarea id="svPartDescription" maxlength="3000" rows="2"></textarea></label>
-          </div>
-          <div class="form-actions"><button type="submit">Parça Kaydını Kaydet</button><button id="svPartClear" type="button" class="secondary">Temizle</button></div><p id="svPartFeedback" class="maintenance-feedback" role="status"></p>
-        </form>
-</details>
-<details class="svc-form-panel" id="svFollowPanel"><summary>Beklenen Dönüş / Takip – formu aç / kapat</summary>
-        <form id="svFollowForm" class="form-card">
-          <h2>4. Beklenen dönüş / takip görevi</h2><input id="svFollowId" type="hidden" />
-          <div class="form-grid maintenance-form-grid">
-            <label class="span-2">İlgili servis dosyası <select id="svFollowIssue" required></select></label>
-            <label>Takip tarihi <input id="svFollowDate" type="date" required /></label>
-            <label>Takip saati (isteğe bağlı) <input id="svFollowTime" type="time" /></label>
-            <label>Takip durumu <select id="svFollowStatus"><option value="open">Bekliyor</option><option value="done">Tamamlandı</option><option value="cancelled">İptal</option></select></label>
-            <label class="span-2">Beklenen işlem / taahhüt <textarea id="svFollowDescription" rows="2" required maxlength="3000" placeholder="Örn. Servisi arayıp parça durumunu sor."></textarea></label>
-            <label>Tamamlanma tarihi <input id="svFollowDoneDate" type="date" /></label>
-            <label class="span-2">Not <textarea id="svFollowNotes" rows="2" maxlength="2000"></textarea></label>
-          </div>
-          <div class="form-actions"><button type="submit">Takibi Kaydet</button><button id="svFollowClear" type="button" class="secondary">Temizle</button></div><p id="svFollowFeedback" class="maintenance-feedback" role="status"></p>
-        </form>
-</details>
-      </div>
-      <details id="svLegacyDetails" class="service-advanced"><summary>Gelişmiş kayıtlar · Gerçek servis ziyaretleri, bileşen kataloğu ve yapılan müdahaleler</summary>
+
+      <div class="svc-view" data-svc-view="randevu" hidden>
+        <article class="card svb-card">
+          <div class="card-head"><div><h2>Randevular</h2><p class="muted">Randevuya arıza ekleyin, listeyi servise götürün; randevudan sonra her arıza için sonucu işaretleyin.</p></div><button id="svbNewVisitToggle" type="button" class="secondary">+ Yeni randevu</button></div>
+          <form id="svbVisitForm" class="svb-quick" hidden novalidate>
+            <div class="form-grid maintenance-form-grid">
+              <label>Randevu tarihi <input id="svbVisitDate" type="date" required /></label>
+              <label>Saat (isteğe bağlı) <input id="svbVisitTime" type="time" /></label>
+              <label class="span-2">Servis merkezi <input id="svbVisitCenter" maxlength="160" placeholder="Örn. Ankara yetkili servis" /></label>
+              <label>Giriş kilometresi (isteğe bağlı) <input id="svbVisitOdo" type="number" min="0" step="1" /></label>
+              <label>Randevu / iş emri no (isteğe bağlı) <input id="svbVisitOrder" maxlength="120" /></label>
+            </div>
+            <fieldset class="svb-pick"><legend>Bu randevuya eklenecek açık arızalar</legend><div id="svbVisitPick" class="svb-picklist"></div></fieldset>
+            <div class="form-actions"><button type="submit">Randevuyu Oluştur</button><button id="svbVisitCancel" type="button" class="secondary">Vazgeç</button></div>
+            <p id="svbVisitFeedback" class="maintenance-feedback" role="status"></p>
+          </form>
+          <div id="svbVisits" class="svb-visits" aria-live="polite"></div>
+        </article>
+      <details id="svLegacyDetails" class="service-advanced"><summary>Ayrıntılı kayıtlar · ziyaret formu, bileşen kataloğu ve yapılan müdahaleler</summary>
         <p class="muted">Ön kontrol veya kesin onarım gerçekleştiğinde ziyaret kaydı oluşturun. Buradaki eski kayıtlarınız değiştirilmez.</p>
         <div class="service-editor-grid">
 
@@ -482,7 +476,75 @@
         </form>
         </div>
       </details>
+      </div>
 
+      <div class="svc-view" data-svc-view="dosya" hidden>
+      <article class="card svc-flow-board">
+        <div class="card-head"><div><h2>Servis dosyalarım ve bekleyen işler</h2><p class="muted">Şikâyetiniz randevu olmadan açılabilir. Gelişmeleri dosyaya ekleyin; geçmiş kayıtlar korunur.</p></div></div>
+        <div id="svFlowStats" class="service-overview"></div>
+        <label>Dosya filtresi <select id="svFlowFilter"><option value="open">Açık / takip edilen</option><option value="all">Tüm dosyalar</option><option value="closed">Çözülen</option></select></label>
+        <div id="svFlowCases" class="svc-flow-cases" aria-live="polite"></div>
+        <article id="svFlowDetail" class="svc-flow-detail" hidden><div id="svFlowTimeline"></div></article>
+      </article>
+      <div class="service-editor-grid">
+<details class="svc-form-panel" id="svInteractionPanel"><summary>Servisle Görüşme / Gelişme – formu aç / kapat</summary>
+        <form id="svInteractionForm" class="form-card">
+          <h2>2. Servis görüşmesi / gelişme ekle</h2><input id="svInteractionId" type="hidden" />
+          <div class="form-grid maintenance-form-grid">
+            <label class="span-2">İlgili servis dosyası <select id="svInteractionIssue" required></select></label>
+            <label>Tarih <input id="svInteractionDate" type="date" required /></label>
+            <label>Görüşme saati (isteğe bağlı) <input id="svInteractionTime" type="time" /></label>
+            <label>İletişim kanalı <select id="svInteractionChannel"><option value="phone">Telefon</option><option value="trumore">Trumore</option><option value="in_person">Yüz yüze</option><option value="email">E-posta</option><option value="other">Diğer</option></select></label>
+            <label>Gelişme türü <select id="svInteractionType"><option value="complaint">Şikâyet bildirimi</option><option value="response">Servis yanıtı</option><option value="inspection">Ön kontrol</option><option value="temporary">Geçici müdahale</option><option value="call">Görüşme / bilgi</option><option value="appointment">Randevu bilgisi</option><option value="other">Diğer</option></select></label>
+            <label>Görüşülen kişi / servis <input id="svInteractionContact" maxlength="150" placeholder="Opsiyonel" /></label>
+            <label>Verilen randevu tarihi (varsa) <input id="svInteractionAppointment" type="date" /></label>
+            <label>Randevu saati (isteğe bağlı) <input id="svInteractionAppointmentTime" type="time" /></label>
+            <label>Randevu türü <select id="svInteractionAppointmentType"><option value="inspection">Ön kontrol</option><option value="repair">Kesin onarım / parça değişimi</option><option value="other">Diğer</option></select></label>
+            <label class="span-2">Ne oldu / servis ne söyledi? <textarea id="svInteractionDescription" required maxlength="4000" rows="3" placeholder="Örn. Parça talep edildi, tedarik sonrası aranacağım."></textarea></label>
+            <label class="span-2">Belge / mesaj bağlantısı (isteğe bağlı) <input type="url" id="svInteractionDoc" placeholder="https://drive.google.com/..." /></label>
+          </div>
+          <div class="form-actions"><button type="submit">Gelişmeyi Kaydet</button><button id="svInteractionClear" type="button" class="secondary">Temizle</button></div><p id="svInteractionFeedback" class="maintenance-feedback" role="status"></p>
+        </form>
+</details>
+      </div>
+      <div class="service-editor-grid">
+<details class="svc-form-panel" id="svPartPanel"><summary>Parça Temini – formu aç / kapat</summary>
+        <form id="svPartForm" class="form-card">
+          <h2>3. Parça temini / sipariş takibi</h2><input id="svPartId" type="hidden" />
+          <div class="form-grid maintenance-form-grid">
+            <label class="span-2">İlgili servis dosyası <select id="svPartIssue" required></select></label>
+            <label>Talep tarihi <input id="svPartDate" type="date" required /></label>
+            <label>Talep saati (isteğe bağlı) <input id="svPartTime" type="time" /></label>
+            <label>Durum <select id="svPartStatus"><option value="requested">Talep edildi</option><option value="ordered">Sipariş verildi</option><option value="waiting">Tedarik bekleniyor</option><option value="ready">Parça temin edildi</option><option value="installed">Takıldı</option><option value="cancelled">İptal</option></select></label>
+            <label>Bileşen <select id="svPartComponent"></select></label>
+            <label>Parça adı / numarası <input id="svPartNumber" maxlength="160" placeholder="Bilinmiyorsa bileşeni seçin" /></label>
+            <label>Beklenen temin tarihi <input id="svPartExpected" type="date" /></label>
+            <label>Temin edildiği tarih <input id="svPartReady" type="date" /></label>
+            <label>Servis sipariş numarası <input id="svPartOrderNo" maxlength="120" /></label>
+            <label class="span-2">Açıklama <textarea id="svPartDescription" maxlength="3000" rows="2"></textarea></label>
+          </div>
+          <div class="form-actions"><button type="submit">Parça Kaydını Kaydet</button><button id="svPartClear" type="button" class="secondary">Temizle</button></div><p id="svPartFeedback" class="maintenance-feedback" role="status"></p>
+        </form>
+</details>
+<details class="svc-form-panel" id="svFollowPanel"><summary>Beklenen Dönüş / Takip – formu aç / kapat</summary>
+        <form id="svFollowForm" class="form-card">
+          <h2>4. Beklenen dönüş / takip görevi</h2><input id="svFollowId" type="hidden" />
+          <div class="form-grid maintenance-form-grid">
+            <label class="span-2">İlgili servis dosyası <select id="svFollowIssue" required></select></label>
+            <label>Takip tarihi <input id="svFollowDate" type="date" required /></label>
+            <label>Takip saati (isteğe bağlı) <input id="svFollowTime" type="time" /></label>
+            <label>Takip durumu <select id="svFollowStatus"><option value="open">Bekliyor</option><option value="done">Tamamlandı</option><option value="cancelled">İptal</option></select></label>
+            <label class="span-2">Beklenen işlem / taahhüt <textarea id="svFollowDescription" rows="2" required maxlength="3000" placeholder="Örn. Servisi arayıp parça durumunu sor."></textarea></label>
+            <label>Tamamlanma tarihi <input id="svFollowDoneDate" type="date" /></label>
+            <label class="span-2">Not <textarea id="svFollowNotes" rows="2" maxlength="2000"></textarea></label>
+          </div>
+          <div class="form-actions"><button type="submit">Takibi Kaydet</button><button id="svFollowClear" type="button" class="secondary">Temizle</button></div><p id="svFollowFeedback" class="maintenance-feedback" role="status"></p>
+        </form>
+</details>
+      </div>
+      </div>
+
+      <div class="svc-view" data-svc-view="gecmis" hidden>
       <article class="card service-results">
         <div class="card-head"><div><h2>Tekrarlayan arızalar ve değişimler</h2><p class="muted">Aynı bileşendeki bağımsız arıza vakaları ile parça değişim sayısı farklı göstergelerdir.</p></div><span class="badge neutral" id="serviceRecurringCount">0 tekrar</span></div>
         <div id="serviceRepeatList" class="service-history" aria-live="polite"></div>
@@ -493,6 +555,7 @@
       </article>
       <article class="card service-results"><div class="card-head"><h2>Arıza vakaları</h2><span id="serviceIssueCount" class="badge neutral">0 vaka</span></div><div id="serviceIssueHistory" class="service-history" aria-live="polite"></div></article>
       <article class="card service-results"><div class="card-head"><h2>Yapılan işlemler ve parça değişimleri</h2><span id="serviceActionCount" class="badge neutral">0 işlem</span></div><div id="serviceActionHistory" class="service-history" aria-live="polite"></div></article>
+      </div>
     </section>
 
     <section id="warranty" class="panel coverage-panel">
@@ -1133,7 +1196,7 @@
     </section>
   </main>
 
-  <footer>v0.16.0 · Gruplu menü + açık/koyu tema · Servis Süreç Yönetimi + Drive Belge Seçimi + Belgeler, Servis Raporları ve Takvim Hatırlatmaları + Kolay Günlük Kayıt · Engineer Edition · Tek kullanıcı giriş kapısı · Firebase Sync · GitHub Pages · iPhone uyumlu · km/SOC eksik geçmiş kayıt desteği · süre→ortalama güç/C-rate</footer>
+  <footer>v0.17.0 · Arıza defteri + randevular · Gruplu menü + açık/koyu tema · Servis Süreç Yönetimi + Drive Belge Seçimi + Belgeler, Servis Raporları ve Takvim Hatırlatmaları + Kolay Günlük Kayıt · Engineer Edition · Tek kullanıcı giriş kapısı · Firebase Sync · GitHub Pages · iPhone uyumlu · km/SOC eksik geçmiş kayıt desteği · süre→ortalama güç/C-rate</footer>
   </div>
 
   <script src="weather.js"></script>
@@ -1150,6 +1213,7 @@
   <script src="app.js"></script>
   <script src="nav.js"></script>
   <script src="service-workflow-ui.js"></script>
+  <script src="service-board-ui.js"></script>
   <script src="inspection-ui.js"></script>
   <script src="phase5-ui.js"></script>
   <script type="module" src="firebase-sync.js"></script>
