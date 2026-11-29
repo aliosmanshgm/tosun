@@ -1,3 +1,14 @@
+# TOSUN v0.19.0 – GitHub / Firebase güncelleme notu
+
+- Öncelikle mevcut v0.18.1 uygulamanızdan JSON yedeği alın.
+- Bu sürüm *tüm dosyaları* birlikte güncelleyerek yayınlanmalıdır; yeni `task-center-model.js` ve `task-center-ui.js` dosyaları zorunludur.
+- Yeni görev alanları `tasks` altında Firebase `appData` nesnesiyle aynı güvenli tek kullanıcı yolu üzerinden senkronize olur. Mevcut Realtime Database güvenlik kuralları değişmez.
+- Yerel depolama anahtarı `t10xBatteryTracker_v23` oldu; `v22` otomatik okunur. Firebase bulut verisi eski sürümdeyse uygulama v0.18.1'in veri karşılaştırma işlemiyle korunur. Veri çakışması uyarısını atlamayın, iki kopyayı kontrol edin.
+- İlk yayından sonra Genel → Akıllı Görev Merkezi menüsünde örnek kişisel görev oluşturma, senkron, tamamlama ve başka cihazdan görünme akışını test edin.
+- Takvim aktarma için `.ics` kullanılır; uygulama kapalıyken otomatik bildirim sunulmaz.
+
+---
+
 # TOSUN v0.18.1 — Güncelleme notu
 
 Mevcut GitHub Pages deponuzun köküne **paketteki bütün dosyaları** yükleyin. Özellikle yeni `data-safety.js` ile güncellenen `firebase-sync.js`, `app.js`, `index.html`, `sw.js` birlikte bulunmalı. Firebase Realtime Database Rules **değişmez** (kurtarma yedekleri zaten UID erişimi altında). Veri şeması ve yerel storage anahtarı v0.18.0 ile aynıdır.

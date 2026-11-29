@@ -12,7 +12,7 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
-  <title>TOSUN · T10X Araç & Batarya Takip v0.18.0 · Lastikler</title>
+  <title>TOSUN · T10X Araç & Batarya Takip v0.19.0 · Akıllı Görev Merkezi</title>
   <script>(function(){try{var p=localStorage.getItem("t10xTheme");var d=p==="dark"||(p!=="light"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-theme",d?"dark":"light")}catch(e){}})()</script>
   <link rel="stylesheet" href="app.css" />
   <link rel="stylesheet" href="theme.css" />
@@ -61,7 +61,7 @@
       <button type="button" class="nav-trigger" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><span class="lbl-long">Genel</span><span class="lbl-short">Genel</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
       <div class="nav-menu">
         <button type="button" class="tab active" data-tab="dashboard">Gösterge Paneli</button>
-        <button type="button" class="tab" data-tab="reminders">Hatırlatmalar</button>
+        <button type="button" class="tab" data-tab="reminders">Akıllı Görev Merkezi</button>
       </div>
     </div>
     <div class="nav-group" data-group="battery">
@@ -129,7 +129,7 @@
       </div>
       <article class="card tire-dashboard-card"><div class="card-head"><h2>Lastikler & Lastik Oteli</h2><button type="button" class="link-btn" data-goto="tires">Lastikleri yönet</button></div><div id="tireDashboard" aria-live="polite"></div></article>
       <article class="card service-dashboard-card"><div class="card-head"><h2>Servis & Arıza Takibi</h2><button type="button" class="link-btn" data-goto="service">Servis kayıtlarını aç</button></div><div id="serviceDashboard" aria-live="polite"></div></article>
-      <article class="card phase5-home"><div class="card-head"><h2>Yaklaşan işler ve hatırlatmalar</h2><button type="button" class="secondary" data-goto="reminders">Tümünü aç</button></div><div id="phase5Dashboard"></div></article>
+      <article class="card phase5-home"><div class="card-head"><h2>Akıllı Görev Merkezi</h2><button type="button" class="secondary" data-goto="reminders">Tümünü aç</button></div><div id="phase5Dashboard"></div></article>
       <article class="card range-dashboard-card" id="rangeDashboard" aria-live="polite"></article>
       <article class="card seasonal-dashboard-card" id="seasonalRangeDashboard" aria-live="polite"></article>
       <div class="grid two">
@@ -1262,15 +1262,42 @@
         <div id="p5ReportBody" aria-live="polite"></div></article>
     </section>
 
-    <section id="reminders" class="panel">
-      <div class="section-title"><div><h2>Hatırlatmalar ve Takvim</h2><p>Araç muayenesi, bakım, araç/batarya garantisi, sigorta, kasko ve ek teminat bitişlerini takip edin.</p></div></div>
-      <article class="card"><h2>Hatırlatma tercihleri</h2>
-        <p class="muted">Yaklaşan tarih sınırları için uygulama içi uyarıları görün. iPhone Takvim / Google Takvim / Outlook'a aktarabilmek için ICS dosyasını indirin.</p>
-        <div class="phase5-toolbar"><label>Takvimde ön uyarı günleri<input type="text" id="p5AlarmDays" placeholder="30,15,7" inputmode="text"></label><button type="button" id="p5SaveAlarmDays">Tercihleri Kaydet</button><button type="button" id="p5ExportIcs" class="secondary">Takvim Hatırlatmaları (.ics)</button></div>
-        <p class="muted"><strong>Önemli:</strong> ICS yalnız tarih için alarm oluşturur; kilometre sınırları Dashboard'da güncel km girişlerine göre değerlendirilir. Takvime aktarma ve takvim uygulamasında bildirim izni verme size aittir. Poliçe/bakım yenilendiğinde takvim dosyasını yeniden aktarın. Bu sürüm kendi başına uygulama kapalıyken e-posta/push göndermez.</p>
-        <p id="p5ReminderFeedback" class="muted" aria-live="polite"></p>
+    <section id="reminders" class="panel task-center-panel">
+      <div class="section-title"><div><h2>Akıllı Görev Merkezi</h2><p>Bakım, muayene, garantiler, poliçeler, servis takipleri ve lastikleri tek yerden izleyin. Tarih/km sınırları kaynak kayıtlardan otomatik gelir.</p></div></div>
+      <article class="card tc-hero">
+        <div class="card-head"><div><span class="cockpit-eyebrow">TOSUN · GÜNCEL TAKİP</span><h2>Yapılacak işler</h2></div><span class="badge neutral">Kaynaklara bağlı</span></div>
+        <div id="taskStats" class="tc-stats" aria-live="polite"></div>
+        <p class="muted tc-explainer">Otomatik hatırlatmaları kapatmak veya ertelemek, asıl bakım, poliçe, muayene ya da servis kaydını tamamlamaz. Gerçek işlemi ilgili menüde ayrıca kaydedin.</p>
       </article>
-      <article class="card"><div class="card-head"><h2>Güncel durum</h2><span id="p5ReminderCount" class="badge neutral">0 kayıt</span></div><div id="p5ReminderList" class="phase5-list"></div></article>
+      <article class="card">
+        <div class="card-head"><h2>Görev listesi</h2><span class="badge neutral" id="taskListCount">0 görev</span></div>
+        <div class="tc-filters">
+          <label>Durum<select id="taskStatus"><option value="open">Açık ve yakın</option><option value="urgent">Acil / yaklaşan</option><option value="snoozed">Ertelenen</option><option value="done">Tamamlanan</option><option value="all">Tümü</option></select></label>
+          <label>Alan<select id="taskSource"><option value="all">Tüm alanlar</option></select></label>
+          <label class="tc-search">Görev ara<input type="search" id="taskSearch" placeholder="Servis, lastik, poliçe..." autocomplete="off"></label>
+        </div>
+        <div id="taskList" class="tc-list" aria-live="polite"></div>
+      </article>
+      <article class="card"><details class="tc-manual"><summary>+ Kişisel görev ekle / düzenle</summary>
+        <form id="taskManualForm" class="tc-manual-form">
+          <input id="taskManualId" type="hidden">
+          <div class="tc-filters"><label class="tc-span">Görev başlığı<input id="taskManualTitle" required maxlength="160" placeholder="Örn. Servisten amortisör parça durumunu sor"></label>
+          <label>Tarih (isteğe bağlı)<input id="taskManualDate" type="date"></label><label>İlgili alan<select id="taskManualSource"></select></label></div>
+          <label class="tc-span">İlgili kayıt (isteğe bağlı)<select id="taskManualLink"><option value="">— Yalnız kategori —</option></select></label>
+          <label>Açıklama / not<textarea id="taskManualNotes" maxlength="2000" rows="2" placeholder="Görüşme, takip, alınacak aksiyon..."></textarea></label>
+          <div class="form-actions"><button id="taskManualSave" type="submit">Görevi Kaydet</button><button id="taskManualReset" type="button" class="secondary">Temizle</button></div>
+        </form></details>
+      </article>
+      <article class="card"><details><summary><strong>Takvim, erken uyarılar ve eski hatırlatma listesi</strong></summary>
+        <p class="muted">Tarihi belli görevleri iPhone / Google / Outlook takviminize taşıyabilirsiniz. Takvimdeki etkinlik, uygulamadan otomatik silinmez ve değişiklikler takvimde kendiliğinden güncellenmez.</p>
+        <div class="phase5-toolbar"><label>Takvimde ön uyarı günleri<input type="text" id="p5AlarmDays" placeholder="30,15,7" inputmode="text"></label><button type="button" id="p5SaveAlarmDays">Tercihleri Kaydet</button><button type="button" id="p5ExportIcs" class="secondary">Takvim Hatırlatmaları (.ics)</button></div>
+        <div class="tc-filters"><label>Yakın görev penceresi<select id="taskHorizon"><option value="30">30 gün</option><option value="60">60 gün</option><option value="90">90 gün</option><option value="180">180 gün</option><option value="365">365 gün</option></select></label>
+        <label>Kilometre erken uyarısı<input id="taskKmAlert" type="number" min="0" max="20000" step="500"></label></div>
+        <p class="muted">Kilometreye bağlı sınırlar, Dashboard'daki güncel km üzerinden hesaplanır. Uygulama kapalıyken kendi kendine push veya e-posta göndermez.</p>
+        <p id="p5ReminderFeedback" class="muted" aria-live="polite"></p>
+        <details class="tc-original"><summary>Kaynak hatırlatma kayıtları <span class="badge neutral" id="p5ReminderCount">0</span></summary><div id="p5ReminderList" class="phase5-list"></div></details>
+      </details></article>
+      <p id="taskFeedback" class="tc-feedback" role="status" aria-live="polite"></p>
     </section>
 
     <section id="settings" class="panel">
@@ -1343,7 +1370,7 @@
     </section>
   </main>
 
-  <footer>v0.18.1 · Veri Güvenliği & Tutarlılık + Lastikler · Gruplu menü + açık/koyu tema · Servis Süreç Yönetimi + Drive Belge Seçimi + Belgeler, Servis Raporları ve Takvim Hatırlatmaları + Kolay Günlük Kayıt · Engineer Edition · Tek kullanıcı giriş kapısı · Firebase Sync · GitHub Pages · iPhone uyumlu · km/SOC eksik geçmiş kayıt desteği · süre→ortalama güç/C-rate</footer>
+  <footer>v0.19.0 · Akıllı Görev Merkezi + Veri Güvenliği + Lastikler · Gruplu menü + açık/koyu tema · Servis Süreç Yönetimi + Drive Belge Seçimi + Belgeler, Servis Raporları ve Takvim Hatırlatmaları + Kolay Günlük Kayıt · Engineer Edition · Tek kullanıcı giriş kapısı · Firebase Sync · GitHub Pages · iPhone uyumlu · km/SOC eksik geçmiş kayıt desteği · süre→ortalama güç/C-rate</footer>
   </div>
 
   <script src="weather.js"></script>
@@ -1359,6 +1386,7 @@
   <script src="phase5-model.js"></script>
   <script src="tire-model.js"></script>
   <script src="data-safety.js"></script>
+  <script src="task-center-model.js"></script>
   <script src="app.js"></script>
   <script src="nav.js"></script>
   <script src="service-workflow-ui.js"></script>
@@ -1366,6 +1394,7 @@
   <script src="inspection-ui.js"></script>
   <script src="phase5-ui.js"></script>
   <script src="tire-ui.js"></script>
+  <script src="task-center-ui.js"></script>
   <script type="module" src="firebase-sync.js"></script>
   <script>
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {

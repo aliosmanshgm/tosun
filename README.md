@@ -1,3 +1,22 @@
+# TOSUN v0.19.0 — Akıllı Görev Merkezi
+
+> **Temel sürüm:** TOSUN v0.18.1. Mevcut lastik, servis, bakım, poliçe, garanti ve batarya işlevleri korunmuştur.
+
+**Bu sürümde:** Genel → Akıllı Görev Merkezi menüsü eklendi. Bakım, muayene, garanti, sigorta/kasko, servis ve lastik hatırlatmaları aynı ekranda otomatik gösterilir. Kişisel görev oluşturma, kaynak kayda bağlama, erteleme, bildirimi kapatma/yeniden açma, tarih/km uyarı filtreleri ve tarihli görevleri `.ics` takvimine aktarma desteklenir.
+
+- `task-center-model.js`: görevleri kaynak kayıtlardan oluşturur, önceliklendirir, işlemleri ve tercihleri yönetir.
+- `task-center-ui.js`: mobil uyumlu görev listesi, Dashboard özeti, arama/filtreleme ve kişisel görev formları.
+- Veri modeli `schemaVersion:23` ve yerel anahtar `t10xBatteryTracker_v23` oldu. `v22` ve daha eski yedekler okunur; eski kayıtlar silinmez.
+- v0.18.1'in Firebase karşılaştırmalı güvenli yazma, veri kalitesi denetimi ve kurtarma mekanizmaları korunur.
+- **Önemli:** Hatırlatmayı kapatmak kaynak işlemi tamamlamaz, yalnızca uyarıyı gizler. Gerçek bakım/servis/poliçe durumunu kaynak menüde güncelleyin.
+- **Kurulum:** ZIP içindeki tüm dosyaları repo köküne yükleyin. Yeni iki JS dosyasını, `app.js`, `index.html`, `phase5-ui.js`, `data-safety.js`, `app.css` ve `sw.js` dosyalarını birlikte güncelleyin. Firebase kuralları değişmez.
+
+Ayrıntılar için [GOREV_MERKEZI_KULLANIM.md](GOREV_MERKEZI_KULLANIM.md) dosyasına bakın.
+
+---
+
+## Önceki sürümün açıklamaları
+
 # TOSUN v0.18.1 — Veri Güvenliği & Tutarlılık
 
 **Kaynak:** Kullanıcının son çalışma paketi **TOSUN v0.18.0**. Eski paketlerden dosya alınmamıştır.

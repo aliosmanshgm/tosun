@@ -1,5 +1,5 @@
-const STORAGE_KEY='t10xBatteryTracker_v22';
-const LEGACY_KEYS=['t10xBatteryTracker_v21','t10xBatteryTracker_v20','t10xBatteryTracker_v19','t10xBatteryTracker_v16','t10xBatteryTracker_v18','t10xBatteryTracker_v17','t10xBatteryTracker_v15','t10xBatteryTracker_v14','t10xBatteryTracker_v13','t10xBatteryTracker_v12','t10xBatteryTracker_v11','t10xBatteryTracker_v10','t10xBatteryTracker_v9','t10xBatteryTracker_v8','t10xBatteryTracker_v6','t10xBatteryTracker_v5','t10xBatteryTracker_v4','t10xBatteryTracker_v3','t10xBatteryTracker_v2','t10xBatteryTracker_v1'];
+const STORAGE_KEY='t10xBatteryTracker_v23';
+const LEGACY_KEYS=['t10xBatteryTracker_v22','t10xBatteryTracker_v21','t10xBatteryTracker_v20','t10xBatteryTracker_v19','t10xBatteryTracker_v16','t10xBatteryTracker_v18','t10xBatteryTracker_v17','t10xBatteryTracker_v15','t10xBatteryTracker_v14','t10xBatteryTracker_v13','t10xBatteryTracker_v12','t10xBatteryTracker_v11','t10xBatteryTracker_v10','t10xBatteryTracker_v9','t10xBatteryTracker_v8','t10xBatteryTracker_v6','t10xBatteryTracker_v5','t10xBatteryTracker_v4','t10xBatteryTracker_v3','t10xBatteryTracker_v2','t10xBatteryTracker_v1'];
 const DEFAULT_PROVIDERS=[
   "ZES Şarj",
   "Trugo Şarj",
@@ -163,7 +163,7 @@ const DEFAULT_PROVIDERS=[
   "Ev / Kendi AC Şarjım"
 ];
 const defaults={
-  meta:{schemaVersion:22,updatedAt:''},
+  meta:{schemaVersion:23,updatedAt:''},
   settings:{
     vehicleName:'T10X Uzun Menzil',batteryChemistry:'NMC',ownershipStartOdo:32356,ownershipStartSoc:59,ownershipStartDate:'',trackingStartOdo:33537,currentOdo:33537,currentSoc:76,
     referenceCapacity:88.5,wltpRangeKm:523,preferredMinSoc:20,preferredMaxSoc:80,
@@ -176,7 +176,8 @@ const defaults={
   service:window.T10XService.defaultData(),
   inspection:window.T10XInspection.defaultData(),
   phase5:window.T10XPhase5.defaultData(),
-  tires:window.T10XTire.defaultData()
+  tires:window.T10XTire.defaultData(),
+  tasks:window.TOSUNTaskCenter.defaultData()
 };
 
 let db=load();
@@ -197,7 +198,7 @@ const D=Object.fromEntries(domIds.map(id=>[id,byId(id)]));
 
 function migrate(obj){
   const out={...structuredClone(defaults),...(obj||{})};
-  out.meta={...structuredClone(defaults.meta),...(obj?.meta||{}),schemaVersion:22};
+  out.meta={...structuredClone(defaults.meta),...(obj?.meta||{}),schemaVersion:23};
   out.settings={...structuredClone(defaults.settings),...(obj?.settings||{})};
   delete out.settings.targetDcShare;delete out.settings.balanceWindow;
   if(obj?.settings&&obj.settings.ownershipStartSoc==null){
@@ -218,6 +219,7 @@ function migrate(obj){
   out.inspection=window.T10XInspection.normalize(obj?.inspection);
   out.phase5=window.T10XPhase5.normalize(obj?.phase5);
   out.tires=window.T10XTire.normalize(obj?.tires);
+  out.tasks=window.TOSUNTaskCenter.normalize(obj?.tasks);
   out.activeDrive=(obj?.activeDrive&&Number.isFinite(new Date(obj.activeDrive.startAt).getTime()))?obj.activeDrive:null;
   return out;
 }
@@ -244,15 +246,15 @@ function persistLocal({emit=false}={}){
   renderAll();
   if(emit)window.dispatchEvent(new CustomEvent('t10x:data-changed',{detail:{db:structuredClone(db)}}));
 }
-function save(){db.meta={...(db.meta||{}),schemaVersion:22,updatedAt:new Date().toISOString()};persistLocal({emit:true})}
+function save(){db.meta={...(db.meta||{}),schemaVersion:23,updatedAt:new Date().toISOString()};persistLocal({emit:true})}
 
 window.T10XApp={
   getData:()=>structuredClone(db),
   replaceData:(next,{emit=false}={})=>{db=migrate(next||{});persistLocal({emit});return structuredClone(db)},
   updateData:(modifier)=>{if(typeof modifier!=='function')throw new Error('Güncelleme işlevi eksik.');modifier(db);save();return structuredClone(db)},
-  hasMeaningfulData:()=>Boolean(db.charges.length||db.trips.length||db.consumptionSnapshots.length||db.sohTests.length||db.socSnapshots.length||db.driveSessions.length||!!db.activeDrive||db.maintenance?.records?.length||db.maintenance?.config?.startDate||db.coverage?.policies?.length||db.coverage?.extensions?.length||db.coverage?.warranties?.vehicle?.startDate||db.coverage?.warranties?.battery?.startDate||db.service?.visits?.length||db.service?.issues?.length||db.service?.actions?.length||db.service?.components?.length||db.service?.interactions?.length||db.service?.partOrders?.length||db.service?.followUps?.length||db.inspection?.records?.length||db.phase5?.documents?.length||db.tires?.sets?.length||db.tires?.events?.length||db.tires?.hotels?.length||db.meta?.updatedAt),
+  hasMeaningfulData:()=>Boolean(db.charges.length||db.trips.length||db.consumptionSnapshots.length||db.sohTests.length||db.socSnapshots.length||db.driveSessions.length||!!db.activeDrive||db.maintenance?.records?.length||db.maintenance?.config?.startDate||db.coverage?.policies?.length||db.coverage?.extensions?.length||db.coverage?.warranties?.vehicle?.startDate||db.coverage?.warranties?.battery?.startDate||db.service?.visits?.length||db.service?.issues?.length||db.service?.actions?.length||db.service?.components?.length||db.service?.interactions?.length||db.service?.partOrders?.length||db.service?.followUps?.length||db.inspection?.records?.length||db.phase5?.documents?.length||db.tires?.sets?.length||db.tires?.events?.length||db.tires?.hotels?.length||db.tasks?.manual?.length||db.tasks?.decisions?.length||db.meta?.updatedAt),
   storageKey:STORAGE_KEY,
-  schemaVersion:22
+  schemaVersion:23
 };
 
 function uid(){return crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random())}
@@ -1302,7 +1304,7 @@ function initServiceListeners(){
  for(const type of ['component','visit','issue','action'])clearService(type);
 }
 
-function renderAll(){renderMaintenance();renderCoverage();renderService();window.T10XServiceWorkflowUI?.render();window.T10XServiceBoardUI?.render();renderDashboard();renderCharges();renderConsumptionSnapshots();renderTrips();renderSoh();renderAnalytics();renderStress();renderSettings();updateSohPreview();updateChargePreview();renderCrate();renderPlanner();renderIntegrity();window.T10XInspectionUI?.render();window.T10XPhase5UI?.render();window.T10XTireUI?.render()}
+function renderAll(){renderMaintenance();renderCoverage();renderService();window.T10XServiceWorkflowUI?.render();window.T10XServiceBoardUI?.render();renderDashboard();renderCharges();renderConsumptionSnapshots();renderTrips();renderSoh();renderAnalytics();renderStress();renderSettings();updateSohPreview();updateChargePreview();renderCrate();renderPlanner();renderIntegrity();window.T10XInspectionUI?.render();window.T10XPhase5UI?.render();window.T10XTireUI?.render();window.TOSUNTaskCenterUI?.render()}
 
 D.chargeForm.addEventListener('submit',e=>{
   e.preventDefault();const id=D.chargeId.value||uid(),odoUnknown=!!D.chargeOdoUnknown.checked;

@@ -816,3 +816,26 @@ input[type="time"]::-webkit-datetime-edit{
 .integrity-issue{padding:10px 0;border-bottom:1px solid var(--c-line);font-size:.9rem}
 .integrity-issue:last-child{border-bottom:0}.integrity-issue strong{display:block;font-size:.92rem}.integrity-issue span{display:block;color:var(--c-muted,var(--c-text-muted,#64748b));margin-top:3px}
 @media(max-width:620px){.sync-conflict-panel .form-actions{display:flex;flex-direction:column;align-items:stretch}.sync-conflict-panel button{width:100%}}
+
+/* TOSUN 0.19.0 - Akilli Gorev Merkezi */
+.task-center-panel .tc-hero {background:linear-gradient(115deg,var(--c-surface-1,#fff),var(--c-surface-2,#f5f7f9));}
+.tc-stats {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:15px;}
+.tc-stat{min-width:0;background:var(--c-info-bg);border:1px solid var(--c-line);border-radius:14px;padding:16px 13px;display:flex;flex-direction:column;gap:6px}
+.tc-stat strong{font-size:28px;font-weight:750;font-variant-numeric:tabular-nums}.tc-stat span{font-size:12px;color:var(--c-text-2)}
+.tc-explainer{line-height:1.6;margin-top:12px}
+.tc-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end;margin:12px 0 17px}
+.tc-filters label{min-width:0}.tc-filters input,.tc-filters select{width:100%;min-width:0}
+.tc-list{display:grid;gap:12px;min-width:0}.tc-empty{margin:14px 0}
+.tc-task{border:1px solid var(--c-line);background:var(--c-surface-1,#fff);border-radius:16px;padding:15px;display:grid;gap:12px;min-width:0}
+.tc-task.critical{border-left:4px solid var(--bad)}.tc-task.soon{border-left:4px solid var(--warn)}.tc-task.snoozed{opacity:.78;border-left:4px solid var(--c-muted)}.tc-task.done{opacity:.66}
+.tc-task-top{display:flex;justify-content:space-between;align-items:center;gap:9px;margin-bottom:7px;flex-wrap:wrap}
+.tc-source{font-size:12px;font-weight:650;color:var(--c-text-2)}.tc-pill{padding:4px 9px;border-radius:999px;font-size:11px;font-weight:700;background:var(--c-surface-2);color:var(--c-text-2)}.tc-pill.critical{background:var(--c-bad-bg);color:var(--bad)}.tc-pill.soon{background:var(--c-warn-bg);color:var(--warn)}
+.tc-task-title{display:block;font-size:15px;line-height:1.45;overflow-wrap:anywhere}.tc-task-meta{font-size:12px;margin:7px 0 0;line-height:1.5;color:var(--c-muted)}.tc-task-notes{font-size:13px;margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--c-text-2)}
+.tc-task-actions{display:flex;align-items:center;flex-wrap:wrap;gap:7px}.tc-task-actions button{min-height:36px;font-size:12px;padding:8px 10px}.tc-task-actions select{width:auto;min-width:91px;max-width:125px;margin:0;min-height:36px;font-size:12px;padding:6px}
+.tc-manual>summary,.task-center-panel details>summary{cursor:pointer;font-weight:700}.tc-manual-form{margin-top:18px}.tc-manual-form .tc-span{grid-column:span 2}.tc-manual-form textarea{margin-top:8px}
+.tc-feedback{font-size:13px;line-height:1.5;margin:6px 0}.tc-original{margin-top:12px;border-top:1px solid var(--c-line);padding-top:12px}
+.tc-home-numbers{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.tc-home-numbers>span{font-size:11px;border:1px solid var(--c-line);border-radius:999px;padding:5px 10px;background:var(--c-info-bg)}.tc-home-numbers strong{font-variant-numeric:tabular-nums}
+.tc-home-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px;text-align:left;padding:12px 10px!important;width:100%;border:1px solid var(--c-line);background:var(--c-info-bg);border-radius:10px;margin-top:7px;min-height:0!important;color:var(--c-text)!important}
+.tc-home-item strong{font-size:13px;overflow-wrap:anywhere}.tc-home-item small{grid-column:1;font-size:11px;color:var(--c-muted)}.tc-home-item span{grid-row:1/3;grid-column:2;align-self:center;font-size:21px}
+@media(max-width:740px){.tc-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.tc-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.tc-filters .tc-search{grid-column:span 2}.tc-manual-form .tc-span{grid-column:span 2}.tc-task{padding:13px}.tc-task-actions button{flex:1 1 auto}.tc-task-actions select{flex:0 0 100px}}
+@media(max-width:380px){.tc-stats{gap:6px}.tc-stat{padding:11px 9px}.tc-task-actions select{flex:1 1 auto}}

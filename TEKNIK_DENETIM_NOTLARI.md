@@ -1,3 +1,15 @@
+# v0.19.0 – Ek teknik kontrol notları
+
+- Kaynak: yalnızca v0.18.1. Yeni veri `tasks` içinde; asıl bakım, muayene, servis, garanti ve lastik kayıtları yerinde kalır.
+- Otomatik görevlerin kimliği ve kaynak tarihi esas alınarak kapatma/erteleme tercihi saklanır; kaynak tarihi değişince yeni takip görünür.
+- Gerçek son tarih, erteleme ile değiştirilmez. Kişisel görevler ve kaynak otomatik görevler ayrı statü mantığında gösterilir.
+- Servis parça bekleme tarihinin bilinmediği kayıtlar ve işlem bağlantısı olmayan açık dosyalar da görev listesine dahil olur.
+- Kişisel görevlere mevcut kayıt referansı bağlanabilir. Tarihli açık kişisel görevler ICS çıktısına eklenir.
+- Kaynak veri doğrulama `data-safety.js` içinde `tasks.manual` ve `tasks.decisions` kayıtları için genişletildi.
+- Node testleri ve çevrimdışı Chromium mobil testi başarıyla tamamlandı. Gerçek Firebase + fiziksel iPhone uçtan uca testi yapılmadı.
+
+---
+
 # TOSUN v0.18.1 — Teknik güvenlik notları
 
 - `firebase-sync.js`: `set(appData, ...)` yerine `runTransaction(appData, ...)`, tam veri eşitliği kontrolü (sunucu meta bakım alanları hariç) ve yerel/bulut çakışması koruması.
