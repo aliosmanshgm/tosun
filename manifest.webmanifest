@@ -1,9 +1,23 @@
 {
-  "name": "T10X Araç ve Batarya Takip",
-  "short_name": "T10X Araç",
+  "name": "TOSUN · T10X Araç & Batarya Takip",
+  "short_name": "TOSUN",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#f8fafc",
-  "theme_color": "#101828",
-  "description": "T10X belge arşivi, servis raporları, hatırlatmalar, yetkili servis, garanti, sigorta, kasko, araç muayenesi, periyodik bakım ve batarya takip uygulaması"
+  "theme_color": "#162327",
+  "description": "TOSUN – kişisel T10X araç, lastik, bakım, muayene, servis, garanti, sigorta ve batarya kayıtları",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
 }

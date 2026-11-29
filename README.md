@@ -422,3 +422,13 @@ Yeni **Servis & Arızalar** menüsü ile Dashboard'a servis özeti eklenmiştir.
 - Yeni dosya: `service-model.js` (ayrıca `tests/service-model.test.js`). Veri şeması **18**; mevcut yerel anahtar `t10xBatteryTracker_v16` korunur; mevcut Firebase UID / güvenlik kuralları değişmez. Firebase JSON nesnesinde `service` alanı açılır. Eski veriler migration sırasında yerinde korunur.
 - Service worker önbelleği `t10x-battery-v0.13.0-service` olarak yenilendi. Tüm dosyaları birlikte GitHub Pages kök dizinine yükleyin.
 - JS ve model testleri ile Firebase'siz mobil Chromium lokal testi yapılmıştır. Gerçek Firebase bağlantısı ve iPhone Safari testi üretim ortamında kullanıcı tarafından doğrulanmalıdır.
+
+
+## v0.18.0 – Lastikler & araç fotoğrafı (29.11.2026)
+- Yalnızca kullanıcının gönderdiği `tosun.zip` v0.17.0 temel alındı.
+- `tire-model.js` + `tire-ui.js`: lastik seti, DOT hafta/yılı, jant, fiyat, satıcı, takma/sökme ve gerçek kilometre toplamı, otel, 4 konumda basınç/diş derinliği, rot/balans/rotasyon kayıtları, uyarılar ve CSV dışa aktarma.
+- Dashboard lastik durumu kartı; Hatırlatmalar/ICS içine DOT inceleme, diş derinliği ve mevsim geçişi (kişisel tavsiye) eklendi.
+- Belgeler modülü lastik seti/otel/servis işlemine bağlantı destekler.
+- `assets/t10x-vehicle.jpg` kullanıcının sağladığı T10X fotoğrafıdır; Dashboard, giriş/başlık alanı, PWA ikonları güncellendi.
+- Şema v22; `t10xBatteryTracker_v21` ve Firebase eski kayıtları `tires` alanı eklenerek korunur. Eski bilgileri silmeyin, yayınlamadan önce JSON yedeği alın.
+- Tire age / tread thresholds kullanıcı tanımlı kontrol uyarılarıdır. Mevzuat/üretici bakım zorunluluğu değildir.

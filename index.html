@@ -10,7 +10,9 @@
   <meta name="apple-mobile-web-app-title" content="T10X Araç" />
   <meta name="mobile-web-app-capable" content="yes" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>T10X Araç & Batarya Takip v0.17.0 · Arıza Defteri ve Randevular</title>
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
+  <title>TOSUN · T10X Araç & Batarya Takip v0.18.0 · Lastikler</title>
   <script>(function(){try{var p=localStorage.getItem("t10xTheme");var d=p==="dark"||(p!=="light"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-theme",d?"dark":"light")}catch(e){}})()</script>
   <link rel="stylesheet" href="app.css" />
   <link rel="stylesheet" href="theme.css" />
@@ -19,7 +21,7 @@
   <section id="authGate" class="auth-gate" aria-live="polite">
     <div class="auth-card">
       <div class="auth-brand">
-        <span class="auth-icon">T10X</span>
+        <img class="auth-icon-image" src="assets/icon-192.png" alt="T10X aracım" />
         <div>
           <h1>Araç & Batarya Takip</h1>
           <p>Kişisel kullanım · Firebase ile güvenli senkronizasyon</p>
@@ -38,7 +40,7 @@
   <div id="appShell" hidden>
   <header class="appbar">
     <div class="brand">
-      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/></svg></span>
+      <img class="brand-vehicle-image" src="assets/icon-192.png" alt="" />
       <span class="brand-text"><strong>T10X</strong><small>Araç & Batarya Takip</small></span>
     </div>
     <div class="appbar-actions">
@@ -79,6 +81,7 @@
       <button type="button" class="nav-trigger" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8 6.2 21l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg><span class="lbl-long">Bakım & Servis</span><span class="lbl-short">Servis</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
       <div class="nav-menu">
         <button type="button" class="tab" data-tab="maintenance">Periyodik Bakım</button>
+        <button type="button" class="tab" data-tab="tires">Lastikler & Lastik Oteli</button>
         <button type="button" class="tab" data-tab="service">Servis & Arızalar</button>
         <button type="button" class="tab" data-tab="inspection">Araç Muayenesi</button>
         <button type="button" class="tab" data-tab="reports">Servis Raporları</button>
@@ -107,6 +110,7 @@
     <section id="dashboard" class="panel active">
       <section class="cockpit-head" aria-label="Araç genel görünümü">
         <div class="cockpit-title"><div><span class="cockpit-eyebrow">T10X · KİŞİSEL ARAÇ PANELİ</span><h2>Aracımın durumu</h2><p>Girilen kayıtlardan oluşturulan özet · canlı OBD bağlantısı değildir</p></div><span class="cockpit-type">NMC · 88,5 kWh nominal</span></div>
+        <div class="cockpit-car-image"><img src="assets/t10x-vehicle.jpg" alt="Gri Togg T10X aracım" loading="eager" /></div>
         <div id="cockpitLiveMetrics" class="cockpit-live" aria-live="polite"></div>
         <div class="cockpit-quick-actions">
           <button type="button" class="cockpit-action primary" id="jumpToQuickStatus">＋ Durum / Sürüş Gir</button>
@@ -124,6 +128,7 @@
         <article class="card coverage-dashboard-card"><div class="card-head"><h2>Araç & Batarya Garantileri</h2><button type="button" class="link-btn" data-goto="warranty">Yönet</button></div><div id="warrantyDashboard" aria-live="polite"></div></article>
         <article class="card coverage-dashboard-card"><div class="card-head"><h2>Trafik Sigortası & Kasko</h2><button type="button" class="link-btn" data-goto="insurance">Poliçeleri aç</button></div><div id="insuranceDashboard" aria-live="polite"></div></article>
       </div>
+      <article class="card tire-dashboard-card"><div class="card-head"><h2>Lastikler & Lastik Oteli</h2><button type="button" class="link-btn" data-goto="tires">Lastikleri yönet</button></div><div id="tireDashboard" aria-live="polite"></div></article>
       <article class="card service-dashboard-card"><div class="card-head"><h2>Servis & Arıza Takibi</h2><button type="button" class="link-btn" data-goto="service">Servis kayıtlarını aç</button></div><div id="serviceDashboard" aria-live="polite"></div></article>
       <article class="card phase5-home"><div class="card-head"><h2>Yaklaşan işler ve hatırlatmalar</h2><button type="button" class="secondary" data-goto="reminders">Tümünü aç</button></div><div id="phase5Dashboard"></div></article>
       <article class="card range-dashboard-card" id="rangeDashboard" aria-live="polite"></article>
@@ -240,6 +245,126 @@
         </form>
         <div class="table-wrap"><table><thead><tr><th>Tarih</th><th>Km</th><th>Son Şarjdan Beri</th><th>Not</th><th></th></tr></thead><tbody id="consumptionTable"></tbody></table></div>
       </details>
+    </section>
+
+        <section id="tires" class="panel tire-panel">
+      <div class="section-title"><div><h2>Lastikler & Lastik Oteli</h2><p>Lastik setleri, DOT, takma–sökme kilometreleri, depolama, diş derinliği ve bakım geçmişi.</p></div><button id="tireExport" class="secondary" type="button">CSV Dışa Aktar</button></div>
+      <article class="card tire-overview"><div class="card-head"><h2>Lastik Durum Özeti</h2><span class="badge info">Kullanım kayıtlarına göre</span></div><div id="tireSummary" aria-live="polite"></div><div id="tireWarnings" aria-live="polite"></div></article>
+      <div class="tire-form-grid">
+        <article class="form-card tire-entry" id="tireSetCard">
+          <div class="card-head"><h2>Lastik Seti Ekle / Düzenle</h2></div>
+          <form id="tireSetForm" class="tire-form">
+            <input id="tireSetId" type="hidden">
+            <div class="tire-fields two">
+              <label>Marka *<input id="tireBrand" type="text" maxlength="80" required placeholder="Örn. Michelin"></label>
+              <label>Model *<input id="tireModel" type="text" maxlength="90" required placeholder="Örn. Pilot Alpin"></label>
+              <label>Ebat *<input id="tireSize" type="text" maxlength="50" required placeholder="Örn. 235/45 R19"></label>
+              <label>Lastik türü *<select id="tireSeason"><option value="summer">Yazlık</option><option value="winter">Kışlık</option><option value="all">4 mevsim</option></select></label>
+              <label>Adet *<input id="tireQty" type="number" min="1" max="20" step="1" value="4" required></label>
+              <label>Durum *<select id="tireStatus"><option value="stored">Depoda</option><option value="mounted">Takılı</option><option value="disposed">Elden çıkarıldı</option></select></label>
+              <label>DOT hafta (01–53)<input id="tireDotWeek" type="number" min="1" max="53" placeholder="Örn. 24"></label>
+              <label>DOT yıl<input id="tireDotYear" type="number" min="1990" max="2100" placeholder="Örn. 2025"></label>
+              <label>Jant tipi<select id="tireRim"><option value="none">Belirtilmedi / jantsız</option><option value="steel">Çelik</option><option value="aluminium">Alüminyum</option></select></label>
+              <label>Alım tarihi<input id="tirePurchaseDate" type="date"></label>
+              <label>Alım bedeli (₺)<input id="tirePrice" type="number" min="0" step="0.01" inputmode="decimal"></label>
+              <label>Satıcı<input id="tireSeller" maxlength="120"></label>
+            </div>
+            <label>Notlar<textarea id="tireNotes" rows="2" maxlength="1200" placeholder="Set içindeki lastiklerin farklı DOT tarihi varsa burada belirtin."></textarea></label>
+            <div class="tire-actions"><button type="submit" id="tireSetSave">Lastik Setini Kaydet</button><button type="button" id="tireSetReset" class="secondary">Temizle</button></div>
+            <p class="muted">Set üzerindeki kullanım kilometresi için ayrıca en az bir <b>takma</b> kaydı gerekir; önceki kilometreyi otomatik tahmin etmiyoruz.</p>
+          </form>
+        </article>
+        <article class="card tire-list-card"><div class="card-head"><h2>Lastik Setlerim</h2><span id="tireSetCount" class="badge neutral">0 set</span></div><div id="tireSetList"></div></article>
+      </div>
+      <div class="tire-form-grid">
+        <article class="form-card tire-entry">
+          <h2>Takma / Sökme Kaydı</h2>
+          <form id="tireEventForm" class="tire-form">
+            <input id="tireEventId" type="hidden">
+            <div class="tire-fields two">
+              <label>Lastik seti *<select id="tireEventSet" required></select></label>
+              <label>İşlem *<select id="tireEventType"><option value="install">Takıldı</option><option value="remove">Söküldü</option></select></label>
+              <label>İşlem tarihi *<input id="tireEventDate" type="date" required></label>
+              <label>Araç kilometresi *<input id="tireEventOdo" type="number" min="0" step="1" inputmode="numeric" required></label>
+            </div>
+            <label>İşlem yeri / not<input id="tireEventNotes" maxlength="320" placeholder="Örn. Yetkili servis"></label>
+            <div class="tire-actions"><button type="submit">İşlemi Kaydet</button><button type="button" id="tireEventReset" class="secondary">Temizle</button></div>
+          </form>
+        </article>
+        <article class="card tire-list-card"><div class="card-head"><h2>Takma / Sökme Geçmişi</h2></div><div id="tireEventList"></div></article>
+      </div>
+      <div class="tire-form-grid">
+        <article class="form-card tire-entry">
+          <h2>Lastik Oteli / Depolama</h2>
+          <form id="tireHotelForm" class="tire-form">
+            <input id="tireHotelId" type="hidden">
+            <div class="tire-fields two">
+              <label>Lastik seti *<select id="tireHotelSet" required></select></label>
+              <label>Lastik oteli adı *<input id="tireHotelName" required maxlength="120" placeholder="Örn. Lastik oteli"></label>
+              <label>Teslim tarihi *<input id="tireHotelDrop" type="date" required></label>
+              <label>Geri alış tarihi<input id="tireHotelPickup" type="date"></label>
+              <label>Fiş / rezervasyon no<input id="tireHotelReceipt" maxlength="100"></label>
+              <label>Depolama ücreti (₺)<input id="tireHotelFee" type="number" min="0" step="0.01" inputmode="decimal"></label>
+              <label class="wide">Konum notu<input id="tireHotelLocation" maxlength="250" placeholder="Adres veya teslim alacağınız yer"></label>
+            </div>
+            <label>Not<textarea id="tireHotelNotes" rows="2" maxlength="600"></textarea></label>
+            <div class="tire-actions"><button type="submit">Otel Kaydını Kaydet</button><button type="button" id="tireHotelReset" class="secondary">Temizle</button></div>
+          </form>
+        </article>
+        <article class="card tire-list-card"><div class="card-head"><h2>Lastik Oteli Geçmişi</h2></div><div id="tireHotelList"></div></article>
+      </div>
+      <div class="tire-form-grid">
+        <article class="form-card tire-entry">
+          <h2>Diş Derinliği / Basınç Ölçümü</h2>
+          <form id="tireMeasurementForm" class="tire-form">
+            <input id="tireMeasurementId" type="hidden">
+            <div class="tire-fields two"><label>Lastik seti *<select id="tireMeasurementSet" required></select></label><label>Ölçüm tarihi *<input id="tireMeasurementDate" type="date" required></label><label>Araç km<input id="tireMeasurementOdo" type="number" min="0" step="1" inputmode="numeric"></label></div>
+            <p class="muted">Varsa her konum için ölçüm girin. Takım içindeki tek tek lastiklerin yer değiştirmesini ayrıca işlem geçmişinde belirtin.</p>
+            <div class="tire-measure-grid"><strong>Konum</strong><strong>Diş (mm)</strong><strong>Basınç (bar)</strong>
+              <span>Ön sol</span><input id="tireTreadFl" type="number" min="0.1" max="20" step="0.1" inputmode="decimal" aria-label="Ön sol diş"><input id="tirePressureFl" type="number" min="0.1" max="6" step="0.05" inputmode="decimal" aria-label="Ön sol basınç">
+              <span>Ön sağ</span><input id="tireTreadFr" type="number" min="0.1" max="20" step="0.1" inputmode="decimal" aria-label="Ön sağ diş"><input id="tirePressureFr" type="number" min="0.1" max="6" step="0.05" inputmode="decimal" aria-label="Ön sağ basınç">
+              <span>Arka sol</span><input id="tireTreadRl" type="number" min="0.1" max="20" step="0.1" inputmode="decimal" aria-label="Arka sol diş"><input id="tirePressureRl" type="number" min="0.1" max="6" step="0.05" inputmode="decimal" aria-label="Arka sol basınç">
+              <span>Arka sağ</span><input id="tireTreadRr" type="number" min="0.1" max="20" step="0.1" inputmode="decimal" aria-label="Arka sağ diş"><input id="tirePressureRr" type="number" min="0.1" max="6" step="0.05" inputmode="decimal" aria-label="Arka sağ basınç">
+            </div>
+            <label>Ölçüm notu<input id="tireMeasurementNotes" maxlength="400"></label>
+            <div class="tire-actions"><button type="submit">Ölçümü Kaydet</button><button type="button" id="tireMeasurementReset" class="secondary">Temizle</button></div>
+          </form>
+        </article>
+        <article class="card tire-list-card"><div class="card-head"><h2>Ölçüm Geçmişi</h2></div><div id="tireMeasurementList"></div></article>
+      </div>
+      <div class="tire-form-grid">
+        <article class="form-card tire-entry">
+          <h2>Rot / Balans / Rotasyon</h2>
+          <form id="tireServiceForm" class="tire-form">
+            <input id="tireServiceId" type="hidden">
+            <div class="tire-fields two">
+              <label>Lastik seti *<select id="tireServiceSet" required></select></label>
+              <label>İşlem türü *<select id="tireServiceType"><option value="rotation">Ön–arka yer değişimi</option><option value="alignment">Rot ayarı</option><option value="balance">Balans</option><option value="direction">Yön değişimi</option><option value="other">Diğer</option></select></label>
+              <label>Tarih *<input id="tireServiceDate" type="date" required></label>
+              <label>Km<input id="tireServiceOdo" type="number" min="0" step="1" inputmode="numeric"></label>
+              <label>İşlem merkezi<input id="tireServiceCenter" maxlength="140"></label>
+              <label>Tutar (₺)<input id="tireServiceCost" type="number" min="0" step="0.01" inputmode="decimal"></label>
+            </div>
+            <label>İşlem detayları / yön bilgisi<textarea id="tireServiceNotes" rows="2" maxlength="700" placeholder="Hangi lastik hangi konuma alındı?"></textarea></label>
+            <div class="tire-actions"><button type="submit">İşlemi Kaydet</button><button type="button" id="tireServiceReset" class="secondary">Temizle</button></div>
+          </form>
+        </article>
+        <article class="card tire-list-card"><div class="card-head"><h2>Rot / Balans Geçmişi</h2></div><div id="tireServiceList"></div></article>
+      </div>
+      <details class="form-card tire-settings-card"><summary>Uyarı Ayarları · DOT / Diş / Mevsim</summary>
+        <form id="tireConfigForm" class="tire-form">
+          <div class="tire-fields two">
+            <label>DOT yaş değerlendirmesi (yıl)<input id="tireConfigDot" type="number" min="1" max="20" step="1" required></label>
+            <label>Yazlık diş uyarısı (mm)<input id="tireConfigSummerTread" type="number" min="0.5" max="10" step="0.1" required></label>
+            <label>Kışlık diş uyarısı (mm)<input id="tireConfigWinterTread" type="number" min="0.5" max="10" step="0.1" required></label>
+            <label>Kışlık kontrol günü (AA-GG)<input id="tireConfigWinterDate" type="text" inputmode="numeric" pattern="[0-9]{2}-[0-9]{2}" maxlength="5" placeholder="11-01" required></label>
+            <label>Yazlık kontrol günü (AA-GG)<input id="tireConfigSummerDate" type="text" inputmode="numeric" pattern="[0-9]{2}-[0-9]{2}" maxlength="5" placeholder="04-15" required></label>
+          </div>
+          <button type="submit">Uyarı Ayarlarını Kaydet</button>
+        </form>
+        <p class="muted">DOT yaşı ve diş derinliği uyarıları değerlendirme içindir; otomatik lastik değişim hükmü değildir. Türkiye'deki kış lastiği dönemi, ticari taşımacılıkta güncel düzenleme ve yerel valilik kararlarına bağlıdır. Bu uygulama hususi araç için yalnızca kişisel mevsim hatırlatıcısıdır.</p>
+      </details>
+      <p id="tireFeedback" class="tire-feedback" role="status" aria-live="polite"></p>
     </section>
 
     <section id="maintenance" class="panel maintenance-panel">
@@ -1196,7 +1321,7 @@
     </section>
   </main>
 
-  <footer>v0.17.0 · Arıza defteri + randevular · Gruplu menü + açık/koyu tema · Servis Süreç Yönetimi + Drive Belge Seçimi + Belgeler, Servis Raporları ve Takvim Hatırlatmaları + Kolay Günlük Kayıt · Engineer Edition · Tek kullanıcı giriş kapısı · Firebase Sync · GitHub Pages · iPhone uyumlu · km/SOC eksik geçmiş kayıt desteği · süre→ortalama güç/C-rate</footer>
+  <footer>v0.18.0 · Lastik yönetimi + araç görseli · Gruplu menü + açık/koyu tema · Servis Süreç Yönetimi + Drive Belge Seçimi + Belgeler, Servis Raporları ve Takvim Hatırlatmaları + Kolay Günlük Kayıt · Engineer Edition · Tek kullanıcı giriş kapısı · Firebase Sync · GitHub Pages · iPhone uyumlu · km/SOC eksik geçmiş kayıt desteği · süre→ortalama güç/C-rate</footer>
   </div>
 
   <script src="weather.js"></script>
@@ -1210,12 +1335,14 @@
   <script src="service-model.js"></script>
   <script src="inspection-model.js"></script>
   <script src="phase5-model.js"></script>
+  <script src="tire-model.js"></script>
   <script src="app.js"></script>
   <script src="nav.js"></script>
   <script src="service-workflow-ui.js"></script>
   <script src="service-board-ui.js"></script>
   <script src="inspection-ui.js"></script>
   <script src="phase5-ui.js"></script>
+  <script src="tire-ui.js"></script>
   <script type="module" src="firebase-sync.js"></script>
   <script>
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {

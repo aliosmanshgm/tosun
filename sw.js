@@ -1,5 +1,5 @@
-const CACHE='t10x-battery-v0.17.0-service-board';
-const ASSETS=['./','./index.html','./app.css','./theme.css','./nav.js','./weather.js','./soc-model.js','./consumption-model.js','./soh-model.js','./range-model.js','./seasonal-range.js','./maintenance-model.js','./inspection-model.js','./inspection-ui.js','./coverage-model.js','./service-model.js','./service-workflow-ui.js','./service-board-ui.js','./phase5-model.js','./phase5-ui.js','./app.js','./firebase-sync.js','./firebase-config.js','./manifest.webmanifest'];
+const CACHE='tosun-v0.18.0-tires-vehicle';
+const ASSETS=['./','./index.html','./app.css','./theme.css','./nav.js','./weather.js','./soc-model.js','./consumption-model.js','./soh-model.js','./range-model.js','./seasonal-range.js','./maintenance-model.js','./inspection-model.js','./inspection-ui.js','./coverage-model.js','./service-model.js','./service-workflow-ui.js','./service-board-ui.js','./phase5-model.js','./phase5-ui.js','./tire-model.js','./tire-ui.js','./app.js','./firebase-sync.js','./firebase-config.js','./manifest.webmanifest','./assets/t10x-vehicle.jpg','./assets/icon-192.png','./assets/icon-512.png','./assets/apple-touch-icon.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{

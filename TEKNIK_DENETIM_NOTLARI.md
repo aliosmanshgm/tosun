@@ -165,3 +165,13 @@ Ardından var olan diğer `tests/*.test.js` dosyalarıyla hesaplama regresyon te
 ## v0.15.1 – Servis kronolojisi
 
 Olaylar tarih, mevcutsa HH:mm ile sıralanır. Aynı günün saatli olayları önce kronolojik, saatsiz olayları sonra el ile düzenlenen sırayla gösterilir. Kullanıcı sırası olay kimliklerinden bağımsız bir metin olarak değil, `service.timelineOrders` içinde dosya/gün bazında kalıcı olay anahtarlarıyla tutulur. Gerçek servis, arıza, müdahale veya belge kayıtları yerinde bırakılır. Yeni kayıt saati yoksa tahmin edilmez. Uygulama başına eskinin şeması 21 korunur; yeni alanlar opsiyoneldir.
+
+## v0.18.0 – Lastikler & Araç Görseli (29.11.2026)
+- Yalnızca kullanıcının yeni `tosun.zip` (v0.17.0) kod paketi üzerinde değişiklik yapıldı.
+- `tire-model.js`: lastik setleri, takma/sökme dönemlerinden doğrulanabilir kilometre, DOT, otel, ölçümler, bakım işleri ve uyarı eşikleri.
+- `tire-ui.js`: kayıt oluşturma/düzenleme/silme, bağımlı kayıt silme koruması, CSV çıktısı ve responsive ekran.
+- Eski veri modeli v21 → v22 geçişinde `tires` normalize edilir; mevcut diğer koleksiyonlar korunur. Firebase auth/rules yapısı değişmedi.
+- `phase5-model.js` belge bağlantıları ve Hatırlatmalar/ICS entegrasyonu genişletildi.
+- Kullanıcıya ait T10X fotoğrafı dashboard, başlık ve PWA ikonlarında kullanılır.
+- Birim testi: `node tests/tire-model.test.js`, mevcut `node tests/service-board.test.js`.
+- Mobil test: Chromium 390px / veri girişleri / konsol / yatay taşma. Bu test canlı Google/Firebase girişini kapsamaz.
