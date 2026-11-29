@@ -248,3 +248,7 @@ GitHub'a tüm dosyaları birlikte güncelleyin ve önce JSON yedeği alın. Fire
 - `tire-units-model.js` ve `tire-units-ui.js` yeni zorunlu uygulama dosyalarıdır.
 - Firebase verilerine yeni `tires.units`, `tires.positions` ve `tires.unitMeasurements` alanları eklenir; mevcut lastik setleri ve geçmiş belgeleri silinmez.
 - Firebase güvenlik kuralları değişmez. Canlı Firebase/iPhone uçtan uca kontrolü kurulumdan sonra yapılmalıdır.
+
+
+### v0.20.1
+`monthly-energy-model.js` ve `monthly-energy-ui.js` dosyalarını diğer uygulama dosyalarıyla birlikte GitHub Pages kök dizinine yükleyin. Yeni Firebase kuralı veya OAuth izni gerekli değildir.

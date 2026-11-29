@@ -990,10 +990,25 @@
     </section>
 
     <section id="analytics" class="panel">
+      <article class="card monthly-energy-report" id="monthlyEnergyReport">
+        <div class="card-head"><div><h2>Aylık Enerji &amp; Tüketim Raporu</h2><p class="muted">Seçtiğiniz tarih aralığında aylık sürüş enerjisini, tüketimi ve şarjı ayrı karşılaştırın.</p></div></div>
+        <form id="monthlyEnergyForm" class="monthly-energy-form">
+          <label>Başlangıç tarihi<input id="monthlyEnergyFrom" type="date" required></label>
+          <label>Bitiş tarihi<input id="monthlyEnergyTo" type="date" required></label>
+          <button type="submit">Raporu Göster</button>
+          <button id="monthlyEnergyExport" class="secondary" type="button">Aylık CSV İndir</button>
+        </form>
+        <p class="muted monthly-energy-message" id="monthlyEnergyMessage"></p>
+        <div id="monthlyEnergySummary" class="monthly-energy-summary" aria-live="polite"></div>
+        <h3>Sürüşte kullanılan enerji ile istasyondan alınan enerji</h3>
+        <div id="monthlyEnergyBars" class="monthly-energy-bars"></div>
+        <div class="monthly-energy-table-wrap"><table class="monthly-energy-table"><thead><tr><th>Ay</th><th>Kapsanan km</th><th>Sürüş kWh</th><th>kWh/100 km</th><th>Dayanak</th><th>SOC alternatif kWh</th><th>Şarj kWh</th><th>Şarj ₺</th><th>Kayıt kapsamı</th></tr></thead><tbody id="monthlyEnergyRows"></tbody></table></div>
+        <p id="monthlyEnergyFootnote" class="muted"></p>
+      </article>
       <div class="cards" id="analyticsCards"></div>
       <div class="grid two">
         <article class="card"><h2>Tüketim Sayaç Eğilimi</h2><div id="consumptionTrend"></div></article>
-        <article class="card"><h2>Aylık Şarj Enerjisi</h2><div id="monthlyCharging"></div></article>
+        <article class="card"><h2>Aylık Şarj Enerjisi (bilinen kWh)</h2><div id="monthlyCharging"></div></article>
       </div>
       <div class="grid two">
         <article class="card"><h2>Ayrıntılı Sürüşlerden Aylık Tüketim</h2><div id="monthlyConsumption"></div></article>
@@ -1440,12 +1455,13 @@
     </section>
   </main>
 
-  <footer>v0.20.0 · Bireysel Lastik ve Konum Takibi + Akıllı Görev Merkezi + Veri Güvenliği + Lastikler · Gruplu menü + açık/koyu tema · Servis Süreç Yönetimi + Drive Belge Seçimi + Belgeler, Servis Raporları ve Takvim Hatırlatmaları + Kolay Günlük Kayıt · Engineer Edition · Tek kullanıcı giriş kapısı · Firebase Sync · GitHub Pages · iPhone uyumlu · km/SOC eksik geçmiş kayıt desteği · süre→ortalama güç/C-rate</footer>
+  <footer>v0.20.1 · Aylık Enerji ve Tüketim Denetimi + Bireysel Lastik ve Konum Takibi + Akıllı Görev Merkezi + Veri Güvenliği + Lastikler · Gruplu menü + açık/koyu tema · Servis Süreç Yönetimi + Drive Belge Seçimi + Belgeler, Servis Raporları ve Takvim Hatırlatmaları + Kolay Günlük Kayıt · Engineer Edition · Tek kullanıcı giriş kapısı · Firebase Sync · GitHub Pages · iPhone uyumlu · km/SOC eksik geçmiş kayıt desteği · süre→ortalama güç/C-rate</footer>
   </div>
 
   <script src="weather.js"></script>
   <script src="soc-model.js"></script>
   <script src="consumption-model.js"></script>
+  <script src="monthly-energy-model.js"></script>
   <script src="soh-model.js"></script>
   <script src="range-model.js"></script>
   <script src="seasonal-range.js"></script>
@@ -1459,6 +1475,7 @@
   <script src="data-safety.js"></script>
   <script src="task-center-model.js"></script>
   <script src="app.js"></script>
+  <script src="monthly-energy-ui.js"></script>
   <script src="nav.js"></script>
   <script src="service-workflow-ui.js"></script>
   <script src="service-board-ui.js"></script>

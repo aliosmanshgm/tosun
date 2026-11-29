@@ -209,3 +209,7 @@ Olaylar tarih, mevcutsa HH:mm ile sıralanır. Aynı günün saatli olayları ö
 - Uyarılar mevcut `T10XTire.tireAlerts` üzerinden kaynak verilerle aynı akışta üretilir.
 - `tests/tire-units.test.js`: bağımsız km, rotasyon, tek lastik değişimi, DOT, ölçüm, eski veri göçü testleri.
 - Sınır: Gerçek Firebase/iOS Safari uçtan uca test yapılmadı.
+
+
+### v0.20.1 Tüketim denetimi
+Aylık analizde basit sürüş ortalaması yerine mesafe ağırlıklı oran kullanılıyor. Sürüş tüketiminden hesaplanan kWh ile şarj istasyonu kWh ve SOC/kapasite tahmini ayrı tutuluyor. Tarih filtreleri, eksik değerler, yinelenmiş bağlı sürüşler ve kısmi aylar test edildi. SOC temelli yöntem pack kullanılabilir kapasitesi ve şarj kayıtlarının eksiksiz olması açısından belirsizdir. Canlı Firebase ve Safari testi yapılmadı.

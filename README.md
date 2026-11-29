@@ -476,3 +476,12 @@ Yeni **Servis & Arızalar** menüsü ile Dashboard'a servis özeti eklenmiştir.
 - Set bazlı geçmiş veriler yerinde kalır; tahmini bireysel geçmiş oluşturulmaz ve iki kilometre kaynağı üst üste toplanmaz.
 - Ayrıntılı kullanım için `LASTIKLER_V020_KULLANIM.md`.
 - Kurulum: ZIP içindeki tüm dosyaları GitHub köküne yükleyin; cihazlar arasında sürüm farkı bırakmayın. Yeni `tire-units-model.js`, `tire-units-ui.js` ve güncellenen `tire-model.js`, `tire-ui.js`, `app.js`, `index.html`, `sw.js`, `data-safety.js`, `task-center-*.js`, `phase5-model.js` birlikte kullanılmalı.
+
+## v0.20.1 – Aylık Enerji & Tüketim Raporu
+
+- Analizler bölümüne tarih aralığı seçilebilen aylık enerji, mesafe, kWh/100 km, şarj kWh ve şarj maliyeti raporu eklendi.
+- Önceden aylık sürüş tüketimini basit aritmetik ortalamayla hesaplayan grafik **mesafe ağırlıklı** ortalama olarak düzeltildi.
+- Araçta kullanıldığı hesaplanan sürüş enerjisi, SOC temelli alternatif tahmin ve istasyondan alınan enerji birbirinden ayrılıyor; mükerrer toplanmıyor.
+- Eksik kWh kayıtları 0 sayılmıyor, veri olmayan aylar 0 tüketim gibi sunulmuyor; kısmi aylar işaretleniyor.
+- Seçili aylık rapor CSV indirilebilir. Metodoloji: `AYLIK_ENERJI_TUKETIM_KILAVUZU.md`.
+- Şema v24 ve Firebase güvenlik/senkronizasyon mantığı **değişmedi**.
