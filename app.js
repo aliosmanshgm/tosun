@@ -228,7 +228,22 @@ function load(){
     return migrate(raw?JSON.parse(raw):{});
   }catch{return structuredClone(defaults)}
 }
-function persistLocal({emit=false}={}){localStorage.setItem(STORAGE_KEY,JSON.stringify(db));renderAll();if(emit)window.dispatchEvent(new CustomEvent('t10x:data-changed',{detail:{db:structuredClone(db)}}));}
+function persistLocal({emit=false}={}){
+  if(emit){try{const previous=localStorage.getItem(STORAGE_KEY);if(previous&&window.TOSUNDataSafety)window.TOSUNDataSafety.captureLocal(previous,{reason:'Değişiklik öncesi otomatik yedek'});}catch(e){console.warn('Yerel kurtarma kopyası alınamadı:',e);}}
+  const payload=JSON.stringify(db);
+  try{localStorage.setItem(STORAGE_KEY,payload);}
+  catch(err){
+    // Keep user data over optional local snapshots if browser quota fills up.
+    let saved=false;
+    for(const keep of [3,1,0]){
+      window.TOSUNDataSafety?.trimLocal(keep);
+      try{localStorage.setItem(STORAGE_KEY,payload);saved=true;break;}catch{}
+    }
+    if(!saved){alert('Tarayıcı kayıt alanı dolu. Veri kaydedilemedi; sayfayı kapatmadan JSON yedeği indirip depolama alanı açın.');throw err;}
+  }
+  renderAll();
+  if(emit)window.dispatchEvent(new CustomEvent('t10x:data-changed',{detail:{db:structuredClone(db)}}));
+}
 function save(){db.meta={...(db.meta||{}),schemaVersion:22,updatedAt:new Date().toISOString()};persistLocal({emit:true})}
 
 window.T10XApp={
@@ -1287,7 +1302,7 @@ function initServiceListeners(){
  for(const type of ['component','visit','issue','action'])clearService(type);
 }
 
-function renderAll(){renderMaintenance();renderCoverage();renderService();window.T10XServiceWorkflowUI?.render();window.T10XServiceBoardUI?.render();renderDashboard();renderCharges();renderConsumptionSnapshots();renderTrips();renderSoh();renderAnalytics();renderStress();renderSettings();updateSohPreview();updateChargePreview();renderCrate();renderPlanner();window.T10XInspectionUI?.render();window.T10XPhase5UI?.render();window.T10XTireUI?.render()}
+function renderAll(){renderMaintenance();renderCoverage();renderService();window.T10XServiceWorkflowUI?.render();window.T10XServiceBoardUI?.render();renderDashboard();renderCharges();renderConsumptionSnapshots();renderTrips();renderSoh();renderAnalytics();renderStress();renderSettings();updateSohPreview();updateChargePreview();renderCrate();renderPlanner();renderIntegrity();window.T10XInspectionUI?.render();window.T10XPhase5UI?.render();window.T10XTireUI?.render()}
 
 D.chargeForm.addEventListener('submit',e=>{
   e.preventDefault();const id=D.chargeId.value||uid(),odoUnknown=!!D.chargeOdoUnknown.checked;
@@ -1560,7 +1575,14 @@ D.providerAddBtn.onclick=()=>{addProvider(D.providerNew.value);D.providerNew.val
 D.providerNew.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();D.providerAddBtn.click()}});
 window.removeProvider=index=>{const name=db.providers[Number(index)];if(name&&confirm(`${name} sağlayıcı listesinden kaldırılsın mı?`)){db.providers.splice(Number(index),1);save()}};
 D.providerResetBtn.onclick=()=>{if(confirm('Sağlayıcı listesi varsayılan listeye döndürülsün mü? Kendi ekledikleriniz kaldırılır.')){db.providers=[...DEFAULT_PROVIDERS];save()}};
-D.clearAllBtn.onclick=()=>{if(confirm('Tüm kayıtlar kalıcı olarak silinecek. Emin misiniz?')){db=structuredClone(defaults);save()}};
+D.clearAllBtn.onclick=()=>{
+  const answer=prompt('Bütün kayıtlar cihazdan ve eşitlenirse buluttan da silinecek. Onaylamak için SIL yazın. İşlemden önce JSON yedeği indirin.');
+  if(answer!=='SIL')return;
+  window.TOSUNDataSafety?.captureLocal(db,{reason:'Tüm kayıtları silmeden önce',force:true});
+  download(`TOSUN_silmeden_once_${new Date().toISOString().slice(0,10)}.json`,JSON.stringify(db,null,2),'application/json');
+  if(!confirm('Yedeğinizi kaydettiğinizi doğrulayın. Silme işlemi uygulansın mı?'))return;
+  db=structuredClone(defaults);save();
+};
 
 function showTab(id){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===id));if(id==='crate')renderCrate();if(id==='planner')renderPlanner()}
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
@@ -1580,9 +1602,45 @@ byId('seasonalRangeDashboard').addEventListener('click',e=>{
 });
 byId('jumpToQuickStatus').onclick=()=>{showTab('dashboard');byId('quickCurrentOdo').scrollIntoView({behavior:'smooth',block:'center'});byId('quickCurrentOdo').focus({preventScroll:true});};document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>showTab(b.dataset.goto));
 
-function download(name,text,type='text/plain'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();URL.revokeObjectURL(a.href)}
+function download(name,text,type='text/plain'){const a=document.createElement('a'),url=URL.createObjectURL(new Blob([text],{type}));a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000)}
 D.exportJsonBtn.onclick=()=>download(`t10x_batarya_yedek_${new Date().toISOString().slice(0,10)}.json`,JSON.stringify(db,null,2),'application/json');
-D.importJsonInput.onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const obj=JSON.parse(await f.text());if(!obj.settings||!Array.isArray(obj.charges)||!Array.isArray(obj.trips)||!Array.isArray(obj.sohTests))throw new Error();if(confirm('Mevcut veriler içe aktarılan yedekle değiştirilsin mi?')){db=migrate(obj);save()}}catch{alert('Geçersiz yedek dosyası.')}e.target.value=''};
+
+// Data checks are read-only: nothing in the user's records is auto-corrected or deleted.
+function renderIntegrity(){
+  const safety=window.TOSUNDataSafety,badge=byId('integrityBadge'),summary=byId('integritySummary'),list=byId('integrityIssues');
+  if(!safety||!badge||!summary||!list)return;
+  const r=safety.inspect(db);
+  badge.className=`badge ${r.errors?'bad':r.warnings?'info':'good'}`;
+  badge.textContent=r.errors?`${r.errors} hata`:r.warnings?`${r.warnings} uyarı`:'Kontrol edildi';
+  summary.textContent=r.errors||r.warnings?`${r.errors} önemli tutarsızlık, ${r.warnings} inceleme notu. Kayıtlar değiştirilmedi.`:'Kontrol edilebilen alanlarda belirgin bir tutarsızlık bulunmadı. Bu, bütün kayıtların doğrulandığı anlamına gelmez.';
+  const rows=r.issues.slice(0,40);
+  list.innerHTML=rows.map(x=>`<div class="integrity-issue"><strong>${x.level==='error'?'● Hata':'○ Kontrol'} · ${escapeHtml(x.where)}</strong><span>${escapeHtml(x.detail)}</span></div>`).join('');
+  if(r.issues.length>40)list.insertAdjacentHTML('beforeend',`<p class="muted">İlk 40 kayıt gösterildi; toplam ${r.issues.length} bulgu var. Hiçbir kayıt otomatik değiştirilmedi.</p>`);
+}
+function refreshLocalHistory(){
+  const box=byId('localHistorySelect');if(!box)return;
+  const items=window.TOSUNDataSafety?.listLocal()||[];
+  box.replaceChildren(new Option(items.length?'Bir yerel yedek seçin':'Yerel yedek yok',''));
+  for(const x of items)box.add(new Option(`${x.createdAt.slice(0,16).replace('T',' ')} · ${x.reason}`,x.id));
+}
+byId('integrityScanBtn')?.addEventListener('click',renderIntegrity);
+byId('localHistoryRefresh')?.addEventListener('click',refreshLocalHistory);
+byId('localHistoryDownload')?.addEventListener('click',()=>{
+  const d=window.TOSUNDataSafety?.getLocal(byId('localHistorySelect').value);
+  if(!d)return alert('Önce bir yerel yedek seçin.');
+  download(`TOSUN_yerel_kurtarma_${new Date().toISOString().slice(0,10)}.json`,JSON.stringify(d,null,2),'application/json');
+});
+byId('localHistoryRestore')?.addEventListener('click',()=>{
+  const d=window.TOSUNDataSafety?.getLocal(byId('localHistorySelect').value);
+  if(!d)return alert('Önce bir yerel yedek seçin.');
+  if(!confirm('Seçili yedek bu cihazın verileri yerine açılacak. Önce mevcut veriler JSON olarak indirilecektir. Devam?'))return;
+  window.TOSUNDataSafety.captureLocal(db,{reason:'Yerel kurtarmadan önce',force:true});
+  download(`TOSUN_kurtarma_oncesi_${new Date().toISOString().slice(0,10)}.json`,JSON.stringify(db,null,2),'application/json');
+  db=migrate(d);save();refreshLocalHistory();
+  alert('Yerel kurtarma kopyası açıldı. Bulutta farklı güncellemeler varsa Firebase çakışma koruması devreye girecek.');
+});
+
+D.importJsonInput.onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const obj=JSON.parse(await f.text());if(!obj.settings||!Array.isArray(obj.charges)||!Array.isArray(obj.trips)||!Array.isArray(obj.sohTests))throw new Error();if(confirm('Mevcut veriler içe aktarılan yedekle değiştirilsin mi? Önce mevcut JSON yedeğiniz indirilecektir.')){window.TOSUNDataSafety?.captureLocal(db,{reason:'JSON içe aktarma öncesi',force:true});download(`TOSUN_ice_aktarma_oncesi_${new Date().toISOString().slice(0,10)}.json`,JSON.stringify(db,null,2),'application/json');db=migrate(obj);save()}}catch{alert('Geçersiz yedek dosyası.')}e.target.value=''};
 function csvEscape(v){const s=String(v??'');return '"'+s.replaceAll('"','""')+'"'}
 function exportCsv(name,headers,rows){const csv='\ufeff'+[headers,...rows].map(r=>r.map(csvEscape).join(';')).join('\n');download(name,csv,'text/csv;charset=utf-8')}
 D.exportChargesCsv.onclick=()=>exportCsv('sarj_kayitlari.csv',['Tarih','Km','Baslangic SOC','Bitis SOC','Tur','Donem','Sure dk','Ortalama Guc kW','Maks Guc kW','Ortalama C-rate','Maks C-rate','Enerji kWh','Saglayici','Maliyet TL','Ortam Sicakligi','Sicaklik Kaynagi','Batarya Sicakligi','Park Ortami','Park Saati','Sarj Oncesi Surus dk','Konum','Not'],db.charges.map(x=>[x.date,x.odo,x.startSoc,x.endSoc,x.type,scopeLabel(x.scope),x.durationMin,chargeAveragePower(x),x.power,chargeAverageCRate(x),chargePeakCRate(x),x.energy,x.provider,x.cost,x.temp,x.tempSource,x.batteryTemp,x.parking,x.parkHours,x.preDriveMin,x.location,x.notes]));

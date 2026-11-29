@@ -1,0 +1,72 @@
+/* TOSUN v0.18.1 - read-only data checks, canonical comparisons and local recovery. */
+(function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;root.TOSUNDataSafety=api;})(typeof globalThis!=='undefined'?globalThis:this,function(){
+'use strict';
+const MAX_ISSUES=250;
+const BACKUP_KEY='tosun_recovery_v1';
+function canonical(value,path=''){
+  if(Array.isArray(value))return value.map(v=>canonical(v,path));
+  if(value&&typeof value==='object'){
+    const out={};for(const k of Object.keys(value).sort()){
+      if(path==='meta'&&(k==='syncRevision'||k==='syncedAt'))continue; // Only top-level meta bookkeeping is excluded.
+      if(value[k]!==undefined)out[k]=canonical(value[k],path?`${path}.${k}`:k);
+    }return out;
+  }
+  return value;
+}
+function serialize(value){return JSON.stringify(canonical(value??null));}
+function same(a,b){return serialize(a)===serialize(b);}
+function fingerprint(value){const str=serialize(value);let a=0x811c9dc5,b=0x9e3779b9;for(let i=0;i<str.length;i++){const c=str.charCodeAt(i);a=Math.imul(a^c,16777619);b=Math.imul(b^c,2246822519);}return `${(a>>>0).toString(16)}:${(b>>>0).toString(16)}:${str.length}`;}
+function proposeWrite(current,expected,candidate,now=new Date().toISOString()){
+  if(!same(current,expected))return undefined;
+  const output=structuredClone(candidate);
+  const prev=Number(current?.meta?.syncRevision)||0;
+  output.meta={...(output.meta||{}),syncRevision:Math.max(0,prev)+1,syncedAt:now};
+  return output;
+}
+function initialDecision(local,cloud,baseTag,hasLocal){
+  if(!cloud)return 'seed';
+  if(!hasLocal||same(local,cloud))return 'receive';
+  if(baseTag&&baseTag===fingerprint(local))return 'receive';
+  if(baseTag&&baseTag===fingerprint(cloud))return 'upload';
+  return 'conflict';
+}
+const present=x=>x!==''&&x!==null&&x!==undefined;
+const num=x=>present(x)&&Number.isFinite(Number(x))?Number(x):null;
+const arr=(d,k)=>Array.isArray(d?.[k])?d[k]:[];
+function inspect(d){
+  const issues=[];const add=(level,code,where,detail)=>{if(issues.length<MAX_ISSUES)issues.push({level,code,where,detail});};
+  if(!d||typeof d!=='object'){add('error','DATA_INVALID','Veri tabanı','Kayıt yapısı okunamadı.');return{issues,errors:1,warnings:0,checkedAt:new Date().toISOString()};}
+  const checks=[['charges','Şarj'],['trips','Sürüş'],['consumptionSnapshots','Tüketim'],['sohTests','SOH'],['socSnapshots','SOC'],['driveSessions','Sürüş dönemi'],['maintenance.records','Bakım'],['coverage.policies','Poliçe'],['coverage.extensions','Ek teminat'],['service.visits','Servis ziyareti'],['service.issues','Arıza'],['service.actions','Müdahale'],['service.components','Bileşen'],['service.interactions','Görüşme'],['service.partOrders','Parça talebi'],['service.followUps','Takip görevi'],['inspection.records','Muayene'],['phase5.documents','Belgeler'],['tires.sets','Lastik seti'],['tires.events','Lastik hareketi'],['tires.hotels','Lastik oteli'],['tires.measurements','Lastik ölçümü']];
+  function read(path){return path.split('.').reduce((a,key)=>a?.[key],d);}
+  for(const [path,label] of checks){const items=read(path);if(items!==undefined&&!Array.isArray(items)){add('error','ARRAY_EXPECTED',label,'Beklenen kayıt listesi yapısı geçersiz.');continue;}const seen=new Set();for(const item of items||[]){if(!item||typeof item!=='object'){add('error','RECORD_INVALID',label,'Geçersiz kayıt bulundu.');continue;}if(!present(item.id)){add('warning','MISSING_ID',label,'Kimliği bulunmayan kayıt var.');continue;}const id=String(item.id);if(seen.has(id))add('error','DUPLICATE_ID',label,`Mükerrer kayıt kimliği: ${id.slice(0,50)}`);seen.add(id);}}
+  const c=arr(d,'charges');
+  for(const x of c){if(!x||typeof x!=='object')continue;const start=num(x.startSoc),end=num(x.endSoc),e=num(x.energy),duration=num(x.durationMin);if(start!==null&&(start<0||start>100)||end!==null&&(end<0||end>100))add('error','SOC_RANGE','Şarj kaydı',`${x.date||'Tarihsiz'}: SOC %0–100 aralığı dışında.`);if(start!==null&&end!==null&&end<start)add('warning','SOC_REVERSED','Şarj kaydı',`${x.date||'Tarihsiz'}: bitiş SOC başlangıçtan küçük.`);if(e!==null&&e<0||duration!==null&&duration<=0)add('warning','CHARGE_VALUE','Şarj kaydı',`${x.date||'Tarihsiz'}: enerji veya süre olağan dışı.`);if(e===null)add('warning','MISSING_ENERGY','Şarj kaydı',`${x.date||'Tarihsiz'}: kWh bilinmediği için enerji toplamında kullanılamaz.`);}
+  const settings=d.settings||{};const current=num(settings.currentOdo),own=num(settings.ownershipStartOdo);if(current!==null&&own!==null&&current<own)add('error','ODO_REGRESSION','Araç kilometresi',`Güncel ${current} km, sahiplik başlangıcı ${own} km'den küçük.`);
+  const sn=arr(d,'socSnapshots');const byStamp=new Map();for(const x of sn){if(!x||!x.at)continue;const stamp=String(x.at),soc=num(x.soc);if(soc!==null&&(soc<0||soc>100))add('error','SOC_RANGE','SOC gözlemleri',`${stamp}: geçersiz SOC.`);const old=byStamp.get(stamp);if(old!==undefined&&soc!==null&&old!==soc)add('warning','SOC_CONFLICT','SOC gözlemleri',`${stamp}: aynı anda farklı SOC değerleri.`);if(soc!==null)byStamp.set(stamp,soc);}
+  const visitIds=new Set(arr(d.service,'visits').map(x=>x.id));const issueIds=new Set(arr(d.service,'issues').map(x=>x.id));const componentIds=new Set(arr(d.service,'components').map(x=>x.id));
+  for(const x of arr(d.service,'visits'))if(x.exitDate&&x.entryDate&&x.exitDate<x.entryDate)add('error','VISIT_DATES','Servis ziyareti',`${x.entryDate}: çıkış tarihi girişten önce.`);
+  for(const x of arr(d.service,'issues')){if(x.firstVisitId&&!visitIds.has(x.firstVisitId))add('warning','BROKEN_LINK','Arıza',`${x.title||x.id}: bağlı servis ziyareti bulunamıyor.`);if(x.componentId&&!componentIds.has(x.componentId))add('warning','BROKEN_LINK','Arıza',`${x.title||x.id}: bağlı bileşen bulunamıyor.`);}
+  for(const [key,label] of [['actions','Müdahale'],['interactions','Görüşme'],['partOrders','Parça talebi'],['followUps','Takip görevi']])for(const x of arr(d.service,key)){if(x.issueId&&!issueIds.has(x.issueId))add('warning','BROKEN_LINK',label,`${x.id}: bağlı arıza bulunamıyor.`);if(key==='actions'&&x.visitId&&!visitIds.has(x.visitId))add('warning','BROKEN_LINK',label,`${x.id}: bağlı servis ziyareti bulunamıyor.`);}
+  for(const x of arr(d.coverage,'policies'))if(x.startDate&&x.endDate&&x.startDate>x.endDate)add('error','POLICY_DATES','Sigorta/Kasko',`${x.company||x.id}: bitiş başlangıçtan önce.`);
+  for(const x of arr(d.maintenance,'records'))if(num(x.odo)!==null&&num(x.odo)<0)add('warning','MAINTENANCE_ODO','Bakım',`${x.date||x.id}: geçersiz kilometre.`);
+  for(const x of arr(d.tires,'events')){const mounted=num(x.odo);if(mounted!==null&&mounted<0)add('warning','TIRE_ODO','Lastikler',`${x.date||x.id}: geçersiz kilometre.`);}
+  return{issues,errors:issues.filter(x=>x.level==='error').length,warnings:issues.filter(x=>x.level==='warning').length,checkedAt:new Date().toISOString(),truncated:issues.length===MAX_ISSUES};
+}
+function listLocal(){try{const v=JSON.parse(localStorage.getItem(BACKUP_KEY)||'[]');return Array.isArray(v)?v:[];}catch{return[];}}
+function captureLocal(data,{reason='Yerel değişiklik',force=false}={}){
+  try{
+    const snapshot=typeof data==='string'?JSON.parse(data):data;
+    if(!snapshot||typeof snapshot!=='object'||!snapshot.settings)return false;
+    const now=Date.now(),old=listLocal(),sig=fingerprint(snapshot);
+    if(old.some(x=>x.fingerprint===sig))return true;
+    if(!force&&old.length&&now-Date.parse(old[0].createdAt)<5*60*1000)return true;
+    const entry={id:`${now}-${Math.random().toString(36).slice(2,8)}`,createdAt:new Date(now).toISOString(),reason,fingerprint:sig,data:snapshot};
+    let list=[entry,...old].slice(0,6);
+    while(list.length){try{localStorage.setItem(BACKUP_KEY,JSON.stringify(list));return true;}catch{list=list.slice(0,-1);}}
+    return false;
+  }catch{return false;}
+}
+function trimLocal(keep=3){try{const list=listLocal();localStorage.setItem(BACKUP_KEY,JSON.stringify(list.slice(0,Math.max(0,keep))));return true;}catch{return false;}}
+function getLocal(id){const entry=listLocal().find(x=>x.id===id);return entry?.data||null;}
+return{canonical,serialize,same,fingerprint,proposeWrite,initialDecision,inspect,listLocal,captureLocal,getLocal,trimLocal};
+});

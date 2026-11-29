@@ -1,3 +1,11 @@
+# TOSUN v0.18.1 — Güncelleme notu
+
+Mevcut GitHub Pages deponuzun köküne **paketteki bütün dosyaları** yükleyin. Özellikle yeni `data-safety.js` ile güncellenen `firebase-sync.js`, `app.js`, `index.html`, `sw.js` birlikte bulunmalı. Firebase Realtime Database Rules **değişmez** (kurtarma yedekleri zaten UID erişimi altında). Veri şeması ve yerel storage anahtarı v0.18.0 ile aynıdır.
+
+**Güncelleme öncesinde uygulamada JSON yedeğini indirin.** Cihaz ile bulut verileri farklıysa yeni sürüm sizi bilerek çakışma ekranına yönlendirecektir; bu güvenlik önlemidir. Daha fazla bilgi: `VERI_GUVENLIGI_KULLANIM.md`.
+
+---
+
 ## v0.14.1 güncellemesi
 Mevcut verilerinizi JSON olarak yedekleyin. ZIP içindeki **tüm** dosyaları GitHub kök dizinine yükleyin. Firebase Realtime Database kuralları, Google OAuth onay ekranı ve istemci kapsamı değişmiyor. `phase5-ui.js`, `index.html`, `app.css` ve `sw.js` birlikte güncellenmelidir.
 

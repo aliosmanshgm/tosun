@@ -110,7 +110,6 @@
     <section id="dashboard" class="panel active">
       <section class="cockpit-head" aria-label="Araç genel görünümü">
         <div class="cockpit-title"><div><span class="cockpit-eyebrow">T10X · KİŞİSEL ARAÇ PANELİ</span><h2>Aracımın durumu</h2><p>Girilen kayıtlardan oluşturulan özet · canlı OBD bağlantısı değildir</p></div><span class="cockpit-type">NMC · 88,5 kWh nominal</span></div>
-        <div class="cockpit-car-image"><img src="assets/t10x-vehicle.jpg" alt="Gri Togg T10X aracım" loading="eager" /></div>
         <div id="cockpitLiveMetrics" class="cockpit-live" aria-live="polite"></div>
         <div class="cockpit-quick-actions">
           <button type="button" class="cockpit-action primary" id="jumpToQuickStatus">＋ Durum / Sürüş Gir</button>
@@ -1310,9 +1309,32 @@
           <button id="cloudUploadBtn" type="button" class="secondary" disabled>Bu Cihazdaki Veriyi Buluta Gönder</button>
           <button id="cloudDownloadBtn" type="button" class="secondary" disabled>Buluttaki Veriyi Bu Cihaza Al</button>
         </div>
+        <div id="syncConflictPanel" class="sync-conflict-panel" role="alert" hidden>
+          <h3>⚠ Veri çakışması — otomatik yazma durduruldu</h3>
+          <p id="syncConflictText">İki cihazda farklı değişiklikler var. Hiçbir kopya kendiliğinden silinmeyecek.</p>
+          <div class="form-actions"><button id="syncExportLocal" type="button" class="secondary">Yerel JSON yedeğini indir</button><button id="syncChooseRemote" type="button" class="secondary">Bulut sürümünü kullan</button><button id="syncChooseLocal" type="button" class="danger">Bu cihazın verisini buluta yaz…</button></div>
+          <p class="muted">Farklı değişiklikleri otomatik birleştirmiyoruz. Buluta yazma işlemi mevcut bulutun kurtarma yedeğini alır ve açık onay ister.</p>
+        </div>
+        <details class="sync-recovery-details"><summary>Firebase kurtarma yedekleri</summary>
+          <p class="muted">Buluta ilk günlük değişiklik öncesinde önceki kopya alınır. Manuel değiştirmelerde ayrıca güvenlik yedeği oluşturulur. Bu yedekler aynı tek kullanıcı Firebase kurallarıyla korunur.</p>
+          <div class="form-actions"><button id="cloudRecoveryRefresh" type="button" class="secondary">Bulut yedeklerini listele</button></div>
+          <label>Yedek sürümü<select id="cloudRecoveryList"><option value="">Listeyi yükleyin</option></select></label>
+          <div class="form-actions"><button id="cloudRecoveryDownload" class="secondary" type="button">Seçili yedeği indir</button><button id="cloudRecoveryRestore" type="button" class="danger">Seçili yedeği geri yükle…</button></div>
+        </details>
         <p class="muted">Uygulamaya erişim Firebase girişi gerektirir. Giriş yaptıktan sonra değişiklikler Realtime Database altında yalnızca sizin kullanıcı kimliğinizle eşleşen alana senkronize edilir. Cihazda local kopya çevrimdışı dayanıklılık için tutulur; JSON yedeği almaya devam etmeniz önerilir.</p>
       </div>
 
+      <div class="form-card" id="dataIntegrityCard">
+        <div class="card-head"><div><h2>Veri Güvenliği & Tutarlılık</h2><p class="muted">Kayıtları değiştirmeden inceleyin; eski sürümleri yerel yedeklerden geri alın.</p></div><span id="integrityBadge" class="badge neutral">Kontrol edilmedi</span></div>
+        <div class="form-actions"><button type="button" id="integrityScanBtn">Kayıtları Kontrol Et</button><button class="secondary" type="button" id="localHistoryRefresh">Yerel Yedekleri Listele</button></div>
+        <p id="integritySummary" class="muted" role="status"></p>
+        <div id="integrityIssues" class="integrity-results" aria-live="polite"></div>
+        <details class="sync-recovery-details"><summary>Yerel geri dönüş kopyaları</summary>
+          <p class="muted">Son kayıtların önceki sürümleri bu tarayıcıda sınırlı sayıda saklanır. Tarayıcı verileri temizlenirse kaybolabilir; düzenli JSON indirmeniz önerilir.</p>
+          <label>Yerel yedek<select id="localHistorySelect"><option value="">Yerel yedekleri listeleyin</option></select></label>
+          <div class="form-actions"><button type="button" id="localHistoryDownload" class="secondary">Yedeği JSON indir</button><button type="button" id="localHistoryRestore" class="danger">Yedeği bu cihaza geri yükle…</button></div>
+        </details>
+      </div>
       <div class="form-card provider-settings">
         <div class="card-head"><div><h2>Şarj Sağlayıcıları</h2><p class="muted">Liste dinamik tutulur. Yeni sağlayıcı ekleyebilir, kullanmadıklarınızı kaldırabilirsiniz.</p></div><button type="button" id="providerResetBtn" class="secondary">Varsayılan Listeyi Geri Yükle</button></div>
         <div class="provider-add-row"><input id="providerNew" type="text" placeholder="Yeni sağlayıcı adı"><button type="button" id="providerAddBtn">Ekle</button></div>
@@ -1321,7 +1343,7 @@
     </section>
   </main>
 
-  <footer>v0.18.0 · Lastik yönetimi + araç görseli · Gruplu menü + açık/koyu tema · Servis Süreç Yönetimi + Drive Belge Seçimi + Belgeler, Servis Raporları ve Takvim Hatırlatmaları + Kolay Günlük Kayıt · Engineer Edition · Tek kullanıcı giriş kapısı · Firebase Sync · GitHub Pages · iPhone uyumlu · km/SOC eksik geçmiş kayıt desteği · süre→ortalama güç/C-rate</footer>
+  <footer>v0.18.1 · Veri Güvenliği & Tutarlılık + Lastikler · Gruplu menü + açık/koyu tema · Servis Süreç Yönetimi + Drive Belge Seçimi + Belgeler, Servis Raporları ve Takvim Hatırlatmaları + Kolay Günlük Kayıt · Engineer Edition · Tek kullanıcı giriş kapısı · Firebase Sync · GitHub Pages · iPhone uyumlu · km/SOC eksik geçmiş kayıt desteği · süre→ortalama güç/C-rate</footer>
   </div>
 
   <script src="weather.js"></script>
@@ -1336,6 +1358,7 @@
   <script src="inspection-model.js"></script>
   <script src="phase5-model.js"></script>
   <script src="tire-model.js"></script>
+  <script src="data-safety.js"></script>
   <script src="app.js"></script>
   <script src="nav.js"></script>
   <script src="service-workflow-ui.js"></script>

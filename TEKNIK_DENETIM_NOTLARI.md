@@ -1,3 +1,16 @@
+# TOSUN v0.18.1 — Teknik güvenlik notları
+
+- `firebase-sync.js`: `set(appData, ...)` yerine `runTransaction(appData, ...)`, tam veri eşitliği kontrolü (sunucu meta bakım alanları hariç) ve yerel/bulut çakışması koruması.
+- `data-safety.js`: saf karşılaştırma, giriş doğrulama/raporlama, döngüsel tarayıcı kurtarma yedekleri.
+- Bulut günlük ve manuel yedekleri `users/$uid/recovery` altında; mevcut kullanıcıya özgü `.read`/`.write` kurallarıyla korunur.
+- Otomatik birleştirme yerine açık kullanıcı seçimi. Manual override öncesinde güncel bulut sürümü arşivlenir; işlem yine transaction koruması altındadır.
+- `app.js`: veri değiştirmeyen tutarlılık paneli; JSON içe aktarma ve toplu silme öncesi yedek.
+- Dashboard hero fotoğrafı kaldırıldı; uygulama ikonu aynı kaldı.
+- Testler: 18 servis, 19 lastik, 17 veri güvenliği testi ve bellek içi Firebase üzerinde iki cihazlı çakışma/sürüm kurtarma testi. Mobil çevrimdışı UI kontrolü 390 px: JS hata yok, taşma yok.
+- **Sınırlar:** Gerçek Firebase/iPhone üzerinde uçtan uca doğrulama yapılamadı. Tarayıcı yedekleri cihazla sınırlıdır; Firebase yedekleri kota kullanır; kullanıcı JSON yedeklerini saklamaya devam etmelidir.
+
+---
+
 ## v0.14.0 — Faz 5 Teknik Kontroller
 
 - Her belge ilişki anahtarı (`linkType`, `linkId`), HTTPS URL ve kayıt ayrımıyla tutulur. Drive dosyası Firebase'de saklanmaz, yalnız meta veri saklanır. Eski bağlantıların içe aktarımı tekrarlı eşleştirmeyi önler.

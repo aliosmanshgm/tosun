@@ -1,3 +1,18 @@
+# TOSUN v0.18.1 — Veri Güvenliği & Tutarlılık
+
+**Kaynak:** Kullanıcının son çalışma paketi **TOSUN v0.18.0**. Eski paketlerden dosya alınmamıştır.
+
+- Firebase Realtime Database `appData` yazmaları artık **sunucu sürümünü doğrulayan transaction** ile yapılır. Başka cihazdaki değişiklik algılanırsa otomatik üzerine yazma durur.
+- Çakışma çözümü ekranı: yerel JSON indir / bulut kopyasını kullan / kullanıcı açıkça isterse yerel kopyayı buluta yaz. **Otomatik veri birleştirme yoktur.**
+- Bulutta uygulama verisinden ayrı `users/{uid}/recovery` kurtarma kopyaları ve cihazda sınırlı yerel sürüm geçmişi.
+- Ayarlar → **Veri Güvenliği & Tutarlılık**: salt okunur kayıt incelemesi, yerel yedekleri indirme / geri yükleme.
+- **Dashboard araç fotoğrafı kaldırıldı.** Üst çubuk ve PWA araç simgeleri korunuyor.
+- Veri şeması **22** ve Firebase tek kullanıcı güvenlik kuralları **değişmedi**.
+
+**Kılavuz:** `VERI_GUVENLIGI_KULLANIM.md`. GitHub’a yüklemeden önce mutlaka JSON yedeği alın.
+
+---
+
 # v0.17.0 – Servis: Arıza defteri, randevular ve sonuçlar
 
 Servis & Arızalar sayfası dört bölüme ayrıldı: **Arıza defteri · Randevular · Dosyalar & gelişmeler · Geçmiş & raporlar**.
