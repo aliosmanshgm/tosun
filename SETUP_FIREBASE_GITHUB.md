@@ -240,3 +240,11 @@ Onceki surumdeki JSON yedegini indirin. Yeni ZIP klasorunun **tum dosyalarini** 
 ## v0.15.1 – Servis geçmişinde sıralama
 
 GitHub'a tüm dosyaları birlikte güncelleyin ve önce JSON yedeği alın. Firebase Realtime Database güvenlik kurallarında değişiklik yoktur. Mevcut servis kayıtları, yeni isteğe bağlı saat alanları ve `service.timelineOrders` kullanıcı sırası ile geriye dönük uyumludur. Eski kayıtların tarih/saatine varsayımsal değer yazılmaz.
+
+
+### v0.20.0 ek kurulum kontrolü
+- Önce JSON dışa aktarıp yedekleyin.
+- v0.19.0 yerine v0.20.0 ZIP içeriğinin **tamamını** yükleyin. Yalnızca bir JS dosyasını yüklemek yeterli değildir.
+- `tire-units-model.js` ve `tire-units-ui.js` yeni zorunlu uygulama dosyalarıdır.
+- Firebase verilerine yeni `tires.units`, `tires.positions` ve `tires.unitMeasurements` alanları eklenir; mevcut lastik setleri ve geçmiş belgeleri silinmez.
+- Firebase güvenlik kuralları değişmez. Canlı Firebase/iPhone uçtan uca kontrolü kurulumdan sonra yapılmalıdır.

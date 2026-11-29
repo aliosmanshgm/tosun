@@ -44,3 +44,6 @@ Bu sürüm, **TOSUN v0.18.1 Veri Güvenliği** paketini baz alır. Yeni `tasks` 
 4. Bilgisayarda yaptığınız küçük bir değişikliğin iPhone'da eşitlendiğini ve Firebase'de senkron durumunu doğrulayın.
 
 **Not:** Yerel testlerde işlevler doğrulandı; gerçek Firebase hesabına ve fiziksel iPhone Safari'ye bağlanarak uçtan uca test burada yapılmadı.
+
+
+> **v0.20.0:** Bireysel lastikler için DOT ve diş uyarıları Görev Merkezi’ne eklenmiştir; görev bağlantısı ilgili fiziksel lastiğe yönlendirir.

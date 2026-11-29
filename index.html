@@ -12,7 +12,7 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
-  <title>TOSUN · T10X Araç & Batarya Takip v0.19.0 · Akıllı Görev Merkezi</title>
+  <title>TOSUN · T10X Araç & Batarya Takip v0.20.0 · Gelişmiş Lastik Yönetimi</title>
   <script>(function(){try{var p=localStorage.getItem("t10xTheme");var d=p==="dark"||(p!=="light"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-theme",d?"dark":"light")}catch(e){}})()</script>
   <link rel="stylesheet" href="app.css" />
   <link rel="stylesheet" href="theme.css" />
@@ -247,7 +247,7 @@
     </section>
 
         <section id="tires" class="panel tire-panel">
-      <div class="section-title"><div><h2>Lastikler & Lastik Oteli</h2><p>Lastik setleri, DOT, takma–sökme kilometreleri, depolama, diş derinliği ve bakım geçmişi.</p></div><button id="tireExport" class="secondary" type="button">CSV Dışa Aktar</button></div>
+      <div class="section-title"><div><h2>Lastikler & Lastik Oteli</h2><p>Set ve bireysel lastik kimliği, DOT, gerçek kullanım kilometresi, rotasyon, otel, diş derinliği ve bakım geçmişi.</p></div><button id="tireExport" class="secondary" type="button">CSV Dışa Aktar</button></div>
       <article class="card tire-overview"><div class="card-head"><h2>Lastik Durum Özeti</h2><span class="badge info">Kullanım kayıtlarına göre</span></div><div id="tireSummary" aria-live="polite"></div><div id="tireWarnings" aria-live="polite"></div></article>
       <div class="tire-form-grid">
         <article class="form-card tire-entry" id="tireSetCard">
@@ -275,6 +275,76 @@
         </article>
         <article class="card tire-list-card"><div class="card-head"><h2>Lastik Setlerim</h2><span id="tireSetCount" class="badge neutral">0 set</span></div><div id="tireSetList"></div></article>
       </div>
+      <section class="tire-unit-section" aria-labelledby="tireUnitsTitle">
+        <div class="card-head"><div><h2 id="tireUnitsTitle">Tek Tek Lastik &amp; Konum Takibi</h2><p class="muted">Her fiziksel lastiğin DOT, konum, sürüş kilometresi ve ölçüm geçmişi ayrı saklanır. Eski set kayıtları değişmez. İlk konum kaydınızdan <b>önceki bireysel kilometre bilinmez.</b></p></div></div>
+        <div id="tireUnitSummary" aria-live="polite"></div>
+        <div class="tire-form-grid">
+          <article class="form-card tire-entry">
+            <h3>Fiziksel Lastik Ekle / Düzenle</h3>
+            <p class="muted">Setinizden dört yeni lastiği tek tıklamayla oluşturabilir, ardından her birinin DOT kodunu ayrı girebilirsiniz. Setin eski DOT bilgisi doğrulanmadan bireysel DOT olarak kopyalanmaz.</p>
+            <div class="tire-unit-batch"><label>Set seçin<select id="tireUnitBatchSet"></select></label><button id="tireUnitCreateBatch" type="button" class="secondary">Eksik Lastikleri Oluştur</button></div>
+            <form id="tireUnitForm" class="tire-form">
+              <input type="hidden" id="tireUnitId">
+              <div class="tire-fields two">
+                <label>Lastik seti *<select id="tireUnitSet" required></select></label>
+                <label>Lastik etiketi *<input id="tireUnitLabel" required maxlength="80" placeholder="Örn. Yazlık-1"></label>
+                <label>Seri / ayırt edici işaret<input id="tireUnitSerial" maxlength="90" placeholder="İsteğe bağlı"></label>
+                <label>Durum *<select id="tireUnitState"><option value="active">Kullanımda / depoda</option><option value="disposed">Elden çıkarıldı</option></select></label>
+                <label>DOT hafta<input type="number" id="tireUnitDotWeek" min="1" max="53"></label>
+                <label>DOT yıl<input type="number" id="tireUnitDotYear" min="1990" max="2100"></label>
+                <label>Alım tarihi<input type="date" id="tireUnitPurchaseDate"></label>
+                <label>Lastiğe özel bedel (₺)<input type="number" id="tireUnitPrice" min="0" step="0.01" inputmode="decimal"></label>
+              </div>
+              <label>Not<textarea id="tireUnitNotes" rows="2" maxlength="700" placeholder="Onarım, yer değişimi veya parça özelliği"></textarea></label>
+              <div class="tire-actions"><button type="submit">Lastiği Kaydet</button><button type="button" class="secondary" id="tireUnitReset">Temizle</button></div>
+            </form>
+          </article>
+          <article class="card tire-list-card"><div class="card-head"><h3>Fiziksel Lastiklerim</h3><span id="tireUnitCount" class="badge neutral">0 lastik</span></div><div id="tireUnitList"></div></article>
+        </div>
+        <div class="tire-form-grid">
+          <article class="form-card tire-entry">
+            <h3>Araç Üzerindeki Konumlar / Rotasyon</h3>
+            <p class="muted">Dört tekerin <b>o tarihte, o kilometredeki durumunu</b> kaydedin. Bir lastik söküldüyse ilgili konumu “Boş” yapın. Rotasyonda yalnızca konumları değiştirin. Aynı lastiği iki konuma seçemezsiniz.</p>
+            <form id="tirePositionForm" class="tire-form">
+              <input type="hidden" id="tirePositionId">
+              <div class="tire-fields two">
+                <label>Tarih *<input id="tirePositionDate" type="date" required></label>
+                <label>Araç km *<input id="tirePositionOdo" type="number" min="0" step="1" inputmode="numeric" required></label>
+                <label>Ön sol<select id="tirePositionFl"></select></label>
+                <label>Ön sağ<select id="tirePositionFr"></select></label>
+                <label>Arka sol<select id="tirePositionRl"></select></label>
+                <label>Arka sağ<select id="tirePositionRr"></select></label>
+              </div>
+              <div class="tire-actions"><button id="tirePositionSwapAxles" type="button" class="secondary">Ön ↔ Arka (aynı taraf)</button></div>
+              <p class="muted">Bu kısayol yalnızca seçimleri değiştirir; işlemi kaydetmeden önce ebat ve yön uygunluğunu kontrol edin.</p>
+              <label>Not<input id="tirePositionNotes" maxlength="500" placeholder="Örn. ön/arka rotasyon, tek lastik değişimi"></label>
+              <div class="tire-actions"><button type="submit">Konumları Kaydet</button><button type="button" class="secondary" id="tirePositionReset">Güncel Konumları Getir</button></div>
+            </form>
+          </article>
+          <article class="card tire-list-card"><h3>Konum ve Rotasyon Geçmişi</h3><div id="tirePositionList"></div></article>
+        </div>
+        <div class="tire-form-grid">
+          <article class="form-card tire-entry">
+            <h3>Lastik Bazında Ölçüm</h3>
+            <p class="muted">Ölçüm, konuma değil <b>fiziksel lastiğe</b> bağlanır; rotasyon sonrasında da aynı lastiğin geçmişinde kalır.</p>
+            <form id="tireUnitMeasurementForm" class="tire-form">
+              <input type="hidden" id="tireUnitMeasurementId">
+              <div class="tire-fields two">
+                <label>Lastik *<select id="tireUnitMeasurementTire" required></select></label>
+                <label>Ölçüm tarihi *<input type="date" id="tireUnitMeasurementDate" required></label>
+                <label>Araç km<input id="tireUnitMeasurementOdo" type="number" min="0" step="1" inputmode="numeric"></label>
+                <label>Diş derinliği (mm)<input id="tireUnitMeasurementTread" type="number" min="0.1" max="20" step="0.1" inputmode="decimal"></label>
+                <label>Basınç (bar)<input id="tireUnitMeasurementPressure" type="number" min="0.1" max="6" step="0.05" inputmode="decimal"></label>
+              </div>
+              <label>Not<input id="tireUnitMeasurementNotes" maxlength="450"></label>
+              <div class="tire-actions"><button type="submit">Ölçümü Kaydet</button><button type="button" class="secondary" id="tireUnitMeasurementReset">Temizle</button></div>
+            </form>
+          </article>
+          <article class="card tire-list-card"><h3>Bireysel Ölçüm Geçmişi</h3><div id="tireUnitMeasurementList"></div></article>
+        </div>
+        <p id="tireUnitFeedback" class="tire-feedback" role="status" aria-live="polite"></p>
+        <p class="muted tire-legacy-note">Mevcut “Takma/Sökme Geçmişi” ve “Konuma Göre Ölçüm” bölümleri geriye dönük uyumluluk için aşağıda kalır. Bu kayıtların kilometreleri bireysel lastik toplamına ikinci kez eklenmez.</p>
+      </section>
       <div class="tire-form-grid">
         <article class="form-card tire-entry">
           <h2>Takma / Sökme Kaydı</h2>
@@ -318,7 +388,7 @@
           <form id="tireMeasurementForm" class="tire-form">
             <input id="tireMeasurementId" type="hidden">
             <div class="tire-fields two"><label>Lastik seti *<select id="tireMeasurementSet" required></select></label><label>Ölçüm tarihi *<input id="tireMeasurementDate" type="date" required></label><label>Araç km<input id="tireMeasurementOdo" type="number" min="0" step="1" inputmode="numeric"></label></div>
-            <p class="muted">Varsa her konum için ölçüm girin. Takım içindeki tek tek lastiklerin yer değiştirmesini ayrıca işlem geçmişinde belirtin.</p>
+            <p class="muted">Bu eski set/konum ölçüm formudur. Fiziksel lastiğin rotasyondan sonra da izlenebilmesi için yeni bireysel ölçüm formunu (üstte) tercih edin.</p>
             <div class="tire-measure-grid"><strong>Konum</strong><strong>Diş (mm)</strong><strong>Basınç (bar)</strong>
               <span>Ön sol</span><input id="tireTreadFl" type="number" min="0.1" max="20" step="0.1" inputmode="decimal" aria-label="Ön sol diş"><input id="tirePressureFl" type="number" min="0.1" max="6" step="0.05" inputmode="decimal" aria-label="Ön sol basınç">
               <span>Ön sağ</span><input id="tireTreadFr" type="number" min="0.1" max="20" step="0.1" inputmode="decimal" aria-label="Ön sağ diş"><input id="tirePressureFr" type="number" min="0.1" max="6" step="0.05" inputmode="decimal" aria-label="Ön sağ basınç">
@@ -1370,7 +1440,7 @@
     </section>
   </main>
 
-  <footer>v0.19.0 · Akıllı Görev Merkezi + Veri Güvenliği + Lastikler · Gruplu menü + açık/koyu tema · Servis Süreç Yönetimi + Drive Belge Seçimi + Belgeler, Servis Raporları ve Takvim Hatırlatmaları + Kolay Günlük Kayıt · Engineer Edition · Tek kullanıcı giriş kapısı · Firebase Sync · GitHub Pages · iPhone uyumlu · km/SOC eksik geçmiş kayıt desteği · süre→ortalama güç/C-rate</footer>
+  <footer>v0.20.0 · Bireysel Lastik ve Konum Takibi + Akıllı Görev Merkezi + Veri Güvenliği + Lastikler · Gruplu menü + açık/koyu tema · Servis Süreç Yönetimi + Drive Belge Seçimi + Belgeler, Servis Raporları ve Takvim Hatırlatmaları + Kolay Günlük Kayıt · Engineer Edition · Tek kullanıcı giriş kapısı · Firebase Sync · GitHub Pages · iPhone uyumlu · km/SOC eksik geçmiş kayıt desteği · süre→ortalama güç/C-rate</footer>
   </div>
 
   <script src="weather.js"></script>
@@ -1385,6 +1455,7 @@
   <script src="inspection-model.js"></script>
   <script src="phase5-model.js"></script>
   <script src="tire-model.js"></script>
+  <script src="tire-units-model.js"></script>
   <script src="data-safety.js"></script>
   <script src="task-center-model.js"></script>
   <script src="app.js"></script>
@@ -1394,6 +1465,7 @@
   <script src="inspection-ui.js"></script>
   <script src="phase5-ui.js"></script>
   <script src="tire-ui.js"></script>
+  <script src="tire-units-ui.js"></script>
   <script src="task-center-ui.js"></script>
   <script type="module" src="firebase-sync.js"></script>
   <script>

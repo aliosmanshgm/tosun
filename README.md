@@ -466,3 +466,13 @@ Yeni **Servis & Arızalar** menüsü ile Dashboard'a servis özeti eklenmiştir.
 - `assets/t10x-vehicle.jpg` kullanıcının sağladığı T10X fotoğrafıdır; Dashboard, giriş/başlık alanı, PWA ikonları güncellendi.
 - Şema v22; `t10xBatteryTracker_v21` ve Firebase eski kayıtları `tires` alanı eklenerek korunur. Eski bilgileri silmeyin, yayınlamadan önce JSON yedeği alın.
 - Tire age / tread thresholds kullanıcı tanımlı kontrol uyarılarıdır. Mevzuat/üretici bakım zorunluluğu değildir.
+
+
+## TOSUN v0.20.0 – Gelişmiş Lastik Yönetimi
+
+- v0.19.0 üzerine yalnızca ekleme ve korumalı veri modeli genişletmesi. Yeni `tires.units`, `tires.positions`, `tires.unitMeasurements` dizileri; şema v24.
+- Ayrı fiziksel lastik kimliği ve DOT; tarihe ve kilometreye bağlı dört konum haritası; tek lastik değişiminde bağımsız km; rotasyon geçmişi; bireysel diş ve basınç ölçümleri.
+- Bireysel DOT ve diş uyarıları Hatırlatmalar/Görev Merkezi ile bağlantılı. Belgeler menüsünde bireysel lastiğe bağlantı seçilebilir.
+- Set bazlı geçmiş veriler yerinde kalır; tahmini bireysel geçmiş oluşturulmaz ve iki kilometre kaynağı üst üste toplanmaz.
+- Ayrıntılı kullanım için `LASTIKLER_V020_KULLANIM.md`.
+- Kurulum: ZIP içindeki tüm dosyaları GitHub köküne yükleyin; cihazlar arasında sürüm farkı bırakmayın. Yeni `tire-units-model.js`, `tire-units-ui.js` ve güncellenen `tire-model.js`, `tire-ui.js`, `app.js`, `index.html`, `sw.js`, `data-safety.js`, `task-center-*.js`, `phase5-model.js` birlikte kullanılmalı.

@@ -200,3 +200,12 @@ Olaylar tarih, mevcutsa HH:mm ile sıralanır. Aynı günün saatli olayları ö
 - Kullanıcıya ait T10X fotoğrafı dashboard, başlık ve PWA ikonlarında kullanılır.
 - Birim testi: `node tests/tire-model.test.js`, mevcut `node tests/service-board.test.js`.
 - Mobil test: Chromium 390px / veri girişleri / konsol / yatay taşma. Bu test canlı Google/Firebase girişini kapsamaz.
+
+
+### v0.20.0 – Bireysel lastik kayıtları
+- Fiziksel lastik kimliği setten ayrılmıştır. Set DOT ve set km geçmişi tek bir lastiğe otomatik dağıtılmaz.
+- Konum anlık görüntüsü: `date`, `odo`, `placements.{fl,fr,rl,rr}`. Aynı lastik iki konuma atanamaz; tarih ve km tersliği reddedilir.
+- Ölçüm: `unitId`, `date`, `odo`, `treadMm`, `pressureBar`; konum değişimi ölçüm kimliğini değiştirmez.
+- Uyarılar mevcut `T10XTire.tireAlerts` üzerinden kaynak verilerle aynı akışta üretilir.
+- `tests/tire-units.test.js`: bağımsız km, rotasyon, tek lastik değişimi, DOT, ölçüm, eski veri göçü testleri.
+- Sınır: Gerçek Firebase/iOS Safari uçtan uca test yapılmadı.

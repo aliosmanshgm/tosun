@@ -44,3 +44,6 @@
 
 ## Mevzuat kaynağı
 - [4 Ekim 2025 tarihli Resmî Gazete, 33037 sayılı Tebliğ](https://www.resmigazete.gov.tr/eskiler/2025/10/20251004-3.htm)
+
+
+> **v0.20.0:** Fiziksel lastik kimliği, rotasyon ve bireysel ölçümler için `LASTIKLER_V020_KULLANIM.md` dosyasına bakınız. Eski set kayıtları korunmuştur.
