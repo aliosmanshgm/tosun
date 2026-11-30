@@ -1,0 +1,23 @@
+# TOSUN v0.22.0b — Merkezi API ve Servis Yönetimi
+
+## Kurulum
+Önce JSON araç yedeği alın. Güncelleme ZIP içindeki dosyaları mevcut GitHub Pages deposunun köküne aynı adlarla yerleştirin (tests/ klasörü korunur). Firebase yapılandırmasını değiştirmeyin. Yayınlandıktan sonra sayfayı yenileyin ve alt bilgide v0.22.0b yazdığını doğrulayın.
+
+## Anahtar kullanımı
+- Ayarlar > API ve Servis Ayarları: mevcut HeiGIT/ORS anahtarını girin. Yeni anahtar almak gerekmez.
+- “API anahtarımı bu cihazda hatırla” seçili ise API Ayarlarını Kaydet ile bu tarayıcının LocalStorage alanına yazılır. Aynı site adresi ve tarayıcıda sonraki açılışta, başarılı uygulama girişinden sonra otomatik yüklenir. Ayrı cihaz veya farklı tarayıcı profili için bir kez ayrıca ayarlanır.
+- Seçilmezse anahtar yalnızca açık oturum belleğinde kalır; varsa önceki kayıtlı anahtar kaldırılır. Sayfa yenileme veya çıkış sonrası tekrar girilir.
+- Göster/Gizle düğmesi yalnızca giriş alanının görünürlüğünü değiştirir. Anahtarı değiştirmek için yeni değeri girip Kaydet'e basın. Anahtarı Sil, cihazdaki kaydı ve açık oturumdaki değeri siler.
+- Rota ekranı kayıtlı anahtarı doğrudan merkezi modülden alır; ikinci bir giriş gerekmez.
+- Çıkışta açık bellekteki anahtar temizlenir. Hatırlama etkinse kayıt cihazda kalır. Paylaşılan cihazda çıkmadan önce Sil'e basın. LocalStorage şifreli kasa değildir; aynı origin'de çalışan JS (harita CDN betiği dahil) ve cihaz/tarayıcıya erişen kişiler anahtara erişebilir. Güvenilmeyen cihazda hatırlamayın. Tarayıcı site verileri temizlenirse kayıt kaybolur.
+- Anahtar Firebase, araç JSON yedeği, dışa aktarma veya GitHub kaynak dosyalarına eklenmez. Anahtar yalnızca HeiGIT'e Authorization başlığında iletilir. API test tarihleri ayrı cihaz alanında tutulur. Anahtar değiştirilince/silinince ORS test tarihleri temizlenir. 
+
+## Bağlantı testleri
+- HeiGIT adres arama: Ankara için tek sorgu. Rota: Ankara içinde kısa örnek rota. Her ikisi de kayıtlı anahtarı kullanır. Gerçek kota harcanabilir.
+- Open-Meteo: sabit Ankara koordinatları için sıcaklık yanıtı. API anahtarı gerekmez.
+- EPDK: resmî servisten JSON/XML biçiminde yanıt kontrolü. Bu, istasyon veri şemasının veya canlı doluluğun doğrulandığı anlamına gelmez. İstasyon aktarımı rota ekranından ayrıca yapılır.
+- Open Charge Map bu sürümde yalnızca gelecek entegrasyon olarak listelenir.
+- Son başarılı yanıt tarihi, o anda servisin çalıştığının garantisi değildir. Başarısız test önceki başarılı tarihi silmez. 401/403 erişim/anahtar, 429 kota, ağ/CORS ve zaman aşımı mesajları ayrıdır.
+
+## Test ve sınırlar
+`node tests/api-services.test.js` ve mevcut test dosyaları. Bağlantı testlerinin yanıtları otomatik testte taklit edilir; gerçek kişisel anahtar, canlı EPDK yanıtı ve iPhone üzerinde test gereklidir. Firebase yapılandırması ve araç veri şeması değiştirilmedi.

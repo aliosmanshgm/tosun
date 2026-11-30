@@ -1,8 +1,8 @@
-# TOSUN v0.22.0a — Akıllı EV Rota Planlayıcı (Faz 1)
+# TOSUN v0.22.0b — Akıllı EV Rota Planlayıcı (Faz 1)
 
 ## Kullanım
 1. Mevcut uygulamadan JSON yedeği alın. Aynı GitHub Pages deposu ve Firebase ayarlarıyla dosyaları güncelleyin; veritabanı anahtarı ve şeması değişmedi.
-2. Batarya & Şarj > Akıllı EV Rota Planlayıcı. OpenRouteService hesabından kişisel API anahtarı alın ve sayfada girin; anahtar kaynak koduna, yerel depoya veya Firebase'e kaydedilmez. Adresleri arayıp sonuç seçin veya `39.92077, 32.85411` gibi enlem,boylam girerek ilgili düğmeye dokunun. Cihaz konumu isteğe bağlıdır.
+2. Batarya & Şarj > Akıllı EV Rota Planlayıcı. OpenRouteService hesabından kişisel API anahtarı alın ve Ayarlar > API ve Servis Ayarları ekranında girip kaydedin. İsteğe bağlı olarak cihazda LocalStorage ile şifrelenmeden saklanır; kaynak koduna, araç yedeğine veya Firebase'e yazılmaz. Adresleri arayıp sonuç seçin veya `39.92077, 32.85411` gibi enlem,boylam girerek ilgili düğmeye dokunun. Cihaz konumu isteğe bağlıdır.
 3. Rota hesapla. Haritayı aç düğmesi MapLibre 4.7.1 ve OpenStreetMap raster karolarını yükler (kişisel, etkileşimli kullanım; toplu indirme yok). Rota özeti ve liste harita bağımsız çalışır.
 4. EPDK verisini al / bağlantıyı test et. Resmî URL: https://apigateway.epdk.gov.tr/sarjIstasyonlari . Kurumun servis listesi: https://epdk.gov.tr/Detay/Icerik/3-34680/enerji-donusum-piyasasi-web-servisleri .
 5. Doğrudan erişim başarısızsa (örneğin CORS), resmî servis yanıtını tarayıcıda açıp JSON/XML dosyası olarak kaydetmeyi deneyin; dosyayı içe aktarın. Gerçek servis şeması bu geliştirme ortamında alınamadı; alan eşlemesi örneklerle test edilmiş genel bir adaptördür. Gerekirse gerçek yanıt örneği ile uyarlanmalıdır. Normalleştirilmiş JSON da kabul edilir: `[{"id":"example","name":"Örnek (test)","latitude":39.92,"longitude":32.85,"powerKw":120,"connector":"CCS2"}]`. Bu yalnızca şema örneğidir, gerçek istasyon değildir. Sahte/örnek veriler paketlenmemiştir.

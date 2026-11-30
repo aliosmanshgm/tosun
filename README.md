@@ -1,4 +1,6 @@
-# TOSUN v0.22.0a – Akıllı EV Rota Planlayıcı
+# TOSUN v0.22.0b – Merkezi API ve Servis Yönetimi
+
+**v0.22.0b:** Ayarlar > API ve Servis Ayarları üzerinden HeiGIT anahtarını cihazda isteğe bağlı hatırlama, gösterme/silme, ayrı adres/rota/hava/EPDK testleri. Ayrıntılar: `API_SERVIS_KILAVUZU.md`.
 
 Yeni modül: [EV rota kullanım ve doğrulama kılavuzu](EV_ROTA_KILAVUZU.md). Önceki v0.21.0 özellikleri korunmuştur.
 
