@@ -12,7 +12,7 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
-  <title>TOSUN · T10X Araç & Batarya Takip v0.21.0 · Sahiplik Maliyetleri</title>
+  <title>TOSUN · T10X Araç & Batarya Takip v0.22.0 · Akıllı EV Rota Planlayıcı + Sahiplik Maliyetleri</title>
   <script>(function(){try{var p=localStorage.getItem("t10xTheme");var d=p==="dark"||(p!=="light"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-theme",d?"dark":"light")}catch(e){}})()</script>
   <link rel="stylesheet" href="app.css" />
   <link rel="stylesheet" href="theme.css" />
@@ -71,6 +71,7 @@
         <button type="button" class="tab" data-tab="charges">Şarj Kayıtları</button>
         <button type="button" class="tab" data-tab="trips">Tüketim / Sürüş</button>
         <button type="button" class="tab" data-tab="planner">Şarj Planlayıcı</button>
+        <button type="button" class="tab" data-tab="evRoute">Akıllı EV Rota Planlayıcı</button>
         <button type="button" class="tab" data-tab="soh">SOH Testleri</button>
         <button type="button" class="tab" data-tab="crate">C-rate Simülatörü</button>
         <button type="button" class="tab" data-tab="analytics">Analizler</button>
@@ -116,6 +117,7 @@
           <button type="button" class="cockpit-action primary" id="jumpToQuickStatus">＋ Durum / Sürüş Gir</button>
           <button type="button" class="cockpit-action" data-goto="charges">⚡ Şarj Kaydı</button>
           <button type="button" class="cockpit-action" data-goto="planner">◷ Şarj Planla</button>
+          <button type="button" class="cockpit-action" data-goto="evRoute">↗ EV Rota Planla</button>
         </div>
         <div class="cockpit-source-line"><span><i></i> Kayıtlı bilgiler</span><span id="cockpitLastUpdate">Son giriş: —</span><span>OBD verisi bağlı değil</span></div>
       </section>
@@ -1348,6 +1350,18 @@
         <div id="p5ReportBody" aria-live="polite"></div></article>
     </section>
 
+    <section id="evRoute" class="panel ev-route-panel">
+      <article class="card"><div class="card-head"><div><span class="cockpit-eyebrow">TOSUN · EV ROTA / FAZ 1</span><h2>Akıllı EV Rota Planlayıcı</h2></div></div>
+        <p class="muted">Yol geometrisi, mesafe ve süre · şarj istasyonu koridoru. Enerji/SOC tahmini ve otomatik durak seçimi sonraki sürümlerdedir. Canlı trafik veya canlı soket doluluğu gösterilmez.</p>
+        <details open><summary>OpenRouteService bağlantısı</summary><label>API anahtarınız <input id="evApiKey" type="password" autocomplete="off" placeholder="Kişisel ORS anahtarı"></label><p class="muted">Anahtar yalnızca bu sayfanın belleğinde tutulur; Firebase, yedek veya kaynak koduna yazılmaz. Adresler ve koordinatlar rota isteği sırasında ORS ile paylaşılır. <a href="https://openrouteservice.org/dev/#/signup" target="_blank" rel="noopener noreferrer">ORS hesabı / anahtar</a></p></details>
+        <div class="ev-input-grid">
+          <div><label>Başlangıç <input id="evstart" placeholder="Adres veya enlem, boylam"></label><div class="ev-actions"><button type="button" class="secondary" id="evstartSearch">Ara / koordinatı seç</button><button type="button" class="secondary" id="evGps">Cihaz konumum</button></div><label>Arama sonuçları <select id="evstartResults"></select></label><p id="evstartSelected" class="muted" aria-live="polite">Nokta seçilmedi.</p></div>
+          <div><label>Varış <input id="evend" placeholder="Adres veya enlem, boylam"></label><div class="ev-actions"><button type="button" class="secondary" id="evendSearch">Ara / koordinatı seç</button></div><label>Arama sonuçları <select id="evendResults"></select></label><p id="evendSelected" class="muted" aria-live="polite">Nokta seçilmedi.</p></div>
+        </div><div class="ev-actions"><button type="button" id="evPlan">Rota hesapla</button><button type="button" class="secondary" id="evShowMap">Haritayı aç</button></div><p id="evStatus" role="status">Başlangıç ve varış seçin.</p><div class="ev-summary" id="evRouteSummary" aria-live="polite">Henüz rota hesaplanmadı.</div>
+        <div class="ev-actions"><a id="evGoogle" target="_blank" rel="noopener noreferrer">Google Maps'e aktar</a><a id="evApple" target="_blank" rel="noopener noreferrer">Apple Maps'e aktar</a></div><p class="muted">Harici uygulamalar seçili iki noktayı alır, kendi rotalarını hesaplar. Harita üçüncü taraf karo ve kitaplık sunucularını kullanır.</p><div id="evMap" aria-label="Rota ve istasyon haritası"></div><p class="muted" id="evMapStatus" role="status">Haritayı açmak için düğmeye dokunun.</p>
+      </article>
+      <article class="card"><div class="card-head"><h2>Şarj istasyonu veri kaynağı</h2></div><p class="muted">EPDK birincil kaynak olarak hedeflenmektedir. Doğrudan REST erişimi ve yanıt şeması henüz canlı doğrulanmadı. EPDK'dan alınan JSON/XML dosyası elle içe aktarılabilir; dosyanın kaynağı otomatik doğrulanmaz.</p><div class="ev-actions"><button type="button" id="evEpdk">EPDK verisini al / bağlantıyı test et</button><a href="https://apigateway.epdk.gov.tr/sarjIstasyonlari" target="_blank" rel="noopener noreferrer">Resmî servisi aç</a><button type="button" class="secondary" id="evClearStations">İstasyon listesini temizle</button></div><label>JSON/XML istasyon dosyası <input type="file" id="evImport" accept=".json,.xml,.geojson,application/json,application/xml,text/xml"></label><p id="evStationStatus" role="status">İstasyon verisi yok.</p><label>Rota çevresindeki arama mesafesi <select id="evRadius"><option value="2">2 km</option><option value="5" selected>5 km</option><option value="10">10 km</option><option value="20">20 km</option></select></label><p class="muted" id="evStationCount" role="status">İstasyonları yol koridorunda görmek için önce rota hesaplayın.</p><div id="evStationList" class="mini-list"></div><p class="muted">Sarı noktalar şarj adaylarıdır. Soket uyumluluğunu, gerçek yol sapmasını, erişim koşullarını ve müsaitliği operatörün uygulamasından ayrıca doğrulayın. Oturum kapatıldığında veya sayfa yenilendiğinde plan ve liste silinir.</p></article>
+    </section>
     <section id="costs" class="panel ownership-cost-panel">
       <div class="section-title"><div><h1>Araç Sahiplik Maliyetleri</h1><p>Şarj, sigorta, kasko, servis, bakım, lastikler ve muayene harcamalarının tek raporu</p></div></div>
       <article class="card">
@@ -1491,7 +1505,7 @@
     </section>
   </main>
 
-  <footer>v0.21.0 · Sahiplik Maliyetleri + Aylık Enerji ve Tüketim Denetimi + Bireysel Lastik ve Konum Takibi + Akıllı Görev Merkezi + Veri Güvenliği + Lastikler · Gruplu menü + açık/koyu tema · Servis Süreç Yönetimi + Drive Belge Seçimi + Belgeler, Servis Raporları ve Takvim Hatırlatmaları + Kolay Günlük Kayıt · Engineer Edition · Tek kullanıcı giriş kapısı · Firebase Sync · GitHub Pages · iPhone uyumlu · km/SOC eksik geçmiş kayıt desteği · süre→ortalama güç/C-rate</footer>
+  <footer>v0.22.0 · Akıllı EV Rota Planlayıcı + Sahiplik Maliyetleri + Aylık Enerji ve Tüketim Denetimi + Bireysel Lastik ve Konum Takibi + Akıllı Görev Merkezi + Veri Güvenliği + Lastikler · Gruplu menü + açık/koyu tema · Servis Süreç Yönetimi + Drive Belge Seçimi + Belgeler, Servis Raporları ve Takvim Hatırlatmaları + Kolay Günlük Kayıt · Engineer Edition · Tek kullanıcı giriş kapısı · Firebase Sync · GitHub Pages · iPhone uyumlu · km/SOC eksik geçmiş kayıt desteği · süre→ortalama güç/C-rate</footer>
   </div>
 
   <script src="weather.js"></script>
@@ -1514,6 +1528,8 @@
   <script src="app.js"></script>
   <script src="monthly-energy-ui.js"></script>
   <script src="ownership-cost-ui.js"></script>
+  <script src="ev-route-model.js"></script>
+  <script src="ev-route-ui.js"></script>
   <script src="nav.js"></script>
   <script src="service-workflow-ui.js"></script>
   <script src="service-board-ui.js"></script>

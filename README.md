@@ -1,3 +1,7 @@
+# TOSUN v0.22.0 – Akıllı EV Rota Planlayıcı
+
+Yeni modül: [EV rota kullanım ve doğrulama kılavuzu](EV_ROTA_KILAVUZU.md). Önceki v0.21.0 özellikleri korunmuştur.
+
 # TOSUN v0.21.0 – Sahiplik Maliyetleri
 
 Bu sürüm **yalnızca v0.20.1 – Aylık Enerji & Tüketim** paketini temel alır. Yeni **Genel → Sahiplik Maliyetleri** menüsünde tarihe göre filtre, aylık/yıllık gider, kategori dağılımı, mükerrerlik kontrolü, manuel gider, CSV ve sahiplik TL/km analizi bulunur. Ayrıntılar için `SAHIPLIK_MALIYETLERI_KILAVUZU.md` dosyasına bakın.

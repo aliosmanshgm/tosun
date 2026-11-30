@@ -1,0 +1,21 @@
+# TOSUN v0.22.0 — Akıllı EV Rota Planlayıcı (Faz 1)
+
+## Kullanım
+1. Mevcut uygulamadan JSON yedeği alın. Aynı GitHub Pages deposu ve Firebase ayarlarıyla dosyaları güncelleyin; veritabanı anahtarı ve şeması değişmedi.
+2. Batarya & Şarj > Akıllı EV Rota Planlayıcı. OpenRouteService hesabından kişisel API anahtarı alın ve sayfada girin; anahtar kaynak koduna, yerel depoya veya Firebase'e kaydedilmez. Adresleri arayıp sonuç seçin veya `39.92077, 32.85411` gibi enlem,boylam girerek ilgili düğmeye dokunun. Cihaz konumu isteğe bağlıdır.
+3. Rota hesapla. Haritayı aç düğmesi MapLibre 4.7.1 ve OpenStreetMap raster karolarını yükler (kişisel, etkileşimli kullanım; toplu indirme yok). Rota özeti ve liste harita bağımsız çalışır.
+4. EPDK verisini al / bağlantıyı test et. Resmî URL: https://apigateway.epdk.gov.tr/sarjIstasyonlari . Kurumun servis listesi: https://epdk.gov.tr/Detay/Icerik/3-34680/enerji-donusum-piyasasi-web-servisleri .
+5. Doğrudan erişim başarısızsa (örneğin CORS), resmî servis yanıtını tarayıcıda açıp JSON/XML dosyası olarak kaydetmeyi deneyin; dosyayı içe aktarın. Gerçek servis şeması bu geliştirme ortamında alınamadı; alan eşlemesi örneklerle test edilmiş genel bir adaptördür. Gerekirse gerçek yanıt örneği ile uyarlanmalıdır. Normalleştirilmiş JSON da kabul edilir: `[{"id":"example","name":"Örnek (test)","latitude":39.92,"longitude":32.85,"powerKw":120,"connector":"CCS2"}]`. Bu yalnızca şema örneğidir, gerçek istasyon değildir. Sahte/örnek veriler paketlenmemiştir.
+6. Rota çevresindeki istasyonları seçili kuş uçuşu mesafe koridorunda görün. Alınma zamanı veri kaynağının güncelleme tarihi değildir. Erişim başarısız olursa önceki oturum verisi korunur ve uyarı gösterilir. Kayıtlar yalnızca oturum belleğindedir. Bilinmeyen güç, soket ve müsaitlik bilgileri açıkça belirtilir.
+7. Google/Apple Maps bağlantıları yalnızca başlangıç ve varış noktalarını aktarır; navigasyon uygulamaları farklı rota hesaplayabilir.
+
+## Sınırlar / saha kabul testi
+- ORS için kişisel anahtar gerekli; canlı API, tarayıcı CORS ve EPDK gerçek yanıt şeması bu ortamda doğrulanamadı. GitHub Pages'te gerçek anahtarla adres/rota, EPDK erişimi ve iPhone harita testi yapılmalıdır.
+- Rota bilgisi için ORS GeoJSON POST kullanılır; yükseklik içeren koordinatlar bir sonraki faz için alınır, enerji hesabı yapılmaz. Canlı trafik, şarj durak optimizasyonu, fiyat, canlı müsaitlik, Open Charge Map yedek kaynak, hava ve SOC tahminleri sonraki aşamalardadır. İstasyon yakınlığı gerçek yol sapması değildir; adayları operatörden kontrol edin.
+- Harita ağ gerektirir; çevrimdışı harita yoktur. API anahtarı tarayıcıda kullanıcı tarafından girilir; güvenilmeyen cihazlarda girmeyin. Adres/koordinatlar ORS, harita görünümü karo sağlayıcısı ile paylaşılır. CDN dış bağımlılıktır. OSM kullanım politikası: https://operations.osmfoundation.org/policies/tiles/ .
+- Veri şeması, Firebase, mevcut kayıt modülleri değiştirilmedi. Güncellemeyi canlı kayıtlarla test etmeden önce yedek alın.
+
+## Test
+`node tests/ev-route.test.js` ve mevcut `tests/*.test.js` dosyaları. Test istasyonları sentetiktir; gerçek EPDK erişiminin kanıtı değildir.
+
+Yerel test sonucu: mevcut dokuz test dosyası (EV rota dahil) başarılı; Chromium yerel sayfa erişimi ortam politikasıyla engellendiği için tarayıcı uçtan uca testi tamamlanamadı.
