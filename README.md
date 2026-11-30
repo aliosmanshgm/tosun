@@ -1,4 +1,4 @@
-# TOSUN v0.22.0 – Akıllı EV Rota Planlayıcı
+# TOSUN v0.22.0a – Akıllı EV Rota Planlayıcı
 
 Yeni modül: [EV rota kullanım ve doğrulama kılavuzu](EV_ROTA_KILAVUZU.md). Önceki v0.21.0 özellikleri korunmuştur.
 

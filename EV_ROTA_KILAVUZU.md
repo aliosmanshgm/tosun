@@ -1,4 +1,4 @@
-# TOSUN v0.22.0 — Akıllı EV Rota Planlayıcı (Faz 1)
+# TOSUN v0.22.0a — Akıllı EV Rota Planlayıcı (Faz 1)
 
 ## Kullanım
 1. Mevcut uygulamadan JSON yedeği alın. Aynı GitHub Pages deposu ve Firebase ayarlarıyla dosyaları güncelleyin; veritabanı anahtarı ve şeması değişmedi.
@@ -19,3 +19,7 @@
 `node tests/ev-route.test.js` ve mevcut `tests/*.test.js` dosyaları. Test istasyonları sentetiktir; gerçek EPDK erişiminin kanıtı değildir.
 
 Yerel test sonucu: mevcut dokuz test dosyası (EV rota dahil) başarılı; Chromium yerel sayfa erişimi ortam politikasıyla engellendiği için tarayıcı uçtan uca testi tamamlanamadı.
+
+## v0.22.0a — 30.11.2026
+Adres araması ve rota hesaplama yeni HeiGIT API adreslerine tasindi. Eski API adresi Kasim 2026 icin kapatilmak uzere duyurulmustur. Mevcut API anahtari kullanilir. Canli API testi kullanicinin anahtariyla yapilmalidir.
+https://ask.openrouteservice.org/t/deprecating-api-openrouteservice-org-in-favour-of-api-heigit-org/7912/
