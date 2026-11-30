@@ -1,3 +1,7 @@
+# TOSUN v0.22.1a — EPDK EPVYS Excel entegrasyonu
+
+Çoklu Excel raporu, ayrı istasyon/soket kayıtları, konum onayı, OCM adayları ve aktarım geçmişi. `EPVYS_KILAVUZU.md` dosyasına bakın.
+
 # TOSUN v0.22.1 – Topoğrafya, Meteoroloji ve Enerji Modeli
 
 **v0.22.1:** Rota rakımı, saatlik meteoroloji, kayıt tabanlı referans tüketim, enerji bileşenleri ve şarjsız SOC senaryoları. `EV_ENERJI_KILAVUZU.md` dosyasına bakın.
