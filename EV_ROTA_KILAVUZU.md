@@ -1,4 +1,6 @@
-# TOSUN v0.22.0b — Akıllı EV Rota Planlayıcı (Faz 1)
+> v0.22.0c güncellemesi: EPDK doğrudan tarayıcı testi kapalıdır; OCM ve cihaz önbelleği kullanılır. Bu kılavuzdaki önceki davranışların yerini `ISTASYON_VERI_KILAVUZU.md` içindeki yeni açıklamalar alır.
+
+# TOSUN v0.22.0c — Akıllı EV Rota Planlayıcı (Faz 1)
 
 ## Kullanım
 1. Mevcut uygulamadan JSON yedeği alın. Aynı GitHub Pages deposu ve Firebase ayarlarıyla dosyaları güncelleyin; veritabanı anahtarı ve şeması değişmedi.

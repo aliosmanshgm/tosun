@@ -12,7 +12,7 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
-  <title>TOSUN · T10X Araç & Batarya Takip v0.22.0b · Akıllı EV Rota Planlayıcı + Sahiplik Maliyetleri</title>
+  <title>TOSUN · T10X Araç & Batarya Takip v0.22.0c · Akıllı EV Rota Planlayıcı + Sahiplik Maliyetleri</title>
   <script>(function(){try{var p=localStorage.getItem("t10xTheme");var d=p==="dark"||(p!=="light"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-theme",d?"dark":"light")}catch(e){}})()</script>
   <link rel="stylesheet" href="app.css" />
   <link rel="stylesheet" href="theme.css" />
@@ -1360,7 +1360,7 @@
         </div><div class="ev-actions"><button type="button" id="evPlan">Rota hesapla</button><button type="button" class="secondary" id="evShowMap">Haritayı aç</button></div><p id="evStatus" role="status">Başlangıç ve varış seçin.</p><div class="ev-summary" id="evRouteSummary" aria-live="polite">Henüz rota hesaplanmadı.</div>
         <div class="ev-actions"><a id="evGoogle" target="_blank" rel="noopener noreferrer">Google Maps'e aktar</a><a id="evApple" target="_blank" rel="noopener noreferrer">Apple Maps'e aktar</a></div><p class="muted">Harici uygulamalar seçili iki noktayı alır, kendi rotalarını hesaplar. Harita üçüncü taraf karo ve kitaplık sunucularını kullanır.</p><div id="evMap" aria-label="Rota ve istasyon haritası"></div><p class="muted" id="evMapStatus" role="status">Haritayı açmak için düğmeye dokunun.</p>
       </article>
-      <article class="card"><div class="card-head"><h2>Şarj istasyonu veri kaynağı</h2></div><p class="muted">EPDK birincil kaynak olarak hedeflenmektedir. Doğrudan REST erişimi ve yanıt şeması henüz canlı doğrulanmadı. EPDK'dan alınan JSON/XML dosyası elle içe aktarılabilir; dosyanın kaynağı otomatik doğrulanmaz.</p><div class="ev-actions"><button type="button" id="evEpdk">EPDK verisini al / bağlantıyı test et</button><a href="https://apigateway.epdk.gov.tr/sarjIstasyonlari" target="_blank" rel="noopener noreferrer">Resmî servisi aç</a><button type="button" class="secondary" id="evClearStations">İstasyon listesini temizle</button></div><label>JSON/XML istasyon dosyası <input type="file" id="evImport" accept=".json,.xml,.geojson,application/json,application/xml,text/xml"></label><p id="evStationStatus" role="status">İstasyon verisi yok.</p><label>Rota çevresindeki arama mesafesi <select id="evRadius"><option value="2">2 km</option><option value="5" selected>5 km</option><option value="10">10 km</option><option value="20">20 km</option></select></label><p class="muted" id="evStationCount" role="status">İstasyonları yol koridorunda görmek için önce rota hesaplayın.</p><div id="evStationList" class="mini-list"></div><p class="muted">Sarı noktalar şarj adaylarıdır. Soket uyumluluğunu, gerçek yol sapmasını, erişim koşullarını ve müsaitliği operatörün uygulamasından ayrıca doğrulayın. Oturum kapatıldığında veya sayfa yenilendiğinde plan ve liste silinir.</p></article>
+      <article class="card"><div class="card-head"><h2>Şarj istasyonu veri kaynağı</h2></div><p class="muted">EPDK dosyaları ve Open Charge Map ayrı önbelleklerde tutulur. EPDK tarayıcıdan sorgulanamaz; kota nedeniyle otomatik sorgu kapalıdır. OCM açık lisanslı Türkiye kayıtları, en fazla 5.000 sonuç; tüm istasyonları kapsadığı garanti edilmez.</p><div class="ev-actions"><button type="button" id="evEpdk">EPDK erişim bilgisi</button><a href="https://apigateway.epdk.gov.tr/sarjIstasyonlari" target="_blank" rel="noopener noreferrer">Resmî servisi aç</a><button type="button" id="evOcm">Open Charge Map verisini al / yenile</button><button type="button" class="secondary" id="evClearStations">İstasyon önbelleğini sil</button></div><label>JSON/XML istasyon dosyası <input type="file" id="evImport" accept=".json,.xml,.geojson,application/json,application/xml,text/xml"></label><p id="evStationStatus" role="status">İstasyon verisi yok.</p><p id="evSourceSummary" class="muted"></p><p class="muted">OCM verileri: <a href="https://openchargemap.org/about/terms" target="_blank" rel="noopener noreferrer">Open Charge Map ve veri sağlayıcılarının lisans koşulları</a>. Alınma zamanı, kaynağın doğrulama zamanı değildir.</p><label>Rota çevresindeki arama mesafesi <select id="evRadius"><option value="2">2 km</option><option value="5" selected>5 km</option><option value="10">10 km</option><option value="20">20 km</option></select></label><p class="muted" id="evStationCount" role="status">İstasyonları yol koridorunda görmek için önce rota hesaplayın.</p><div id="evStationList" class="mini-list"></div><p class="muted">Sarı noktalar şarj adaylarıdır. Soket uyumluluğunu, gerçek yol sapmasını, erişim koşullarını ve müsaitliği operatörün uygulamasından ayrıca doğrulayın. Rota oturuma özeldir; istasyon önbelleği cihazda tutulur.</p></article>
     </section>
     <section id="costs" class="panel ownership-cost-panel">
       <div class="section-title"><div><h1>Araç Sahiplik Maliyetleri</h1><p>Şarj, sigorta, kasko, servis, bakım, lastikler ve muayene harcamalarının tek raporu</p></div></div>
@@ -1449,9 +1449,16 @@
         <div class="info-box"><strong>HeiGIT · Adres arama</strong><p class="muted">Ankara için tek arama yapar.</p><button type="button" class="secondary" id="apiTest_geocode">Bağlantıyı Test Et</button><p class="muted" id="apiLast_geocode"></p><p id="apiResult_geocode" role="status"></p></div>
         <div class="info-box"><strong>HeiGIT · Rota hesaplama</strong><p class="muted">Ankara içinde kısa bir deneme rotası hesaplar.</p><button type="button" class="secondary" id="apiTest_route">Bağlantıyı Test Et</button><p class="muted" id="apiLast_route"></p><p id="apiResult_route" role="status"></p></div>
         <div class="info-box"><strong>Open-Meteo</strong><p class="muted">Anahtar gerekmez. Ankara için sıcaklık yanıtını kontrol eder.</p><button type="button" class="secondary" id="apiTest_weather">Bağlantıyı Test Et</button><p class="muted" id="apiLast_weather"></p><p id="apiResult_weather" role="status"></p></div>
-        <div class="info-box"><strong>EPDK</strong><p class="muted">Anahtar gerekmez. JSON/XML erişimini kontrol eder; istasyon doğrulaması rota ekranında yapılır.</p><button type="button" class="secondary" id="apiTest_epdk">Bağlantıyı Test Et</button><p class="muted" id="apiLast_epdk"></p><p id="apiResult_epdk" role="status"></p></div>
-        <div class="info-box"><strong>Open Charge Map</strong><p class="muted">Gelecekte eklenecek; bu sürümde bağlantı kurulmaz.</p></div>
+        <div class="info-box"><strong>EPDK</strong><p class="muted">JSON gövdeli GET isteği tarayıcıdan gönderilemez; kota nedeniyle canlı test devre dışıdır.</p><button type="button" class="secondary" id="apiTest_epdk">Erişim Bilgisi</button><p class="muted" id="apiLast_epdk"></p><p id="apiResult_epdk" role="status"></p></div>
+        
         <p class="muted">Bağlantı testleri gerçek servis çağrısı yapar ve varsa kotayı kullanır. Son başarılı yanıt zamanı canlı servis durumu değildir.</p>
+      </form>
+      <form id="apiOcmForm" class="form-card narrow">
+        <h2>Open Charge Map (OCM)</h2><p id="apiOcmState" role="status"></p>
+        <label>OCM API anahtarı<input id="apiOcmKey" type="password" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+        <label class="checkbox-label"><input id="apiOcmRemember" type="checkbox"> Anahtarı bu cihazda hatırla (şifrelenmeden saklanır)</label>
+        <div class="form-actions"><button type="submit">OCM Anahtarını Kaydet</button><button type="button" class="secondary" id="apiOcmReveal">Göster</button><button type="button" class="danger" id="apiOcmDelete">Sil</button><button type="button" class="secondary" id="apiOcmTest">Bağlantıyı Test Et</button></div>
+        <p id="apiOcmLast" class="muted"></p><p id="apiOcmResult" role="status"></p><p class="muted">Anahtar Firebase, JSON araç yedeği ve kaynak koduna yazılmaz. Test bir kayıt ister; rota ekranındaki veri yenileme ayrı işlemdir. <a href="https://openchargemap.org/profile" target="_blank" rel="noopener noreferrer">OCM hesabı / API anahtarı</a></p>
       </form>
       <form id="settingsForm" class="form-card narrow">
         <h2>Araç / Batarya Ayarları</h2>
@@ -1522,7 +1529,7 @@
     </section>
   </main>
 
-  <footer>v0.22.0b · Akıllı EV Rota Planlayıcı + Sahiplik Maliyetleri + Aylık Enerji ve Tüketim Denetimi + Bireysel Lastik ve Konum Takibi + Akıllı Görev Merkezi + Veri Güvenliği + Lastikler · Gruplu menü + açık/koyu tema · Servis Süreç Yönetimi + Drive Belge Seçimi + Belgeler, Servis Raporları ve Takvim Hatırlatmaları + Kolay Günlük Kayıt · Engineer Edition · Tek kullanıcı giriş kapısı · Firebase Sync · GitHub Pages · iPhone uyumlu · km/SOC eksik geçmiş kayıt desteği · süre→ortalama güç/C-rate</footer>
+  <footer>v0.22.0c · Akıllı EV Rota Planlayıcı + Sahiplik Maliyetleri + Aylık Enerji ve Tüketim Denetimi + Bireysel Lastik ve Konum Takibi + Akıllı Görev Merkezi + Veri Güvenliği + Lastikler · Gruplu menü + açık/koyu tema · Servis Süreç Yönetimi + Drive Belge Seçimi + Belgeler, Servis Raporları ve Takvim Hatırlatmaları + Kolay Günlük Kayıt · Engineer Edition · Tek kullanıcı giriş kapısı · Firebase Sync · GitHub Pages · iPhone uyumlu · km/SOC eksik geçmiş kayıt desteği · süre→ortalama güç/C-rate</footer>
   </div>
 
   <script src="weather.js"></script>
@@ -1546,6 +1553,7 @@
   <script src="monthly-energy-ui.js"></script>
   <script src="ownership-cost-ui.js"></script>
   <script src="ev-route-model.js"></script>
+  <script src="station-data.js"></script>
   <script src="api-services.js"></script>
   <script src="ev-route-ui.js"></script>
   <script src="nav.js"></script>

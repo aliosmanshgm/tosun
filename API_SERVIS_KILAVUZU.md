@@ -1,7 +1,9 @@
-# TOSUN v0.22.0b — Merkezi API ve Servis Yönetimi
+> v0.22.0c güncellemesi: EPDK doğrudan tarayıcı testi kapalıdır; OCM ve cihaz önbelleği kullanılır. Bu kılavuzdaki önceki davranışların yerini `ISTASYON_VERI_KILAVUZU.md` içindeki yeni açıklamalar alır.
+
+# TOSUN v0.22.0c — Merkezi API ve Servis Yönetimi
 
 ## Kurulum
-Önce JSON araç yedeği alın. Güncelleme ZIP içindeki dosyaları mevcut GitHub Pages deposunun köküne aynı adlarla yerleştirin (tests/ klasörü korunur). Firebase yapılandırmasını değiştirmeyin. Yayınlandıktan sonra sayfayı yenileyin ve alt bilgide v0.22.0b yazdığını doğrulayın.
+Önce JSON araç yedeği alın. Güncelleme ZIP içindeki dosyaları mevcut GitHub Pages deposunun köküne aynı adlarla yerleştirin (tests/ klasörü korunur). Firebase yapılandırmasını değiştirmeyin. Yayınlandıktan sonra sayfayı yenileyin ve alt bilgide v0.22.0c yazdığını doğrulayın.
 
 ## Anahtar kullanımı
 - Ayarlar > API ve Servis Ayarları: mevcut HeiGIT/ORS anahtarını girin. Yeni anahtar almak gerekmez.

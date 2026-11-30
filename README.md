@@ -1,4 +1,6 @@
-# TOSUN v0.22.0b – Merkezi API ve Servis Yönetimi
+# TOSUN v0.22.0c – Çok Kaynaklı Şarj İstasyonu Yönetimi
+
+**v0.22.0c:** OCM açık lisanslı Türkiye kayıtları, cihaz önbelleği, kaynak ve güncellik bilgisi; EPDK JSON/XML aktarımı ve kota koruması. `ISTASYON_VERI_KILAVUZU.md` dosyasına bakın.
 
 **v0.22.0b:** Ayarlar > API ve Servis Ayarları üzerinden HeiGIT anahtarını cihazda isteğe bağlı hatırlama, gösterme/silme, ayrı adres/rota/hava/EPDK testleri. Ayrıntılar: `API_SERVIS_KILAVUZU.md`.
 

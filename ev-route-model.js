@@ -16,9 +16,9 @@ function normalizeStations(raw){const found=[],seen=new Set();let visited=0;func
  const props=geo?{...x.properties}:x,pm={};for(const [k,v] of Object.entries(props))pm[key(k)]=v;
  const get=(...ks)=>ks.map(k=>pm[k]).find(v=>typeof v==='string'||typeof v==='number');
  const name=String(get('name','title','istasyonadi','sarjistasyonuadi','adi','istasyonunadi','tesisadi')||'Adsız istasyon');
- const operator=String(get('operator','operatorname','isletmeci','isletmeciunvani','sarjagiisletmecisi','sarjagiisletmeciunvani','lisanssahibi')||'');
+ const operator=String(get('operator','operatorname','isletmeci','isletmeciunvani','sarjagiisletmecisi','sarjagiisletmeciunvani','sarjagiisletmecisiunvan','sarjagiisletmecisiunvani','marka','lisanssahibi')||'');
  const address=String(get('address','adres','istasyonadresi','acikadres')||'');
- const id=String(get('id','istasyonid','istasyonkodu','sarjistasyonuid','sarjistasyonukodu')||`${coord.join(',')}:${name}:${operator}`);
+ const id=String(get('id','istasyonid','istasyonkodu','sarjistasyonuid','sarjistasyonukodu','sarjistasyonuno')||`${coord.join(',')}:${name}:${operator}`);
  const kw=n(get('powerkw','maxpowerkw','guc','maksimumguc','kw','soketgucu'));const connector=String(get('connector','connectortype','sokettipi','soketturu')||'');
  const dedup=id+'|'+coord.join(',');if(!seen.has(dedup)){seen.add(dedup);found.push({id,name,operator,address,coordinate:coord,powerKw:Number.isFinite(kw)&&kw>0?kw:null,connector,availability:'unknown'});}return;
  }for(const v of Object.values(x))if(v&&typeof v==='object')walk(v,depth+1);
