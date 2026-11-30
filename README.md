@@ -1,4 +1,6 @@
-# TOSUN v0.22.0c – Çok Kaynaklı Şarj İstasyonu Yönetimi
+# TOSUN v0.22.1 – Topoğrafya, Meteoroloji ve Enerji Modeli
+
+**v0.22.1:** Rota rakımı, saatlik meteoroloji, kayıt tabanlı referans tüketim, enerji bileşenleri ve şarjsız SOC senaryoları. `EV_ENERJI_KILAVUZU.md` dosyasına bakın.
 
 **v0.22.0c:** OCM açık lisanslı Türkiye kayıtları, cihaz önbelleği, kaynak ve güncellik bilgisi; EPDK JSON/XML aktarımı ve kota koruması. `ISTASYON_VERI_KILAVUZU.md` dosyasına bakın.
 
