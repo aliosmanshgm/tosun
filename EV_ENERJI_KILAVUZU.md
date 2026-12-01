@@ -6,7 +6,7 @@
 - Batarya & Şarj > Akıllı EV Rota Planlayıcı: başlangıç/varış seçin ve rota hesaplayın. Rakım grafiği ve tırmanış/iniş bilgisi otomatik oluşur.
 - Hareket tarih ve saatini Türkiye saatiyle seçin. Rota meteorolojisini al düğmesine dokunun. Saatlik tahmin tablosunu kontrol edin. Open-Meteo'ya rota örnek koordinatları gönderilir; araç verileri gönderilmez.
 - Başlangıç SOC, kullanılabilir kapasite, kütle ve rezervi doğrulayın. Referans tüketimi kayıtlardan alın veya elle düzenleyin. Enerji ve varış SOC hesapla düğmesine dokunun. Hava tahmini yoksa eksik etkileri sıfır kabul etme seçeneğini bilinçli şekilde işaretleyebilirsiniz.
-- Kötümser senaryoyu ve rezervin ilk aşıldığı kilometreyi kontrol edin; istasyonları işletmeciden doğrulayın. Bu sürüm otomatik şarj durağı planlamaz. Grafik ilk %0 SOC noktasında kesilir; sonradan iniş olsa bile ulaşılamaz sayılır.
+- Kötümser senaryoyu ve rezervin ilk aşıldığı kilometreyi kontrol edin; istasyonları işletmeciden doğrulayın. v0.22.2 ile enerji tahmininden sonra otomatik şarj durağı planlanabilir; yeni `EV_SARJ_DURAGI_KILAVUZU.md` kılavuzuna bakın. Grafik ilk %0 SOC noktasında kesilir; sonradan iniş olsa bile ulaşılamaz sayılır.
 
 ## Hesap yaklaşımı ve sınırlamalar
 - HeiGIT rotasındaki yükselti değerleri yaklaşık 500 m aralıkla (en fazla 5000 dilim) örneklenir; tırmanış ve iniş ayrı toplanır, eğim dilim ortalamasıdır. Eksik yükseklik halinde enerji hesabı engellenir; köprü/tünel/DEM hataları olabilir.
@@ -15,7 +15,7 @@
 - Referans enerji = mesafe × referans tüketim / 100. Tırmanış = m g Δh / 3.6e6 / 0.88; iniş potansiyeli = m g |Δh| / 3.6e6 × geri kazanım katsayısı. Batarya üst sınırı %100; fazla geri kazanım atılır. Varsayılan toplam kütle 2200 kg, geri kazanım %65. Bunlar T10X'e özel doğrulanmış değerler değildir. Yokuş ve iniş toplamları veri çözünürlüğüne bağlıdır.
 - Rüzgâr meteorolojik geldiği yön ile yol doğrultusu karşılaştırılarak karşı/yan bileşenlerine ayrılır. Ortalama rota hızı (25–130 km/sa aralığına sınırlanmış) ve %45 aerodinamik pay ile göreli hava hızı karesi üzerinden yaklaşık düzeltme yapılır. Sıcaklıkta 18–25 °C referansı ve derece başına %0.5 soğuk/%0.4 sıcak düzeltmesi (üst sınır %35), yağışta %2.5 + mm başına %1 (en çok %10) kullanılır. Bunlar varsayım, ölçüm veya kalibrasyon değildir.
 - Geçmiş tüketim zaten yol, hava, hız ve klima etkilerini içerir. Düzeltmeler çift sayım yaratabilir; mümkünse karşılaştırılabilir düz yol/ılıman hava tüketimini elle girin. Rüzgâr, sıcaklık, yağış ve topoğrafya hesabı yaklaşık olup gerçek batarya sıcaklığı, lastik, trafik, hız profili ve regen güç sınırlarını ayrı modellemez.
-- İyimser/kötümser senaryoda pozitif enerji ihtiyacı varsayılan ±%15 değiştirilir, aynı iniş katsayısı uygulanır. Bunlar istatistiksel güven aralıkları değildir. Şarj planı ve yolculuk sonrası kalibrasyon sonraki sürümlerde.
+- İyimser/kötümser senaryoda pozitif enerji ihtiyacı varsayılan ±%15 değiştirilir, aynı iniş katsayısı uygulanır. Bunlar istatistiksel güven aralıkları değildir. Şarj planı v0.22.2 ile mevcuttur; yolculuk sonrası kişisel kalibrasyon sonraki sürümdedir.
 - Veri yazımı yok: yalnızca mevcut kayıtlar okunur, hesaplar oturum belleğindedir; servis başarı zamanı mevcut yerel API ayarları mekanizmasıyla tutulur. Firebase, istasyon önbelleği ve araç kayıtları değiştirilmez.
 
 Kaynak: https://open-meteo.com/en/docs (çoklu koordinat, saatlik sıcaklık, yağış, rüzgâr hızı/yönü, Unix zamanı). Rota: mevcut HeiGIT ORS GeoJSON.

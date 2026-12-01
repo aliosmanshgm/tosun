@@ -12,11 +12,12 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
-  <title>TOSUN · T10X Araç & Batarya Takip v0.22.1i · Akıllı EV Rota Planlayıcı + Sahiplik Maliyetleri</title>
+  <title>TOSUN · T10X Araç & Batarya Takip v0.22.2 · Akıllı EV Rota Planlayıcı + Sahiplik Maliyetleri</title>
   <script>(function(){try{var p=localStorage.getItem("t10xTheme");var d=p==="dark"||(p!=="light"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-theme",d?"dark":"light")}catch(e){}})()</script>
   <link rel="stylesheet" href="app.css" />
   <link rel="stylesheet" href="theme.css" />
   <link rel="stylesheet" href="epdk-center.css" />
+  <link rel="stylesheet" href="ev-charge-opt.css" />
 </head>
 <body>
   <section id="authGate" class="auth-gate" aria-live="polite">
@@ -1353,8 +1354,8 @@
     </section>
 
     <section id="evRoute" class="panel ev-route-panel">
-      <article class="card"><div class="card-head"><div><span class="cockpit-eyebrow">TOSUN · EV ROTA / FAZ 2</span><h2>Akıllı EV Rota Planlayıcı</h2></div></div>
-        <p class="muted">Yol geometrisi, mesafe ve süre · şarj istasyonu koridoru. Rakım, meteoroloji ve enerji/SOC tahmini. Otomatik şarj durakları sonraki sürümdedir. Canlı trafik veya canlı soket doluluğu gösterilmez.</p>
+      <article class="card"><div class="card-head"><div><span class="cockpit-eyebrow">TOSUN · EV ROTA / FAZ 3</span><h2>Akıllı EV Rota Planlayıcı</h2></div></div>
+        <p class="muted">Yol geometrisi, mesafe ve süre · şarj istasyonu koridoru. Rakım, meteoroloji ve enerji/SOC tahmini. Enerjiye göre otomatik CCS şarj durakları ve isteğe bağlı duraklı yol kontrolü. Canlı trafik veya canlı soket doluluğu gösterilmez.</p>
         <div class="info-box"><strong>OpenRouteService / HeiGIT</strong><p id="evApiState" role="status">API anahtarı girilmedi.</p><button type="button" class="secondary" id="evApiSettings" data-goto="settings">API ve Servis Ayarları</button><p class="muted">Adresler ve koordinatlar rota isteği sırasında HeiGIT ile paylaşılır.</p></div>
         <div class="ev-input-grid">
           <div><label>Başlangıç <input id="evstart" placeholder="Adres veya enlem, boylam"></label><div class="ev-actions"><button type="button" class="secondary" id="evstartSearch">Ara / koordinatı seç</button><button type="button" class="secondary" id="evGps">Cihaz konumum</button></div><label>Arama sonuçları <select id="evstartResults"></select></label><p id="evstartSelected" class="muted" aria-live="polite">Nokta seçilmedi.</p></div>
@@ -1370,6 +1371,12 @@
         <div><label>Referans tüketim (kWh/100 km)<input id="evBase" type="number" min="5" max="60" step="0.01"></label><small id="evBaseSource" class="muted"></small></div><label>Toplam araç + yolcu + yük (kg)<input id="evMass" type="number" min="1000" max="3500" step="10"></label><label>Asgari rezerv SOC (%)<input id="evReserve" type="number" min="0" max="50" step="1"></label><label>İniş geri kazanım katsayısı (%)<input id="evRegen" type="number" min="0" max="90" step="1"></label><label>Senaryo belirsizlik payı (%)<input id="evMargin" type="number" min="5" max="40" step="1"></label></div>
         <p class="muted">Başlangıç varsayımları: 2200 kg, %65 iniş enerji geri kazanımı, %88 tırmanış aktarma verimi, %45 aerodinamik pay, ±%15 senaryo farkı. Bunlar ölçülmüş T10X katsayıları değildir. Geçmiş tüketim hava ve rakımı zaten kısmen içerdiğinden ek düzeltmeler çift sayım yaratabilir; düz yol/ılıman hava referansı biliniyorsa elle girin. Araç ayarları değiştirilmez.</p><label class="ev-check"><input id="evNoWeather" type="checkbox"> Hava eksikse yalnızca eksik hava etkilerini sıfır kabul et (daha belirsiz tahmin)</label><div class="ev-actions"><button id="evEnergyCalc" type="button" disabled>Enerji ve varış SOC hesapla</button></div><p id="evEnergyResult" role="status" aria-live="polite">Enerji tahmini henüz hesaplanmadı.</p><div id="evEnergyKpis" class="ev-energy-grid"></div><div class="ev-table"><table><thead><tr><th>Senaryo</th><th>Enerji</th><th>kWh/100 km</th><th>Varış SOC</th><th>Rezerv km</th><th>Tükenme km</th></tr></thead><tbody id="evEnergyScenarios"></tbody></table></div><div id="evSocChart" class="ev-energy-chart"></div><h3>Enerji bileşenleri (normal senaryo)</h3><div id="evEnergyBreakdown" class="ev-energy-grid"></div><p class="muted">Grafikler ilk tükenmede durur. Enerji ihtiyacı tüm rota için teoriktir. Yüksek güvenlik rezervi bırakın ve şarj istasyonlarını operatör uygulamasında doğrulayın.</p>
       </article>
+      <article class="card" id="evChargeOpt"><div class="card-head"><div><span class="cockpit-eyebrow">TOSUN · ENERJİYE GÖRE DURAK SEÇİMİ</span><h2>Akıllı Şarj Durağı Optimizasyonu</h2></div></div>
+        <p class="muted">Rota ve yukarıdaki enerji tahmini kullanılır. Yalnızca EPDK REST kaynaklı, halka açık, geçerli CCS soketli ve kalite kontrolünü geçen resmî veya manuel konumlar adaydır. İstasyon merkezinin filtreleri bu hesabı değiştirmez.</p>
+        <div class="ev-input-grid"><label>Enerji senaryosu<select id="optScenario"><option value="pessimistic" selected>Kötümser (önerilen)</option><option value="normal">Normal</option></select></label><label>Varış hedefi SOC (%)<input id="optDestination" type="number" min="5" max="100" step="1" value="20"></label><label>Şarj üst sınırı SOC (%)<input id="optMaxSoc" type="number" min="10" max="100" step="1" value="80"></label><label>Asgari istasyon CCS gücü (kW)<input id="optMinPower" type="number" min="1" max="500" step="1" value="50"></label><label>Aracın tahmini DC üst gücü (kW)<input id="optMaxPower" type="number" min="20" max="500" step="1" value="180"></label><label>Rota çevresi (kuş uçuşu)<select id="optRadius"><option value="2">2 km</option><option value="5" selected>5 km</option><option value="10">10 km</option><option value="20">20 km</option></select></label></div>
+        <details><summary>Şarj eğrisi, sapma ve fiyat varsayımları</summary><div class="ev-input-grid"><label>Güç gerçekleşme oranı (%)<input id="optPowerFactor" type="number" min="30" max="100" value="85"></label><label>DC şarj verimi (%)<input id="optEfficiency" type="number" min="75" max="100" value="96"></label><label>Durak başına işlem süresi (dk)<input id="optOverhead" type="number" min="0" max="60" value="6"></label><label>Tek yön sapma çarpanı<input id="optDetourFactor" type="number" min="1" max="5" step="0.1" value="1.5"></label><label>Sapma ortalama hızı (km/sa)<input id="optDetourSpeed" type="number" min="10" max="100" value="35"></label><label>Tahmini tek fiyat (TL/kWh, isteğe bağlı)<input id="optPrice" type="number" min="0" max="1000" step="0.01" placeholder="Bilinmiyorsa boş bırak"></label></div><p class="muted">Şarj eğrisi: SOC %0–10: %55; 10–30: %90; 30–50: %100; 50–60: %80; 60–70: %65; 70–80: %48; 80–90: %30; 90–100: %16. Aracın girilen azami gücü bu oranlarla sınırlandırılır; istasyon gücü, gerçekleşme oranı ve verim de uygulanır. Ölçülmüş araç eğrisi değildir. Sapma her yönde kuş uçuşu mesafe × çarpan + 0,25 km olarak tahmin edilir. Fiyat elle girilen tek tarifedir, fiyat optimizasyonu yapılmaz.</p></details>
+        <div class="ev-actions"><button id="optCalculate" type="button" disabled>Şarj duraklarını optimize et</button></div><p id="optStatus" role="status" aria-live="polite">Önce rota ve enerji tahmini hesaplayın.</p><div class="ev-actions" id="optChoices"></div><div id="optKpis" class="ev-energy-grid"></div><p id="optArrival" class="muted"></p><div id="optStops"></div><div class="ev-actions"><button id="optVerify" type="button" class="secondary" disabled hidden>Duraklı rotayı yol servisi ile doğrula</button><a id="optGoogle" target="_blank" rel="noopener noreferrer" hidden>Duraklı rotayı Google Maps'e aktar</a></div><p id="optRoadStatus" role="status" aria-live="polite"></p><div id="optLegs" class="muted"></div><div id="optNotes" class="opt-disclaimer"></div><p class="muted">Optimizasyon yeni EPDK sorgusu yapmaz. Yol doğrulama düğmesi seçilen başlangıç, bitiş ve durak koordinatlarını HeiGIT'e gönderir; bir ek rota isteği kullanır. Google Maps kendi rotasını hesaplar. Planı yola çıkmadan önce teyit edin; hareket halindeyken uygulamayı kullanmayın.</p>
+      </article>
       <article class="card" id="epvysRegistry"><div class="card-head"><h2>EPDK · Resmî istasyon veritabanı</h2><button type="button" class="secondary" data-goto="stationCenter">Türkiye harita ve istatistik merkezi</button></div>
 <p class="muted">Birincil kaynak EPDK REST JSON: ŞRJ numarasıyla istasyon, SKT numarasıyla soket ve resmî koordinatlar. Normal API kayıtları topluca kabul edilir; aykırı koordinatlar ve uyumsuz soketler inceleme için ayrılır. Firebase eşitlemesi mevcut hesapta çalışır.</p>
 <div class="info-box" id="epvysAutomation"><h3>EPDK · Otomatik veri güncellemesi</h3>
@@ -1378,7 +1385,7 @@
 <p class="muted">Kurulum için paket içindeki <a href="EPDK_OTOMATIK_KILAVUZU.md" target="_blank" rel="noopener">EPDK otomasyon kılavuzuna</a> bakın. Zamanlama GitHub değişkeni EPDK_AUTO_ENABLED ile etkinleştirilir; bu ekran otomasyonu kendiliğinden başlatmaz.</p>
 <details><summary><strong>Manuel EPDK güncellemesi · kullanım notu</strong></summary>
 <p>Otomasyon kurulmamışsa veya çalışmıyorsa bu adımları kullanın. Önce araç ve EPVYS JSON yedeklerinizi alın; EPDK'ya yapılan son sorgunun (otomatik olanlar dahil) üzerinden en az bir saat geçmiş olmalıdır.</p>
-<ol><li>Windows'ta v0.22.1i paketini açtığınız klasörün adres çubuğuna <code>powershell</code> yazıp Enter'a basın. <code>tools/epdk_indir.ps1</code> bu klasörde bulunmalıdır.</li><li>Aşağıdaki komutu çalıştırın; onay istendiğinde <code>EVET</code> yazın:</li></ol>
+<ol><li>Windows'ta v0.22.2 paketini açtığınız klasörün adres çubuğuna <code>powershell</code> yazıp Enter'a basın. <code>tools/epdk_indir.ps1</code> bu klasörde bulunmalıdır.</li><li>Aşağıdaki komutu çalıştırın; onay istendiğinde <code>EVET</code> yazın:</li></ol>
 <pre style="white-space:pre-wrap;overflow-wrap:anywhere"><code>powershell.exe -NoProfile -File .\tools\epdk_indir.ps1</code></pre>
 <ol start="3"><li>HTTP 200 sonucundan sonra Belgeler → TOSUN-EPDK → en yeni başarılı tarihli klasörü açın. <code>epdk-istasyonlar.json</code> ve <code>epdk-headers.txt</code> dosyalarını bulun.</li><li>Aşağıdaki JSON aktarım alanında bu iki dosyayı seçin. Filtrelenmemiş <code>{}</code> isteğiyle alınmış tüm liste ise tam kapsam kutusunu işaretleyin.</li><li>EPDK JSON dosyasını aktar düğmesine basın; değişiklik özetini onaylayın ve Firebase eşitlemesinin tamamlandığını kontrol edin. Diğer cihazlarda yeniden yükleme gerekmez.</li></ol>
 <p class="muted">Yeni kayıtlar ŞRJ numarasıyla eklenir, değişen soket ve koordinatlar güncellenir; tam listede bulunmayanlar silinmeden pasife alınır. HTTP 429 veya başarısız indirmede peş peşe istek göndermeyin. Otomasyon kapalıyken haftada bir veya uzun yolculuk öncesinde güncelleme önerilir. PowerShell çalıştırma ilkesi izin vermezse kılavuzdaki manuel komutları kullanın; sistemin güvenlik ayarlarını gevşetmeyin.</p>
@@ -1600,7 +1607,7 @@
     </section>
   </main>
 
-  <footer>v0.22.1i · Akıllı EV Rota Planlayıcı + Sahiplik Maliyetleri + Aylık Enerji ve Tüketim Denetimi + Bireysel Lastik ve Konum Takibi + Akıllı Görev Merkezi + Veri Güvenliği + Lastikler · Gruplu menü + açık/koyu tema · Servis Süreç Yönetimi + Drive Belge Seçimi + Belgeler, Servis Raporları ve Takvim Hatırlatmaları + Kolay Günlük Kayıt · Engineer Edition · Tek kullanıcı giriş kapısı · Firebase Sync · GitHub Pages · iPhone uyumlu · km/SOC eksik geçmiş kayıt desteği · süre→ortalama güç/C-rate</footer>
+  <footer>v0.22.2 · Akıllı EV Rota Planlayıcı + Sahiplik Maliyetleri + Aylık Enerji ve Tüketim Denetimi + Bireysel Lastik ve Konum Takibi + Akıllı Görev Merkezi + Veri Güvenliği + Lastikler · Gruplu menü + açık/koyu tema · Servis Süreç Yönetimi + Drive Belge Seçimi + Belgeler, Servis Raporları ve Takvim Hatırlatmaları + Kolay Günlük Kayıt · Engineer Edition · Tek kullanıcı giriş kapısı · Firebase Sync · GitHub Pages · iPhone uyumlu · km/SOC eksik geçmiş kayıt desteği · süre→ortalama güç/C-rate</footer>
   </div>
 
   <script src="weather.js"></script>
@@ -1628,6 +1635,7 @@
   <script src="api-services.js"></script>
   <script src="ev-energy-model.js"></script>
   <script src="ev-energy-ui.js"></script>
+  <script src="ev-charge-opt-model.js"></script>
   <script src="epdk-xls.js"></script>
   <script src="epdk-xlsx.js"></script>
   <script src="epdk-registry.js"></script>
@@ -1638,6 +1646,7 @@
   <script src="epdk-center-model.js"></script>
   <script src="epdk-center-ui.js"></script>
   <script src="ev-route-ui.js"></script>
+  <script src="ev-charge-opt-ui.js"></script>
   <script src="nav.js"></script>
   <script src="service-workflow-ui.js"></script>
   <script src="service-board-ui.js"></script>

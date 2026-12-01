@@ -1,3 +1,10 @@
+## v0.22.2 — Akıllı Şarj Durağı Optimizasyonu
+
+- Mevcut enerji/SOC ve EPDK verisi ile en hızlı ve en az durak planları; CCS aynı soket kontrolü, rezerv, şarj eğrisi, tahmini sapma ve süre, isteğe bağlı tek tarife maliyeti.
+- İsteğe bağlı çok noktalı HeiGIT ORS yol doğrulaması, segment bazlı SOC yeniden hesabı, mavi durak işaretleri ve doğrulanmış navigasyon aktarımı.
+- Araç verisi/Firebase/EPDK otomasyonunda şema veya ayar değişikliği yok. Tahminler kalibre edilmiş değildir; canlı müsaitlik ve fiyat bilinmez.
+- Ayrıntılar: [EV_SARJ_DURAGI_KILAVUZU.md](EV_SARJ_DURAGI_KILAVUZU.md).
+
 ## v0.22.1i — Türkiye Şarj İstasyonları Merkezi
 
 - Batarya & Şarj menüsünde rotadan bağımsız harita, il/marka/soket istatistikleri, kalite kontrolü, istasyon rehberi, CSV ve T10X CCS güç filtreleri.

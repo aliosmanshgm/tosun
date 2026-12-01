@@ -1,3 +1,5 @@
+> v0.22.2: Akıllı Şarj Durağı Optimizasyonu ve çok noktalı yol doğrulama için `EV_SARJ_DURAGI_KILAVUZU.md` dosyasını okuyun.
+
 > v0.22.1: Rakım, meteoroloji ve enerji/SOC hesabı artık mevcut; güncel kullanım için `EV_ENERJI_KILAVUZU.md` dosyasını okuyun. Aşağıdaki metin önceki sürümün tarihsel kılavuzudur.
 
 > v0.22.0c güncellemesi: EPDK doğrudan tarayıcı testi kapalıdır; OCM ve cihaz önbelleği kullanılır. Bu kılavuzdaki önceki davranışların yerini `ISTASYON_VERI_KILAVUZU.md` içindeki yeni açıklamalar alır.

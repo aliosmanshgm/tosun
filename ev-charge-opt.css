@@ -1,0 +1,12 @@
+#evChargeOpt .opt-stop{border:1px solid var(--border,#cbd5e1);border-radius:12px;padding:14px;margin:10px 0;min-width:0;overflow-wrap:anywhere}
+#evChargeOpt .opt-stop-head{display:flex;align-items:center;gap:9px;font-size:1.04rem}
+#evChargeOpt .opt-stop-num{display:inline-grid;place-items:center;flex:0 0 28px;height:28px;border-radius:50%;background:#2563eb;color:white;font-weight:700}
+#evChargeOpt .opt-stop-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+#evChargeOpt .opt-stop-grid>div{display:grid;gap:3px;min-width:0}
+#evChargeOpt .opt-stop-grid small{opacity:.8}
+#evChargeOpt .opt-stop-grid strong{font-variant-numeric:tabular-nums}
+#evChargeOpt .ev-actions button[aria-pressed=true]{outline:2px solid currentColor;outline-offset:2px}
+#evChargeOpt .opt-disclaimer{line-height:1.5}
+#evChargeOpt details>summary{cursor:pointer;margin:10px 0;font-weight:600}
+#evChargeOpt [hidden]{display:none!important}
+@media(max-width:520px){#evChargeOpt .opt-stop-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#evChargeOpt .ev-actions{flex-wrap:wrap}#evChargeOpt .ev-actions button{white-space:normal}}
