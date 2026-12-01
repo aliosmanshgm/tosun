@@ -252,7 +252,7 @@ function save(){db.meta={...(db.meta||{}),schemaVersion:25,updatedAt:new Date().
 
 window.T10XApp={
   getData:()=>structuredClone(db),
-  replaceData:(next,{emit=false}={})=>{db=migrate(next||{});persistLocal({emit});return structuredClone(db)},
+  replaceData:(next,{emit=false}={})=>{db=migrate(next||{});persistLocal({emit});window.dispatchEvent(new Event('tosun-personal-data-changed'));return structuredClone(db)},
   updateData:(modifier)=>{if(typeof modifier!=='function')throw new Error('Güncelleme işlevi eksik.');modifier(db);save();return structuredClone(db)},
   hasMeaningfulData:()=>Boolean(db.charges.length||db.trips.length||db.consumptionSnapshots.length||db.sohTests.length||db.socSnapshots.length||db.driveSessions.length||!!db.activeDrive||db.maintenance?.records?.length||db.maintenance?.config?.startDate||db.coverage?.policies?.length||db.coverage?.extensions?.length||db.coverage?.warranties?.vehicle?.startDate||db.coverage?.warranties?.battery?.startDate||db.service?.visits?.length||db.service?.issues?.length||db.service?.actions?.length||db.service?.components?.length||db.service?.interactions?.length||db.service?.partOrders?.length||db.service?.followUps?.length||db.inspection?.records?.length||db.phase5?.documents?.length||db.tires?.sets?.length||db.tires?.events?.length||db.tires?.hotels?.length||db.tires?.units?.length||db.tires?.positions?.length||db.tires?.unitMeasurements?.length||db.tasks?.manual?.length||db.tasks?.decisions?.length||db.costs?.manual?.length||db.costs?.excluded?.length||db.costs?.includedAuto?.length||db.meta?.updatedAt),
   storageKey:STORAGE_KEY,

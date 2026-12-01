@@ -1,3 +1,11 @@
+## v0.22.3 — Kişiselleştirilmiş enerji ve şarj modeli / EPDK tek kaynak
+
+- Son 365 günün geçerli, bağlı/mükerrer olmayan sürüş kayıtlarından sıcaklık-normalize referans tüketim, veri kapsamı, gözlenen sıcaklık grupları ve muhafazakâr senaryo payı. Yeterli sonraki tarihli kayıt varsa hata testi.
+- Kişisel DC oturumlarından SOC/enerji/süre/gözlenen tepe güç tutarlılığına dayalı güç gerçekleşme oranı önerisi. Mevcut eğri varsayımsaldır; verim veya kapasite otomatik kalibre edilmez. Kullanıcı açıkça uyguladığında mevcut rota girdileri değişir; kişisel kayıtlar değişmez.
+- EPDK REST/Firebase tek aktif rota kaynağı. Eski OCM/dosya önbelleği ve anahtarı isteğe bağlı temizlenebilir; eski istasyon kayıtları korunur ve rota dışı arşivdir. Otomasyon, manuel JSON, yedek ve kalite teyidi korunur.
+- Ayrıntı: [EV_KISISEL_MODEL_KILAVUZU.md](EV_KISISEL_MODEL_KILAVUZU.md).
+- Güncelleme fark paketi v0.22.2a üzerine yüklenir. Firebase yapılandırması ve `.github/workflows/epdk-auto.yml` değişmedi.
+
 ## v0.22.2a — Gelişmiş optimizasyon ve alternatif planlar
 
 - Hızlı veya tüm uygun adayları içeren derin arama; iptal edilebilir yerel Web Worker.
