@@ -515,3 +515,7 @@ Yeni **Servis & Arızalar** menüsü ile Dashboard'a servis özeti eklenmiştir.
 - Eksik kWh kayıtları 0 sayılmıyor, veri olmayan aylar 0 tüketim gibi sunulmuyor; kısmi aylar işaretleniyor.
 - Seçili aylık rapor CSV indirilebilir. Metodoloji: `AYLIK_ENERJI_TUKETIM_KILAVUZU.md`.
 - Şema v24 ve Firebase güvenlik/senkronizasyon mantığı **değişmedi**.
+
+## v0.22.1d — EPVYS adres eşleştirme ve teşhis
+
+EPVYS kabul ve sorgu durumu, OCM yerel kaynak sayısı, yeni adres normalizasyonu, aday puanı/ret gerekçeleri, A/B/C/D koordinat kalitesi ve alternatif adres sorgu biçimi. Mevcut Firebase şeması korunur. Ayrıntılar: EPVYS_ESLESTIRME_KILAVUZU.md.
