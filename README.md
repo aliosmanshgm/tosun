@@ -1,3 +1,7 @@
+# TOSUN v0.22.1b — EPVYS toplu kabul ve Firebase eşitleme
+
+Mevcut IndexedDB verileri korunur; EPVYS bulut aktarımı ve toplu konum eşleştirme için `EPVYS_BULUT_KILAVUZU.md` dosyasına bakın.
+
 # TOSUN v0.22.1a — EPDK EPVYS Excel entegrasyonu
 
 Çoklu Excel raporu, ayrı istasyon/soket kayıtları, konum onayı, OCM adayları ve aktarım geçmişi. `EPVYS_KILAVUZU.md` dosyasına bakın.

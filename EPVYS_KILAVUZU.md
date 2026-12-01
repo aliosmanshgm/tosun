@@ -1,3 +1,5 @@
+> v0.22.1b güncellemesi: Firebase eşitleme ve toplu kabul için `EPVYS_BULUT_KILAVUZU.md` dosyası geçerlidir; aşağıdaki cihaz bazlı saklama açıklamaları önceki sürüme aittir.
+
 # TOSUN v0.22.1a — EPDK EPVYS Excel entegrasyonu
 
 Akıllı EV Rota Planlayıcı > EPDK EPVYS · Excel istasyon veritabanı. Birden çok XLS (EPVYS BIFF8) veya XLSX dosyası seçin, Excel raporlarını aktar düğmesine basın. Dosyalar cihazda okunur; sunucuya gönderilmez. Yeni IndexedDB deposu, Firebase ve eski istasyon önbelleklerinden bağımsızdır. Tarayıcı verileri temizlenirse silinir; JSON dışa aktarımı arşiv amaçlıdır (bu sürümde JSON geri yükleme yoktur). Araç JSON yedeğine dahil değildir.

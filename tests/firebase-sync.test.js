@@ -15,12 +15,12 @@ async function device(label){
   const elem={};const getId=id=>elem[id]||(elem[id]={value:'',disabled:false,hidden:false,textContent:'',className:'',addEventListener(type,callback){this[type]=callback;}});
   const store={};const localStorage={getItem:k=>store[k]??null,setItem:(k,v)=>{store[k]=String(v)},removeItem:k=>delete store[k]};
   let data=initial(),authCallback=null;
-  const window={TOSUNDataSafety:S,T10XApp:{getData:()=>structuredClone(data),replaceData(next){data=structuredClone(next)},hasMeaningfulData:()=>!!data.meta.updatedAt},addEventListener(event,cb){this[event]=cb;}};
+  const window={TOSUNDataSafety:S,TOSUNEpvysCloud:require('../epdk-cloud.js'),T10XApp:{getData:()=>structuredClone(data),replaceData(next){data=structuredClone(next)},hasMeaningfulData:()=>!!data.meta.updatedAt},addEventListener(event,cb){this[event]=cb;}};
   const config={apiKey:'ok',authDomain:'ok',databaseURL:'ok',projectId:'ok',appId:'ok'};
   const func=new AsyncFunction('window','document','firebaseConfig','initializeApp','getAuth','onAuthStateChanged','signInWithEmailAndPassword','signOut','setPersistence','browserLocalPersistence','getDatabase','ref','get','set','runTransaction','onValue','localStorage','confirm','prompt','setTimeout','clearTimeout','console',src);
   const debug=await func(window,{getElementById:getId,body:{classList:{toggle(){}},append(){}},createElement(){return{click(){},remove(){}}}},config,()=>({}),()=>({}),(_auth,cb)=>{authCallback=cb},async()=>{},async()=>{},async()=>{},'local',()=>({}),refs.ref,refs.get,refs.set,refs.runTransaction,refs.onValue,localStorage,()=>true,()=> 'YEREL',setTimeout,clearTimeout,console);
   authCallback({uid:'owner',email:`${label}@test.local`});await delay(20);
-  return{label,get:()=>structuredClone(data),setOdo(value){data.settings.currentOdo=value;data.meta.updatedAt=new Date(Date.now()+value).toISOString();window['t10x:data-changed']({detail:{db:data}});},debug,elem};
+  return{label,epvys:window.TOSUNEpvysRemote,get:()=>structuredClone(data),setOdo(value){data.settings.currentOdo=value;data.meta.updatedAt=new Date(Date.now()+value).toISOString();window['t10x:data-changed']({detail:{db:data}});},debug,elem};
 }
 (async()=>{
  const a=await device('A'),b=await device('B');
@@ -41,5 +41,11 @@ async function device(label){
  assert.equal(getNode('users/owner/appData').settings.currentOdo,35000,'explicit local overwrite succeeds');
  const backups=Object.values(getNode('users/owner/recovery'));
  assert(backups.some(x=>x.reason==='before-explicit-local-overwrite'&&x.data.settings.currentOdo===34004),'overwritten cloud state preserved in recovery');
- console.log('firebase-sync: two-device conflict, explicit resolutions, remote propagation, cloud recovery passed');
+ const registry={rows:[{id:'ŞRJ/1',sockets:[{id:'SKT/1',powerKw:null}],location:null}],history:[{received:1}]};
+ const originalVehicle=getNode('users/owner/appData');
+ const m=await a.epvys.publish(registry,null);assert.equal(m.count,1);assert.deepEqual(await b.epvys.download(await b.epvys.manifest()),registry);
+ await assert.rejects(b.epvys.publish({rows:[],history:[]},null),/sürümü değişti/);
+ const updated={...registry,history:[{received:1},{received:1}]};const m2=await b.epvys.publish(updated,m.rev);assert.deepEqual(await a.epvys.download(m2),updated);assert.deepEqual(await a.epvys.download(m),registry);assert.deepEqual(getNode('users/owner/appData'),originalVehicle);
+ const m3=await a.epvys.publish(registry,m2.rev);assert.equal(getNode('users/owner/epvysRegistry/versions/'+m.rev),null);assert.deepEqual(await b.epvys.download(m3),registry);
+ console.log('firebase-sync: two-device vehicle and EPVYS sync, version guard, recovery passed');
 })().catch(e=>{console.error(e);process.exitCode=1;});
