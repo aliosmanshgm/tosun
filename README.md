@@ -1,3 +1,10 @@
+## v0.22.2a — Gelişmiş optimizasyon ve alternatif planlar
+
+- Hızlı veya tüm uygun adayları içeren derin arama; iptal edilebilir yerel Web Worker.
+- Sabit durak sayısı alternatifleri (en az durak + sonraki iki sayı), karşılaştırma tablosu, aynı plan açıklaması ve plan bazlı yol doğrulama belleği.
+- Yeni `ev-charge-opt-worker.js` dosyası ve güncellenmiş service worker; Firebase, araç verileri ve EPDK otomasyonu değişmedi.
+- Kullanım ve sınırlamalar: [EV_SARJ_DURAGI_KILAVUZU.md](EV_SARJ_DURAGI_KILAVUZU.md).
+
 ## v0.22.2 — Akıllı Şarj Durağı Optimizasyonu
 
 - Mevcut enerji/SOC ve EPDK verisi ile en hızlı ve en az durak planları; CCS aynı soket kontrolü, rezerv, şarj eğrisi, tahmini sapma ve süre, isteğe bağlı tek tarife maliyeti.
