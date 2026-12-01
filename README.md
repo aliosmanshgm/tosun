@@ -1,3 +1,7 @@
+# TOSUN v0.22.1g — EPDK REST API ve JSON entegrasyonu
+
+Resmî API JSON içe aktarımı, ŞRJ/SKT ile kayıt birleştirme, koordinat ve soket kalite incelemesi, mevcut Firebase sürümlü aktarımı ve halka açık istasyonların kümelenmiş haritası. REST birincil, OCM isteğe bağlı. Kullanım: `EPDK_REST_KILAVUZU.md`. v0.22.1f üzerine yama.
+
 # TOSUN v0.22.1c — EPVYS toplu coğrafi kodlama ve koordinat kalitesi
 
 Yeni: EPVYS adres sorgu kuyruğu, DC önceliği, yerel kota sayacı, duraklatma, sonuç inceleme ve güçlü konumların toplu onayı. Firebase EPVYS sürüm yapısı değişmedi. Ayrıntılar: `EPVYS_GEO_KILAVUZU.md`.

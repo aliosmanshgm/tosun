@@ -2,7 +2,7 @@
 (function(root){'use strict';
 const M=typeof module==='object'&&module.exports?require('./epdk-registry'):root.TOSUNEpdkRegistry;
 const n=M.norm, valid=M.valid, SOURCE='HeiGIT / Pelias', LICENSE='CC BY-SA 4.0; underlying data provider terms apply';
-function eligible(s){return !s.missing&&n(s.service)==='halka acik'&&!!s.acceptedAt&&!valid(s.location?.coordinate)&&n(s.address).length>=12;}
+function eligible(s){return s.registrySource!=='epdk-rest'&&!s.missing&&n(s.service)==='halka acik'&&!!s.acceptedAt&&!valid(s.location?.coordinate)&&n(s.address).length>=12;}
 function queue(rows,{retry=false,dcFirst=true}={}){return rows.filter(s=>eligible(s)&&(!s.geoReview||(retry&&s.geoReview.status==='none'))).sort((a,b)=>dcFirst?Number(b.sockets.some(x=>n(x.type)==='dc'))-Number(a.sockets.some(x=>n(x.type)==='dc')):0);}
 function matchesProvince(s,p){const pr=n(s.province);if(!pr)return false;return [p.region,p.region_a,p.county,p.locality,p.localadmin,p.macrocounty].some(x=>n(x)===pr)||n(p.label).split(' ').includes(pr)&&!pr.includes(' ');}
 function parse(s,payload,at=new Date().toISOString()){
