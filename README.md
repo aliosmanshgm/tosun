@@ -519,3 +519,8 @@ Yeni **Servis & Arızalar** menüsü ile Dashboard'a servis özeti eklenmiştir.
 ## v0.22.1d — EPVYS adres eşleştirme ve teşhis
 
 EPVYS kabul ve sorgu durumu, OCM yerel kaynak sayısı, yeni adres normalizasyonu, aday puanı/ret gerekçeleri, A/B/C/D koordinat kalitesi ve alternatif adres sorgu biçimi. Mevcut Firebase şeması korunur. Ayrıntılar: EPVYS_ESLESTIRME_KILAVUZU.md.
+
+## v0.22.1e — Ayarlanabilir EPVYS günlük sorgu sınırı
+- Toplu coğrafi kodlama ekranında TOSUN cihaz sınırı (1–5000, varsayılan 100) kaydedilebilir. Gerçek HeiGIT kotasını göstermez.
+- Kullanılan/kalan istek, yerel saatle UTC sayaç yenilenmesi ve HTTP 429 beklemesi görünür. Eski günlük sayaç ve bekleme korunur.
+- Parti sınırı 100 ve 3 saniye aralık değişmedi. Firebase ve IndexedDB yapısına dokunulmadı.

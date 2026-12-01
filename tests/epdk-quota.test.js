@@ -1,0 +1,13 @@
+const assert=require('node:assert/strict');
+const G=require('../epdk-geocode');
+const now=new Date('2026-12-01T11:57:00Z'),state={day:'2026-12-01',used:100,blockedUntil:0};
+assert.equal(G.budget(state,now).remaining,0);
+assert.deepEqual(G.budget(state,now,200),{day:'2026-12-01',used:100,blockedUntil:0,remaining:100});
+assert.equal(G.budget(state,now,50).remaining,0);
+assert.equal(G.budget({...state,blockedUntil:now.getTime()+3600000},now,5000).remaining,0);
+assert.equal(G.budget({...state,blockedUntil:now.getTime()-1},now,200).remaining,100);
+assert.equal(G.budget(state,new Date('2026-12-02T00:00:00Z'),200).remaining,200);
+assert.equal(G.budget({...state,blockedUntil:Date.parse('2026-12-02T01:00:00Z')},new Date('2026-12-02T00:00:00Z'),200).remaining,0);
+for(const invalid of [0,-1,1.5,5001,'',null,'x'])assert.throws(()=>G.validateCap(invalid));
+assert.equal(G.validateCap('200'),200);assert.equal(G.retryDelay('7200'),7200000);assert.equal(G.retryDelay('10'),3600000);
+console.log('Quota change, preserved usage, 429 protection, UTC reset, validation passed');
