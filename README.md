@@ -524,3 +524,7 @@ EPVYS kabul ve sorgu durumu, OCM yerel kaynak sayısı, yeni adres normalizasyon
 - Toplu coğrafi kodlama ekranında TOSUN cihaz sınırı (1–5000, varsayılan 100) kaydedilebilir. Gerçek HeiGIT kotasını göstermez.
 - Kullanılan/kalan istek, yerel saatle UTC sayaç yenilenmesi ve HTTP 429 beklemesi görünür. Eski günlük sayaç ve bekleme korunur.
 - Parti sınırı 100 ve 3 saniye aralık değişmedi. Firebase ve IndexedDB yapısına dokunulmadı.
+
+## v0.22.1f — Tesis bazlı OCM koordinat eşleştirmesi
+
+A1 istasyon kimliği ile A2 tesis konumu ayrıldı. Açık adres ve tesis adı ağırlığı artırıldı; farklı markanın aynı tesisteki koordinatı A2 tahmini olarak saklanabilir. EPDK teknik bilgileri değişmez, OCM kaydı A2 ile birleştirilmez. A2 mor harita noktasıdır, otomatik durak seçimine uygun değildir (`planningEligible: false`). Mevcut OCM önbelleği tekrar değerlendirilir; HeiGIT kotası kullanılmaz. B/C/D sonuçları, Firebase ve kota yönetimi korunur. Bkz. EPVYS_TESIS_KILAVUZU.md.
