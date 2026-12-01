@@ -1,3 +1,10 @@
+## v0.22.3a — Gelişmiş kişisel veri kalibrasyonu
+
+- Teyitli son-şarj sayacı kayıtlarından bağımsız tüketim aralıkları; bilinen zaman/km çakışmalarını ve mükerrerleri ayırır. Aynı çevrim tek kalibrasyon örneğidir.
+- Normalize / gözlenen karma / otomatik referans seçimi, kaynak denetimi, aylık ve mevsimsel eğilim; SOC/km ve sahiplik enerji dengesi ayrı karşılaştırma olarak gösterilir.
+- Sıcaklığı bilinmeyen sayaç aralıkları normalize modele girmez. Yeterli veri yoksa mevcut manuel/standart tahmin korunur. Veri şeması, Firebase, EPDK otomasyonu ve DC modeli değişmedi.
+- Ayrıntılar: [EV_KISISEL_KALIBRASYON_KILAVUZU.md](EV_KISISEL_KALIBRASYON_KILAVUZU.md). Fark paketi v0.22.3 üzerine yüklenir.
+
 ## v0.22.3 — Kişiselleştirilmiş enerji ve şarj modeli / EPDK tek kaynak
 
 - Son 365 günün geçerli, bağlı/mükerrer olmayan sürüş kayıtlarından sıcaklık-normalize referans tüketim, veri kapsamı, gözlenen sıcaklık grupları ve muhafazakâr senaryo payı. Yeterli sonraki tarihli kayıt varsa hata testi.

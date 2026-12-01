@@ -1,3 +1,5 @@
+> v0.22.3a güncellemesi: Sayaçtan tüketim aralıkları, karma referans ve yeni eğilim/karşılaştırma ekranları için [Gelişmiş kişisel veri kalibrasyonu](EV_KISISEL_KALIBRASYON_KILAVUZU.md) kılavuzunu kullanın. Aşağıda önceki normalize ve değişmeyen DC yöntemi açıklanır.
+
 # TOSUN v0.22.3 — Kişiselleştirilmiş enerji ve şarj modeli
 
 ## Kullanım
