@@ -1,3 +1,10 @@
+## v0.22.1i — Türkiye Şarj İstasyonları Merkezi
+
+- Batarya & Şarj menüsünde rotadan bağımsız harita, il/marka/soket istatistikleri, kalite kontrolü, istasyon rehberi, CSV ve T10X CCS güç filtreleri.
+- Mevcut EPDK ve Firebase verisini yalnızca okur; rota ve otomasyon betiği değişmez.
+- GitHub Actions checkout v7.0.1 / Node.js 24, SHA ile sabitlendi. Mevcut Secrets/Variables ve Firebase kuralları korunur.
+- Ayrıntılı kullanım ve kabul testi: [EPDK_ISTASYON_MERKEZI_KILAVUZU.md](EPDK_ISTASYON_MERKEZI_KILAVUZU.md).
+
 # TOSUN v0.22.1h — Otomatik EPDK veri güncellemesi
 
 GitHub Actions altyapısı, dar yetkili Firebase otomasyon hesabı, sürüm çakışması/kota/kalite koruması, değişiklik yoksa yazmama ve EPDK ekranındaki kalıcı manuel kullanım notu eklendi. Otomasyon ilk kurulum ve canlı test tamamlanmadan zamanlanmış sorgu yapmaz. Kurulum: [EPDK_OTOMATIK_KILAVUZU.md](EPDK_OTOMATIK_KILAVUZU.md). Önce v0.22.1g ile tarihli tam EPDK JSON + headers aktarımı ve Firebase senkronizasyonu tamamlanmış olmalıdır.

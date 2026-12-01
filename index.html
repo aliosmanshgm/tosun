@@ -12,10 +12,11 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
-  <title>TOSUN · T10X Araç & Batarya Takip v0.22.1h · Akıllı EV Rota Planlayıcı + Sahiplik Maliyetleri</title>
+  <title>TOSUN · T10X Araç & Batarya Takip v0.22.1i · Akıllı EV Rota Planlayıcı + Sahiplik Maliyetleri</title>
   <script>(function(){try{var p=localStorage.getItem("t10xTheme");var d=p==="dark"||(p!=="light"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-theme",d?"dark":"light")}catch(e){}})()</script>
   <link rel="stylesheet" href="app.css" />
   <link rel="stylesheet" href="theme.css" />
+  <link rel="stylesheet" href="epdk-center.css" />
 </head>
 <body>
   <section id="authGate" class="auth-gate" aria-live="polite">
@@ -72,6 +73,7 @@
         <button type="button" class="tab" data-tab="trips">Tüketim / Sürüş</button>
         <button type="button" class="tab" data-tab="planner">Şarj Planlayıcı</button>
         <button type="button" class="tab" data-tab="evRoute">Akıllı EV Rota Planlayıcı</button>
+        <button type="button" class="tab" data-tab="stationCenter">Türkiye Şarj İstasyonları</button>
         <button type="button" class="tab" data-tab="soh">SOH Testleri</button>
         <button type="button" class="tab" data-tab="crate">C-rate Simülatörü</button>
         <button type="button" class="tab" data-tab="analytics">Analizler</button>
@@ -1368,7 +1370,7 @@
         <div><label>Referans tüketim (kWh/100 km)<input id="evBase" type="number" min="5" max="60" step="0.01"></label><small id="evBaseSource" class="muted"></small></div><label>Toplam araç + yolcu + yük (kg)<input id="evMass" type="number" min="1000" max="3500" step="10"></label><label>Asgari rezerv SOC (%)<input id="evReserve" type="number" min="0" max="50" step="1"></label><label>İniş geri kazanım katsayısı (%)<input id="evRegen" type="number" min="0" max="90" step="1"></label><label>Senaryo belirsizlik payı (%)<input id="evMargin" type="number" min="5" max="40" step="1"></label></div>
         <p class="muted">Başlangıç varsayımları: 2200 kg, %65 iniş enerji geri kazanımı, %88 tırmanış aktarma verimi, %45 aerodinamik pay, ±%15 senaryo farkı. Bunlar ölçülmüş T10X katsayıları değildir. Geçmiş tüketim hava ve rakımı zaten kısmen içerdiğinden ek düzeltmeler çift sayım yaratabilir; düz yol/ılıman hava referansı biliniyorsa elle girin. Araç ayarları değiştirilmez.</p><label class="ev-check"><input id="evNoWeather" type="checkbox"> Hava eksikse yalnızca eksik hava etkilerini sıfır kabul et (daha belirsiz tahmin)</label><div class="ev-actions"><button id="evEnergyCalc" type="button" disabled>Enerji ve varış SOC hesapla</button></div><p id="evEnergyResult" role="status" aria-live="polite">Enerji tahmini henüz hesaplanmadı.</p><div id="evEnergyKpis" class="ev-energy-grid"></div><div class="ev-table"><table><thead><tr><th>Senaryo</th><th>Enerji</th><th>kWh/100 km</th><th>Varış SOC</th><th>Rezerv km</th><th>Tükenme km</th></tr></thead><tbody id="evEnergyScenarios"></tbody></table></div><div id="evSocChart" class="ev-energy-chart"></div><h3>Enerji bileşenleri (normal senaryo)</h3><div id="evEnergyBreakdown" class="ev-energy-grid"></div><p class="muted">Grafikler ilk tükenmede durur. Enerji ihtiyacı tüm rota için teoriktir. Yüksek güvenlik rezervi bırakın ve şarj istasyonlarını operatör uygulamasında doğrulayın.</p>
       </article>
-      <article class="card" id="epvysRegistry"><div class="card-head"><h2>EPDK · Resmî istasyon veritabanı</h2></div>
+      <article class="card" id="epvysRegistry"><div class="card-head"><h2>EPDK · Resmî istasyon veritabanı</h2><button type="button" class="secondary" data-goto="stationCenter">Türkiye harita ve istatistik merkezi</button></div>
 <p class="muted">Birincil kaynak EPDK REST JSON: ŞRJ numarasıyla istasyon, SKT numarasıyla soket ve resmî koordinatlar. Normal API kayıtları topluca kabul edilir; aykırı koordinatlar ve uyumsuz soketler inceleme için ayrılır. Firebase eşitlemesi mevcut hesapta çalışır.</p>
 <div class="info-box" id="epvysAutomation"><h3>EPDK · Otomatik veri güncellemesi</h3>
 <p class="muted">GitHub Actions, kurulum ve etkinleştirme tamamlandığında her gün 06:17 (Türkiye saati; gecikebilir) civarında EPDK'yı bir kez sorgular. Değişiklik varsa yeni Firebase sürümünü yayımlar. Uygulama kapalıyken de çalışır. Kota, erişim, kalite ve sürüm çakışması hatalarında eski veri korunur.</p>
@@ -1376,7 +1378,7 @@
 <p class="muted">Kurulum için paket içindeki <a href="EPDK_OTOMATIK_KILAVUZU.md" target="_blank" rel="noopener">EPDK otomasyon kılavuzuna</a> bakın. Zamanlama GitHub değişkeni EPDK_AUTO_ENABLED ile etkinleştirilir; bu ekran otomasyonu kendiliğinden başlatmaz.</p>
 <details><summary><strong>Manuel EPDK güncellemesi · kullanım notu</strong></summary>
 <p>Otomasyon kurulmamışsa veya çalışmıyorsa bu adımları kullanın. Önce araç ve EPVYS JSON yedeklerinizi alın; EPDK'ya yapılan son sorgunun (otomatik olanlar dahil) üzerinden en az bir saat geçmiş olmalıdır.</p>
-<ol><li>Windows'ta v0.22.1h paketini açtığınız klasörün adres çubuğuna <code>powershell</code> yazıp Enter'a basın. <code>tools/epdk_indir.ps1</code> bu klasörde bulunmalıdır.</li><li>Aşağıdaki komutu çalıştırın; onay istendiğinde <code>EVET</code> yazın:</li></ol>
+<ol><li>Windows'ta v0.22.1i paketini açtığınız klasörün adres çubuğuna <code>powershell</code> yazıp Enter'a basın. <code>tools/epdk_indir.ps1</code> bu klasörde bulunmalıdır.</li><li>Aşağıdaki komutu çalıştırın; onay istendiğinde <code>EVET</code> yazın:</li></ol>
 <pre style="white-space:pre-wrap;overflow-wrap:anywhere"><code>powershell.exe -NoProfile -File .\tools\epdk_indir.ps1</code></pre>
 <ol start="3"><li>HTTP 200 sonucundan sonra Belgeler → TOSUN-EPDK → en yeni başarılı tarihli klasörü açın. <code>epdk-istasyonlar.json</code> ve <code>epdk-headers.txt</code> dosyalarını bulun.</li><li>Aşağıdaki JSON aktarım alanında bu iki dosyayı seçin. Filtrelenmemiş <code>{}</code> isteğiyle alınmış tüm liste ise tam kapsam kutusunu işaretleyin.</li><li>EPDK JSON dosyasını aktar düğmesine basın; değişiklik özetini onaylayın ve Firebase eşitlemesinin tamamlandığını kontrol edin. Diğer cihazlarda yeniden yükleme gerekmez.</li></ol>
 <p class="muted">Yeni kayıtlar ŞRJ numarasıyla eklenir, değişen soket ve koordinatlar güncellenir; tam listede bulunmayanlar silinmeden pasife alınır. HTTP 429 veya başarısız indirmede peş peşe istek göndermeyin. Otomasyon kapalıyken haftada bir veya uzun yolculuk öncesinde güncelleme önerilir. PowerShell çalıştırma ilkesi izin vermezse kılavuzdaki manuel komutları kullanın; sistemin güvenlik ayarlarını gevşetmeyin.</p>
@@ -1393,6 +1395,43 @@
 <div id="epvysList" class="mini-list"></div><div class="ev-actions"><button type="button" id="epvysPrev">Önceki</button><span id="epvysPage"></span><button type="button" id="epvysNext">Sonraki</button></div>
 <div id="epvysDetails" hidden><h3 id="epvysDetailTitle"></h3><p id="epvysDetailText" style="white-space:pre-wrap"></p><p id="epvysLocationStatus"></p><p id="epvysDetailQuality" style="white-space:pre-wrap"></p><h3>Coğrafi kodlama sonuçları (yaklaşık olabilir)</h3><div id="epvysGeoCandidates" class="mini-list"></div><h3>OCM eşleşme önerileri</h3><div id="epvysCandidates" class="mini-list"></div><div class="ev-actions"><label>Enlem <input id="epvysLat" inputmode="decimal"></label><label>Boylam <input id="epvysLon" inputmode="decimal"></label><button type="button" id="epvysSaveLocation">Doğrulanmış konumu kaydet</button><button type="button" id="epvysRemoveLocation" class="secondary">Konum onayını kaldır</button></div></div><details><summary>Aktarım geçmişi</summary><p id="epvysHistory" style="white-space:pre-wrap"></p></details></article>
       <article class="card"><div class="card-head"><h2>Şarj istasyonu veri kaynağı</h2></div><p class="muted">Resmî REST veritabanı mevcutsa rota ve harita varsayılan olarak EPDK kullanır. OCM ve eski dosyalar yalnızca yardımcı kaynaklardır. EPDK tarayıcıdan JSON gövdeli GET gönderilemediği için PowerShell ile indirilir.</p><div class="ev-actions"><button type="button" id="evEpdk">EPDK erişim bilgisi</button><a href="https://apigateway.epdk.gov.tr/sarjIstasyonlari" target="_blank" rel="noopener noreferrer">Resmî servisi aç</a><button type="button" id="evOcm">Open Charge Map verisini al / yenile</button><button type="button" class="secondary" id="evClearStations">İstasyon önbelleğini sil</button></div><label class="ev-check"><input type="checkbox" id="evIncludeAux"> Rota listesine yardımcı kaynakları da dahil et (mükerrer veya eski kayıt olabilir)</label><label>Alternatif JSON/XML istasyon dosyası <input type="file" id="evImport" accept=".json,.xml,.geojson,application/json,application/xml,text/xml"></label><p id="evStationStatus" role="status">İstasyon verisi yok.</p><p id="evSourceSummary" class="muted"></p><p class="muted">OCM verileri: <a href="https://openchargemap.org/about/terms" target="_blank" rel="noopener noreferrer">Open Charge Map ve veri sağlayıcılarının lisans koşulları</a>. Alınma zamanı, kaynağın doğrulama zamanı değildir.</p><label>Rota çevresindeki arama mesafesi <select id="evRadius"><option value="2">2 km</option><option value="5" selected>5 km</option><option value="10">10 km</option><option value="20">20 km</option></select></label><p class="muted" id="evStationCount" role="status">İstasyonları yol koridorunda görmek için önce rota hesaplayın.</p><div id="evStationList" class="mini-list"></div><p class="muted">Türkiye haritasında turkuaz kümeler halka açık EPDK kayıtlarıdır. Rota haritasında sarı noktalar şarj adayları, mor noktalar teyit gerektiren konumlardır. Soket uyumluluğunu, gerçek yol sapmasını, erişim koşullarını ve müsaitliği operatörün uygulamasından ayrıca doğrulayın. Rota oturuma özeldir; resmî istasyon veritabanı Firebase hesabınızla eşitlenir.</p></article>
+    </section>
+        <section id="stationCenter" class="panel sc-panel">
+      <div class="section-title"><div><h1>Türkiye Şarj İstasyonları</h1><p>EPDK istasyon atlası · Filtrelenebilir harita, istatistik ve veri kalite merkezi</p></div></div>
+      <article class="card sc-overview">
+        <div class="card-head"><h2>Veri seti ve kapsam</h2><button type="button" class="secondary" data-goto="evRoute">EPDK güncelleme / rota</button></div>
+        <p id="scSnapshot" role="status" aria-live="polite">İstasyon verisi bekleniyor.</p>
+        <p class="muted">Bu merkez mevcut yerel / Firebase verisini okur; EPDK, OCM veya adres kodlama servisine yeni sorgu göndermez. Anlık fiyat ve müsaitlik bu kaynaktan bilinmez.</p>
+        <div class="sc-filters">
+          <label class="sc-search">İstasyon, ŞRJ no, adres veya marka<input id="scQuery" type="search" placeholder="Örn. Arcadium, ŞRJ/4036" autocomplete="off"></label>
+          <label>İl<select id="scProvince"><option value="">Tümü</option></select></label>
+          <label>Marka<select id="scBrand"><option value="">Tümü</option></select></label>
+          <label>Hizmet şekli<select id="scService"><option value="">Tümü</option><option value="HALKA_ACIK" selected>Halka açık</option><option value="OZEL">Özel</option></select></label>
+          <label>Akım tipi<select id="scType"><option value="">Tümü</option><option>AC</option><option>DC</option></select></label>
+          <label>Bağlantı<select id="scConnector"><option value="">Tümü</option><option value="DC_CCS">CCS / CCS2</option><option value="AC_TYPE2">Type 2</option><option value="DC_CHADEMO">CHAdeMO</option><option value="DC_NACS">NACS</option></select></label>
+          <label>Asgari soket gücü<select id="scMin"><option value="">Tümü</option><option value="22">22 kW</option><option value="50">50 kW</option><option value="90">90 kW</option><option value="120">120 kW</option><option value="150">150 kW</option><option value="180">180 kW</option><option value="250">250 kW</option><option value="300">300 kW</option><option value="350">350 kW</option></select></label>
+          <label>Kayıt kaynağı<select id="scSource"><option value="">Tümü</option><option value="epdk-rest">EPDK REST</option><option value="legacy">Eski EPVYS kaydı</option></select></label>
+          <label>Kayıt durumu<select id="scState"><option value="active" selected>Aktif</option><option value="inactive">Pasif</option><option value="all">Aktif + pasif</option></select></label>
+          <label>Konum / veri kalitesi<select id="scQuality"><option value="">Tümü</option><option value="official">EPDK resmî</option><option value="manual">Manuel teyit</option><option value="review">Konum incelemesi</option><option value="auxiliary">Yardımcı konum</option><option value="unlocated">Konum yok</option><option value="issue">Herhangi bir kalite uyarısı</option></select></label>
+        </div>
+        <div class="ev-actions"><button type="button" id="scFast120">T10X · CCS ≥ 120 kW</button><button type="button" class="secondary" id="scFast180">CCS ≥ 180 kW</button><button type="button" class="secondary" id="scReset">Filtreleri sıfırla</button><button type="button" class="secondary" id="scCsv">Seçili kayıtları CSV indir</button></div>
+        <div id="scKpis" class="sc-kpis" aria-live="polite"></div>
+      </article>
+      <article class="card"><div class="card-head"><h2>İstasyon atlası</h2></div>
+        <div class="ev-actions"><button type="button" id="scOpenMap">Haritayı aç</button><button type="button" class="secondary" id="scFit" disabled>Seçili kapsama yakınlaş</button></div>
+        <label class="sc-check"><input id="scShowReview" type="checkbox"> İnceleme bekleyen ve yardımcı konumları da göster (rota için teyit gerekir)</label>
+        <div class="sc-legend"><span><i style="background:#176d83"></i>Küme</span><span><i style="background:#158a76"></i>EPDK resmî</span><span><i style="background:#2775c5"></i>Manuel teyit</span><span><i style="background:#d97706"></i>İnceleme</span><span><i style="background:#8b5cf6"></i>Yardımcı konum</span></div>
+        <p id="scMapSummary" class="muted"></p><p id="scMapMessage" role="status" class="muted"></p><div id="scMap" hidden aria-label="Türkiye istasyon haritası"></div>
+        <p class="muted">Harita yalnızca halka açık, aktif ve geçerli koordinatı olan kayıtları gösterir. Resmî konum saha teyidi değildir; operatör uygulamasından erişim, yol yönü, soket ve müsaitliği doğrulayın.</p>
+      </article>
+      <article class="card"><div class="card-head"><h2>İstatistik merkezi</h2></div><p id="scScope" class="muted"></p>
+        <div class="sc-charts"><div class="sc-chart"><h3>İl dağılımı</h3><p class="muted">İle dokunarak filtrele</p><div id="scProvinceBars"></div></div><div class="sc-chart"><h3>Marka dağılımı</h3><p class="muted">Markaya dokunarak filtrele</p><div id="scBrandBars"></div></div><div class="sc-chart"><h3>AC / DC soket dağılımı</h3><div id="scTypeBars"></div><h3>İstasyon türü</h3><div id="scStationTypeBars"></div></div><div class="sc-chart"><h3>Maksimum geçerli CCS gücü</h3><div id="scPowerBars"></div><h3>Konum kalitesi</h3><div id="scQualityBars"></div></div></div>
+      </article>
+      <article class="card"><div class="card-head"><h2>İstasyon rehberi</h2><label>Sıralama<select id="scSort"><option value="name">İstasyon adı</option><option value="power">En yüksek soket gücü</option><option value="ccs">En yüksek CCS gücü</option><option value="brand">Marka</option></select></label></div>
+        <p class="muted">Her sayfada 30 istasyon. Soket güçleri nominal değerlerdir; eşzamanlı güç paylaşımı bilinmez.</p>
+        <div id="scDetail" class="sc-detail" hidden><div class="card-head"><h3 id="scDetailName"></h3><button type="button" class="secondary" id="scDetailClose">Kapat</button></div><div id="scDetailBody"></div><a id="scExternal" hidden target="_blank" rel="noopener noreferrer">Konumu Google Maps'te aç</a></div>
+        <div id="scList"></div><div class="ev-actions sc-pagination"><button type="button" class="secondary" id="scPrev" disabled>Önceki</button><span id="scPage" aria-live="polite"></span><button type="button" class="secondary" id="scNext" disabled>Sonraki</button></div>
+      </article>
     </section>
     <section id="costs" class="panel ownership-cost-panel">
       <div class="section-title"><div><h1>Araç Sahiplik Maliyetleri</h1><p>Şarj, sigorta, kasko, servis, bakım, lastikler ve muayene harcamalarının tek raporu</p></div></div>
@@ -1561,7 +1600,7 @@
     </section>
   </main>
 
-  <footer>v0.22.1h · Akıllı EV Rota Planlayıcı + Sahiplik Maliyetleri + Aylık Enerji ve Tüketim Denetimi + Bireysel Lastik ve Konum Takibi + Akıllı Görev Merkezi + Veri Güvenliği + Lastikler · Gruplu menü + açık/koyu tema · Servis Süreç Yönetimi + Drive Belge Seçimi + Belgeler, Servis Raporları ve Takvim Hatırlatmaları + Kolay Günlük Kayıt · Engineer Edition · Tek kullanıcı giriş kapısı · Firebase Sync · GitHub Pages · iPhone uyumlu · km/SOC eksik geçmiş kayıt desteği · süre→ortalama güç/C-rate</footer>
+  <footer>v0.22.1i · Akıllı EV Rota Planlayıcı + Sahiplik Maliyetleri + Aylık Enerji ve Tüketim Denetimi + Bireysel Lastik ve Konum Takibi + Akıllı Görev Merkezi + Veri Güvenliği + Lastikler · Gruplu menü + açık/koyu tema · Servis Süreç Yönetimi + Drive Belge Seçimi + Belgeler, Servis Raporları ve Takvim Hatırlatmaları + Kolay Günlük Kayıt · Engineer Edition · Tek kullanıcı giriş kapısı · Firebase Sync · GitHub Pages · iPhone uyumlu · km/SOC eksik geçmiş kayıt desteği · süre→ortalama güç/C-rate</footer>
   </div>
 
   <script src="weather.js"></script>
@@ -1596,6 +1635,8 @@
   <script src="epdk-cloud.js"></script>
   <script src="epdk-geocode.js"></script>
   <script src="epdk-registry-ui.js"></script>
+  <script src="epdk-center-model.js"></script>
+  <script src="epdk-center-ui.js"></script>
   <script src="ev-route-ui.js"></script>
   <script src="nav.js"></script>
   <script src="service-workflow-ui.js"></script>
