@@ -1,3 +1,9 @@
+# TOSUN v0.22.1h — Otomatik EPDK veri güncellemesi
+
+GitHub Actions altyapısı, dar yetkili Firebase otomasyon hesabı, sürüm çakışması/kota/kalite koruması, değişiklik yoksa yazmama ve EPDK ekranındaki kalıcı manuel kullanım notu eklendi. Otomasyon ilk kurulum ve canlı test tamamlanmadan zamanlanmış sorgu yapmaz. Kurulum: [EPDK_OTOMATIK_KILAVUZU.md](EPDK_OTOMATIK_KILAVUZU.md). Önce v0.22.1g ile tarihli tam EPDK JSON + headers aktarımı ve Firebase senkronizasyonu tamamlanmış olmalıdır.
+
+---
+
 # TOSUN v0.22.1g — EPDK REST API ve JSON entegrasyonu
 
 Resmî API JSON içe aktarımı, ŞRJ/SKT ile kayıt birleştirme, koordinat ve soket kalite incelemesi, mevcut Firebase sürümlü aktarımı ve halka açık istasyonların kümelenmiş haritası. REST birincil, OCM isteğe bağlı. Kullanım: `EPDK_REST_KILAVUZU.md`. v0.22.1f üzerine yama.

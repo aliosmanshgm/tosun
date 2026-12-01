@@ -1,0 +1,14 @@
+{
+  "rules": {
+    "users": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === 'OWNER_UID' && $uid === auth.uid",
+        ".write": "auth != null && auth.uid === 'OWNER_UID' && $uid === auth.uid",
+        "epvysRegistry": {
+          ".read": "auth != null && auth.uid === 'AUTO_UID' && $uid === 'OWNER_UID'",
+          ".write": "auth != null && auth.uid === 'AUTO_UID' && $uid === 'OWNER_UID'"
+        }
+      }
+    }
+  }
+}

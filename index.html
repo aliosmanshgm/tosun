@@ -12,7 +12,7 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
-  <title>TOSUN · T10X Araç & Batarya Takip v0.22.1g · Akıllı EV Rota Planlayıcı + Sahiplik Maliyetleri</title>
+  <title>TOSUN · T10X Araç & Batarya Takip v0.22.1h · Akıllı EV Rota Planlayıcı + Sahiplik Maliyetleri</title>
   <script>(function(){try{var p=localStorage.getItem("t10xTheme");var d=p==="dark"||(p!=="light"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-theme",d?"dark":"light")}catch(e){}})()</script>
   <link rel="stylesheet" href="app.css" />
   <link rel="stylesheet" href="theme.css" />
@@ -1370,6 +1370,17 @@
       </article>
       <article class="card" id="epvysRegistry"><div class="card-head"><h2>EPDK · Resmî istasyon veritabanı</h2></div>
 <p class="muted">Birincil kaynak EPDK REST JSON: ŞRJ numarasıyla istasyon, SKT numarasıyla soket ve resmî koordinatlar. Normal API kayıtları topluca kabul edilir; aykırı koordinatlar ve uyumsuz soketler inceleme için ayrılır. Firebase eşitlemesi mevcut hesapta çalışır.</p>
+<div class="info-box" id="epvysAutomation"><h3>EPDK · Otomatik veri güncellemesi</h3>
+<p class="muted">GitHub Actions, kurulum ve etkinleştirme tamamlandığında her gün 06:17 (Türkiye saati; gecikebilir) civarında EPDK'yı bir kez sorgular. Değişiklik varsa yeni Firebase sürümünü yayımlar. Uygulama kapalıyken de çalışır. Kota, erişim, kalite ve sürüm çakışması hatalarında eski veri korunur.</p>
+<p id="epvysAutoStatus" role="status" aria-live="polite">Henüz otomatik çalışma durumu okunmadı.</p>
+<p class="muted">Kurulum için paket içindeki <a href="EPDK_OTOMATIK_KILAVUZU.md" target="_blank" rel="noopener">EPDK otomasyon kılavuzuna</a> bakın. Zamanlama GitHub değişkeni EPDK_AUTO_ENABLED ile etkinleştirilir; bu ekran otomasyonu kendiliğinden başlatmaz.</p>
+<details><summary><strong>Manuel EPDK güncellemesi · kullanım notu</strong></summary>
+<p>Otomasyon kurulmamışsa veya çalışmıyorsa bu adımları kullanın. Önce araç ve EPVYS JSON yedeklerinizi alın; EPDK'ya yapılan son sorgunun (otomatik olanlar dahil) üzerinden en az bir saat geçmiş olmalıdır.</p>
+<ol><li>Windows'ta v0.22.1h paketini açtığınız klasörün adres çubuğuna <code>powershell</code> yazıp Enter'a basın. <code>tools/epdk_indir.ps1</code> bu klasörde bulunmalıdır.</li><li>Aşağıdaki komutu çalıştırın; onay istendiğinde <code>EVET</code> yazın:</li></ol>
+<pre style="white-space:pre-wrap;overflow-wrap:anywhere"><code>powershell.exe -NoProfile -File .\tools\epdk_indir.ps1</code></pre>
+<ol start="3"><li>HTTP 200 sonucundan sonra Belgeler → TOSUN-EPDK → en yeni başarılı tarihli klasörü açın. <code>epdk-istasyonlar.json</code> ve <code>epdk-headers.txt</code> dosyalarını bulun.</li><li>Aşağıdaki JSON aktarım alanında bu iki dosyayı seçin. Filtrelenmemiş <code>{}</code> isteğiyle alınmış tüm liste ise tam kapsam kutusunu işaretleyin.</li><li>EPDK JSON dosyasını aktar düğmesine basın; değişiklik özetini onaylayın ve Firebase eşitlemesinin tamamlandığını kontrol edin. Diğer cihazlarda yeniden yükleme gerekmez.</li></ol>
+<p class="muted">Yeni kayıtlar ŞRJ numarasıyla eklenir, değişen soket ve koordinatlar güncellenir; tam listede bulunmayanlar silinmeden pasife alınır. HTTP 429 veya başarısız indirmede peş peşe istek göndermeyin. Otomasyon kapalıyken haftada bir veya uzun yolculuk öncesinde güncelleme önerilir. PowerShell çalıştırma ilkesi izin vermezse kılavuzdaki manuel komutları kullanın; sistemin güvenlik ayarlarını gevşetmeyin.</p>
+</details></div>
 <div class="info-box"><h3>EPDK REST API · JSON aktarımı</h3><p class="muted">PowerShell ile alınan <code>epdk-istasyonlar.json</code> dosyasını seçin. İsteğe bağlı yanıt başlığı dosyası ile servis tarihi ve dosya boyutu kontrol edilir. EPDK API'sine tarayıcıdan istek gönderilmez.</p><label>EPDK API JSON <input type="file" id="epvysApiFile" accept=".json,application/json"></label><label>Yanıt başlıkları (isteğe bağlı) <input type="file" id="epvysApiHeaders" accept=".txt,text/plain"></label><label class="ev-check"><input type="checkbox" id="epvysApiFull"> Bu yanıt filtrelenmemiş {} sorgusundan alınan tam Türkiye listesidir; eksik eski kayıtları silmeden pasife al.</label><div class="ev-actions"><button type="button" id="epvysApiImport">EPDK JSON dosyasını aktar</button></div><p id="epvysApiStatus" role="status" aria-live="polite">Henüz REST aktarımı yok.</p><p id="epvysApiQuality" class="muted"></p><p class="muted">İl aykırılık taraması aynı veri kümesindeki il dağılımına dayanır, resmî il sınırı doğrulaması değildir. İncelemeye ayrılan koordinatlar rota önerisine girmez; orijinal koordinat saklanır. Fiyat ve anlık müsaitlik bu serviste yoktur.</p></div>
 <details><summary>Alternatif veri kaynağı: Excel ve OCM</summary>
 <div class="ev-actions"><a href="https://lisans.epdk.gov.tr/epvys-web/faces/pages/lisans/elektrikSarjAgiIsletmeci/sarjIstasyonuOzetSorgula.xhtml" target="_blank" rel="noopener noreferrer">EPVYS sorgulama ekranı</a></div>
@@ -1550,7 +1561,7 @@
     </section>
   </main>
 
-  <footer>v0.22.1g · Akıllı EV Rota Planlayıcı + Sahiplik Maliyetleri + Aylık Enerji ve Tüketim Denetimi + Bireysel Lastik ve Konum Takibi + Akıllı Görev Merkezi + Veri Güvenliği + Lastikler · Gruplu menü + açık/koyu tema · Servis Süreç Yönetimi + Drive Belge Seçimi + Belgeler, Servis Raporları ve Takvim Hatırlatmaları + Kolay Günlük Kayıt · Engineer Edition · Tek kullanıcı giriş kapısı · Firebase Sync · GitHub Pages · iPhone uyumlu · km/SOC eksik geçmiş kayıt desteği · süre→ortalama güç/C-rate</footer>
+  <footer>v0.22.1h · Akıllı EV Rota Planlayıcı + Sahiplik Maliyetleri + Aylık Enerji ve Tüketim Denetimi + Bireysel Lastik ve Konum Takibi + Akıllı Görev Merkezi + Veri Güvenliği + Lastikler · Gruplu menü + açık/koyu tema · Servis Süreç Yönetimi + Drive Belge Seçimi + Belgeler, Servis Raporları ve Takvim Hatırlatmaları + Kolay Günlük Kayıt · Engineer Edition · Tek kullanıcı giriş kapısı · Firebase Sync · GitHub Pages · iPhone uyumlu · km/SOC eksik geçmiş kayıt desteği · süre→ortalama güç/C-rate</footer>
   </div>
 
   <script src="weather.js"></script>
