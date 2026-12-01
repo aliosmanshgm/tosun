@@ -1,4 +1,8 @@
-# TOSUN v0.22.1b — EPVYS toplu kabul ve Firebase eşitleme
+# TOSUN v0.22.1c — EPVYS toplu coğrafi kodlama ve koordinat kalitesi
+
+Yeni: EPVYS adres sorgu kuyruğu, DC önceliği, yerel kota sayacı, duraklatma, sonuç inceleme ve güçlü konumların toplu onayı. Firebase EPVYS sürüm yapısı değişmedi. Ayrıntılar: `EPVYS_GEO_KILAVUZU.md`.
+
+## v0.22.1b — EPVYS toplu kabul ve Firebase eşitleme
 
 Mevcut IndexedDB verileri korunur; EPVYS bulut aktarımı ve toplu konum eşleştirme için `EPVYS_BULUT_KILAVUZU.md` dosyasına bakın.
 
