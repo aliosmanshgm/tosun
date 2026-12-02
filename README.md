@@ -1,3 +1,10 @@
+## v0.22.3b2 — Akıllı koridor ve rota sapma yönetimi
+
+- 100/250/500 m ve 1/2/3/5/10/20 km sabit seçenekleri, varsayılan 1 km; otomatik 500 m → 10 km ilk uygun ön plana kadar.
+- Azami toplam tahmini otomatik şarj sapması (isteğe bağlı 0–50 km); bütçe durumları 100 m yukarı yuvarlamalı. Zorunlu duraklar ilk rota içinde.
+- Tahmini sapma, yol servisi net mesafe/sürüş farkı ayrı; sınırı aşan yol kontrollü plan navigasyona aktarılmaz. Harita ve etap seçimi son koridorla güncellenir.
+- v0.22.3b1 üzerine fark paketi. Ayrıntılar: `EV_AKILLI_KORIDOR_KILAVUZU.md`. Firebase, EPDK otomasyonu ve veri şeması değişmez.
+
 ## v0.22.3b1 — Güzergâhtan DC durağı seçme ve bütün rota aktarımı
 
 - Hesaplanan rotada seçilen iki nokta arasındaki EPDK CCS adaylarını mevcut koridor ve asgari CCS gücü filtreleriyle listele; güzergâh sırası, yakınlık veya güç ile sırala.

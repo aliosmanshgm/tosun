@@ -1,3 +1,5 @@
+> v0.22.3b2 güncellemesi: dar/otomatik koridor, 1 km varsayılan ve toplam ilave yol sınırı için `EV_AKILLI_KORIDOR_KILAVUZU.md` dosyasına bakın. Aşağıdaki eski sürüm koridor örnekleri güncel varsayılanı belirtmez.
+
 # TOSUN v0.22.3b1 — Güzergâhtan DC durağı seçme ve bütün rota aktarımı
 
 ## Kurulum

@@ -1,3 +1,5 @@
+> v0.22.3b2 güncellemesi: dar/otomatik koridor, 1 km varsayılan ve toplam ilave yol sınırı için `EV_AKILLI_KORIDOR_KILAVUZU.md` dosyasına bakın. Aşağıdaki eski sürüm koridor örnekleri güncel varsayılanı belirtmez.
+
 > **v0.22.3b1:** Hesaplanmış güzergâhtan zorunlu DC durağı seçimi ve en çok 9 ara noktalı tam Google Maps aktarımı için `EV_GUZERGAH_DC_KILAVUZU.md` geçerlidir. Eski üç nokta sınırı yalnızca mobil tarayıcı yedek bölümlerinde kullanılır.
 
 > **v0.22.3b:** Çok duraklı rota, zorunlu EPDK CCS, planlı ziyaret süresi ve birleşik yol doğrulaması için `EV_COK_DURAK_KILAVUZU.md` güncel kılavuzunu kullanın. Aşağıdaki eski sürüm açıklamaları tarihsel olarak korunmuştur.
