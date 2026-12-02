@@ -1,3 +1,5 @@
+> **v0.22.3b1 güncellemesi:** Hesaplanan etaptan DC istasyonu seçimi ve Google Maps tam rota aktarımı için `EV_GUZERGAH_DC_KILAVUZU.md` kılavuzuna bakın. Aşağıdaki kurulum/aktarımı anlatan v0.22.3b metni yeni sürümde bu kılavuzla birlikte değerlendirilmelidir.
+
 # TOSUN v0.22.3b — Çok duraklı rota planlama
 
 ## Kurulum

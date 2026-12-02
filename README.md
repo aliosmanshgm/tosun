@@ -1,3 +1,10 @@
+## v0.22.3b1 — Güzergâhtan DC durağı seçme ve bütün rota aktarımı
+
+- Hesaplanan rotada seçilen iki nokta arasındaki EPDK CCS adaylarını mevcut koridor ve asgari CCS gücü filtreleriyle listele; güzergâh sırası, yakınlık veya güç ile sırala.
+- Seçilen istasyonu ilgili etaba zorunlu ara durak olarak ekle ve tek HeiGIT rota isteğiyle yeniden hesapla. Önceki meteoroloji/enerji/optimizasyon sonuçları geçersiz kılınır.
+- Tek yolculuk sırası ve açılabilir etap ayrıntıları. Google Maps uygulaması/masaüstü için en çok 9 ara noktalı tam bağlantı; mobil tarayıcı için en çok 3 ara noktalı, bitiş/başlangıç ortak bölümler. Yol kontrolü şartı korunur.
+- v0.22.3b üzerine fark paketi. Ayrıntılar: `EV_GUZERGAH_DC_KILAVUZU.md`. EPDK, Firebase, otomasyon ve araç kayıtları değişmez.
+
 ## v0.22.3b — Çok duraklı rota planlama
 
 - En fazla 10 sıralanabilir manuel ara durak: geçiş, süreli ziyaret ve zorunlu EPDK CCS şarj noktası.
