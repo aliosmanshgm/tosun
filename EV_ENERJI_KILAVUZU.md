@@ -1,3 +1,5 @@
+> **v0.22.6:** Bu kılavuz ilk, şarj molasız enerji tahminini açıklar. Seçili şarj planının dinamik hava, SOC ve süre kontrolü için [EV_DINAMIK_METEOROLOJI_KILAVUZU.md](EV_DINAMIK_METEOROLOJI_KILAVUZU.md) geçerlidir.
+
 > **v0.22.3b:** Çok duraklı rota, zorunlu EPDK CCS, planlı ziyaret süresi ve birleşik yol doğrulaması için `EV_COK_DURAK_KILAVUZU.md` güncel kılavuzunu kullanın. Aşağıdaki eski sürüm açıklamaları tarihsel olarak korunmuştur.
 
 # TOSUN v0.22.1 – Topoğrafya, Meteoroloji ve Enerji Modeli

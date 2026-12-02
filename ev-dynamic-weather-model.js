@@ -1,0 +1,73 @@
+/* v0.22.6: Re-evaluate hourly forecasts on the actual routed itinerary. Pure calculations. */
+(function(root,factory){const req=typeof module==='object'&&module.exports;const api=factory(req?require('./ev-route-model'):root.TOSUNEVRoute,req?require('./ev-energy-model'):root.TOSUNRouteEnergy,req?require('./ev-charge-opt-model'):root.TOSUNChargeOpt);if(req)module.exports=api;root.TOSUNDynamicWeather=api;})(globalThis,function(G,E,M){'use strict';
+const EPS=1e-7,MAX_PASSES=5,HOUR=3600000,MIN=60000,finite=Number.isFinite;
+const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
+// Keep waypoint order, exact leg geometry, mandatory visits and their pauses.
+function prepare(raw,events,plan,baseRoute,energy,o){
+ if(!plan?.feasible||!Array.isArray(events)||events.length<2||!finite(energy.departure))throw Error('Uygun ön plan ve hareket saati gerekli.');
+ const indexed=events.filter(e=>e.stopIndex!=null).map(e=>e.stopIndex);if(indexed.length!==plan.stops.length||!indexed.every((x,i)=>x===i))throw Error('Şarj noktalarının sırası uyuşmuyor.');
+ const route=G.routeWithWaypoints(raw,events.map(e=>({...e,kind:e.kind==='auto-charge'?'via':e.kind,station:e.kind==='charge'?plan.stops[e.stopIndex]?.station:e.station})));
+ const profile=E.profile(route);if(!profile.elevation)throw Error('Duraklı rota rakımı eksik; dinamik SOC hesabı yapılamaz.');
+ const detourKm=route.distanceKm-baseRoute.distanceKm,deltaMin=route.durationMin-baseRoute.durationMin;
+ if(o.maxDetourKm!=null&&detourKm>o.maxDetourKm+EPS)throw Error(`Yol servisinin hesapladığı net ilave mesafe ${detourKm.toFixed(2)} km; seçilen ${o.maxDetourKm} km sınırı aşıldı.`);
+ // Upper bound on all charging durations, including overhead, at the chosen power.
+ const maxElapsed=route.elapsedMin+sum(plan.stops,s=>M.charge(0,o.maxSoc,s.station.power,o).minutes+o.overhead);
+ return {route,profile,events,plan,energy,o,detourKm,deltaMin,maxElapsed};
+}
+function forecastUrl(c,now=Date.now()){
+ const end=c.energy.departure+c.maxElapsed*MIN;if(c.energy.departure<now-HOUR||end>now+15*24*HOUR)throw Error('Dinamik tahmin için hareket ve olası varış bugünden sonraki 15 gün içinde olmalı.');
+ return E.weatherUrl({...c.profile,elapsedMin:c.maxElapsed},c.energy.departure);
+}
+// Timeline is keyed by event index, not by coordinates (round trips may repeat coordinates).
+function timing(c,delays){
+ const offsets=[],legMinutes=[];let extra=0;for(let i=0;i<c.route.legs.length;i++){if(i>0)extra+=delays[i]||0;offsets.push(extra);legMinutes.push(c.route.legs[i].startMinute+c.route.legs[i].pauseBefore+extra);}
+ function at(km){let i=c.route.legs.findIndex(l=>km<l.endKm-EPS);if(i<0)i=c.route.legs.length-1;const l=c.route.legs[i];return legMinutes[i]+l.durationMin*Math.max(0,Math.min(1,(km-l.startKm)/l.distanceKm));}
+ return {at,offsets};
+}
+function initialDelays(c){return c.events.map(e=>e.stopIndex==null?0:c.plan.stops[e.stopIndex].chargeMin+c.o.overhead);}
+function weatherReader(c,raw){
+ const rows=Array.isArray(raw)?raw:[raw];if(rows.length!==c.profile.samples.length)throw Error('Meteoroloji konum sayısı uyuşmuyor.');
+ const caches=rows.map(()=>new Map());return (km,ms)=>{const i=Math.min(rows.length-1,Math.max(0,Math.floor(km/c.route.distanceKm*rows.length))),hour=Math.floor(ms/HOUR);if(!caches[i].has(hour))caches[i].set(hour,E.weatherAt(rows[i],ms));return caches[i].get(hour);};
+}
+function evaluate(c,read,delays){
+ const timeline=timing(c,delays),o=c.o,coverage={missing:0};
+ const estimate=E.estimate(c.profile,c.energy.options,s=>{const w=read(s.midKm,c.energy.departure+timeline.at(s.midKm)*MIN);if(!w)coverage.missing++;return w;});
+ if(coverage.missing&&!c.energy.allowMissingWeather)throw Error('Dinamik saatlik hava tahmini eksik. Tahmini yenileyin veya eksik hava etkilerini açıkça kabul edin.');
+ const legEnergy=c.route.legs.map(()=>0);let leg=0;for(const s of estimate.segments){while(leg<c.route.legs.length-1&&s.km>c.route.legs[leg].endKm+EPS)leg++;legEnergy[leg]+=Math.max(0,s[o.scenario+'Kwh']);}
+ // Every charging target must cover all following legs up to the next charger or destination.
+ // Preserve the original target when possible; raise in 5-point increments if necessary.
+ const need=new Map();let energyToNext=0,endTarget=o.destinationSoc;
+ for(let i=c.events.length-1;i>0;i--){if(c.events[i].stopIndex!=null){need.set(i,endTarget+100*energyToNext/o.capacity);energyToNext=0;endTarget=o.reserve;}energyToNext+=legEnergy[i-1];}
+ let soc=o.startSoc,clock=0,gridKwh=0,chargeMin=0,overheadMin=0;const stops=[],visits=[],legs=[],nextDelays=c.events.map(()=>0);
+ const fail=reason=>({feasible:false,reason,legs,roadChecked:true,route:c.route,totalKm:c.route.distanceKm,detourKm:c.detourKm,deltaMin:c.deltaMin,weatherMissing:coverage.missing});
+ for(let i=0;i<c.route.legs.length;i++){
+  const l=c.route.legs[i],e=c.events[i+1],en=legEnergy[i];soc-=en/o.capacity*100;clock+=l.durationMin;const arrivalSoc=soc,arrivalMinute=clock;
+  legs.push({km:l.endKm,toLabel:e.label,distanceKm:l.distanceKm,durationMin:l.durationMin,arrivalSoc,kwh:en,arrivalMinute});
+  const required=i===c.route.legs.length-1?o.destinationSoc:o.reserve;
+  if(soc+EPS<required)return fail(`${i+1}. yol bölümünde güncel meteorolojiyle SOC hedefi sağlanmıyor. Başka şarj noktası/plan seçin; rezervi koruyun.`);
+  const wait=e.pauseMin||0;clock+=wait;
+  if(e.stopIndex!=null){const s=c.plan.stops[e.stopIndex],n=need.get(i+1);let target=Math.max(s.departureSoc,soc);
+   if(n>target+EPS)target=Math.max(target,Math.min(o.maxSoc,Math.ceil((n-EPS)/5)*5));
+   if(n>target+EPS||target>Math.max(soc,o.maxSoc)+EPS)return fail(`${s.station.name||s.station.id}: sonraki şarj/varış için gereken SOC, şarj üst sınırını aşıyor. Yeni durak planı gerekli.`);
+   if(s.station.requiredId!=null&&target-soc<.01){target=Math.min(o.maxSoc,Math.max(target,Math.ceil((soc+.01)/5)*5));if(target-soc<.01)return fail('Zorunlu durakta pozitif şarj mümkün değil. Hedefi ve rotayı gözden geçirin.');}
+   const ch=M.charge(soc,target,s.station.power,o),arrive=clock;clock+=ch.minutes+o.overhead;nextDelays[i+1]=ch.minutes+o.overhead;gridKwh+=ch.gridKwh;chargeMin+=ch.minutes;overheadMin+=o.overhead;stops.push({...s,arrivalSoc:soc,departureSoc:target,arrivalMinute:arrive,departureMinute:clock,chargeMin:ch.minutes,gridKwh:ch.gridKwh,batteryKwh:ch.batteryKwh,legKm:l.distanceKm,actualKm:l.endKm});soc=target;
+  }
+  if(['visit','via','charge'].includes(e.kind))visits.push({id:e.id,label:e.label,kind:e.kind,arrivalMinute,departureMinute:clock,arrivalSoc,departureSoc:soc,pauseMin:wait,km:l.endKm});
+ }
+ return {feasible:true,route:c.route,roadChecked:true,legs,stops,visits,pauseMin:c.route.pauseMin,arrivalSoc:soc,totalKm:c.route.distanceKm,detourKm:c.detourKm,deltaMin:c.deltaMin,driveMin:c.route.durationMin,chargeMin,overheadMin,totalMin:clock,gridKwh,cost:o.price==null?null:gridKwh*o.price,weatherMissing:coverage.missing,weatherCoverage:estimate.weatherCoverage,driveKwh:sum(legs,x=>x.kwh),nextDelays};
+}
+function recalculate(c,raw,{fetchedAt=Date.now(),onPass=()=>{}}={}){
+ const read=weatherReader(c,raw),first=timing(c,c.events.map(()=>0)),d=c.energy.departure;let delays=initialDelays(c),last;
+ for(let pass=1;pass<=MAX_PASSES;pass++){
+  onPass(pass);const old=timing(c,delays);last=evaluate(c,read,delays);if(!last.feasible)return {...last,dynamicWeather:{status:'failed',passes:pass,fetchedAt}};
+  const next=timing(c,last.nextDelays),stable=c.profile.segments.every(s=>Math.floor((d+old.at(s.midKm)*MIN)/HOUR)===Math.floor((d+next.at(s.midKm)*MIN)/HOUR));
+  const samples=c.profile.samples.map(s=>({km:s.km,initialMinute:first.at(s.km),minute:next.at(s.km),initial:read(s.km,d+first.at(s.km)*MIN),weather:read(s.km,d+next.at(s.km)*MIN)}));
+  const metadata={status:stable?'stable':'unstable',passes:pass,fetchedAt,coverage:last.weatherCoverage,samples,initialTotalMin:c.plan.totalMin,initialChargeMin:c.plan.chargeMin,initialGridKwh:c.plan.gridKwh,initialArrivalSoc:c.plan.arrivalSoc,adjustedTargets:last.stops.filter((s,i)=>s.departureSoc>c.plan.stops[i].departureSoc+EPS).length,shiftedSamples:samples.filter(s=>Math.floor((d+s.initialMinute*MIN)/HOUR)!==Math.floor((d+s.minute*MIN)/HOUR)).length};
+  last={...last,dynamicWeather:metadata};delete last.nextDelays;
+  if(stable)return last;
+  // Use the new timeline for the next pass. Keep original plan targets, not earlier raised targets.
+  delays=c.events.map(e=>e.stopIndex==null?0:last.stops[e.stopIndex].chargeMin+c.o.overhead);
+ }
+ return {...last,feasible:false,reason:'Dinamik meteoroloji ve şarj zamanları 5 turda aynı saatlik tahmin dilimlerinde kararlı hale gelmedi. Yeni plan deneyin; navigasyon açılmaz.'};
+}
+return {prepare,forecastUrl,timing,recalculate,MAX_PASSES};});

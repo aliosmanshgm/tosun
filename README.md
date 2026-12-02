@@ -1,3 +1,9 @@
+## v0.22.6 — Dinamik meteoroloji hesabı
+
+- Varsayılan şarjlı yol kontrolünde gerçek rota geometrisinden en çok 24 konumun saatlik Open-Meteo verisi alınır; ziyaret, şarj ve işlem süreleriyle enerji dilimlerinin geçiş saatleri en çok 5 turda tekrar eşleştirilir.
+- Seçili istasyon sırası korunur, SOC hedefleri gerektiğinde artırılır; rezerv, üst SOC, sapma ve saatlik tahmin kararlılığı kontrol edilir. Eski hava verisine otomatik dönüş yoktur. Güncel şarj süreleri ve fiyatlar, ilk/güncel özet ve hava tablosu, kayıtlı yolculukta dinamik kontrol özeti.
+- v0.22.5 üzerine fark paketi. Firebase, EPDK ve kişisel veri altyapısı korunur. [Kurulum ve kullanım kılavuzu](EV_DINAMIK_METEOROLOJI_KILAVUZU.md).
+
 ## v0.22.5 — Şarj sağlayıcısı ve maliyet optimizasyonu
 
 - Mevcut süre ve az durak stratejileri korunarak ayrı en ekonomik ve zaman/maliyet dengeli şarj durağı + SOC araması eklendi. Kullanıcı zaman değeri (TL/saat), tümü / dahil / hariç sağlayıcı filtresi; eksik tarifeler için açık manuel yedek seçeneği. Tarife zaman bağımlılığında yaklaşık arama.

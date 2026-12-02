@@ -19,3 +19,14 @@
 #evChargeOpt #optSame{line-height:1.5}
 #evChargeOpt .opt-scroll-hint{display:none;margin:0 0 6px;font-size:.8rem}
 @media(max-width:850px){#evChargeOpt .opt-scroll-hint{display:block}}
+/* v0.22.6 - compact weather samples on a narrow screen. */
+#optDynamicWeather{min-width:0;max-width:100%}
+#optDynamicWeather .ev-energy-kpi strong{overflow-wrap:anywhere}
+@media (max-width:600px){
+ #optDynamicDetails .ev-table{overflow:visible}
+ #optDynamicDetails table,#optDynamicDetails tbody{display:block;min-width:0;width:100%}
+ #optDynamicDetails thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #optDynamicRows tr{display:grid;grid-template-columns:minmax(0,1fr);border:1px solid var(--border, #aab7c7);border-radius:8px;margin:8px 0;padding:5px}
+ #optDynamicRows td{display:flex;justify-content:space-between;gap:8px;white-space:normal;overflow-wrap:anywhere;padding:5px 4px;text-align:right;font-size:12px}
+ #optDynamicRows td::before{content:attr(data-label);font-weight:600;text-align:left;flex:0 0 40%}
+}
