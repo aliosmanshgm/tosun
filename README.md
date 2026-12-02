@@ -1,3 +1,10 @@
+## v0.22.4 — Planlanan ve gerçekleşen yolculuk karşılaştırması
+
+- Akıllı EV Rota Planlayıcı: seçilen ön plan veya başarılı yol kontrollü planı, hesap anındaki fiyat, süre, SOC, enerji, durak ve model ayarlarıyla sakla.
+- Batarya & Şarj → Yolculuk Karşılaştırması: gerçekleşen ölçütleri elle gir veya uygun sürüş ve DC kayıtlarını açıkça seçerek aktar. Kaynak bağlantıları, mükerrer/çakışma denetimi, eksik veri ayrımı ve CSV. Geçmiş şarj kayıtları ve planın ilk fiyatları korunur.
+- Yeni isteğe bağlı `journeys.records` alanı mevcut kişisel veri yedekleme/eşitlemesini kullanır. v0.22.3d üzerine fark paketi; EPDK, Firebase yapılandırması ve şema numarası değişmedi. En ekonomik rota algoritması henüz eklenmedi.
+- [Kullanım ve kurulum kılavuzu](YOLCULUK_KARSILASTIRMA_KILAVUZU.md).
+
 ## v0.22.3d — Şarj tarifeleri yönetimi ve fiyat geçmişi
 
 - Batarya & Şarj → Şarj Tarifeleri: EPDK marka ve kişisel sağlayıcı listesi, AC/DC birim fiyatı, tarihli yeni sürümler, güç/saat/üyelik/istasyon/soket istisnaları, kaynak ve son kontrol tarihi; gerekçeli hatalı kayıt iptali ve CSV.

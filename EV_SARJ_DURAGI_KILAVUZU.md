@@ -1,3 +1,7 @@
+## v0.22.4 — Seçili planı kaydetme
+
+Planı hesaplayıp istenen alternatifi seçin; mümkünse yol kontrolü yapın. **Seçili planı yolculuk defterine kaydet** ile fiyatlar, duraklar, süre, enerji ve SOC ölçütlerini sabitleyin. Sonraki tarife değişiklikleri kaydedilmiş tahmini değiştirmez. Fiyat bilinmiyorsa toplam maliyet bilinmiyor kalır. Gerçekleşen değerleri yolculuk sonrasında **Yolculuk Karşılaştırması** ekranına girin. Ayrıntılar: `YOLCULUK_KARSILASTIRMA_KILAVUZU.md`.
+
 ## v0.22.3d — Sağlayıcı tarifeleriyle maliyet tahmini
 
 Fiyat varsayımları bölümünde kayıtlı sağlayıcı tarifeleri varsayılan kaynaktır. Eşleşmeyen duraklar toplamı belirsiz kılar; bilinen maliyet ve eksik kWh ayrı gösterilir. Manuel yedek veya tek fiyat açıkça seçilebilir. Yeni fiyat kaydı veya yol kontrolü sonrası maliyet yeniden hesaplanır; fiyat değişimi rota optimizasyonunun amacını değiştirmez. Ayrıntılar: [SARJ_TARIFELERI_KILAVUZU.md](SARJ_TARIFELERI_KILAVUZU.md).
