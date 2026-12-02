@@ -1,3 +1,10 @@
+## v0.23.0 — Bütünleşik akıllı EV seyahat asistanı
+
+- Önceki rota sayfasında 6 adımlı çalışma alanı, seçili strateji, plan özeti, bütçe ve mevcut navigasyon bağlantısı. Modüller korunur, dış sorgular kullanıcı tarafından başlatılır.
+- En çok 50 seyahat şablonu: sıralı noktalar, zorunlu EPDK kimliği ve kalıcı tercihler; eski saat, SOC, hava, fiyat ve geçici onaylar taşınmaz. Kişisel veri eşitlemesi ve yedeğine dahil.
+- DC bedeli + manuel otoyol/otopark/diğer harcamalar; boş fiyat bilinmiyor. Yolculuk defterine kayıt anındaki bütçe sabitlenir. Alternatif rota sağlayıcısı beklemede.
+- v0.22.6 üzerine fark paketi. [Kılavuz](EV_SEYAHAT_ASISTANI_KILAVUZU.md) · [Kabul testi](TOSUN_KABUL_TESTI_v0230.md).
+
 ## v0.22.6 — Dinamik meteoroloji hesabı
 
 - Varsayılan şarjlı yol kontrolünde gerçek rota geometrisinden en çok 24 konumun saatlik Open-Meteo verisi alınır; ziyaret, şarj ve işlem süreleriyle enerji dilimlerinin geçiş saatleri en çok 5 turda tekrar eşleştirilir.

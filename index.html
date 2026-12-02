@@ -12,12 +12,13 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
-  <title>TOSUN · T10X Araç & Batarya Takip v0.22.6 · Akıllı EV Rota Planlayıcı + Sahiplik Maliyetleri</title>
+  <title>TOSUN · T10X Araç & Batarya Takip v0.23.0 · Akıllı EV Seyahat Asistanı + Sahiplik Maliyetleri</title>
   <script>(function(){try{var p=localStorage.getItem("t10xTheme");var d=p==="dark"||(p!=="light"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-theme",d?"dark":"light")}catch(e){}})()</script>
   <link rel="stylesheet" href="app.css" />
   <link rel="stylesheet" href="theme.css" />
   <link rel="stylesheet" href="epdk-center.css" />
   <link rel="stylesheet" href="ev-charge-opt.css" />
+  <link rel="stylesheet" href="ev-travel-assistant.css" />
 </head>
 <body>
   <section id="authGate" class="auth-gate" aria-live="polite">
@@ -74,7 +75,7 @@
         <button type="button" class="tab" data-tab="tariffs">Şarj Tarifeleri</button>
         <button type="button" class="tab" data-tab="trips">Tüketim / Sürüş</button>
         <button type="button" class="tab" data-tab="planner">Şarj Planlayıcı</button>
-        <button type="button" class="tab" data-tab="evRoute">Akıllı EV Rota Planlayıcı</button>
+        <button type="button" class="tab" data-tab="evRoute">Akıllı EV Seyahat Asistanı</button>
         <button type="button" class="tab" data-tab="journeys">Yolculuk Karşılaştırması</button>
         <button type="button" class="tab" data-tab="stationCenter">Türkiye Şarj İstasyonları</button>
         <button type="button" class="tab" data-tab="soh">SOH Testleri</button>
@@ -122,7 +123,7 @@
           <button type="button" class="cockpit-action primary" id="jumpToQuickStatus">＋ Durum / Sürüş Gir</button>
           <button type="button" class="cockpit-action" data-goto="charges">⚡ Şarj Kaydı</button>
           <button type="button" class="cockpit-action" data-goto="planner">◷ Şarj Planla</button>
-          <button type="button" class="cockpit-action" data-goto="evRoute">↗ EV Rota Planla</button>
+          <button type="button" class="cockpit-action" data-goto="evRoute">↗ EV Seyahat Asistanı</button>
         </div>
         <div class="cockpit-source-line"><span><i></i> Kayıtlı bilgiler</span><span id="cockpitLastUpdate">Son giriş: —</span><span>OBD verisi bağlı değil</span></div>
       </section>
@@ -1356,7 +1357,11 @@
     </section>
 
     <section id="evRoute" class="panel ev-route-panel">
-      <article class="card"><div class="card-head"><div><span class="cockpit-eyebrow">TOSUN · EV ROTA / FAZ 3</span><h2>Akıllı EV Rota Planlayıcı</h2></div></div>
+      <article class="card travel-assistant" id="travelAssistant"><div class="card-head"><div><span class="cockpit-eyebrow">TOSUN · v0.23.0</span><h2>Akıllı EV Seyahat Asistanı</h2></div></div><p class="muted">Tek çalışma alanında güzergâh, hava, tüketim, şarj stratejileri, maliyet ve yolculuk defteri. Adımlar mevcut modülleri kullanır; her harici istek sizin seçiminizle başlar. Canlı trafik ve doluluk yoktur.</p>
+<section class="info-box travel-templates"><h3>Kayıtlı yolculuk şablonları</h3><p class="muted">Sık kullanılan başlangıç, ara durak ve varışı, seçili kalıcı tercihleri saklayın. Eski rota, hareket SOC ve saat, hava, tarife, üyelik, sağlayıcı filtresi, kişisel model onayı veya bütçe taşınmaz. Zorunlu DC noktaları güncel EPDK verisinden yeniden kontrol edilir.</p><div class="ev-input-grid"><label>Şablon<select id="travelTemplates"></select></label><label>Şablon adı<input id="travelTemplateName" maxlength="120" placeholder="Örn. Ankara – Aydın"></label></div><p id="travelTemplateCount" class="muted"></p><div class="ev-actions"><button type="button" id="travelLoad" disabled>Şablonu yükle</button><button type="button" id="travelSave" class="secondary">Mevcut rotayı yeni şablon olarak kaydet</button><button type="button" id="travelReplace" class="secondary" disabled>Seçili şablonu güncelle</button><button type="button" id="travelDelete" class="secondary" disabled>Şablonu sil</button></div><p id="travelFeedback" role="status" aria-live="polite"></p></section>
+<h3>Seyahat hazırlığı</h3><div class="travel-steps"><article class="travel-step"><span class="travel-step-number">1</span><div><h3>Güzergâh</h3><p class="muted" id="travelRouteState">Bekliyor</p><div class="ev-actions"><button type="button" class="secondary" id="travelJumpRoute">Ayar / ayrıntı</button><button type="button" id="travelRouteAction" disabled>Rota hesapla</button></div></div></article><article class="travel-step"><span class="travel-step-number">2</span><div><h3>Meteoroloji</h3><p class="muted" id="travelWeatherState">Bekliyor</p><div class="ev-actions"><button type="button" class="secondary" id="travelJumpWeather">Ayar / ayrıntı</button><button type="button" id="travelWeatherAction" disabled>Hava tahmini al</button></div></div></article><article class="travel-step"><span class="travel-step-number">3</span><div><h3>Enerji / SOC</h3><p class="muted" id="travelEnergyState">Bekliyor</p><div class="ev-actions"><button type="button" class="secondary" id="travelJumpEnergy">Ayar / ayrıntı</button><button type="button" id="travelEnergyAction" disabled>Enerji hesapla</button></div></div></article><article class="travel-step"><span class="travel-step-number">4</span><div><h3>Şarj planı</h3><p class="muted" id="travelOptState">Bekliyor</p><div class="ev-actions"><button type="button" class="secondary" id="travelJumpOpt">Ayar / ayrıntı</button><button type="button" id="travelOptAction" disabled>Optimize et</button></div></div></article><article class="travel-step"><span class="travel-step-number">5</span><div><h3>Yol ve hava kontrolü</h3><p class="muted" id="travelVerifyState">Bekliyor</p><div class="ev-actions"><button type="button" class="secondary" id="travelJumpVerify">Ayar / ayrıntı</button><button type="button" id="travelVerifyAction" disabled>Seçili planı doğrula</button></div></div></article><article class="travel-step"><span class="travel-step-number">6</span><div><h3>Yolculuk defteri</h3><p class="muted" id="travelSaveState">Bekliyor</p><div class="ev-actions"><button type="button" class="secondary" id="travelJumpSave">Ayar / ayrıntı</button><button type="button" id="travelSaveAction" disabled>Planı kaydet</button></div></div></article></div><h3>Seçili plan özeti</h3><label>Şarj stratejisi / alternatif<select id="travelPlanChoice" disabled><option>Önce optimize edin</option></select></label><div id="travelSummary" class="ev-energy-grid"></div><p id="travelPlanTiming" class="muted"></p><div class="ev-actions"><a id="travelGoogle" target="_blank" rel="noopener noreferrer" hidden>Seçili planı Google Maps’e aktar</a><button id="travelNavigationDetails" type="button" class="secondary" disabled>Şarj durakları ve navigasyon ayrıntıları</button></div>
+<section class="info-box"><h3>Tahmini seyahat bütçesi</h3><p class="muted">Seçili planın yol üzeri DC bedeli otomatik gelir. Diğer kalemler tek yön / tüm plan için sizin tahmininizdir; boş bilinmiyor, 0 ücretsiz veya yok anlamına gelir. Başlangıç bataryasındaki enerji, araç sahiplik maliyeti ve canlı geçiş ücretleri hariç. Bütçe optimizasyonu değiştirmez.</p><div class="ev-input-grid"><label>Otoyol / köprü / feribot (TL)<input id="travel_tolls" type="number" min="0" max="1000000" step="0.01" placeholder="Bilinmiyor"></label><label>Otopark (TL)<input id="travel_parking" type="number" min="0" max="1000000" step="0.01" placeholder="Bilinmiyor"></label><label>Diğer yolculuk giderleri (TL)<input id="travel_other" type="number" min="0" max="1000000" step="0.01" placeholder="Bilinmiyor"></label></div><div id="travelBudgetResult" class="ev-energy-grid"></div><p id="travelBudgetNote" class="muted" role="status"></p><div class="ev-actions"><button id="travelBudgetClear" type="button" class="secondary">Ek giderleri temizle</button><button id="travelTariffs" type="button" class="secondary">Tarifeleri yönet</button><button id="travelDiary" type="button" class="secondary">Yolculuk defterini aç</button></div><p class="muted">Ek giderler bu oturum içindir; planı yolculuk defterine kaydettiğinizde bütçe tahmini de sabitlenir. Rotayı veya şarj planını değiştirirseniz ek giderleri yeniden kontrol edin.</p></section></article>
+      <article class="card" id="travelRouteCard"><div class="card-head"><div><span class="cockpit-eyebrow">TOSUN · GÜZERGÂH VE DURAKLAR</span><h2>Güzergâh ve ara duraklar</h2></div></div>
         <p class="muted">Yol geometrisi, mesafe ve süre · şarj istasyonu koridoru. Rakım, meteoroloji ve enerji/SOC tahmini. Enerjiye göre otomatik CCS şarj durakları ve isteğe bağlı duraklı yol kontrolü. Canlı trafik veya canlı soket doluluğu gösterilmez.</p>
         <div class="info-box"><strong>OpenRouteService / HeiGIT</strong><p id="evApiState" role="status">API anahtarı girilmedi.</p><button type="button" class="secondary" id="evApiSettings" data-goto="settings">API ve Servis Ayarları</button><p class="muted">Adresler ve koordinatlar rota isteği sırasında HeiGIT ile paylaşılır.</p></div>
         <div class="ev-input-grid ev-endpoint">
@@ -1466,7 +1471,7 @@
       <article class="card"><div class="card-head"><div><span class="cockpit-eyebrow">TOSUN · YOLCULUK DEFTERİ</span><h2>Planlanan ve gerçekleşen yolculuk</h2></div><button type="button" class="secondary" data-goto="evRoute">Yeni rota planla</button></div>
       <p class="muted">Rota planlayıcısındaki seçili planı kaydedin; tarih, fiyat, enerji ve yol kontrolü durumu sabit kalır. Gerçek değerleri yolculuktan sonra ekleyin. Kayıtlar kişisel veri yedeği ve mevcut eşitleme kapsamındadır.</p><label>Kayıtlı yolculuk<select id="journeyRecords"></select></label><p id="journeyCount" class="muted"></p><p id="journeyFeedback" role="status" aria-live="polite"></p></article>
       <div id="journeyDetails" hidden>
-        <article class="card"><h2>Kaydedilen plan ve gerçekleşen değerler</h2><p id="journeyPoints"></p><p id="journeyMeta" class="muted"></p><p id="journeyActualMeta" class="muted"></p>
+        <article class="card"><h2>Kaydedilen plan ve gerçekleşen değerler</h2><p id="journeyPoints"></p><p id="journeyMeta" class="muted"></p><p id="journeyTravelBudget" class="muted"></p><p id="journeyActualMeta" class="muted"></p>
         <div class="oc-table-wrap"><table><thead><tr><th>Ölçüt</th><th>Plan</th><th>Gerçekleşen</th><th>Fark</th><th>Fark (%)</th></tr></thead><tbody id="journeyCompare"></tbody></table></div><p class="muted">Fark = gerçekleşen − plan. SOC farkı yüzde puandır. Sıfır veya bilinmeyen plan değeri için oransal fark hesaplanmaz. Sürüş enerjisi ile DC şebeke enerjisi farklıdır. Plan enerjisi SOC ve bataryaya eklenen enerji dengesi üzerinden türetilir; tahmindir.</p>
         <details><summary><strong>Planın şarj durakları ve sabitlenen tarifeleri</strong></summary><div class="oc-table-wrap"><table><thead><tr><th>İstasyon</th><th>Sağlayıcı</th><th>SOC (%)</th><th>kWh</th><th>dk</th><th>TL/kWh</th><th>TL</th><th>Kaynak / durum</th></tr></thead><tbody id="journeyStops"></tbody></table></div></details><div class="ev-actions"><button type="button" class="secondary" id="journeyExport">Karşılaştırma CSV indir</button><button type="button" class="secondary" id="journeyDelete">Bu karşılaştırmayı sil</button></div></article>
         <article class="card"><h2>Gerçekleşen yolculuk kaydı</h2><p class="muted">Yalnız kaydedilen planla aynı yolculuğun değerlerini girin. Toplam süre mola ve şarj dahil, sürüş süresi yalnız sürüş; şarj bedeli ve enerji yol üzerindeki DC oturumları içindir. Başlangıç/varış şarjını dahil etmeyin. Boş alan bilinmiyor, 0 ise gerçek sıfırdır.</p>
@@ -1702,7 +1707,7 @@
     </section>
   </main>
 
-  <footer>v0.22.6 · Akıllı EV Rota Planlayıcı + Sahiplik Maliyetleri + Aylık Enerji ve Tüketim Denetimi + Bireysel Lastik ve Konum Takibi + Akıllı Görev Merkezi + Veri Güvenliği + Lastikler · Gruplu menü + açık/koyu tema · Servis Süreç Yönetimi + Drive Belge Seçimi + Belgeler, Servis Raporları ve Takvim Hatırlatmaları + Kolay Günlük Kayıt · Engineer Edition · Tek kullanıcı giriş kapısı · Firebase Sync · GitHub Pages · iPhone uyumlu · km/SOC eksik geçmiş kayıt desteği · süre→ortalama güç/C-rate</footer>
+  <footer>v0.23.0 · Akıllı EV Seyahat Asistanı + Sahiplik Maliyetleri + Aylık Enerji ve Tüketim Denetimi + Bireysel Lastik ve Konum Takibi + Akıllı Görev Merkezi + Veri Güvenliği + Lastikler · Gruplu menü + açık/koyu tema · Servis Süreç Yönetimi + Drive Belge Seçimi + Belgeler, Servis Raporları ve Takvim Hatırlatmaları + Kolay Günlük Kayıt · Engineer Edition · Tek kullanıcı giriş kapısı · Firebase Sync · GitHub Pages · iPhone uyumlu · km/SOC eksik geçmiş kayıt desteği · süre→ortalama güç/C-rate</footer>
   </div>
 
   <script src="weather.js"></script>
@@ -1712,6 +1717,7 @@
   <script src="ownership-cost-model.js"></script>
   <script src="charge-tariff-model.js"></script>
   <script src="journey-review-model.js"></script>
+  <script src="ev-travel-assistant-model.js"></script>
   <script src="soh-model.js"></script>
   <script src="range-model.js"></script>
   <script src="seasonal-range.js"></script>
@@ -1749,6 +1755,7 @@
   <script src="journey-review-ui.js"></script>
   <script src="ev-personal-model.js"></script>
   <script src="ev-personal-ui.js"></script>
+  <script src="ev-travel-assistant-ui.js"></script>
   <script src="nav.js"></script>
   <script src="service-workflow-ui.js"></script>
   <script src="service-board-ui.js"></script>
