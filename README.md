@@ -1,3 +1,10 @@
+## v0.22.3d — Şarj tarifeleri yönetimi ve fiyat geçmişi
+
+- Batarya & Şarj → Şarj Tarifeleri: EPDK marka ve kişisel sağlayıcı listesi, AC/DC birim fiyatı, tarihli yeni sürümler, güç/saat/üyelik/istasyon/soket istisnaları, kaynak ve son kontrol tarihi; gerekçeli hatalı kayıt iptali ve CSV.
+- Şarj defterindeki gerçek tutar/kWh gözlemlerinden manuel onaylı öneriler; EPDK marka adıyla açık eşleştirme. Şarj kayıtları ve gerçekleşmiş sahiplik maliyetleri değişmez.
+- Akıllı rota planında her şarj durağının tahmini kWh × uygun tarife, bilinmeyen tutarın ayrı gösterimi, isteğe bağlı manuel fiyat/yedek ve doğrulama sonrası yeniden fiyatlandırma. Henüz fiyat bazlı optimizasyon yok.
+- v0.22.3b2 üzerine fark paketi; v0.22.3c alternatif rota sağlayıcıları beklemede. İsteğe bağlı `appData.tariffs` alanı mevcut JSON/Firebase eşitlemesini kullanır; Firebase yapılandırması, EPDK otomasyonu ve araç kayıtları korunur. [Şarj tarifeleri kullanım kılavuzu](SARJ_TARIFELERI_KILAVUZU.md).
+
 ## v0.22.3b2 — Akıllı koridor ve rota sapma yönetimi
 
 - 100/250/500 m ve 1/2/3/5/10/20 km sabit seçenekleri, varsayılan 1 km; otomatik 500 m → 10 km ilk uygun ön plana kadar.

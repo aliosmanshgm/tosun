@@ -1,3 +1,7 @@
+## v0.22.3d — Sağlayıcı tarifeleriyle maliyet tahmini
+
+Fiyat varsayımları bölümünde kayıtlı sağlayıcı tarifeleri varsayılan kaynaktır. Eşleşmeyen duraklar toplamı belirsiz kılar; bilinen maliyet ve eksik kWh ayrı gösterilir. Manuel yedek veya tek fiyat açıkça seçilebilir. Yeni fiyat kaydı veya yol kontrolü sonrası maliyet yeniden hesaplanır; fiyat değişimi rota optimizasyonunun amacını değiştirmez. Ayrıntılar: [SARJ_TARIFELERI_KILAVUZU.md](SARJ_TARIFELERI_KILAVUZU.md).
+
 > v0.22.3b2 güncellemesi: dar/otomatik koridor, 1 km varsayılan ve toplam ilave yol sınırı için `EV_AKILLI_KORIDOR_KILAVUZU.md` dosyasına bakın. Aşağıdaki eski sürüm koridor örnekleri güncel varsayılanı belirtmez.
 
 > **v0.22.3b1:** Hesaplanmış güzergâhtan zorunlu DC durağı seçimi ve en çok 9 ara noktalı tam Google Maps aktarımı için `EV_GUZERGAH_DC_KILAVUZU.md` geçerlidir. Eski üç nokta sınırı yalnızca mobil tarayıcı yedek bölümlerinde kullanılır.
@@ -26,7 +30,7 @@ Firebase yapılandırması, kullanıcı hesabı, güvenlik kuralları, mevcut EP
 1. **Batarya & Şarj → Akıllı EV Rota Planlayıcı** bölümünü açın. Başlangıç ve varış adresini veya enlem,boylam koordinatını seçip Rota hesapla düğmesine basın.
 2. Topoğrafya, meteoroloji ve enerji modeli bölümünde hareket tarihini/saatini, gerçek hareket SOC değerini, kullanılabilir kapasiteyi, referans tüketimi ve rezerv SOC'yi doğrulayın. Nominal kapasiteyi kullanılabilir kapasite ile karıştırmayın. Rota meteorolojisini alıp Enerji ve varış SOC hesapla düğmesine basın. Hava etkileri eksikse yalnızca açık onayla sıfır kabul edilir.
 3. Yeni **Akıllı Şarj Durağı Optimizasyonu** bölümüne geçin. Varış hedefi SOC, şarj üst sınırı, asgari CCS gücü, tahmini araç DC gücü ve arama koridorunu seçin. Kötümser enerji senaryosu önerilen varsayılandır; normal senaryoya geçilebilir. Durak rezervi enerji ekranından alınır; en az %5 olmalıdır. Varış hedefi rezervden düşük olamaz.
-4. İsteğe bağlı olarak Şarj eğrisi, sapma ve fiyat varsayımlarını açın. Tek tarife biliniyorsa TL/kWh yazın; bilinmiyorsa boş bırakın. Fiyat boşken sonuçta maliyet bilinmiyor olarak gösterilir.
+4. İsteğe bağlı olarak Şarj eğrisi, sapma ve fiyat varsayımlarını açın. Kayıtlı tarifeleri kullanın; isterseniz açık manuel tek fiyat veya yedek fiyat seçerek TL/kWh girin. Eşleşmeyen fiyat sıfır sayılmaz.
 5. **Şarj duraklarını optimize et** düğmesine basın. En hızlı ve en az durak seçenekleri arasında geçiş yapın. İki yöntem aynı sonucu bulabilir. Şarj gerekmiyorsa durak eklenmez. Uygun plan bulunamazsa hareket SOC, koridor, şarj üst sınırı, güç filtresi ve alternatif rota gözden geçirilmelidir; rezervi gereksiz azaltmayın.
 6. Durak kartlarında ŞRJ numarası, isim, marka, adres, nominal CCS gücü, varış ve ayrılış SOC, enerji, tahmini şarj süresi, önceki noktadan mesafe, tahmini varış ve ayrılış saatleri gösterilir. Haritada önerilen duraklar mavi görünür. İlk rota çizgisinin üzerinde detour/sapma henüz çizilmez.
 7. **Duraklı rotayı yol servisi ile doğrula** düğmesine basın. Bu, başlangıç + seçilen şarj durakları + varış koordinatlarını mevcut HeiGIT ORS API anahtarı ile tek bir ek çok noktalı rota isteği olarak gönderir. Yol mesafesi, süre, rakım ve her durak için SOC tekrar hesaplanır. Başarılıysa harita gerçek yol servisi geometrisini gösterir. Şarj hedefleri korunur, süre ve alınacak enerji gerçek yol tahminine göre tekrar hesaplanır. Yol kontrolünde SOC yetersizse ön plan kullanılmamalıdır ve duraklı navigasyon aktarımı engellenir. Başka plan seçin veya yeniden hesaplayın. Otomatik alternatif yol yeniden araması yapılmaz.
@@ -48,7 +52,7 @@ Firebase yapılandırması, kullanıcı hesabı, güvenlik kuralları, mevcut EP
 | Sapma çarpanı | 1,5 | Her yönde kuş uçuşu × çarpan + 0,25 km |
 | Sapma hızı | 35 km/sa | Tahmini, yol doğrulamasına kadar |
 | Enerji senaryosu | Kötümser | Enerji ekranındaki belirsizlik payı kullanılır |
-| Fiyat | Boş | Elle girilen tek tarife; canlı fiyat veya fiyat optimizasyonu değil |
+| Fiyat | Kayıtlı tarifeler | Tarih/saat/nominal güç/sağlayıcı/istisna eşleşmesi; açık manuel seçenek; canlı fiyat veya fiyat optimizasyonu değil |
 
 Şarj eğrisi, araç üst gücüne göre SOC dilimleri: %0–10 = %55; %10–30 = %90; %30–50 = %100; %50–60 = %80; %60–70 = %65; %70–80 = %48; %80–90 = %30; %90–100 = %16. Her dilimde istasyon nominal gücü ile araç sınırının küçüğü, gerçekleşme oranı ve DC verimi uygulanır. Bu eğri gerçek T10X şarj kayıtlarından kalibre edilmiş değildir; v0.22.3 için ayrı geliştirme konusu. Güç gerçekleşme oranını ve araç DC üst gücünü özellikle soğuk batarya veya paylaşılan güç durumunda ihtiyatlı girin.
 

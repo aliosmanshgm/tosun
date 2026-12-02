@@ -222,6 +222,9 @@ function migrate(obj){
   out.tires=window.T10XTire.normalize(obj?.tires);
   out.tasks=window.TOSUNTaskCenter.normalize(obj?.tasks);
   out.costs=window.TOSUNOwnershipCost.normalize(obj?.costs);
+  // Optional additive price book: keep legacy snapshots unchanged until a price is saved.
+  // The tariff model normalizes on read/edit; RTDB may omit null/empty children.
+  if(obj?.tariffs==null)delete out.tariffs;
   out.activeDrive=(obj?.activeDrive&&Number.isFinite(new Date(obj.activeDrive.startAt).getTime()))?obj.activeDrive:null;
   return out;
 }
@@ -254,7 +257,7 @@ window.T10XApp={
   getData:()=>structuredClone(db),
   replaceData:(next,{emit=false}={})=>{db=migrate(next||{});persistLocal({emit});window.dispatchEvent(new Event('tosun-personal-data-changed'));return structuredClone(db)},
   updateData:(modifier)=>{if(typeof modifier!=='function')throw new Error('Güncelleme işlevi eksik.');modifier(db);save();return structuredClone(db)},
-  hasMeaningfulData:()=>Boolean(db.charges.length||db.trips.length||db.consumptionSnapshots.length||db.sohTests.length||db.socSnapshots.length||db.driveSessions.length||!!db.activeDrive||db.maintenance?.records?.length||db.maintenance?.config?.startDate||db.coverage?.policies?.length||db.coverage?.extensions?.length||db.coverage?.warranties?.vehicle?.startDate||db.coverage?.warranties?.battery?.startDate||db.service?.visits?.length||db.service?.issues?.length||db.service?.actions?.length||db.service?.components?.length||db.service?.interactions?.length||db.service?.partOrders?.length||db.service?.followUps?.length||db.inspection?.records?.length||db.phase5?.documents?.length||db.tires?.sets?.length||db.tires?.events?.length||db.tires?.hotels?.length||db.tires?.units?.length||db.tires?.positions?.length||db.tires?.unitMeasurements?.length||db.tasks?.manual?.length||db.tasks?.decisions?.length||db.costs?.manual?.length||db.costs?.excluded?.length||db.costs?.includedAuto?.length||db.meta?.updatedAt),
+  hasMeaningfulData:()=>Boolean(db.charges.length||db.trips.length||db.consumptionSnapshots.length||db.sohTests.length||db.socSnapshots.length||db.driveSessions.length||!!db.activeDrive||db.maintenance?.records?.length||db.maintenance?.config?.startDate||db.coverage?.policies?.length||db.coverage?.extensions?.length||db.coverage?.warranties?.vehicle?.startDate||db.coverage?.warranties?.battery?.startDate||db.service?.visits?.length||db.service?.issues?.length||db.service?.actions?.length||db.service?.components?.length||db.service?.interactions?.length||db.service?.partOrders?.length||db.service?.followUps?.length||db.inspection?.records?.length||db.phase5?.documents?.length||db.tires?.sets?.length||db.tires?.events?.length||db.tires?.hotels?.length||db.tires?.units?.length||db.tires?.positions?.length||db.tires?.unitMeasurements?.length||db.tasks?.manual?.length||db.tasks?.decisions?.length||db.costs?.manual?.length||db.costs?.excluded?.length||db.costs?.includedAuto?.length||db.tariffs?.records?.length||db.tariffs?.aliases?.length||db.meta?.updatedAt),
   storageKey:STORAGE_KEY,
   schemaVersion:25
 };
@@ -1306,7 +1309,7 @@ function initServiceListeners(){
  for(const type of ['component','visit','issue','action'])clearService(type);
 }
 
-function renderAll(){renderMaintenance();renderCoverage();renderService();window.T10XServiceWorkflowUI?.render();window.T10XServiceBoardUI?.render();renderDashboard();renderCharges();renderConsumptionSnapshots();renderTrips();renderSoh();renderAnalytics();renderStress();renderSettings();updateSohPreview();updateChargePreview();renderCrate();renderPlanner();renderIntegrity();window.T10XInspectionUI?.render();window.T10XPhase5UI?.render();window.T10XTireUI?.render();window.TOSUNTireUnitsUI?.render();window.TOSUNTaskCenterUI?.render();window.TOSUNMonthlyEnergyUI?.render();window.TOSUNOwnershipCostUI?.render()}
+function renderAll(){renderMaintenance();renderCoverage();renderService();window.T10XServiceWorkflowUI?.render();window.T10XServiceBoardUI?.render();renderDashboard();renderCharges();renderConsumptionSnapshots();renderTrips();renderSoh();renderAnalytics();renderStress();renderSettings();updateSohPreview();updateChargePreview();renderCrate();renderPlanner();renderIntegrity();window.T10XInspectionUI?.render();window.T10XPhase5UI?.render();window.T10XTireUI?.render();window.TOSUNTireUnitsUI?.render();window.TOSUNTaskCenterUI?.render();window.TOSUNMonthlyEnergyUI?.render();window.TOSUNOwnershipCostUI?.render();window.TOSUNTariffUI?.render()}
 
 D.chargeForm.addEventListener('submit',e=>{
   e.preventDefault();const id=D.chargeId.value||uid(),odoUnknown=!!D.chargeOdoUnknown.checked;
