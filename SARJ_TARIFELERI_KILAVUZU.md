@@ -1,3 +1,5 @@
+> **v0.22.5 güncellemesi:** Tarifeler artık ekonomik ve dengeli plan aramasında kullanılır. [Maliyet optimizasyonu kılavuzu](EV_MALIYET_OPTIMIZASYONU_KILAVUZU.md). Aşağıdaki v0.22.3d açıklamaları tarihsel olarak korunmuştur.
+
 # TOSUN v0.22.3d — Şarj Tarifeleri Yönetimi ve Fiyat Geçmişi
 
 ## Kurulum

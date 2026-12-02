@@ -1,0 +1,34 @@
+# TOSUN v0.22.5 — Şarj sağlayıcısı ve maliyet optimizasyonu
+
+## Kurulum
+
+Bu fark paketi v0.22.4 üzerine hazırlanmıştır. Önce mevcut araç JSON yedeğini alın. ZIP içindeki dosyaları aynı yollarla GitHub Pages deponuza kopyalayın. Diğer dosyaları silmeyin. Dağıtım sonrası Ctrl+F5 veya PWA'yı kapatıp açın. Alt bilgide v0.22.5 görünmelidir. Firebase yapılandırması, kurallar, EPDK otomasyonu, anahtarlar, tarifeler ve geçmiş yolculuklar değişmez. Yeni sunucu/abonelik gerekmiyor.
+
+## Kullanım
+
+1. Önce **Batarya & Şarj → Şarj Tarifeleri** bölümünde sağlayıcıların geçerli, teyitli AC/DC fiyatlarını girin. Genel DC kaydı, marka adı eşleşen ve istisnası olmayan istasyonlara uygulanır. Her istasyona ayrı kayıt gerekmez. Güç aralıkları, üyelik, istasyon/soket istisnaları, tarih ve saat aralıkları gerektiğinde ayrı kayıt olarak tanımlanabilir.
+2. Akıllı EV Rota Planlayıcıda rotayı ve enerji tahminini hesaplayın. Rezerv, varış SOC hedefi, CCS gücü, koridor ve toplam sapma sınırını belirleyin.
+3. Şarj eğrisi, sapma ve fiyat varsayımlarında fiyat kaynağını seçin:
+   - **Kayıtlı sağlayıcı tarifeleri:** ekonomik/dengeli planın tüm pozitif şarj enerjisi fiyatlandırılabilmelidir. Bilinmeyen fiyat sıfır değildir. Hızlı ve az duraklı planlar fiyatı bilinmeyen istasyonları kullanabilir.
+   - **Kayıtlı tarifeler + açık manuel yedek:** eşleşme bulunmayan/çakışan tarifelerde kullanıcı tarafından girilmiş varsayımsal TL/kWh uygulanır. Yedek kullanımı ayrı görünür.
+   - **Yalnız manuel tek fiyat:** bütün duraklarda girilen fiyat kullanılır. Bu, gerçek piyasa tarife karşılaştırması değildir.
+4. **Şarj sağlayıcısı ve maliyet optimizasyonu** panelinde tüm sağlayıcılar / yalnız seçili sağlayıcılar / seçili sağlayıcılar hariç seçeneklerinden birini seçin. İkinci ve üçüncü modda listeden bir veya daha fazla EPDK markası seçin (masaüstü Ctrl/Cmd, mobilde yerel çoklu seçim). Bu kesin bir filtredir; tüm stratejilere uygulanır. Zorunlu şarj durağı tercihle çelişirse hata gösterilir; zorunlu durak atlanmaz. Sağlayıcı tercihi oturumluk, tarife kayıtları kalıcıdır.
+5. Zaman değeri varsayılan 150 TL/saat; 0–10.000 TL/saat arasında değiştirilebilir. Bu tercih bir harcama değil, zamanın kullanıcı tarafından verilen parasal eşdeğeridir.
+6. Optimizasyon kapsamını seçip şarj duraklarını optimize edin. Hızlı mod eski örnekleme sınırına tabidir, derin mod seçili koridordaki uygun adayların tamamını değerlendirir. Hesap Web Worker içinde cihazda yapılır. Arama iptal edilebilir. Yeni EPDK/ORS isteği yoktur.
+7. Karşılaştırma tablosundaki dört stratejiyi inceleyin. **En ekonomik** ve **Zaman / maliyet dengesi** seçenekleri fiyatlı graf üzerinde ayrı istasyon ve SOC araması yapar; hızlı planların yalnızca fiyatına göre sıralanması değildir. Eski en hızlı, en az durak ve sabit durak sayılı süre alternatifleri korunur. Zaman + maliyet puanı = tahmini yolculuk sırasındaki DC bedeli + toplam süre (saat) × TL/saat. Bilinmeyen toplam için puan hesaplanmaz. Kayıtlı fiyatları eksik olan durumda ekonomik/dengeli plan yok uyarısı çıkabilir; diğer planlar çalışmaya devam eder.
+8. Seçilen planı yol servisiyle doğrulayın. SOC ve toplam sapma sınırı başarısızsa navigasyon aktarımı kapalıdır. Yol kontrolü şarj miktarını ve varış saatini değiştirebilir; fiyatlar ve zaman/maliyet puanı tekrar hesaplanır. Bu, ekonomik sıralamanın yeniden optimize edildiği anlamına gelmez. Durak ve hedefleri aynı olan planların yol kontrolü ortaktır. Gerçek erişim, doluluk, fiyat ve çalışma durumunu operatörden teyit edin.
+9. Yeni tarife kaydedilirse açık planların görüntülenen maliyetleri güncellenir ve yeniden optimizasyon uyarısı verilir. En ekonomik sıralamayı yenilemek için yeniden hesaplayın. Önceki doğrulama geometri/SOC değişmediği sürece korunur. Yolculuk defterine kaydedilen planlarda fiyatlar, zaman değeri, sağlayıcı tercihi ve tarife değişikliği uyarısı hesap anındaki/saklama anındaki değerleriyle tutulur; eski kayıtlar değiştirilmez.
+
+## Model sınırları
+
+- En hızlı: toplam yolculuk süresini; en az durak: durak sayısını, eşitlikte süreyi; en ekonomik: yolculuk sırasında alınacak DC enerjisinin tahmini bedelini, eşitlikte süreyi; dengeli: bedel + zaman eşdeğeri puanını en aza indirmeyi amaçlar.
+- Sabit fiyatlar için dinamik programlama istasyon, ayrılış SOC, tam durak sayısı ve varsa 100 m basamaklı toplam sapma bütçesine göre arar. En çok 20 şarj durağı ve 5 yüzde puanlık SOC hedefleri (artı seçilen üst sınır). İyimser maliyet ve süre alt sınırıyla gereksiz durak sayıları elenir. Hızlı örnekleme, gerçek yol sapması ve sürekli SOC nedeniyle gerçek dünya küresel optimumu değildir.
+- Fiyatı bilinmeyen adaylar yalnız ekonomik grafın dışında kalır; kesin veya tahmini fiyatı olan bir plan bulunamazsa bu iki strateji kullanılamaz. Manuel yedek ancak kullanıcı seçimiyle uygulanır. Ücretsiz fiyat yalnız açık teyitli 0 fiyat veya açık manuel 0 varsayımıdır.
+- Saat ve tarih tarifeleri, modelde tutulan durumun tahmini varış anında Türkiye saat diliminde çözülür. Farklı varış saatleriyle aynı SOC/bütçeye ulaşan durumların tamamı tutulmadığı için zamanla değişen fiyatlar açısından arama yaklaşık sonuçtur; daha ucuz saati beklemek için ilave bekleme planlanmaz. Oturum başlangıç fiyatı tüm enerjiye uygulanır. Oturum sırasında fiyat değişme uyarısı gösterilir; uygulama kWh'yi zaman dilimlerine ayırmaz.
+- Nominal en yüksek uygun CCS gücü esas alınır; aynı güçteki soketlerin fiyatları farklıysa belirsizdir. Daha düşük güçlü ama daha ucuz soket ayrı eylem olarak optimize edilmez. Fiyat güncelliği, kampanya uygunluğu ve gerçek ödeme garanti edilmez. 30 günü geçen kontrol tarihi uyarısı vardır.
+- Otomatik koridor ilk uygulanabilir **süre/SOC** planında durur, daha geniş koridor ekonomik bakımdan daha iyi olabilir. Ekonomik plan yoksa sabit daha geniş koridoru deneyin. Sağlayıcı filtresi, güç, rezerv, zorunlu ara durak ve sapma sınırı gevşetilmez.
+- Yolculuk başındaki batarya enerjisinin ev/önceki şarj bedeli, yol sonundaki artık enerjinin değeri, ücretli yollar, otopark, işgaliye, canlı trafik ve şarj kuyruğu maliyet hedefi dışındadır. Karşılaştırma yalnız seyahat sırasında tahmin edilen DC şarj bedelidir. Bu yüzden varış SOC'leri farklı olabilir; sonuçları değerlendirirken kontrol edin.
+
+## Testler
+
+`tests/ev-cost-optimization.test.js`: bağımsız tüm kombinasyon taraması ile dört sapma bütçesi ve üç zaman değeri; bilinmeyen/eksik/fallback/manuel/teyitli ücretsiz fiyat; marka filtresi, zorunlu durak, tarih/saat tarifesi, şarjsız yolculuk ve yeniden fiyatlandırma. Gerçek EPDK istasyonlarıyla 505 adaylı sentetik yol geometrisi ve sentetik tarifeler ayrıca test edilmiştir. Bunlar gerçek ücretler veya gerçek yol servisi güzergâhı değildir. Yerel Chromium, gerçek Blob Web Worker ve taklit yol servisi/yerel depolama ile fiyat uyarısı, ekonomik plan, yol kontrolü, kayıt ve sağlayıcı filtresini doğrulamıştır. Canlı Firebase/HeiGIT, GitHub Pages servis çalışanı ve gerçek iPhone saha kabulü gerekir.

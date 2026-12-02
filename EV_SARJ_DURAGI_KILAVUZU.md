@@ -1,3 +1,7 @@
+## v0.22.5 — Maliyet ve sağlayıcı tercihleri
+
+Yeni ekonomik/dengeli planlar ve sağlayıcı filtreleri için [EV_MALIYET_OPTIMIZASYONU_KILAVUZU.md](EV_MALIYET_OPTIMIZASYONU_KILAVUZU.md) geçerlidir. Aşağıdaki eski sürüm açıklamaları tarihsel olarak korunmuştur; “fiyat optimizasyonu yok” ifadesi artık güncel sürüme ait değildir.
+
 ## v0.22.4 — Seçili planı kaydetme
 
 Planı hesaplayıp istenen alternatifi seçin; mümkünse yol kontrolü yapın. **Seçili planı yolculuk defterine kaydet** ile fiyatlar, duraklar, süre, enerji ve SOC ölçütlerini sabitleyin. Sonraki tarife değişiklikleri kaydedilmiş tahmini değiştirmez. Fiyat bilinmiyorsa toplam maliyet bilinmiyor kalır. Gerçekleşen değerleri yolculuk sonrasında **Yolculuk Karşılaştırması** ekranına girin. Ayrıntılar: `YOLCULUK_KARSILASTIRMA_KILAVUZU.md`.

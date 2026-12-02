@@ -1,3 +1,9 @@
+## v0.22.5 — Şarj sağlayıcısı ve maliyet optimizasyonu
+
+- Mevcut süre ve az durak stratejileri korunarak ayrı en ekonomik ve zaman/maliyet dengeli şarj durağı + SOC araması eklendi. Kullanıcı zaman değeri (TL/saat), tümü / dahil / hariç sağlayıcı filtresi; eksik tarifeler için açık manuel yedek seçeneği. Tarife zaman bağımlılığında yaklaşık arama.
+- Yol kontrolü sonrası fiyatlar yeniden hesaplanır. Yeni tarife geldiğinde yeniden optimizasyon uyarısı; önceki kayıtlı yolculuk tahminleri değişmez. Plan kaydına ekonomik ayarlar eklenir.
+- v0.22.4 üzerine fark paketi. Firebase/EPDK altyapısı ve mevcut veri şeması korunur. [Kullanım kılavuzu](EV_MALIYET_OPTIMIZASYONU_KILAVUZU.md).
+
 ## v0.22.4 — Planlanan ve gerçekleşen yolculuk karşılaştırması
 
 - Akıllı EV Rota Planlayıcı: seçilen ön plan veya başarılı yol kontrollü planı, hesap anındaki fiyat, süre, SOC, enerji, durak ve model ayarlarıyla sakla.
