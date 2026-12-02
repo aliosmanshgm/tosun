@@ -1,3 +1,5 @@
+> **v0.22.3b:** Çok duraklı rota, zorunlu EPDK CCS, planlı ziyaret süresi ve birleşik yol doğrulaması için `EV_COK_DURAK_KILAVUZU.md` güncel kılavuzunu kullanın. Aşağıdaki eski sürüm açıklamaları tarihsel olarak korunmuştur.
+
 > v0.22.2: Akıllı Şarj Durağı Optimizasyonu ve çok noktalı yol doğrulama için `EV_SARJ_DURAGI_KILAVUZU.md` dosyasını okuyun.
 
 > v0.22.1: Rakım, meteoroloji ve enerji/SOC hesabı artık mevcut; güncel kullanım için `EV_ENERJI_KILAVUZU.md` dosyasını okuyun. Aşağıdaki metin önceki sürümün tarihsel kılavuzudur.

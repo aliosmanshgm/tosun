@@ -1,3 +1,5 @@
+> **v0.22.3b:** Çok duraklı rota, zorunlu EPDK CCS, planlı ziyaret süresi ve birleşik yol doğrulaması için `EV_COK_DURAK_KILAVUZU.md` güncel kılavuzunu kullanın. Aşağıdaki eski sürüm açıklamaları tarihsel olarak korunmuştur.
+
 # TOSUN v0.22.2a — Akıllı Şarj Durağı Optimizasyonu
 
 ## v0.22.2a — Hızlı ve derin arama

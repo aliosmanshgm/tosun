@@ -6,6 +6,30 @@ function parseCoord(s){const a=String(s||'').trim().split(/\s*[,;]\s*/);if(a.len
 const rad=d=>d*Math.PI/180;
 function distance(a,b){const h=Math.sin(rad(b[1]-a[1])/2)**2+Math.cos(rad(a[1]))*Math.cos(rad(b[1]))*Math.sin(rad(b[0]-a[0])/2)**2;return 6371*2*Math.asin(Math.sqrt(Math.min(1,h)));}
 function routeFromGeoJSON(data){const f=data?.features?.[0],p=f?.geometry?.coordinates,s=f?.properties?.summary;if(f?.geometry?.type!=='LineString'||!Array.isArray(p)||p.length<2||!p.every(validCoord)||!s||!Number.isFinite(s.distance)||s.distance<=0||!Number.isFinite(s.duration)||s.duration<0)throw Error('Rota yanıtında geçerli yol geometrisi veya özet bulunamadı.');return {coordinates:p,distanceKm:s.distance/1000,durationMin:s.duration/60,source:'OpenRouteService'};}
+// Multi-point routes retain ORS waypoint indices and true per-leg distances/times.
+function routeWithWaypoints(data,points){
+ const full=routeFromGeoJSON(data),props=data.features[0].properties,w=props.way_points,parts=props.segments;
+ if(!Array.isArray(points)||points.length<2||!points.every(p=>validCoord(p.coordinate)))throw Error('Geçerli yol noktaları gerekli.');
+ if(!Array.isArray(w)||w.length!==points.length||!Array.isArray(parts)||parts.length!==points.length-1||w[0]!==0||w.at(-1)!==full.coordinates.length-1||!w.every((x,i)=>Number.isInteger(x)&&x>=0&&x<full.coordinates.length&&(!i||x>w[i-1])))throw Error('Yol servisi her durağa ayrı bir etap döndürmedi. Ardışık aynı/yakın noktaları kontrol edin.');
+ let km=0,minute=0,pause=0;const legs=[],waypoints=[];
+ for(let i=0;i<points.length;i++){
+  const p=points[i],snap=distance(p.coordinate,full.coordinates[w[i]]);if(snap>.3)throw Error(`${i+1}. nokta (${p.label||''}) yola 300 metreden uzağa eşlendi. Girişi kontrol edin.`);
+  const kind=i===0?'start':i===points.length-1?'end':p.kind||'via',pauseMin=kind==='visit'?Number(p.pauseMin):0;
+  if(!['start','end','via','visit','charge'].includes(kind)||!Number.isFinite(pauseMin)||pauseMin<0||pauseMin>1440||kind==='charge'&&!p.station)throw Error('Geçersiz ara durak.');
+  waypoints.push({...p,kind,pauseMin,km,minute,elapsedMin:minute+pause,snapKm:snap});pause+=pauseMin;
+  if(i===parts.length)break;const part=parts[i];if(!Number.isFinite(part.distance)||!Number.isFinite(part.duration)||part.distance<=0||part.duration<=0)throw Error('Geçersiz yol etabı.');
+  const d=part.distance/1000,t=part.duration/60;legs.push({index:i,from:w[i],to:w[i+1],startKm:km,endKm:km+d,startMinute:minute,endMinute:minute+t,pauseBefore:pause,distanceKm:d,durationMin:t});km+=d;minute+=t;
+ }
+ if(Math.abs(km-full.distanceKm)>Math.max(.1,full.distanceKm*.005)||Math.abs(minute-full.durationMin)>Math.max(.5,full.durationMin*.005))throw Error('Etap toplamları rota özetiyle uyuşmuyor.');
+ return {...full,distanceKm:km,durationMin:minute,legs,waypoints,pauseMin:pause,elapsedMin:minute+pause};
+}
+function driveMinuteAt(route,km){if(!route.legs?.length)return route.durationMin*km/route.distanceKm;const l=route.legs.find(x=>km<=x.endKm+1e-7)||route.legs.at(-1);return l.startMinute+l.durationMin*Math.max(0,Math.min(1,(km-l.startKm)/l.distanceKm));}
+function pauseBefore(route,km){return (route.waypoints||[]).reduce((sum,w)=>sum+(w.km<=km+1e-7?w.pauseMin||0:0),0);}
+function routeCorridor(stations,route,radius){if(!route.legs?.length||route.legs.length===1)return corridor(stations,route.coordinates,radius);const rows=[];for(const l of route.legs){const coords=route.coordinates.slice(l.from,l.to+1);let raw=0;for(let i=1;i<coords.length;i++)raw+=distance(coords[i-1],coords[i]);if(raw<=0)throw Error('Etap geometrisi geçersiz.');for(const s of corridor(stations,coords,radius))rows.push({...s,routeKm:l.startKm+s.alongKm/raw*l.distanceKm,occurrenceKey:String(s.id)+'@'+l.index,legIndex:l.index});}const sorted=rows.sort((a,b)=>a.routeKm-b.routeKm||a.offsetKm-b.offsetKm),last=new Map(),out=[];for(const s of sorted){const old=last.get(s.id);if(old&&Math.abs(old.routeKm-s.routeKm)<.005)continue;out.push(s);last.set(s.id,s);}return out;}
+// Merge all user waypoints and optimizer stops into a single ordered itinerary.
+// Mandatory charge is represented only once; visits at identical coordinates can share a point.
+function orderedEvents(route,plan){const user=route.waypoints;if(!user?.length)return null;const events=user.map(w=>({...w,stopIndex:null}));for(const [i,s] of (plan?.stops||[]).entries()){const st=s.station;let match=st.requiredId!=null?events.find(w=>w.id===st.requiredId&&w.kind==='charge'):events.find(w=>w.kind!=='charge'&&w.kind!=='start'&&w.kind!=='end'&&Math.abs(w.km-st.km)<.01&&distance(w.coordinate,st.coordinate)<.005&&w.stopIndex===null);if(st.requiredId!=null&&!match)throw Error('Zorunlu şarj durağı rota ile uyuşmuyor.');if(match){if(match.stopIndex!==null)throw Error('Mükerrer zorunlu şarj durağı.');match.stopIndex=i;}else events.push({kind:'auto-charge',coordinate:st.coordinate,km:st.km,label:st.name||st.id,pauseMin:0,stopIndex:i});}if(plan&&events.some(w=>w.kind==='charge'&&w.stopIndex===null))throw Error('Zorunlu şarj durağı planda bulunmuyor.');const start=events.shift(),end=events.splice(user.length-2,1)[0];events.sort((a,b)=>a.km-b.km||(a.stopIndex===null?-1:1)-(b.stopIndex===null?-1:1));return [start,...events,end];}
+function googleUrl(points){if(points.length<2||points.length>5)return null;const ll=p=>`${p[1]},${p[0]}`,q={api:'1',origin:ll(points[0]),destination:ll(points.at(-1)),travelmode:'driving'};if(points.length>2)q.waypoints=points.slice(1,-1).map(ll).join('|');return 'https://www.google.com/maps/dir/?'+new URLSearchParams(q);}
 function key(s){return String(s).toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').replace(/[^a-z0-9]/g,'');}
 function normalizeStations(raw){const found=[],seen=new Set();let visited=0;function walk(x,depth=0){if(!x||typeof x!=='object'||depth>16||++visited>500000)return;if(Array.isArray(x)){x.forEach(v=>walk(v,depth+1));return;}
  const m={};for(const [k,v] of Object.entries(x))m[key(k)]=v;const pick=(...ks)=>ks.map(k=>m[k]).find(v=>v!==undefined&&v!==null&&String(v).trim()!=='');
@@ -29,4 +53,4 @@ function corridor(stations,coordinates,radiusKm=5){if(!Array.isArray(coordinates
  for(const s of stations){const p=s.coordinate;if(!validCoord(p)||p[0]<west-padLon||p[0]>east+padLon||p[1]<south-padLat||p[1]>north+padLat)continue;let best=Infinity,progress=0;const kx=111.195*Math.cos(rad(p[1])),ky=111.195;
  for(let i=1;i<coordinates.length;i++){const a=coordinates[i-1],b=coordinates[i];const ax=(a[0]-p[0])*kx,ay=(a[1]-p[1])*ky,bx=(b[0]-p[0])*kx,by=(b[1]-p[1])*ky,dx=bx-ax,dy=by-ay,den=dx*dx+dy*dy;const t=den?Math.max(0,Math.min(1,-(ax*dx+ay*dy)/den)):0;const d=Math.hypot(ax+t*dx,ay+t*dy);if(d<best){best=d;progress=cum[i-1]+t*(cum[i]-cum[i-1]);}}
  if(best<=radiusKm)out.push({...s,offsetKm:best,alongKm:progress});}return out.sort((a,b)=>a.alongKm-b.alongKm||a.offsetKm-b.offsetKm);}
-return {validCoord,parseCoord,distance,routeFromGeoJSON,normalizeStations,corridor};});
+return {validCoord,parseCoord,distance,routeFromGeoJSON,routeWithWaypoints,driveMinuteAt,pauseBefore,routeCorridor,orderedEvents,googleUrl,normalizeStations,corridor};});

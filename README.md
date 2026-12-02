@@ -1,3 +1,10 @@
+## v0.22.3b — Çok duraklı rota planlama
+
+- En fazla 10 sıralanabilir manuel ara durak: geçiş, süreli ziyaret ve zorunlu EPDK CCS şarj noktası.
+- HeiGIT etap mesafe/süreleri; kesintisiz SOC, ziyaret molası dahil toplam süre ve meteoroloji geçiş saatleri. Zorunlu DC ve otomatik şarjlar aynı planın içinde; doğrulamada bütün noktalar korunur.
+- Rota ve şarj planı değişikliklerinde eski sonuçlar/bağlantılar temizlenir. Çok duraklı Google Maps aktarımında gerekirse etap bağlantıları. Firebase ve veri şeması değişmedi. HGM/TomTom gerekli değil.
+- Kurulum ve kabul testi: `EV_COK_DURAK_KILAVUZU.md`; mevcut v0.22.3a üzerine fark paketi.
+
 ## v0.22.3a — Gelişmiş kişisel veri kalibrasyonu
 
 - Teyitli son-şarj sayacı kayıtlarından bağımsız tüketim aralıkları; bilinen zaman/km çakışmalarını ve mükerrerleri ayırır. Aynı çevrim tek kalibrasyon örneğidir.
