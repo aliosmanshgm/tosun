@@ -1,0 +1,11 @@
+#evMapEditor[hidden],#evMapEditor [hidden]{display:none!important}
+#evRoute.map-editing #travelRouteCard>:not(#evMapToolbar):not(#evMap):not(#evMapEditor):not(#evMapStatus){display:none!important}
+#evRoute.map-editing> :not(#travelRouteCard){display:none!important}
+#evRoute.map-editing #evPlan,#evRoute.map-editing #evShowMap{display:none!important}
+#evMapEditor{margin-top:12px;border:1px solid var(--line);padding:14px;border-radius:12px}
+#evMapEditor label{min-width:0}#evMapEditor select{max-width:100%}
+#evMapEditor .map-edit-row{display:flex;gap:12px;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+#evMapEditor .map-edit-row small{display:block;color:var(--muted);margin-top:4px}
+#evMapEditor .map-edit-row .ev-actions{flex-wrap:wrap;flex-shrink:0}
+#evMapEditor .map-edit-list{margin:12px 0}
+@media(max-width:640px){#evMapEditor .map-edit-row{align-items:flex-start;flex-direction:column}#evMapEditor .ev-input-grid{grid-template-columns:1fr}#evMapEditor .ev-actions{flex-wrap:wrap}}

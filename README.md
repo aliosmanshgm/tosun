@@ -1,3 +1,7 @@
+## v0.24.0b — Harita üzerinden mola ve şarj planlama
+
+Standart/gelişmiş planlayıcıda etap seçimiyle serbest mola veya geçiş noktası ve filtrelenmiş EPDK zorunlu DC istasyonu ekleyen, mevcut durakları düzenleyen geri alınabilir harita taslağı. Toplu uygulama standart hesaplama zincirini yeniden başlatır; eski navigasyon taslakta erişilemez. Serbest nokta 2 km koridoru, 10 manuel ara durak sınırı. Süreye göre şarj, eş zamanlı molalar ve değişikliğe göre önbellekli hesaplama sonraki aşamalardır. Ayrıntılar: `EV_HARITA_YOLCULUK_DUZENLEYICI_KILAVUZU.md`.
+
 ## v0.24.0a — Standart yolculuk girişi ve otomatik hesaplama
 
 - Standart / Gelişmiş mod; ortak başlangıç, ara durak, varış, hareket SOC ve sağlayıcı girdileri. Şimdi seçeneği sorgu anında zamanı sabitler.
