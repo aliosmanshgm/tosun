@@ -1,3 +1,8 @@
+## v0.24.0c — Değişikliklere bağlı akıllı yeniden hesaplama
+
+- Standart modda rota/rakım 60 dk ve tam saatlik meteoroloji 30 dk oturum belleğinde; yeni koordinatlar, süre ve saat kapsamı kontrol edilir. Sağlayıcıya özel değişiklikte güncel enerji tahmini korunabilir. Yeni hesapta şarj optimizasyonu ve son doğrulama yeniden gereklidir. Zorla yenileme seçeneği ve aşama kaynak bilgileri eklendi. Gelişmiş manuel istekler değişmez.
+- v0.24.0b üzerine fark paketi. [Kullanım ve kabul testi](EV_AKILLI_YENIDEN_HESAPLAMA_KILAVUZU.md).
+
 ## v0.24.0b — Harita üzerinden mola ve şarj planlama
 
 Standart/gelişmiş planlayıcıda etap seçimiyle serbest mola veya geçiş noktası ve filtrelenmiş EPDK zorunlu DC istasyonu ekleyen, mevcut durakları düzenleyen geri alınabilir harita taslağı. Toplu uygulama standart hesaplama zincirini yeniden başlatır; eski navigasyon taslakta erişilemez. Serbest nokta 2 km koridoru, 10 manuel ara durak sınırı. Süreye göre şarj, eş zamanlı molalar ve değişikliğe göre önbellekli hesaplama sonraki aşamalardır. Ayrıntılar: `EV_HARITA_YOLCULUK_DUZENLEYICI_KILAVUZU.md`.
