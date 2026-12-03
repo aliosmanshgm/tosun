@@ -1,3 +1,9 @@
+## v0.23.1 — Harita performansı ve son aşamada DC istasyonu seçimi
+
+- Türkiye katmanı yalnız açıkça seçilince yüklenir; harita kaynakları ayrıştırıldı, tekrar çizimler birleştirildi ve kapatma eklendi. Konumsal segment indeksi koridor hesabını hızlandırır.
+- Seçili ve alternatif şarj planlarının istasyonları haritada seçilebilir; istasyon üzerinden bütün planı seçme veya zorunlu durak ekleyip yeniden hesaplama.
+- v0.23.0 üzerine fark paketi. [Kurulum ve kabul testi](EV_HARITA_PERFORMANS_KILAVUZU.md).
+
 ## v0.23.0 — Bütünleşik akıllı EV seyahat asistanı
 
 - Önceki rota sayfasında 6 adımlı çalışma alanı, seçili strateji, plan özeti, bütçe ve mevcut navigasyon bağlantısı. Modüller korunur, dış sorgular kullanıcı tarafından başlatılır.
