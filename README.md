@@ -1,3 +1,10 @@
+## v0.24.0a — Standart yolculuk girişi ve otomatik hesaplama
+
+- Standart / Gelişmiş mod; ortak başlangıç, ara durak, varış, hareket SOC ve sağlayıcı girdileri. Şimdi seçeneği sorgu anında zamanı sabitler.
+- Tek düğmeyle rota/rakım → meteoroloji → enerji/SOC → optimizasyon. Yeterli kişisel veri varsa öneriler uygulanır. Eksik hava verisiyle otomatik geçiş yoktur.
+- Hata sonrası geçerli aşamadan devam, iptal ve geç gelen rota yanıtına karşı koruma; haritadan mevcut DC seçimi ve son dinamik doğrulama. Gelişmiş ekranlar korunur.
+- v0.23.1 üzerine fark paketi. [Kurulum ve kabul testi](EV_STANDART_PLANLAYICI_KILAVUZU.md).
+
 ## v0.23.1 — Harita performansı ve son aşamada DC istasyonu seçimi
 
 - Türkiye katmanı yalnız açıkça seçilince yüklenir; harita kaynakları ayrıştırıldı, tekrar çizimler birleştirildi ve kapatma eklendi. Konumsal segment indeksi koridor hesabını hızlandırır.

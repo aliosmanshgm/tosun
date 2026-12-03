@@ -1,0 +1,16 @@
+#evRoute .guided-only[hidden],#evRoute .guided-mode [hidden]{display:none!important}
+#evRoute[data-planner-mode="standard"] #travelAssistant,#evRoute[data-planner-mode="standard"] #evEnergy,#evRoute[data-planner-mode="standard"] #evChargeOpt,#evRoute[data-planner-mode="standard"] #epvysRegistry,#evRoute[data-planner-mode="standard"] .guided-station-detail,#evRoute[data-planner-mode="standard"] #evPlan,#evRoute[data-planner-mode="standard"] #evGoogle,#evRoute[data-planner-mode="standard"] #evApple,#evRoute[data-planner-mode="standard"] #evBaseLinks,#evRoute[data-planner-mode="standard"] #evMapBack{display:none!important}
+#evRoute[data-planner-mode="advanced"] .guided-only{display:none!important}
+#evRoute .guided-mode{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;margin-bottom:14px}
+#evRoute .guided-mode h2{margin:4px 0}#evRoute .guided-mode p{margin:4px 0}
+#guidedPlanner{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}
+#guidedPlanner .ev-input-grid{margin:8px 0}#guidedPlanner label{min-width:0}#guidedPlanner select{max-width:100%}
+#guidedPlanner .guided-preferences{border:1px solid var(--line);border-radius:10px;padding:10px;margin:12px 0}
+.guided-progress{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;list-style:none;padding:0;margin:12px 0}
+.guided-progress li{border:1px solid var(--line);border-radius:10px;padding:9px;overflow-wrap:anywhere;font-size:13px}
+.guided-progress li[data-state="running"]{border-color:#168a98;font-weight:700}.guided-progress li[data-state="done"]{border-color:#18996a}.guided-progress li[data-state="failed"]{border-color:#d14343}
+.guided-progress small{display:block;margin-top:4px;color:var(--muted)}
+#guidedResult{margin-top:14px}#guidedResult .ev-actions{flex-wrap:wrap}#guidedStatus{overflow-wrap:anywhere}
+#guidedDepartHost[hidden]{display:none!important}
+@media(max-width:640px){.guided-progress{grid-template-columns:repeat(2,minmax(0,1fr))}#guidedPlanner .ev-input-grid{grid-template-columns:1fr}#evRoute .guided-mode{display:block}}
+#guidedProviderHost[hidden]{display:none!important}
