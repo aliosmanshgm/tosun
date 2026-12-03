@@ -1,3 +1,8 @@
+## v0.24.0 — Bütünleşik etkileşimli akıllı seyahat planlayıcı
+
+- Standart modda tanımla → haritada düzenle → onayla akışı. Aynı şablon/bütçe alanları Gelişmiş modla paylaşılır. Seçili planın sıralı zaman çizelgesi, süre dağılımı, SOC ve rakım profili, sıcaklık ve geçiş saati tablosu; fiyat ve yardımcı tüketim ayrıntıları. Ön plan ve yol/dinamik hava kontrolü ayrı gösterilir. Başarısız kontrol sonrası rapor ve navigasyon temizlenir. Mevcut hesaplama motorları korunur.
+- v0.24.0d üzerine fark paketi. [Kullanım kılavuzu](EV_BUTUNLESIK_PLANLAYICI_KILAVUZU.md) · [32 maddelik kabul testi](TOSUN_KABUL_TESTI_v0240.md).
+
 ## v0.24.0d — Süreye göre şarj ve eş zamanlı mola
 
 - Harita taslağında zorunlu DC duraklarına otomatik, sabit net süre veya sabit SOC hedefi; eş zamanlı/ardışık yemek molası ve 0–10 kW şarj dışı yardımcı güç tanımlanabilir. Ziyaret yardımcı enerjisi, optimizasyon, dinamik meteoroloji, maliyet ve yolculuk kaydına yansır. Sabit tercihler sessizce değiştirilmez. Şablonlar yeni isteğe bağlı alanları korur; önceki kayıtlar değiştirilmez. Kısıtlı durumlarda yaklaşık arama yapılır.
