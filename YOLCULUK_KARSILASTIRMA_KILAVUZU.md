@@ -1,3 +1,5 @@
+> **v0.24.0d güncellemesi:** Sabit süre/SOC, eş zamanlı/ardışık mola ve şarj dışı yardımcı tüketim için [yeni kullanım kılavuzu](EV_SURE_MOLA_KILAVUZU.md) geçerlidir. Aşağıdaki önceki sürüm açıklamalarındaki sınırlamalar, yeni kılavuzun kapsadığı özellikler için güncellenmiştir.
+
 > **v0.22.6:** Dinamik hava kontrolü başarılı bir plan kaydedilirse güncel ölçütler, hava kapsamı, veri alınma zamanı ve hesap turu özeti de sabitlenir. Daha önce kaydedilen planlar değişmez. [Dinamik meteoroloji kılavuzu](EV_DINAMIK_METEOROLOJI_KILAVUZU.md).
 
 # TOSUN v0.22.4 — Planlanan ve gerçekleşen yolculuk karşılaştırması

@@ -1,3 +1,5 @@
+> **v0.24.0d güncellemesi:** Sabit süre/SOC, eş zamanlı/ardışık mola ve şarj dışı yardımcı tüketim için [yeni kullanım kılavuzu](EV_SURE_MOLA_KILAVUZU.md) geçerlidir. Aşağıdaki önceki sürüm açıklamalarındaki sınırlamalar, yeni kılavuzun kapsadığı özellikler için güncellenmiştir.
+
 ## v0.22.6 — Dinamik meteoroloji ve SOC kontrolü
 
 Varsayılan yol kontrolü artık şarj ve ziyaret sürelerine göre saatlik hava tahminlerini yeniden değerlendirir; seçili istasyon sırası korunur, hedefler gerekirse artırılır. Ayrıntılar ve sınırlamalar: [EV_DINAMIK_METEOROLOJI_KILAVUZU.md](EV_DINAMIK_METEOROLOJI_KILAVUZU.md). İlk hava örnekleriyle kontrol yalnız açıkça seçilen eski yöntemdir. Önceki sürüm açıklamaları tarihsel olarak korunur.

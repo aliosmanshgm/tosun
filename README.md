@@ -1,3 +1,8 @@
+## v0.24.0d — Süreye göre şarj ve eş zamanlı mola
+
+- Harita taslağında zorunlu DC duraklarına otomatik, sabit net süre veya sabit SOC hedefi; eş zamanlı/ardışık yemek molası ve 0–10 kW şarj dışı yardımcı güç tanımlanabilir. Ziyaret yardımcı enerjisi, optimizasyon, dinamik meteoroloji, maliyet ve yolculuk kaydına yansır. Sabit tercihler sessizce değiştirilmez. Şablonlar yeni isteğe bağlı alanları korur; önceki kayıtlar değiştirilmez. Kısıtlı durumlarda yaklaşık arama yapılır.
+- v0.24.0c üzerine fark paketi. [Kullanım ve kabul testi](EV_SURE_MOLA_KILAVUZU.md).
+
 ## v0.24.0c — Değişikliklere bağlı akıllı yeniden hesaplama
 
 - Standart modda rota/rakım 60 dk ve tam saatlik meteoroloji 30 dk oturum belleğinde; yeni koordinatlar, süre ve saat kapsamı kontrol edilir. Sağlayıcıya özel değişiklikte güncel enerji tahmini korunabilir. Yeni hesapta şarj optimizasyonu ve son doğrulama yeniden gereklidir. Zorla yenileme seçeneği ve aşama kaynak bilgileri eklendi. Gelişmiş manuel istekler değişmez.

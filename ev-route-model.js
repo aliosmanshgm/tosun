@@ -6,6 +6,13 @@ function parseCoord(s){const a=String(s||'').trim().split(/\s*[,;]\s*/);if(a.len
 const rad=d=>d*Math.PI/180;
 function distance(a,b){const h=Math.sin(rad(b[1]-a[1])/2)**2+Math.cos(rad(a[1]))*Math.cos(rad(b[1]))*Math.sin(rad(b[0]-a[0])/2)**2;return 6371*2*Math.asin(Math.sqrt(Math.min(1,h)));}
 function routeFromGeoJSON(data){const f=data?.features?.[0],p=f?.geometry?.coordinates,s=f?.properties?.summary;if(f?.geometry?.type!=='LineString'||!Array.isArray(p)||p.length<2||!p.every(validCoord)||!s||!Number.isFinite(s.distance)||s.distance<=0||!Number.isFinite(s.duration)||s.duration<0)throw Error('Rota yanıtında geçerli yol geometrisi veya özet bulunamadı.');return {coordinates:p,distanceKm:s.distance/1000,durationMin:s.duration/60,source:'OpenRouteService'};}
+// A stop policy is optional; legacy points remain unchanged.
+function stopPolicy(kind,raw){if(raw==null)return undefined;if(typeof raw!=='object'||Array.isArray(raw))throw Error('Geçersiz mola ayarı.');
+ const val=(v,lo,hi,integer=false)=>{if(v===null||v===undefined||String(v).trim()===''||typeof v==='boolean'||typeof v==='object'||!Number.isFinite(Number(v))||Number(v)<lo||Number(v)>hi||integer&&!Number.isInteger(Number(v)))throw Error('Geçersiz mola/şarj değeri.');return Number(v);};
+ if(!['visit','charge'].includes(kind))return undefined;const auxKw=val(raw.auxKw??0,0,10);if(kind==='visit')return auxKw?{auxKw}:undefined;
+ const mode=raw.mode??'auto',mealMin=val(raw.mealMin??0,0,1440,true),parallel=raw.parallel!==false;if(!['auto','time','target'].includes(mode))throw Error('Geçersiz şarj yöntemi.');
+ const result={mode,mealMin,parallel,auxKw};if(mode==='time')result.minutes=val(raw.minutes,1,240,true);if(mode==='target')result.targetSoc=val(raw.targetSoc,5,100);return mode==='auto'&&!mealMin&&!auxKw?undefined:result;}
+function visitAux(w){return w.kind==='visit'?(w.stopPolicy?.auxKw||0)*(w.pauseMin||0)/60:0;}
 // Multi-point routes retain ORS waypoint indices and true per-leg distances/times.
 function routeWithWaypoints(data,points){
  const full=routeFromGeoJSON(data),props=data.features[0].properties,w=props.way_points,parts=props.segments;
@@ -16,7 +23,7 @@ function routeWithWaypoints(data,points){
   const p=points[i],snap=distance(p.coordinate,full.coordinates[w[i]]);if(snap>.3)throw Error(`${i+1}. nokta (${p.label||''}) yola 300 metreden uzağa eşlendi. Girişi kontrol edin.`);
   const kind=i===0?'start':i===points.length-1?'end':p.kind||'via',pauseMin=kind==='visit'?Number(p.pauseMin):0;
   if(!['start','end','via','visit','charge'].includes(kind)||!Number.isFinite(pauseMin)||pauseMin<0||pauseMin>1440||kind==='charge'&&!p.station)throw Error('Geçersiz ara durak.');
-  waypoints.push({...p,kind,pauseMin,km,minute,elapsedMin:minute+pause,snapKm:snap});pause+=pauseMin;
+  waypoints.push({...p,kind,pauseMin,stopPolicy:stopPolicy(kind,p.stopPolicy),km,minute,elapsedMin:minute+pause,snapKm:snap});pause+=pauseMin;
   if(i===parts.length)break;const part=parts[i];if(!Number.isFinite(part.distance)||!Number.isFinite(part.duration)||part.distance<=0||part.duration<=0)throw Error('Geçersiz yol etabı.');
   const d=part.distance/1000,t=part.duration/60;legs.push({index:i,from:w[i],to:w[i+1],startKm:km,endKm:km+d,startMinute:minute,endMinute:minute+t,pauseBefore:pause,distanceKm:d,durationMin:t});km+=d;minute+=t;
  }
@@ -68,4 +75,4 @@ function mapRecommendations(choices,selected){const rows=new Map();for(const cho
 const ROUTE_CACHE_MS=60*60*1000, WEATHER_CACHE_MS=30*60*1000;
 function geometryKey(points){if(!Array.isArray(points)||points.length<2||!points.every(p=>validCoord(p.coordinate)))throw Error('Geçerli sıralı yol noktaları gerekli.');return JSON.stringify(points.map(p=>p.coordinate.slice(0,2)));}
 function cacheFresh(entry,ttl,now=Date.now()){return !!entry&&Number.isFinite(entry.fetchedAt)&&Number.isFinite(now)&&now>=entry.fetchedAt&&now-entry.fetchedAt<ttl;}
-return {ROUTE_CACHE_MS,WEATHER_CACHE_MS,geometryKey,cacheFresh,validCoord,parseCoord,distance,routeFromGeoJSON,routeWithWaypoints,driveMinuteAt,pauseBefore,routeCorridor,orderedEvents,googleUrl,googleSections,ccsPower,officialCCS,legChargeCandidates,normalizeStations,corridor,mapRecommendations};});
+return {stopPolicy,visitAux,ROUTE_CACHE_MS,WEATHER_CACHE_MS,geometryKey,cacheFresh,validCoord,parseCoord,distance,routeFromGeoJSON,routeWithWaypoints,driveMinuteAt,pauseBefore,routeCorridor,orderedEvents,googleUrl,googleSections,ccsPower,officialCCS,legChargeCandidates,normalizeStations,corridor,mapRecommendations};});
