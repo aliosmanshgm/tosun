@@ -1,3 +1,7 @@
+## v0.25.0b3-r1 — Rakım HTTP 429 düzeltmesi
+
+500 m hedef örnekleme korunur. 500 yeni koordinat/61 saniye yerel güvenlik bütçesi, HTTP 429 bekleme kilidi, başarılı paketlerin oturumluk nokta önbelleği ve standart modda ilerleme mesajları eklendi. Uzun rotalarda kota beklemeleri normaldir. Tüm verileri yeniden sorgula önbelleği atlar fakat kota korumasını atlamaz. Firebase ve kayıt şeması değişmedi. Ayrıntılar: `EV_BAGIMSIZ_RAKIM_KILAVUZU.md`.
+
 ## v0.25.0b3 — Bağımsız rakım sağlayıcı mimarisi
 
 - OSRM yol geometrisi Open-Meteo / Copernicus DEM GLO-90 arazi rakımıyla zenginleştirilir. Standart EV planlama, enerji/SOC, meteoroloji, şarj optimizasyonu ve aynı sağlayıcılarla nihai dinamik doğrulama etkinleşir.

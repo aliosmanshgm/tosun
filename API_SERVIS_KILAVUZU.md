@@ -25,3 +25,6 @@
 
 ## Test ve sınırlar
 `node tests/api-services.test.js` ve mevcut test dosyaları. Bağlantı testlerinin yanıtları otomatik testte taklit edilir; gerçek kişisel anahtar, canlı EPDK yanıtı ve iPhone üzerinde test gereklidir. Firebase yapılandırması ve araç veri şeması değiştirilmedi.
+
+### v0.25.0b3-r1 rakım kota koruması
+Rakım bağlantı testi aynı sayfa içindeki rota rakımı bütçesini kullanır. HTTP 429 sonrası ayrıntılı hata nedeni/bekleme süresi gösterilir. Uzun rota hesaplanırken gereksiz bağlantı testi yapmayın. Kota koruması sayfa düzeyindedir ve sunucu toplamını, diğer cihazları veya meteoroloji kullanımını bilmez.

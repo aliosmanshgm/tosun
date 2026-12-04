@@ -36,14 +36,14 @@ with sync_playwright() as w:
  page.wait_for_function("!TOSUNChargeOptUI.getAssistantState().roadBusy",timeout=30000)
  page.wait_for_timeout(250)
  verified=page.evaluate('''()=>{const p=TOSUNChargeOptUI.getJourneySnapshot(),$=id=>document.getElementById(id);return {verified:p?.verified,dynamic:p?.dynamicWeather?.status,source:p?.routing?.elevationSource,arrival:p?.metrics?.arrivalSoc,save:!$('guidedSave').disabled,status:$('optRoadStatus').textContent,dynamicStatus:$('optDynamicStatus').textContent,calls:_calls.map(x=>x.kind)};}''')
- assert verified.get('verified') and verified['dynamic']=='stable' and 'Open-Meteo' in verified['source'] and verified['arrival']>=20 and verified['calls']==['osrm','elevation','weather','osrm','elevation','weather'],verified
- print('Final charge route, fresh terrain and dynamic weather:',verified)
+ assert verified.get('verified') and verified['dynamic']=='stable' and 'Open-Meteo' in verified['source'] and verified['arrival']>=20 and verified['calls']==['osrm','elevation','weather','osrm','weather'],verified
+ print('Final charge route, cached exact terrain and dynamic weather:',verified)
  # A failed fresh terrain check must not retain the previously verified EV result.
- page.wait_for_timeout(1150);page.evaluate("_elevationStatus=429;document.getElementById('guidedVerify').click()")
+ page.wait_for_timeout(1150);page.evaluate("TOSUNElevationProvider.defaultService.clearCache();_elevationStatus=429;document.getElementById('guidedVerify').click()")
  page.wait_for_function("!TOSUNChargeOptUI.getAssistantState().roadBusy",timeout=30000);page.wait_for_timeout(250)
  rejected=page.evaluate("""()=>{const $=id=>document.getElementById(id);return {failed:TOSUNChargeOptUI.getAssistantState().failed,save:$('guidedSave').disabled,nav:$('guidedGoogle').hidden,status:$('optRoadStatus').textContent};}""")
  assert rejected['failed'] and rejected['save'] and rejected['nav'] and '429' in rejected['status'],rejected
- page.evaluate("_elevationStatus=200")
+ page.evaluate("_elevationStatus=200;window._originalNow=Date.now;Date.now=()=>_originalNow()+66000")
  print('Final elevation HTTP 429 blocks previously verified plan:',rejected)
  # Same geometry with changed visit uses the enriched cache, not a second API call.
  reuse=page.evaluate('''async()=>{const n=_calls.length,a=await TOSUNRoutePlannerUI.ensureRoute();TOSUNRoutePlannerUI.loadDraftPoints(_points.map(p=>p.kind==='visit'?{...p,pauseMin:60}:p));const c=await TOSUNRoutePlannerUI.ensureRoute();return {a,c,pause:TOSUNRoutePlannerUI.getContext().route.pauseMin,delta:_calls.length-n};}''')
