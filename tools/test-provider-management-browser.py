@@ -39,6 +39,7 @@ with sync_playwright() as w:
  verified=page.evaluate('''()=>{const p=TOSUNChargeOptUI.getJourneySnapshot(),$=id=>document.getElementById(id);return {details:TOSUNChargeOptUI.getResultContext()?.plan?.route?.elevationDetails,verified:p?.verified,dynamic:p?.dynamicWeather?.status,source:p?.routing?.elevationSource,arrival:p?.metrics?.arrivalSoc,save:!$('guidedSave').disabled,status:$('optRoadStatus').textContent,dynamicStatus:$('optDynamicStatus').textContent,calls:_calls.map(x=>x.kind)};}''')
  assert verified.get('verified') and verified['dynamic']=='stable' and 'Open-Meteo' in verified['source'] and verified['arrival']>=20 and verified['calls']==['osrm','elevation','weather','osrm','elevation','weather'] and verified['details']['mode']=='fine' and verified['details']['maxGapMeters']<=501 and verified['details']['cachedPoints']>0,verified
  print('Final charge route, cached exact terrain and dynamic weather:',verified)
+ stages=page.evaluate('TOSUNApiBudget.efficiency.snapshot().stages');assert stages['plan']['success']==1 and stages['final']['success']==1 and stages['final']['unique']>0,stages
 
  # Explicit two-provider comparison must not replace the verified plan or request current OSRM again.
  compared=page.evaluate('''async()=>{const $=id=>document.getElementById(id);$('apiOrsKey').value='comparison-key';$('apiServiceForm').dispatchEvent(new Event('submit',{cancelable:true}));const stable=()=>{const a=TOSUNChargeOptUI.getJourneySnapshot();return JSON.stringify({verified:a?.verified,routing:a?.routing,metrics:a?.metrics,dynamic:a?.dynamicWeather,stops:a?.stops});};const snap=stable(),base=TOSUNRoutePlannerUI.getContext().route,n=_calls.length;await $('evCompareRun').onclick();const cells=[...$('evCompareResult').querySelectorAll('tbody tr')].map(r=>[...r.cells].map(c=>c.textContent));return {same:snap===stable(),sameRoute:base===TOSUNRoutePlannerUI.getContext().route,rows:cells,calls:_calls.slice(n).map(x=>x.kind),key:_calls.at(-1).headers?.Authorization,status:$('evCompareStatus').textContent,select:!$('evCompareUseHeigit').disabled};}''')
@@ -47,6 +48,7 @@ with sync_playwright() as w:
  assert all(v.endswith('kWh') for v in energy_row[1:]),compared
  assert 'Aktif plan değiştirilmedi' in compared['status'],compared
  print('Read-only comparison with same verified plan and baseline energies:',compared)
+ stages=page.evaluate('TOSUNApiBudget.efficiency.snapshot().stages');assert stages['compare']['reusedProfiles']==1 and stages['compare']['success']==0,stages
  # Cancellation while alternate query is pending. Route, charge plan and points must remain intact.
  canceled=page.evaluate('''async()=>{const $=id=>document.getElementById(id),base=TOSUNRoutePlannerUI.getContext().route;_orsDelay=150;const task=$('evCompareRun').onclick();await new Promise(r=>setTimeout(r,30));$('evCompareCancel').click();await task;_orsDelay=0;return {empty:$('evCompareResult').children.length===0,same:base===TOSUNRoutePlannerUI.getContext().route,verified:TOSUNChargeOptUI.getJourneySnapshot()?.verified};}''')
  assert canceled==dict(empty=True,same=True,verified=True),canceled

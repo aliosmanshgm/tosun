@@ -1,3 +1,9 @@
+## v0.25.0b-r2 — Rakım önbelleği verimlilik analizi ve performans iyileştirmesi
+
+- Ön planlama, nihai doğrulama ve karşılaştırma için benzersiz koordinat eşleşmesi, gönderilen HTTP/koordinat, teorik önlenen paket ve süre ölçümleri; başarısızlık, iptal ve tam profil tekrarları ayrı. Adaptif sıklaştırma aynı işlemde yeni alınmış noktaları tekrar tasarruf saymaz.
+- Hesap bazlı cihaz istatistiği (konum/rota adı yok), yaş ve kapasite analizi, 60 işlem geçmişi, yerel koordinat haritası (altlık veya ağ çağrısı yok). Mevcut b4 kayıt anahtarları ve r1 kota/örnekleme davranışı korunur. Tekrar okumalarda ayrıştırma ve sıralama iyileştirildi.
+- v0.25.0b-r1 üzerine fark paketi. [Kullanım, ölçüt tanımları, sınırlamalar ve kabul testi](EV_RAKIM_VERIMLILIK_KILAVUZU.md).
+
 ## v0.25.0b-r1 — Akıllı rakım örnekleme ve kota optimizasyonu
 
 - Ekonomik 2.000 m, varsayılan Dengeli 1.000 m, Hassas 500 m hedefi; ölçülmüş belirgin ortalama eğimlerde tek sıklaştırma turu. Eski kayıtlar aynı koordinatlarda veya yol üzerinde 0,15 m yuvarlama toleransıyla örnek olarak tekrar kullanılır; yakın yollar karıştırılmaz. Gerçek örnek aralığı ve yeni/önbellek sayıları gösterilir.

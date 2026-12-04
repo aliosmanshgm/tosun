@@ -1,3 +1,5 @@
+> **v0.25.0b-r2:** Yeni verimlilik merkezi, hesap bazlı ölçümler, yerel nokta haritası ve performans iyileştirmesi için [Rakım Verimlilik Kılavuzu](EV_RAKIM_VERIMLILIK_KILAVUZU.md). Mevcut rakım ve kota anahtarları korunur.
+
 # TOSUN v0.25.0b-r1 — Akıllı Rakım Örnekleme ve Kota Optimizasyonu
 
 ## Kurulum
