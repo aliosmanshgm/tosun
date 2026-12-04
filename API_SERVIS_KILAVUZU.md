@@ -1,3 +1,7 @@
+# v0.25.0b4 güncelleme notu
+
+Open-Meteo rakım ve hava ortak yerel kota bütçesine bağlandı. API ayarlarında kalıcı rakım önbelleği seçeneği ve yerel kullanım göstergeleri bulunur. Güncel ayrıntılar: `EV_API_KOTA_ONBELLEK_KILAVUZU.md`. Aşağıdaki b3-r1 bölümü önceki sürümün davranışını anlatır.
+
 > **v0.25.0b3 güncellemesi:** OSRM ile bağımsız Open-Meteo rakımı ve EV planlama artık kullanılabilir. Bu dokümanın eski sürüm açıklamaları tarihsel kapsamı yansıtır. Güncel kurulum, kısıtlar ve kabul testi için [Bağımsız rakım kılavuzu](EV_BAGIMSIZ_RAKIM_KILAVUZU.md).
 
 > v0.22.0c güncellemesi: EPDK doğrudan tarayıcı testi kapalıdır; OCM ve cihaz önbelleği kullanılır. Bu kılavuzdaki önceki davranışların yerini `ISTASYON_VERI_KILAVUZU.md` içindeki yeni açıklamalar alır.

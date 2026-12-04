@@ -1,3 +1,7 @@
+# v0.25.0b4 güncelleme notu
+
+Bu b3-r1 kılavuzuna ek olarak v0.25.0b4 kalıcı cihaz önbelleği ve ortak kota yönetimi için `EV_API_KOTA_ONBELLEK_KILAVUZU.md` dokümanına bakınız.
+
 # TOSUN v0.25.0b3-r1 — Bağımsız rakım sağlayıcı mimarisi
 
 ## Kurulum

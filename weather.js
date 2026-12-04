@@ -13,9 +13,7 @@
   }
 
   async function fetchJson(url){
-    const r=await fetch(url,{cache:'no-store'});
-    if(!r.ok)throw new Error(`Hava servisi HTTP ${r.status}`);
-    return r.json();
+    const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),25000);let r;try{const opts={cache:'no-store',credentials:'omit',signal:ctrl.signal};r=await (window.TOSUNApiBudget?.shared?window.TOSUNApiBudget.shared.request('weather',url,opts,{weight:window.TOSUNApiBudget.weatherWeight(url)}):fetch(url,opts));if(!r.ok)throw new Error(`Hava servisi HTTP ${r.status}`);return await r.json();}finally{clearTimeout(timer);}
   }
 
   async function openMeteoCurrent(lat,lon){

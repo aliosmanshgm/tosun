@@ -1,3 +1,9 @@
+## v0.25.0b4 — Kalıcı rakım önbelleği ve bütünleşik API kota yönetimi
+
+- Hesap bazlı, isteğe bağlı cihaz rakım önbelleği: 365 gün, 30.000 nokta, tam koordinat eşleşmesi, geçerli paketlerin ayrı kaydı.
+- Open-Meteo rakım/hava için ortak kalıcı yerel bütçe ve 429 kilidi; OSRM/HeiGIT ayrı izleme; mevcut EPDK/OCM kuralları korunur.
+- API ayarlarında kota/önbellek paneli, silme ve yenileme. Firebase/araç veri şeması değişmedi. b3-r1 üzerine fark paketi. [Kurulum ve kabul testi](EV_API_KOTA_ONBELLEK_KILAVUZU.md).
+
 ## v0.25.0b3-r1 — Rakım HTTP 429 düzeltmesi
 
 500 m hedef örnekleme korunur. 500 yeni koordinat/61 saniye yerel güvenlik bütçesi, HTTP 429 bekleme kilidi, başarılı paketlerin oturumluk nokta önbelleği ve standart modda ilerleme mesajları eklendi. Uzun rotalarda kota beklemeleri normaldir. Tüm verileri yeniden sorgula önbelleği atlar fakat kota korumasını atlamaz. Firebase ve kayıt şeması değişmedi. Ayrıntılar: `EV_BAGIMSIZ_RAKIM_KILAVUZU.md`.

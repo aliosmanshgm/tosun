@@ -14,7 +14,7 @@ with sync_playwright() as w:
  window.T10XApp={getData:()=>({settings:{currentSoc:80,batteryUsableCapacity:88.5,preferredMinSoc:20,preferredMaxSoc:80},trips:[],charges:[]})};
  window.TOSUNEpdkRegistryUI={routeRows:()=>[]};window._calls=[];window._status=200;window._delay=0;window._missing=false;
  window.fetch=async(url,opt)=>{if(!String(url).includes('/directions/driving-car/geojson'))throw Error('unexpected fetch '+url);const req=JSON.parse(opt.body);_calls.push({url,body:req,key:opt.headers.Authorization});const status=_status,delay=_delay,missing=_missing;if(delay)await new Promise(r=>setTimeout(r,delay));if(opt.signal?.aborted)throw Object.assign(Error('abort'),{name:'AbortError'});if(status!==200)return {ok:false,status};const c=req.coordinates.map(p=>[...p,missing===true?null:missing==='invalid'?false:850]);const legs=c.slice(1).map((p,i)=>{const d=TOSUNEVRoute.distance(p,c[i])*1000;return {distance:d,duration:d/22};});const data={features:[{geometry:{type:'LineString',coordinates:c},properties:{summary:{distance:legs.reduce((a,l)=>a+l.distance,0),duration:legs.reduce((a,l)=>a+l.duration,0)},way_points:c.map((_,i)=>i),segments:legs}}]};return {ok:true,status:200,text:async()=>JSON.stringify(data)};};}''')
- for f in ['ev-routing-provider-model.js','ev-route-model.js','ev-elevation-provider-model.js','station-data.js','api-services.js','ev-energy-model.js','ev-energy-ui.js','ev-travel-assistant-model.js','ev-route-ui.js']:
+ for f in ['ev-routing-provider-model.js','ev-route-model.js','api-quota-cache-model.js','ev-elevation-provider-model.js','station-data.js','api-services.js','ev-energy-model.js','ev-energy-ui.js','ev-travel-assistant-model.js','ev-route-ui.js']:
   page.add_script_tag(path=str(root/f))
  page.evaluate('''()=>{document.body.classList.remove('auth-locked');document.getElementById('appShell').hidden=false;document.getElementById('evRoute').classList.add('active');}''')
  page.wait_for_timeout(100)
@@ -33,6 +33,9 @@ with sync_playwright() as w:
  bad=page.evaluate('''async()=>{_status=429;const r=await TOSUNRoutePlannerUI.ensureRoute({force:true});return {r,empty:TOSUNRoutePlannerUI.getContext()===null,status:document.getElementById('evStatus').textContent};}''')
  assert bad['empty'] and '429' in bad['status'],bad
  print('429 rejects and clears route:',bad)
+ blocked=page.evaluate('''async()=>{_status=200;const n=_calls.length;await TOSUNRoutePlannerUI.ensureRoute({force:true});return _calls.length===n&&document.getElementById('evStatus').textContent.includes('429');}''')
+ assert blocked,'Persisted HeiGIT cooldown failed'
+ page.evaluate('window._realNow=Date.now;Date.now=()=>_realNow()+66000')
  missing=page.evaluate('''async()=>{_status=200;_missing=true;await TOSUNRoutePlannerUI.ensureRoute({force:true});return {route:!!TOSUNRoutePlannerUI.getContext(),disabled:document.getElementById('evEnergyCalc').disabled,topo:document.getElementById('evTopoStatus').textContent};}''')
  assert missing['route'] and missing['disabled'] and 'eksik' in missing['topo'],missing
  print('Missing elevation disables energy:',missing)
