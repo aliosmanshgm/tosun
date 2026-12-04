@@ -1,3 +1,9 @@
+## v0.25.0a — Çoklu platform navigasyon aktarım motoru
+
+- Ortak aktarım paneli: Google Maps (9/3 ara nokta ve bölümler), Apple Unified Maps (çoklu waypoint ve eski cihaz etapları), Yandex Maps web (birleşik deneme / iki noktalı etaplar), Trumore/Togg koordinat ve sistem paylaşımı. Yandex Navigator erişim anahtarı/imzası ve Trumore doğrudan araç entegrasyonu henüz yoktur.
+- Mevcut sıralı yolculuk modeli üzerinden tüm duraklar, altı ondalıklı koordinatlar, JSON, GPX ve GeoJSON. Plan değişince panel geçersiz olur; dinamik kontrol tamamlanmadan DC planı ortak panelden aktarılamaz. Harici navigasyon yolu yeniden hesaplar. Yeni API sorgusu veya Firebase yazımı yoktur.
+- v0.24.0 üzerine fark paketi. [Kullanım ve gerçek cihaz kabul testi](EV_NAVIGASYON_AKTARIM_KILAVUZU.md).
+
 ## v0.24.0 — Bütünleşik etkileşimli akıllı seyahat planlayıcı
 
 - Standart modda tanımla → haritada düzenle → onayla akışı. Aynı şablon/bütçe alanları Gelişmiş modla paylaşılır. Seçili planın sıralı zaman çizelgesi, süre dağılımı, SOC ve rakım profili, sıcaklık ve geçiş saati tablosu; fiyat ve yardımcı tüketim ayrıntıları. Ön plan ve yol/dinamik hava kontrolü ayrı gösterilir. Başarısız kontrol sonrası rapor ve navigasyon temizlenir. Mevcut hesaplama motorları korunur.
