@@ -1,3 +1,5 @@
+> **v0.25.0b3 güncellemesi:** OSRM ile bağımsız Open-Meteo rakımı ve EV planlama artık kullanılabilir. Bu dokümanın eski sürüm açıklamaları tarihsel kapsamı yansıtır. Güncel kurulum, kısıtlar ve kabul testi için [Bağımsız rakım kılavuzu](EV_BAGIMSIZ_RAKIM_KILAVUZU.md).
+
 # TOSUN v0.25.0b2 — OSRM rota sağlayıcı entegrasyonu
 
 ## Kapsam ve kurulum

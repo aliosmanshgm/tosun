@@ -1,3 +1,12 @@
+## v0.25.0b3 — Bağımsız rakım sağlayıcı mimarisi
+
+- OSRM yol geometrisi Open-Meteo / Copernicus DEM GLO-90 arazi rakımıyla zenginleştirilir. Standart EV planlama, enerji/SOC, meteoroloji, şarj optimizasyonu ve aynı sağlayıcılarla nihai dinamik doğrulama etkinleşir.
+- Her etap yaklaşık 500 m aralıkla örneklenir; 2.400 örnek tavanı, 100 koordinat/paket, sıralı istek, aynı koordinatın tek rota içinde tekrar sorgulanmaması. Geometri ve durak sırası korunur; enterpolasyon bilgisi gösterilir. Köprü/tünel ve kısa eğim sınırlamaları vardır.
+- Bağımsız bağlantı testi, rakımsız yol seçeneği, geçersiz/kısmi profilin reddi, yalnız rakımı yeniden deneme, oturumluk önbellek ve iptal desteği. Varsayılan HeiGIT ve adres arama davranışı korunur.
+- v0.25.0b2 üzerine fark paketi. Firebase ve araç kayıtları değiştirilmez. [Kurulum / kabul testi](EV_BAGIMSIZ_RAKIM_KILAVUZU.md).
+
+---
+
 ## v0.25.0b2 — OSRM rota sağlayıcı entegrasyonu
 
 - HeiGIT varsayılan ve rakımlı rota sağlayıcısı olarak korunur. Akıllı EV Seyahat Asistanı > Rota servisi ve API ayarları bölümünden OSRM (anahtarsız / deneysel) açık oturum için seçilebilir.
