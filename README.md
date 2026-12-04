@@ -1,3 +1,9 @@
+## v0.25.0c1 — Etkileşimli harita ve durak sihirbazı
+
+- Önceden hesaplanmış rota olmadan başlangıç, varış, geçiş, ziyaret, konaklama ve zorunlu EPDK CCS durakları için harita üzerinden soru-cevap taslağı. Serbest durak sıralaması, gerçek istasyon ve güç/sağlayıcı kontrolü, sabit net şarj süresi/SOC, eş zamanlı/ardışık mola.
+- Uygulayana kadar rota, rakım ve meteoroloji sorgusu yapılmaz; girdilere aktar veya uygula ve hesapla seçenekleri. İptal mevcut planı korur. Eski etap bazlı düzenleyici ve r2 kota/önbellek altyapısı korunur.
+- v0.25.0b-r2 üzerine fark paketi. [Durak sihirbazı kullanım ve kabul kılavuzu](EV_DURAK_SIHIRBAZI_KILAVUZU.md).
+
 ## v0.25.0b-r2 — Rakım önbelleği verimlilik analizi ve performans iyileştirmesi
 
 - Ön planlama, nihai doğrulama ve karşılaştırma için benzersiz koordinat eşleşmesi, gönderilen HTTP/koordinat, teorik önlenen paket ve süre ölçümleri; başarısızlık, iptal ve tam profil tekrarları ayrı. Adaptif sıklaştırma aynı işlemde yeni alınmış noktaları tekrar tasarruf saymaz.

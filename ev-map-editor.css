@@ -9,3 +9,20 @@
 #evMapEditor .map-edit-row .ev-actions{flex-wrap:wrap;flex-shrink:0}
 #evMapEditor .map-edit-list{margin:12px 0}
 @media(max-width:640px){#evMapEditor .map-edit-row{align-items:flex-start;flex-direction:column}#evMapEditor .ev-input-grid{grid-template-columns:1fr}#evMapEditor .ev-actions{flex-wrap:wrap}}
+/* c1: map-first wizard shares the workspace's reversible editing layout. */
+#stopWizard[hidden],#stopWizard [hidden]{display:none!important}
+#stopWizard{margin-top:12px;border:1px solid var(--line);padding:14px;border-radius:12px;min-width:0;overflow-wrap:anywhere}
+#stopWizard label,#stopWizard .ev-input-grid>*{min-width:0}
+#stopWizard select,#stopWizard input{max-width:100%;width:100%}
+#stopWizard input[type=checkbox]{width:auto}
+#stopWizard .map-edit-row{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding:10px 0}
+#stopWizard .map-edit-row>div:first-child{min-width:0}
+#stopWizard .map-edit-row small{display:block;color:var(--muted);margin-top:4px}
+#stopWizard .map-edit-row .ev-actions{flex-wrap:wrap;flex-shrink:0;max-width:48%}
+#stopWizard .ev-actions{flex-wrap:wrap}
+#stopWizard .map-edit-list{margin:10px 0}
+#evRoute.stop-wizard-active #evMapRecommendations,#evRoute.stop-wizard-active #workspaceMapSummary{display:none!important}
+@media(max-width:640px){#stopWizard .map-edit-row{flex-direction:column;align-items:flex-start}#stopWizard .map-edit-row .ev-actions{max-width:100%}#stopWizard .ev-input-grid{grid-template-columns:1fr}}
+
+#evRoute .workspace-sidebar #stopWizard .ev-input-grid{grid-template-columns:minmax(0,1fr)}
+#stopWizard .ev-input-grid button{justify-self:start;align-self:center}

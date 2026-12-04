@@ -1,0 +1,21 @@
+const A=require('node:assert/strict'),D=require('../ev-map-editor-model'),W=D.Wizard;
+const start={kind:'start',label:'Ankara',coordinate:[32.85,39.92]},end={kind:'end',label:'Aydin',coordinate:[27.84,37.85]};
+const visit={kind:'visit',label:'Yemek',coordinate:[30.54,38.75],pauseMin:'45',stopPolicy:{auxKw:1.2}};
+const overnight={kind:'overnight',label:'Konaklama',coordinate:[29.1,37.77],pauseMin:'480'};
+let d=W.create(),orig=d;A.throws(()=>W.finish(d));d=W.put(d,end);d=W.put(d,start);A.equal(orig.start,null);A.deepEqual(W.finish(d).map(p=>p.kind),['start','end']);
+d=W.put(d,overnight);d=W.put(d,visit,{index:0});A.equal(W.finish(d)[1].pauseMin,45);A.equal(W.finish(d)[2].pauseMin,480);A.equal(W.finish(d)[2].kind,'visit');A.equal(W.finish(d)[1].stopPolicy.auxKw,1.2);
+const id=d.rows[1].id;d=W.move(d,id,-1);A.equal(W.finish(d)[1].label,'Konaklama');d=W.put(d,{...overnight,pauseMin:'600'},{id});A.equal(W.finish(d)[1].pauseMin,600);A.throws(()=>W.put(d,start,{id}));A.throws(()=>W.put(d,visit,{index:99}));
+const station={id:'SRJ/1',name:'Mock CCS',brand:'ZES',source:'epvys',registrySource:'epdk-rest',locationSource:'epdk-rest',locationQuality:'EPDK',planningEligible:true,coordinate:[30.55,38.75],connections:[{type:'DC_CCS',currentType:'DC',powerKw:150}]};
+const rows=W.stations([station,{...station,id:'bad',planningEligible:false},{...station,id:'far',coordinate:[29,37]}],visit.coordinate,{minPower:100});A.equal(rows.length,1);A.equal(rows[0].station.id,'SRJ/1');A.ok(rows[0].offsetKm>0);A.equal(W.stations([station],visit.coordinate,{mode:'only',providers:['Trugo']}).length,0);A.equal(W.stations([station],visit.coordinate,{minPower:160}).length,0);
+A.throws(()=>W.put(d,{kind:'charge',label:'Fake',coordinate:visit.coordinate}));
+const charge={kind:'charge',label:'Yemek ve sarj',coordinate:station.coordinate,stationId:station.id,stopPolicy:{mode:'time',minutes:25,mealMin:45,parallel:true,auxKw:1}};
+d=W.put(d,charge,{index:1});A.deepEqual(W.finish(d)[2].stopPolicy,{mode:'time',minutes:25,mealMin:45,parallel:true,auxKw:1});A.equal(W.finish(d)[2].pauseMin,0);
+A.throws(()=>W.put(d,{...charge,stopPolicy:{mode:'target',targetSoc:101}}));A.throws(()=>W.put(d,{...visit,pauseMin:''}));A.throws(()=>W.put(d,{...overnight,pauseMin:0}));A.throws(()=>W.put(d,{...visit,pauseMin:1441}));
+let bad=W.put(d,{...start,coordinate:end.coordinate});A.throws(()=>W.finish(W.create({start:end&&{...end,kind:'start'},end})));A.equal(W.finish(d)[0].label,'Ankara');
+const points=W.finish(d);points[1].coordinate[0]=0;A.notEqual(W.finish(d)[1].coordinate[0],0);
+const noEnd=W.remove(d,'end');A.throws(()=>W.finish(noEnd));A.ok(d.end);
+let full=W.create({start,end});for(let i=0;i<10;i++)full=W.put(full,{kind:'via',label:'P'+i,coordinate:[31+i*.01,39]});A.throws(()=>W.put(full,visit));A.throws(()=>W.move(full,full.rows[0].id,-1));
+// Nonadjacent duplicate points are allowed for return journeys, but adjacent duplicates are rejected.
+const round=W.create({start,end:{...start,kind:'end'},vias:[visit]});A.equal(W.finish(round).length,3);
+const dup=W.create({start,end,vias:[visit,{...visit,label:'Same'}]});A.throws(()=>W.finish(dup));
+console.log('STOP WIZARD: incomplete endpoints, immutable ordered draft, arbitrary coordinates, overnight, real CCS filter and stop policy, edit/remove/reorder, duplicates and capacity passed.');

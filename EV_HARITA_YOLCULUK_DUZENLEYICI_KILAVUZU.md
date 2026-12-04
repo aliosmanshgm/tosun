@@ -1,3 +1,5 @@
+> **v0.25.0c1:** Hesaplanmış rota olmadan, koridor dışında serbest nokta seçimi ve soru-cevap tabanlı taslak için [Durak Sihirbazı](EV_DURAK_SIHIRBAZI_KILAVUZU.md) kullanılabilir. Aşağıdaki etap bazlı düzenleyici ayrı seçenek olarak korunmuştur.
+
 > **v0.24.0d güncellemesi:** Sabit süre/SOC, eş zamanlı/ardışık mola ve şarj dışı yardımcı tüketim için [yeni kullanım kılavuzu](EV_SURE_MOLA_KILAVUZU.md) geçerlidir. Aşağıdaki önceki sürüm açıklamalarındaki sınırlamalar, yeni kılavuzun kapsadığı özellikler için güncellenmiştir.
 
 # TOSUN v0.24.0b — Harita üzerinden mola ve şarj planlama
