@@ -1,0 +1,24 @@
+const A=require('node:assert/strict'),P=require('../ev-routing-provider-model'),R=require('../ev-route-model'),E=require('../ev-energy-model'),API=require('../api-services');
+const line=coordinates=>({type:'LineString',coordinates});
+const a=[32.85,39.92],b=[32.86,39.93],c=[32.87,39.94],d=[32.88,39.95],e=[32.89,39.96];
+// The intermediate stop b also occurs earlier in the path. Its true index must come from the leg, not the nearest coordinate.
+const leg=(points,distance=3000,duration=200)=>({distance,duration,steps:[{geometry:line(points.slice(0,2))},{geometry:line(points.slice(1))},{geometry:line([points.at(-1),points.at(-1)])}]});
+const raw={code:'Ok',waypoints:[a,b,e].map(location=>({location})),routes:[{distance:6000,duration:400,geometry:line([a,b,c,b,d,e]),legs:[leg([a,b,c,b]),leg([b,d,e])]}]};
+const response=(data,status=200)=>({ok:status===200,status,text:async()=>JSON.stringify(data)});
+(async()=>{
+ let calls=0;const router=P.createRouter({fetcher:async(url,opt)=>{calls++;A.equal(opt.method,'GET');A.equal(opt.headers,undefined);A.equal(opt.body,undefined);A.equal(opt.credentials,'omit');A.equal(opt.cache,'no-store');A(!url.includes('secret'));const u=new URL(url);A.equal(u.origin,'https://router.project-osrm.org');A.equal(u.pathname,'/route/v1/driving/32.85,39.92;32.86,39.93;32.89,39.96');for(const [k,v] of Object.entries({overview:'full',geometries:'geojson',steps:'true',alternatives:'false',generate_hints:'false'}))A.equal(u.searchParams.get(k),v);return response(raw);}});
+ A.deepEqual(router.list().map(x=>x.providerId),['heigit','osrm']);A(router.needsKey('heigit'));A(!router.needsKey('osrm'));
+ const n=await router.route({providerId:'osrm',coordinates:[a,b,e],apiKey:'secret'});A.equal(calls,1);A.equal(n.routing.providerId,'osrm');A.equal(n.routing.elevationSource,null);A.deepEqual(n.waypointIndices,[0,3,5]);A.deepEqual(n.coordinates,[a,b,c,b,d,e]);A(!P.hasElevation(n));A(!JSON.stringify(n).includes('secret'));
+ const pts=[{coordinate:a,label:'Start'},{coordinate:b,kind:'visit',pauseMin:30,label:'Visit'},{coordinate:e,label:'End'}];const route=R.routeWithWaypoints(n,pts);A.equal(route.legs.length,2);A.equal(route.legs[0].to,3);A.equal(route.legs[1].from,3);A.equal(route.pauseMin,30);A.equal(route.distanceKm,6);A(!E.profile(route).elevation);A(P.cacheKey(P.ORS,pts)!==P.cacheKey(P.OSRM,pts));A.throws(()=>P.assertPinned(route,{routing:P.ORS}));
+ const bads=[x=>x.code='NoRoute',x=>x.code='NoSegment',x=>x.waypoints.pop(),x=>x.routes[0].legs.pop(),x=>x.routes[0].legs[0].steps=[],x=>x.routes[0].legs[0].steps[1].geometry.coordinates[0]=d,x=>x.routes[0].geometry.coordinates[2]=d,x=>x.routes[0].legs[0].distance=0,x=>x.routes[0].distance=100000,x=>x.waypoints[1].location=c];
+ for(const mutate of bads){const x=structuredClone(raw);mutate(x);A.throws(()=>P.fromOSRM(x,3));}
+ const altitude=structuredClone(raw);altitude.routes[0].geometry.coordinates=altitude.routes[0].geometry.coordinates.map(p=>[...p,0]);A(!P.hasElevation(P.fromOSRM(altitude,3)));
+ const two={code:'Ok',waypoints:[a,e].map(location=>({location})),routes:[{distance:3000,duration:200,geometry:line([a,d,e]),legs:[leg([a,d,e])]}]};A.deepEqual(P.fromOSRM(two,2).waypointIndices,[0,2]);
+ const large=[a,...Array.from({length:11},(_,i)=>[32.851+i*.001,39.921+i*.001]),e];const legs=large.slice(1).map((p,i)=>({distance:100,duration:10,steps:[{geometry:line([large[i],p])}]}));const multi={code:'Ok',waypoints:large.map(location=>({location})),routes:[{distance:legs.length*100,duration:legs.length*10,geometry:line(large),legs}]};A.equal(P.fromOSRM(multi,large.length).segments.length,12);
+ for(const status of [429,503]){let num=0;const r=P.createRouter({fetcher:async()=>{num++;return response({},status);}});await A.rejects(r.route({providerId:'osrm',coordinates:[a,e]}),new RegExp('HTTP '+status));A.equal(num,1);}
+ const hanging=P.createRouter({fetcher:()=>new Promise(()=>{}),timeoutMs:20});await A.rejects(hanging.route({providerId:'osrm',coordinates:[a,e]}),{name:'AbortError'});
+ const ctrl=new AbortController();const pending=hanging.route({providerId:'osrm',coordinates:[a,e],signal:ctrl.signal});ctrl.abort();await A.rejects(pending,{name:'AbortError'});
+ const api=await API.check('osrm','secret',async(url,opt)=>{A(!url.includes('secret'));A.equal(opt.headers,undefined);return response(raw);});A.match(api,/2 etap/);A.match(api,/rakım eksik/);
+ const storeMap=new Map(),store=API.createStore({getItem:k=>storeMap.get(k)??null,setItem:(k,v)=>storeMap.set(k,v),removeItem:k=>storeMap.delete(k)});store.unlock();A(store.success('osrm',''));store.lock();A(store.unlock().history.osrm);store.save('secret',false);store.clear();A(store.snapshot().history.osrm);
+ console.log('OSRM: keyless GET, strict leg geometry, repeated waypoint, 12 legs, missing altitude, provider separation, HTTP/cancellation/timeout, API center and persistence passed.');
+})().catch(e=>{console.error(e);process.exitCode=1;});

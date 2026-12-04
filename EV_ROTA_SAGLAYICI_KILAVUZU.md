@@ -1,3 +1,5 @@
+> **v0.25.0b2 güncellemesi:** Bu kılavuz b1 ortak mimarisinin tarihsel açıklamasıdır. OSRM artık deneysel, anahtarsız ikinci rota sağlayıcısıdır. Güncel seçim, sınırlamalar ve kabul testi için [EV_OSRM_KILAVUZU.md](EV_OSRM_KILAVUZU.md) belgesine bakın.
+
 # TOSUN v0.25.0b1 — Ortak Rota Sağlayıcı Mimarisi
 
 ## Amaç ve kapsam

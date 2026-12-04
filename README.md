@@ -1,3 +1,12 @@
+## v0.25.0b2 — OSRM rota sağlayıcı entegrasyonu
+
+- HeiGIT varsayılan ve rakımlı rota sağlayıcısı olarak korunur. Akıllı EV Seyahat Asistanı > Rota servisi ve API ayarları bölümünden OSRM (anahtarsız / deneysel) açık oturum için seçilebilir.
+- OSRM `route/v1/driving`, GeoJSON tam geometri, adım ve etap bilgileri ile `tosun-road-v1` modeline dönüştürülür. Tekrar geçilen yollar ve sıralı duraklar korunur; sağlayıcılar arası otomatik geçiş yapılmaz.
+- Standart modda OSRM yalnız yol hesaplar; hareket SOC teyidi veya HeiGIT anahtarı istemez. Harita, yol mesafesi/süresi, etaplar, ziyaret molaları ve uygun EPDK CCS koridoru kullanılabilir. Rakım, enerji/SOC, otomatik şarj planı ve nihai EV doğrulaması b3 aşamasına kadar kapalıdır.
+- Ayarlar > API ve Servis Ayarları > OSRM bağlantı testi ayrı çalışır. Metin adres araması hâlâ HeiGIT/Pelias gerektirir; koordinat girişi anahtarsızdır.
+- Kamu demo servisi hafif kişisel kullanım içindir; sayfa başına 1,1 saniye asgari istek aralığı, tek eşzamanlı istek, önbellek, zaman aşımı ve otomatik yeniden deneme olmaması. Canlı trafik ve servis garantisi yoktur. [Kullanım koşulları](https://routing.openstreetmap.de/about.html).
+- v0.25.0b1-r1 üzerine fark paketi. Firebase, güvenlik kuralları, araç veri şeması ve mevcut kayıtlar değişmez. [Kurulum / kabul testi](EV_OSRM_KILAVUZU.md).
+
 ## v0.25.0b1 — Ortak rota sağlayıcı mimarisi
 
 - Tek HeiGIT adaptörü üzerinden ilk rota, taze duraklı doğrulama ve API bağlantı testi; `tosun-road-v1` ortak geometri/etap sözleşmesi.
