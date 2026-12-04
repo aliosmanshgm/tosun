@@ -101,3 +101,15 @@
 @media(max-width:380px){#evRoute .workspace-sidebar .ev-input-grid{grid-template-columns:1fr;}#evRoute .workspace-summary-grid strong{font-size:12px;}}
 
 #evRoute .route-workspace button:disabled{opacity:.48;cursor:not-allowed;box-shadow:none;}
+
+/* v0.25.0b: three-column comparison fits the route sidebar, even on a phone. */
+#evProviderManagement{overflow-wrap:anywhere;}
+#evProviderManagement h3{font-size:14px;margin:6px 0;}
+#evProviderManagement h4{font-size:13px;margin:12px 0 5px;}
+#evProviderManagement .ev-actions{display:flex;flex-wrap:wrap;gap:6px;}
+#evProviderManagement .ev-actions button{flex:1 1 120px;white-space:normal;min-width:0;font-size:12px;}
+#evProviderManagement .table-wrap{width:100%;max-width:100%;min-width:0;margin:8px 0;box-shadow:none;border-radius:8px;border:1px solid var(--line);}
+#evProviderManagement .table-wrap::after{display:none;}
+#evProviderManagement table{table-layout:fixed;width:100%;min-width:0;font-size:11px;}
+#evProviderManagement table th,#evProviderManagement table td{white-space:normal;overflow-wrap:anywhere;padding:6px 4px;vertical-align:top;font-size:11px;}
+#evProviderManagement table th:first-child{width:38%;}

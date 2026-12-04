@@ -1,3 +1,5 @@
+> **v0.25.0b:** Seyahat planlayıcı > Rota servisi ve API ayarları > Çoklu rota sağlayıcı yönetimi, b4 yerel kota sayaçlarını kullanarak alternatif önerir ve açık kullanıcı isteğiyle iki servisi karşılaştırır. Sağlayıcı değişikliği eski planı geçersiz kılar. [Ayrıntılı kullanım](EV_COKLU_ROTA_SAGLAYICI_KILAVUZU.md).
+
 # v0.25.0b4 güncelleme notu
 
 Open-Meteo rakım ve hava ortak yerel kota bütçesine bağlandı. API ayarlarında kalıcı rakım önbelleği seçeneği ve yerel kullanım göstergeleri bulunur. Güncel ayrıntılar: `EV_API_KOTA_ONBELLEK_KILAVUZU.md`. Aşağıdaki b3-r1 bölümü önceki sürümün davranışını anlatır.

@@ -1,3 +1,10 @@
+## v0.25.0b — Çoklu rota sağlayıcı yönetimi
+
+- Aktif Firebase hesabı için cihazda yol/rakım sağlayıcı seçimi hatırlanır; varsayılan HeiGIT. API anahtarı ve koordinat bu tercih kaydına yazılmaz.
+- Yerel Open-Meteo bütçesi, servis bekleme kilitleri ve HeiGIT anahtar varlığıyla alternatif önerilir. Otomatik geçiş/yeniden deneme yoktur; kullanıcı onayı ile seçim değişir, duraklar korunur, eski doğrulama temizlenir.
+- Aynı sıralı noktalar için açık istekle HeiGIT–OSRM karşılaştırması: mesafe, sürüş süresi, rakım, tırmanış/iniş, mevcut güncel EV girdileriyle hava/şarj hariç enerji ve şarjsız SOC, tek ölçümlük servis süreleri. Karşılaştırma mevcut planı değiştirmez. Geçerli aktif yol önbelleği kullanılır; alternatif ayrı sorgulanır. Kısmi başarısızlık açıkça gösterilir.
+- b4 kalıcı rakım/kota anahtarları ve araç/Firebase veri şeması korunur. v0.25.0b4 üzerine fark paketi. [Kullanım, sınırlar ve kabul testi](EV_COKLU_ROTA_SAGLAYICI_KILAVUZU.md).
+
 ## v0.25.0b4 — Kalıcı rakım önbelleği ve bütünleşik API kota yönetimi
 
 - Hesap bazlı, isteğe bağlı cihaz rakım önbelleği: 365 gün, 30.000 nokta, tam koordinat eşleşmesi, geçerli paketlerin ayrı kaydı.

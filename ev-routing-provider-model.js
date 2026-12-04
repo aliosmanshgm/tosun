@@ -63,4 +63,33 @@ function createRouter({adapters=[heigitAdapter,osrmAdapter],fetcher,timeoutMs=TI
  }
  return {descriptor,needsKey:(id=DEFAULT)=>adapter(id).needsKey,route,list:()=>[...registry.keys()].map(descriptor)};
 }
-const defaultRouter=createRouter();return {SCHEMA,DEFAULT,ORS,OSRM,TIMEOUT_MS,metadata,providerIdentity,cacheKey,sameProvider,assertPinned,validElevation,hasElevation,validate,fromORS,fromOSRM,createRouter,heigitAdapter,osrmAdapter,defaultRouter};});
+// Device/account-specific preferences. Only provider IDs are persisted, never keys or points.
+const PREFERENCE_PREFIX='tosun_route_provider_b_v1_';
+function preferences(raw){return {providerId:raw?.providerId==='osrm'?'osrm':'heigit',osrmElevation:raw?.osrmElevation==='none'?'none':'open-meteo'};}
+function createPreferenceStore({storage,scope=()=>null}={}){const name=()=>{const id=scope();return typeof id==='string'&&id?PREFERENCE_PREFIX+encodeURIComponent(id):null;};return {load(){const k=name();try{return preferences(k&&storage?JSON.parse(storage.getItem(k)||'null'):null);}catch{return preferences(null);}},save(value){const k=name();if(!k||!storage)return false;try{storage.setItem(k,JSON.stringify(preferences(value)));return true;}catch{return false;}}};}
+// Local advice, not a health check, not an automatic fallback. A road-only request stays road-only.
+function recommend({selected='heigit',hasKey=false,osrmElevation='open-meteo',budget=null,now=Date.now()}={}){
+ const wantTerrain=selected!=='osrm'||osrmElevation!=='none';
+ const blocked=id=>Number(budget?.cooldowns?.[id]?.until)>now;
+ const cap=budget?.limits||{},exhausted=['hour','day','month'].some(k=>Number.isFinite(cap[k])&&Number(budget?.[k])>=cap[k]);
+ const meteoBlocked=blocked('open-meteo')||exhausted;
+ const heigitReady=hasKey&&!blocked('heigit'),osrmRoadReady=!blocked('osrm'),osrmReady=osrmRoadReady&&(!wantTerrain||!meteoBlocked);
+ const activeReady=selected==='osrm'?osrmReady:heigitReady;
+ const suggested=activeReady?selected:selected==='heigit'?(osrmReady?'osrm':null):(heigitReady?'heigit':null);
+ const issues=[];
+ if(!hasKey)issues.push('HeiGIT anahtarı yok');else if(blocked('heigit'))issues.push('HeiGIT bekleme kilidi etkin');
+ if(!osrmRoadReady)issues.push('OSRM bekleme kilidi etkin');
+ if(meteoBlocked)issues.push('Open-Meteo ortak kota/bekleme engeli; rakım ve meteoroloji sınırlı');
+ if(!meteoBlocked&&Number(budget?.minute)>=cap.minute)issues.push('Open-Meteo dakikalık bütçesi dolu; yeni rakım paketleri bekleyebilir');
+ return {providerId:suggested,osrmElevation:wantTerrain?'open-meteo':'none',wantTerrain,heigitReady,osrmRoadReady,meteoBlocked,issues};
+}
+// Comparative metrics use the same pure energy model/options, without weather or charging.
+// A missing elevation or invalid options cannot manufacture energy or SOC values.
+function comparisonMetrics(route,{energyModel,options=null}={}){
+ const out={distanceKm:route.distanceKm,durationMin:route.durationMin,ascent:null,descent:null,kwh:null,arrivalSoc:null,firstEmpty:null,firstReserve:null,energyAvailable:false};
+ if(!hasElevation(route)||!energyModel)return out;
+ const profile=energyModel.profile(route);if(!profile.elevation)return out;out.ascent=profile.ascent;out.descent=profile.descent;
+ if(options)try{const n=energyModel.estimate(profile,options,[]).normal;Object.assign(out,{kwh:n.kwh,arrivalSoc:n.arrivalSoc,firstEmpty:n.firstEmpty,firstReserve:n.firstReserve,energyAvailable:true});}catch{}
+ return out;
+}
+const defaultRouter=createRouter();return {SCHEMA,DEFAULT,ORS,OSRM,TIMEOUT_MS,metadata,providerIdentity,cacheKey,sameProvider,assertPinned,validElevation,hasElevation,validate,fromORS,fromOSRM,createRouter,heigitAdapter,osrmAdapter,defaultRouter,preferences,createPreferenceStore,recommend,comparisonMetrics};});
