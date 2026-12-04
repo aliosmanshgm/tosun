@@ -1,3 +1,7 @@
+## v0.25.0c2 — Alternatif rota üretim motoru
+
+- Durak sihirbazından veya planlayıcıdan aynı sıralı duraklar için iki sağlayıcının gerçek yol adaylarını isteyin. En çok üç farklı yol; benzer geometri birleştirme, renkli harita, seçili gerçek yolun ilk planlamada yeniden kullanılması. c3 enerji karşılaştırması ve c4 güzergâh sabitleme henüz yoktur. Ayrıntılar: `EV_ALTERNATIF_ROTA_KILAVUZU.md`.
+
 ## v0.25.0c1 — Etkileşimli harita ve durak sihirbazı
 
 - Önceden hesaplanmış rota olmadan başlangıç, varış, geçiş, ziyaret, konaklama ve zorunlu EPDK CCS durakları için harita üzerinden soru-cevap taslağı. Serbest durak sıralaması, gerçek istasyon ve güç/sağlayıcı kontrolü, sabit net şarj süresi/SOC, eş zamanlı/ardışık mola.

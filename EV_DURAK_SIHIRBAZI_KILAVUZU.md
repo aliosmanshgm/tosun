@@ -1,3 +1,5 @@
+> **c2 eklemesi:** Taslağı uygula ve rota seçeneklerini getir düğmesi, hesaplamadan önce gerçek yol seçeneklerini üretir; enerji/rakım/hava sorgusu aday keşfinde yapılmaz. Bkz. `EV_ALTERNATIF_ROTA_KILAVUZU.md`.
+
 # TOSUN v0.25.0c1 — Etkileşimli harita ve durak sihirbazı
 
 ## Kurulum

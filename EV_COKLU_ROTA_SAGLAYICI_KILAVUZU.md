@@ -1,3 +1,5 @@
+> **c2 eklemesi:** Yeni alternatif yol keşfi iki sağlayıcının gerçek güzergâhlarını aynı haritada birleştirir; mevcut sağlayıcı karşılaştırması ayrı kalır. Bkz. `EV_ALTERNATIF_ROTA_KILAVUZU.md`.
+
 > **v0.25.0b-r1 güncellemesi:** Rakım örnekleme, ortak yol önbelleği, 60 birimlik meteoroloji payı, dinamik paket boyutu ve nihai hassas kontrol davranışları için güncel [Akıllı Rakım ve Kota Kılavuzu](EV_AKILLI_RAKIM_KOTA_KILAVUZU.md) geçerlidir. Aşağıdaki açıklamalar önceki sürümü belgelemektedir.
 
 # TOSUN v0.25.0b — Çoklu Rota Sağlayıcı Yönetimi
