@@ -17,7 +17,8 @@ function validate(r,pointCount){
  if(Math.abs(sumD-d)>Math.max(100,d*.005)||Math.abs(sumT-t)>Math.max(30,t*.005))throw Error('Etap toplamları rota özetiyle uyuşmuyor.');return r;
 }
 function fromORS(raw,pointCount){const f=raw?.features?.[0],p=f?.properties;if(f?.geometry?.type!=='LineString')throw Error('Rota yanıtında geçerli yol geometrisi bulunamadı.');return validate({schema:SCHEMA,routing:metadata(ORS),coordinates:f.geometry.coordinates,distanceMeters:p?.summary?.distance,durationSeconds:p?.summary?.duration,waypointIndices:p?.way_points,segments:p?.segments?.map(s=>({distance:s.distance,duration:s.duration}))},pointCount);}
-function hasElevation(r){return !!r?.coordinates?.length&&r.coordinates.every(a=>a[2]!=null&&a[2]!==''&&Number.isFinite(Number(a[2]))&&Math.abs(Number(a[2]))<10000);}
+function validElevation(v){return Number.isFinite(v)&&Math.abs(v)<10000;}
+function hasElevation(r){return !!r?.coordinates?.length&&r.coordinates.every(a=>Array.isArray(a)&&validElevation(a[2]));}
 function cacheKey(m,points){const coordinates=points.map(p=>p.coordinate||p);if(coordinates.length<2||!coordinates.every(coord))throw Error('Geçerli sıralı yol noktaları gerekli.');return JSON.stringify([providerIdentity(m),coordinates.map(p=>p.slice(0,2))]);}
 function sameProvider(a,b){return providerIdentity(a)===providerIdentity(b);}
 function assertPinned(base,result){if(base?.routing&&(!result?.routing||!sameProvider(base.routing,result.routing)))throw Error('Yol doğrulama sağlayıcısı ilk planla uyuşmuyor. Rotayı yeniden planlayın.');}
@@ -36,4 +37,4 @@ function createRouter({adapters=[heigitAdapter],fetcher,timeoutMs=TIMEOUT_MS}={}
  }
  return {descriptor,route,list:()=>[...registry.keys()].map(descriptor)};
 }
-const defaultRouter=createRouter();return {SCHEMA,DEFAULT,ORS,TIMEOUT_MS,metadata,providerIdentity,cacheKey,sameProvider,assertPinned,hasElevation,validate,fromORS,createRouter,heigitAdapter,defaultRouter};});
+const defaultRouter=createRouter();return {SCHEMA,DEFAULT,ORS,TIMEOUT_MS,metadata,providerIdentity,cacheKey,sameProvider,assertPinned,validElevation,hasElevation,validate,fromORS,createRouter,heigitAdapter,defaultRouter};});

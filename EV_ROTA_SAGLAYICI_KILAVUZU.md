@@ -2,13 +2,13 @@
 
 ## Amaç ve kapsam
 
-Bu paket v0.25.0a1 üzerine fark güncellemesidir. Mevcut HeiGIT / OpenRouteService yol sorguları tek bir sağlayıcı katmanına taşınmıştır. Yeni OSRM, rakım hizmeti, otomatik geçiş veya alternatif güzergâh seçimi henüz etkin değildir. Kullanıcı arayüzü, harita, şarj optimizasyonu, meteoroloji ve navigasyon aktarımı mevcut haliyle korunur. Adres arama (HeiGIT Pelias) ve hava sorgusu (Open-Meteo) ayrı hizmetlerdir; bu sürüm onları değiştirmez.
+Bu paket v0.25.0a1 veya mevcut v0.25.0b1 üzerine uygulanabilen fark güncellemesidir. r1, v0.25.0b1 kapsamındaki rakım doğrulama düzeltmesidir; uygulama sürümü v0.25.0b1 olarak kalır. Mevcut HeiGIT / OpenRouteService yol sorguları tek bir sağlayıcı katmanına taşınmıştır. Yeni OSRM, rakım hizmeti, otomatik geçiş veya alternatif güzergâh seçimi henüz etkin değildir. Kullanıcı arayüzü, harita, şarj optimizasyonu, meteoroloji ve navigasyon aktarımı mevcut haliyle korunur. Adres arama (HeiGIT Pelias) ve hava sorgusu (Open-Meteo) ayrı hizmetlerdir; bu sürüm onları değiştirmez.
 
 ## Kurulum
 
 1. Önce TOSUN araç verilerinizin mevcut JSON yedeğini alın.
 2. ZIP içeriğini v0.25.0a1 GitHub deposunun köküne, alt klasör yolları korunarak aktarın. Aynı isimli dosyaları değiştirin. `tests/` ve `tools/` altındaki yeni/güncel dosyalar test amaçlıdır.
-3. GitHub Pages dağıtımı tamamlanınca uygulamayı yeniden açın. Service Worker önbelleği `tosun-v0.25.0b1-routing-provider` sürümüne yükselir; başlık ve alt bilgide v0.25.0b1 görülmelidir. Eski sekme veya PWA açıksa kapatıp yeniden açın. Kişisel verileri silerek önbelleği temizlemeyin.
+3. GitHub Pages dağıtımı tamamlanınca uygulamayı yeniden açın. Service Worker önbelleği `tosun-v0.25.0b1-routing-provider-r1` sürümüne yükselir; başlık ve alt bilgide v0.25.0b1 görülmelidir. Eski sekme veya PWA açıksa kapatıp yeniden açın. Kişisel verileri silerek önbelleği temizlemeyin.
 4. Ayarlar → API ve Servis Ayarları → HeiGIT rota bağlantı testini çalıştırın. Mevcut anahtarı kullanmaya devam edin. Başarılı yanıt ortak rota modelinin kontrol edildiğini ve rakımın mevcut olup olmadığını bildirir.
 
 ## Teknik mimari
@@ -40,7 +40,7 @@ Ortak sözleşme (`tosun-road-v1`):
 | `waypointIndices` | Başlangıç, ara durak ve varışın geometrideki sıralı indeksleri |
 | `segments` | Etap sırasıyla `{distance,duration}` (metre ve saniye) |
 
-Her etap pozitif mesafe ve süreye sahip olmalıdır. İndeksler artan sırada, ilk ve son geometri noktasıyla uyumlu olmalıdır. Etap ve rota toplamlarının mevcut toleranslarla (mesafe en az 100 m veya %0,5; süre en az 30 s veya %0,5) uyumu kontrol edilir. Kullanıcı noktalarının yola en fazla 300 m eşlenmesi kontrolü mevcut rota modelinde korunur. Geçersiz/eksik rakım enerji hesabını kapatır; rakım eksikliği sıfır olarak yorumlanmaz.
+Her etap pozitif mesafe ve süreye sahip olmalıdır. İndeksler artan sırada, ilk ve son geometri noktasıyla uyumlu olmalıdır. Etap ve rota toplamlarının mevcut toleranslarla (mesafe en az 100 m veya %0,5; süre en az 30 s veya %0,5) uyumu kontrol edilir. Kullanıcı noktalarının yola en fazla 300 m eşlenmesi kontrolü mevcut rota modelinde korunur. Geçersiz/eksik rakım enerji hesabını kapatır; rakım eksikliği sıfır olarak yorumlanmaz. r1 düzeltmesinde yalnızca sonlu sayısal metre değerleri (mutlak değeri 10.000 m altında) kabul edilir. Boşluk, metin, mantıksal değer ve dizi rakım sayılmaz; gerçek 0 m ve negatif rakım geçerlidir. Bu kontrol API testi, ilk enerji profili ve nihai yol/dinamik SOC hesabında ortaktır.
 
 `routeParts()` hem ortak sözleşmeyi hem geçmiş ORS biçimini kabul eder (eski test ve iç kullanım uyumluluğu). Canlı rota istekleri yeni sözleşmeden geçer. TOSUN'un mevcut `distanceKm`, `durationMin`, `waypoints`, `legs`, ziyaret ve şarj politikaları aynen üretilir. Dinamik hava ve yalnız yol doğrulamasında ilk planın sağlayıcı kimliği, servis adresi ve profili eşleşmelidir; farklı bir sağlayıcı sonucu sessizce kabul edilmez. Bir sağlayıcının kendi içindeki yeniden hesaplama yolu değiştirebilir; birebir geometri garantisi bu sürümün kapsamı değildir.
 
