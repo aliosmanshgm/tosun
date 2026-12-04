@@ -1,3 +1,5 @@
+> **v0.25.0b-r1 güncellemesi:** Rakım örnekleme, ortak yol önbelleği, 60 birimlik meteoroloji payı, dinamik paket boyutu ve nihai hassas kontrol davranışları için güncel [Akıllı Rakım ve Kota Kılavuzu](EV_AKILLI_RAKIM_KOTA_KILAVUZU.md) geçerlidir. Aşağıdaki açıklamalar önceki sürümü belgelemektedir.
+
 > **v0.25.0b:** Seyahat planlayıcı > Rota servisi ve API ayarları > Çoklu rota sağlayıcı yönetimi, b4 yerel kota sayaçlarını kullanarak alternatif önerir ve açık kullanıcı isteğiyle iki servisi karşılaştırır. Sağlayıcı değişikliği eski planı geçersiz kılar. [Ayrıntılı kullanım](EV_COKLU_ROTA_SAGLAYICI_KILAVUZU.md).
 
 # v0.25.0b4 güncelleme notu

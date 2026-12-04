@@ -14,7 +14,7 @@ const ok=url=>({ok:true,status:200,json:async()=>({elevation:Array(count(url)).f
  const fresh=await svc.lookup(points.slice(0,2),{fresh:true});A.equal(fresh.requests,1);A.equal(fresh.cachedPoints,0);
  svc.clearCache();A.equal((await svc.lookup(points.slice(0,2))).requests,1);
  // A failed hourly/day cap never fires a network request; do not wait for hours inside a plan.
- let clock=0,network=0;const limited=H.createService({now:()=>clock,sleep:async ms=>{clock+=ms;},limits:{...H.QUOTA,hour:200,day:400},fetcher:async url=>{network++;return ok(url);}});await A.rejects(limited.lookup(points.slice(0,201)),e=>e.status===429&&e.message.includes('saatlik'));A.equal(network,2);
+ let clock=0,network=0;const limited=H.createService({now:()=>clock,sleep:async ms=>{clock+=ms;},limits:{...H.QUOTA,hour:200,day:400},fetcher:async url=>{network++;return ok(url);}});await A.rejects(limited.lookup(points.slice(0,201)),e=>e.code==='LOCAL_QUOTA'&&!e.status&&e.message.includes('saatlik'));A.equal(network,2);
  let release;const interrupted=H.createService({fetcher:()=>new Promise(r=>{release=r;})});const pending=interrupted.lookup(points.slice(0,1));await new Promise(r=>setImmediate(r));interrupted.clearCache();release(ok('https://x/?latitude=39'));await A.rejects(pending,{name:'AbortError'});
  // During a quota pause, cancellation must stop further requests.
  let entered=0;const ctrl=new AbortController(),paused=H.createService({now:()=>0,limits:{...H.QUOTA,minute:100},fetcher:async url=>{entered++;return ok(url);}});const cancel=paused.lookup(points.slice(0,201),{signal:ctrl.signal,onProgress:x=>{if(x.waitMs)ctrl.abort();}});await A.rejects(cancel,{name:'AbortError'});A.equal(entered,1);

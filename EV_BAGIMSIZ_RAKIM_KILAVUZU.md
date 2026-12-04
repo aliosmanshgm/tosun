@@ -1,3 +1,5 @@
+> **v0.25.0b-r1 güncellemesi:** Rakım örnekleme, ortak yol önbelleği, 60 birimlik meteoroloji payı, dinamik paket boyutu ve nihai hassas kontrol davranışları için güncel [Akıllı Rakım ve Kota Kılavuzu](EV_AKILLI_RAKIM_KOTA_KILAVUZU.md) geçerlidir. Aşağıdaki açıklamalar önceki sürümü belgelemektedir.
+
 # v0.25.0b4 güncelleme notu
 
 Bu b3-r1 kılavuzuna ek olarak v0.25.0b4 kalıcı cihaz önbelleği ve ortak kota yönetimi için `EV_API_KOTA_ONBELLEK_KILAVUZU.md` dokümanına bakınız.

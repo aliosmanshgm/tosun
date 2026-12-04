@@ -29,14 +29,14 @@ with sync_playwright() as w:
  page.wait_for_function("!document.getElementById('guidedCalculate').disabled",timeout=30000)
  page.wait_for_timeout(250)
  first=page.evaluate('''()=>{const $=id=>document.getElementById(id),r=TOSUNRoutePlannerUI.getContext()?.route,e=TOSUNRouteEnergyUI.getEstimate(),a=TOSUNChargeOptUI.getAssistantState();return {routing:r?.routing,details:r?.elevationDetails,legs:r?.legs.length,energy:e?.result.normal.kwh,climb:e?.result.climb,regen:e?.result.regen,coverage:e?.result.weatherCoverage,choices:a.choices,guide:$('guidedStatus').textContent,opt:$('optStatus').textContent,verify:!$('guidedVerify').disabled,save:!$('guidedSave').disabled,attr:!$('evElevationAttribution').hidden,chart:$('evElevationChart').children.length,apiKey:TOSUNApiServices.getKey(),calls:_calls.map(x=>x.kind)};}''')
- assert first.get('routing',{}).get('providerId')=='osrm' and first['legs']==3 and first['energy']>0 and first['climb']>0 and first['regen']>0 and first['coverage']==1 and any(c['feasible'] for c in first['choices']) and first['verify'] and not first['save'] and first['attr'] and first['chart']>=1 and first['apiKey']=='' and first['calls']==['osrm','elevation','weather'],first
+ assert first.get('routing',{}).get('providerId')=='osrm' and first['legs']==3 and first['details']['mode']=='balanced' and first['details']['preliminary'] and first['energy']>0 and first['climb']>0 and first['regen']>0 and first['coverage']==1 and any(c['feasible'] for c in first['choices']) and first['verify'] and not first['save'] and first['attr'] and first['chart']>=1 and first['apiKey']=='' and first['calls']==['osrm','elevation','weather'],first
  print('Full guided EV planning with real optimization Worker:',json.dumps(first,ensure_ascii=False))
  # Fresh final route including charge stop, new elevation and dynamic weather.
  page.wait_for_timeout(1200);page.evaluate("document.getElementById('guidedVerify').click()")
  page.wait_for_function("!TOSUNChargeOptUI.getAssistantState().roadBusy",timeout=30000)
  page.wait_for_timeout(250)
- verified=page.evaluate('''()=>{const p=TOSUNChargeOptUI.getJourneySnapshot(),$=id=>document.getElementById(id);return {verified:p?.verified,dynamic:p?.dynamicWeather?.status,source:p?.routing?.elevationSource,arrival:p?.metrics?.arrivalSoc,save:!$('guidedSave').disabled,status:$('optRoadStatus').textContent,dynamicStatus:$('optDynamicStatus').textContent,calls:_calls.map(x=>x.kind)};}''')
- assert verified.get('verified') and verified['dynamic']=='stable' and 'Open-Meteo' in verified['source'] and verified['arrival']>=20 and verified['calls']==['osrm','elevation','weather','osrm','weather'],verified
+ verified=page.evaluate('''()=>{const p=TOSUNChargeOptUI.getJourneySnapshot(),$=id=>document.getElementById(id);return {details:TOSUNChargeOptUI.getResultContext()?.plan?.route?.elevationDetails,verified:p?.verified,dynamic:p?.dynamicWeather?.status,source:p?.routing?.elevationSource,arrival:p?.metrics?.arrivalSoc,save:!$('guidedSave').disabled,status:$('optRoadStatus').textContent,dynamicStatus:$('optDynamicStatus').textContent,calls:_calls.map(x=>x.kind)};}''')
+ assert verified.get('verified') and verified['dynamic']=='stable' and 'Open-Meteo' in verified['source'] and verified['arrival']>=20 and verified['calls']==['osrm','elevation','weather','osrm','elevation','weather'] and verified['details']['mode']=='fine' and verified['details']['maxGapMeters']<=501 and verified['details']['cachedPoints']>0,verified
  print('Final charge route, cached exact terrain and dynamic weather:',verified)
  # A failed fresh terrain check must not retain the previously verified EV result.
  page.wait_for_timeout(1150);page.evaluate("TOSUNElevationProvider.defaultService.clearCache();_elevationStatus=429;document.getElementById('guidedVerify').click()")
@@ -67,6 +67,17 @@ with sync_playwright() as w:
  canceled=page.evaluate('''async()=>{const $=id=>document.getElementById(id);_delay=150;const p=TOSUNRoutePlannerUI.ensureRoute({force:true});await new Promise(r=>setTimeout(r,30));$('evOsrmElevation').value='none';$('evOsrmElevation').dispatchEvent(new Event('change'));await p;_delay=0;return {empty:TOSUNRoutePlannerUI.getContext()===null,points:TOSUNRoutePlannerUI.getDraftPoints().length,energy:$('evEnergyCalc').disabled,keys:_calls.every(x=>!x.headers)};}''')
  assert canceled==dict(empty=True,points=4,energy=True,keys=True),canceled
  print('Elevation mode change cancels pending lookup:',canceled)
+ # No-charge journey must not export/save a coarse preliminary plan. Verify even without stops.
+ page.wait_for_timeout(1150)
+ page.evaluate("""()=>{const $=id=>document.getElementById(id);$('evOsrmElevation').value='open-meteo';$('evOsrmElevation').dispatchEvent(new Event('change'));$('evElevationMode').value='economic';$('evElevationMode').dispatchEvent(new Event('change'));TOSUNRoutePlannerUI.loadDraftPoints([_points[0],_points.at(-1)]);$('guidedSocConfirmed').checked=true;$('guidedSocConfirmed').dispatchEvent(new Event('change'));$('guidedCalculate').click();}""")
+ page.wait_for_function("!document.getElementById('guidedCalculate').disabled",timeout=30000);page.wait_for_timeout(300)
+ direct=page.evaluate("""()=>{const $=id=>document.getElementById(id),p=TOSUNChargeOptUI.getJourneySnapshot(),r=TOSUNRoutePlannerUI.getContext()?.route;return {count:p?.metrics.chargeCount,mode:r?.elevationDetails.mode,preliminary:r?.elevationDetails.preliminary,verify:!$('guidedVerify').disabled,save:!$('guidedSave').disabled,nav:!$('optGoogle').hidden};}""")
+ assert direct==dict(count=0,mode='economic',preliminary=True,verify=True,save=False,nav=False),direct
+ page.wait_for_timeout(1150);page.evaluate("document.getElementById('guidedVerify').click()")
+ page.wait_for_function("!TOSUNChargeOptUI.getAssistantState().roadBusy",timeout=30000);page.wait_for_timeout(300)
+ direct_verified=page.evaluate("""()=>{const $=id=>document.getElementById(id),p=TOSUNChargeOptUI.getJourneySnapshot(),d=TOSUNChargeOptUI.getResultContext()?.plan?.route?.elevationDetails;return {count:p?.metrics.chargeCount,verified:p?.verified,dynamic:p?.dynamicWeather?.status,mode:d?.mode,gap:d?.maxGapMeters,save:!$('guidedSave').disabled};}""")
+ assert direct_verified['count']==0 and direct_verified['verified'] and direct_verified['dynamic']=='stable' and direct_verified['mode']=='fine' and direct_verified['gap']<=501 and direct_verified['save'],direct_verified
+ print('No-charge economic preliminary plan gated; fine dynamic verification unlocks save:',direct,direct_verified)
  page.evaluate("document.body.classList.add('auth-locked');document.getElementById('appShell').hidden=true");page.wait_for_timeout(150)
  assert page.evaluate("TOSUNRoutePlannerUI.getContext()===null && document.getElementById('evRoutingProvider').value==='heigit' && document.getElementById('evOsrmElevation').value==='open-meteo'")
  assert not errors,errors

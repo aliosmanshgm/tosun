@@ -1,3 +1,9 @@
+## v0.25.0b-r1 — Akıllı rakım örnekleme ve kota optimizasyonu
+
+- Ekonomik 2.000 m, varsayılan Dengeli 1.000 m, Hassas 500 m hedefi; ölçülmüş belirgin ortalama eğimlerde tek sıklaştırma turu. Eski kayıtlar aynı koordinatlarda veya yol üzerinde 0,15 m yuvarlama toleransıyla örnek olarak tekrar kullanılır; yakın yollar karıştırılmaz. Gerçek örnek aralığı ve yeni/önbellek sayıları gösterilir.
+- Ortak yerel kota sınırları değişmedi. Rakım sorgularına 60 birim hava payı, 1–100 noktalık dinamik paket, ön analiz ve yerel kota / sunucu 429 ayrımı eklendi. Eski önbellek ve sayaç anahtarları korunur.
+- Ekonomik/Dengeli ön plan nihai doğrulama değildir; OSRM nihai 500 m kontrolü, şarjsız ön planlarda da uygulanır. v0.25.0b üzerine fark paketi. [Kurulum, teknik sınırlar ve kabul testi](EV_AKILLI_RAKIM_KOTA_KILAVUZU.md).
+
 ## v0.25.0b — Çoklu rota sağlayıcı yönetimi
 
 - Aktif Firebase hesabı için cihazda yol/rakım sağlayıcı seçimi hatırlanır; varsayılan HeiGIT. API anahtarı ve koordinat bu tercih kaydına yazılmaz.
