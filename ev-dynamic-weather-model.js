@@ -7,6 +7,7 @@ function prepare(raw,events,plan,baseRoute,energy,o){
  if(!plan?.feasible||!Array.isArray(events)||events.length<2||!finite(energy.departure))throw Error('Uygun ön plan ve hareket saati gerekli.');
  const indexed=events.filter(e=>e.stopIndex!=null).map(e=>e.stopIndex);if(indexed.length!==plan.stops.length||!indexed.every((x,i)=>x===i))throw Error('Şarj noktalarının sırası uyuşmuyor.');
  const route=G.routeWithWaypoints(raw,events.map(e=>({...e,kind:e.kind==='auto-charge'?'via':e.kind,station:e.kind==='charge'?plan.stops[e.stopIndex]?.station:e.station})));
+ G.assertPinnedRoute(baseRoute,route);
  const profile=E.profile(route);if(!profile.elevation)throw Error('Duraklı rota rakımı eksik; dinamik SOC hesabı yapılamaz.');
  const detourKm=route.distanceKm-baseRoute.distanceKm,deltaMin=route.durationMin-baseRoute.durationMin;
  if(o.maxDetourKm!=null&&detourKm>o.maxDetourKm+EPS)throw Error(`Yol servisinin hesapladığı net ilave mesafe ${detourKm.toFixed(2)} km; seçilen ${o.maxDetourKm} km sınırı aşıldı.`);

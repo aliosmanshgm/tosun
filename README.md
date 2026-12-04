@@ -1,3 +1,9 @@
+## v0.25.0b1 — Ortak rota sağlayıcı mimarisi
+
+- Tek HeiGIT adaptörü üzerinden ilk rota, taze duraklı doğrulama ve API bağlantı testi; `tosun-road-v1` ortak geometri/etap sözleşmesi.
+- Sağlayıcı, servis adresi ve profil bazlı oturum önbelleği; doğrulamada sağlayıcı kimliği sabit. Anahtar değişiminde plan/istekler iptal edilir. Mevcut EV hesaplamaları ve harita arayüzü korunur.
+- OSRM ve bağımsız rakım sonraki aşamalarda etkinleştirilecek. v0.25.0a1 üzerine fark paketi. [Teknik kılavuz ve kabul testi](EV_ROTA_SAGLAYICI_KILAVUZU.md).
+
 ## v0.25.0a1 — Harita merkezli seyahat planlayıcı
 
 - Masaüstünde dar, bağımsız kaydırılabilir giriş paneli ve geniş etkileşimli harita.

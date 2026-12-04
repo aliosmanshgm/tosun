@@ -1,5 +1,5 @@
 /* TOSUN v0.22.0: pure geometry and station normalization. Coordinates are [lon,lat]. */
-(function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;root.TOSUNEVRoute=api;})(typeof globalThis!=='undefined'?globalThis:this,function(){'use strict';
+(function(root,factory){const api=factory(typeof module==='object'&&module.exports?require('./ev-routing-provider-model'):root.TOSUNRoutingProvider);if(typeof module==='object'&&module.exports)module.exports=api;root.TOSUNEVRoute=api;})(typeof globalThis!=='undefined'?globalThis:this,function(P){'use strict';
 const n=v=>v===null||v===undefined||String(v).trim()===''?NaN:Number(String(v).trim().replace(',','.'));
 function validCoord(p){return Array.isArray(p)&&p.length>=2&&Number.isFinite(p[0])&&Number.isFinite(p[1])&&Math.abs(p[0])<=180&&Math.abs(p[1])<=90;}
 function parseCoord(s){const a=String(s||'').trim().split(/\s*[,;]\s*/);if(a.length!==2)return null;const p=[n(a[1]),n(a[0])];return validCoord(p)?p:null;}
@@ -13,9 +13,12 @@ function stopPolicy(kind,raw){if(raw==null)return undefined;if(typeof raw!=='obj
  const mode=raw.mode??'auto',mealMin=val(raw.mealMin??0,0,1440,true),parallel=raw.parallel!==false;if(!['auto','time','target'].includes(mode))throw Error('Geçersiz şarj yöntemi.');
  const result={mode,mealMin,parallel,auxKw};if(mode==='time')result.minutes=val(raw.minutes,1,240,true);if(mode==='target')result.targetSoc=val(raw.targetSoc,5,100);return mode==='auto'&&!mealMin&&!auxKw?undefined:result;}
 function visitAux(w){return w.kind==='visit'?(w.stopPolicy?.auxKw||0)*(w.pauseMin||0)/60:0;}
-// Multi-point routes retain ORS waypoint indices and true per-leg distances/times.
+// Shared road data. Old ORS fixtures/imports remain readable; live calls supply the canonical contract.
+function routeParts(data){if(data?.schema===P.SCHEMA){const r=P.validate(data);return {full:{coordinates:r.coordinates,distanceKm:r.distanceMeters/1000,durationMin:r.durationSeconds/60,source:r.routing.source,routing:P.metadata(r.routing)},waypointIndices:r.waypointIndices,segments:r.segments};}const full=routeFromGeoJSON(data),props=data.features[0].properties;return {full,waypointIndices:props.way_points,segments:props.segments};}
+function assertPinnedRoute(base,result){P.assertPinned(base,result);}
+// Multi-point routes retain provider waypoint indices and true per-leg distances/times.
 function routeWithWaypoints(data,points){
- const full=routeFromGeoJSON(data),props=data.features[0].properties,w=props.way_points,parts=props.segments;
+ const {full,waypointIndices:w,segments:parts}=routeParts(data);
  if(!Array.isArray(points)||points.length<2||!points.every(p=>validCoord(p.coordinate)))throw Error('Geçerli yol noktaları gerekli.');
  if(!Array.isArray(w)||w.length!==points.length||!Array.isArray(parts)||parts.length!==points.length-1||w[0]!==0||w.at(-1)!==full.coordinates.length-1||!w.every((x,i)=>Number.isInteger(x)&&x>=0&&x<full.coordinates.length&&(!i||x>w[i-1])))throw Error('Yol servisi her durağa ayrı bir etap döndürmedi. Ardışık aynı/yakın noktaları kontrol edin.');
  let km=0,minute=0,pause=0;const legs=[],waypoints=[];
@@ -75,4 +78,4 @@ function mapRecommendations(choices,selected){const rows=new Map();for(const cho
 const ROUTE_CACHE_MS=60*60*1000, WEATHER_CACHE_MS=30*60*1000;
 function geometryKey(points){if(!Array.isArray(points)||points.length<2||!points.every(p=>validCoord(p.coordinate)))throw Error('Geçerli sıralı yol noktaları gerekli.');return JSON.stringify(points.map(p=>p.coordinate.slice(0,2)));}
 function cacheFresh(entry,ttl,now=Date.now()){return !!entry&&Number.isFinite(entry.fetchedAt)&&Number.isFinite(now)&&now>=entry.fetchedAt&&now-entry.fetchedAt<ttl;}
-return {stopPolicy,visitAux,ROUTE_CACHE_MS,WEATHER_CACHE_MS,geometryKey,cacheFresh,validCoord,parseCoord,distance,routeFromGeoJSON,routeWithWaypoints,driveMinuteAt,pauseBefore,routeCorridor,orderedEvents,googleUrl,googleSections,ccsPower,officialCCS,legChargeCandidates,normalizeStations,corridor,mapRecommendations};});
+return {routeParts,assertPinnedRoute,stopPolicy,visitAux,ROUTE_CACHE_MS,WEATHER_CACHE_MS,geometryKey,cacheFresh,validCoord,parseCoord,distance,routeFromGeoJSON,routeWithWaypoints,driveMinuteAt,pauseBefore,routeCorridor,orderedEvents,googleUrl,googleSections,ccsPower,officialCCS,legChargeCandidates,normalizeStations,corridor,mapRecommendations};});
