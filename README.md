@@ -1,3 +1,11 @@
+## v0.25.0a1 — Harita merkezli seyahat planlayıcı
+
+- Masaüstünde dar, bağımsız kaydırılabilir giriş paneli ve geniş etkileşimli harita.
+- Standart ve gelişmiş mod aynı kontrolleri kullanır; rota, enerji, doğrulama ve çoklu navigasyon aktarımı korunur.
+- Harita yalnızca aktif planlayıcıda; masaüstünde otomatik, mobilde isteğe bağlı açılır. Türkiye geneli istasyon katmanı otomatik yüklenmez.
+- Harita üzerindeki özet mevcut rota/plan değerlerinden alınır.
+- Kurulum ve kabul adımları: [EV_HARITA_MERKEZLI_PLANLAYICI_KILAVUZU.md](EV_HARITA_MERKEZLI_PLANLAYICI_KILAVUZU.md).
+
 ## v0.25.0a — Çoklu platform navigasyon aktarım motoru
 
 - Ortak aktarım paneli: Google Maps (9/3 ara nokta ve bölümler), Apple Unified Maps (çoklu waypoint ve eski cihaz etapları), Yandex Maps web (birleşik deneme / iki noktalı etaplar), Trumore/Togg koordinat ve sistem paylaşımı. Yandex Navigator erişim anahtarı/imzası ve Trumore doğrudan araç entegrasyonu henüz yoktur.

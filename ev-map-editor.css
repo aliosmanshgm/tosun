@@ -1,5 +1,5 @@
 #evMapEditor[hidden],#evMapEditor [hidden]{display:none!important}
-#evRoute.map-editing #travelRouteCard>:not(#evMapToolbar):not(#evMap):not(#evMapEditor):not(#evMapStatus){display:none!important}
+#evRoute.map-editing #routeWorkspaceForm,#evRoute.map-editing #routeWorkspaceFooter,#evRoute.map-editing #mapEditLaunch,#evRoute.map-editing #workspaceMapActions,#evRoute.map-editing #workspaceResultJump,#evRoute.map-editing #workspaceMapSummary{display:none!important}
 #evRoute.map-editing> :not(#travelRouteCard){display:none!important}
 #evRoute.map-editing #evPlan,#evRoute.map-editing #evShowMap{display:none!important}
 #evMapEditor{margin-top:12px;border:1px solid var(--line);padding:14px;border-radius:12px}
