@@ -1,3 +1,7 @@
+## v0.25.0c3 — Akıllı EV rota karşılaştırması
+
+- En fazla üç gerçek aday için aynı araç ve şarj stratejisiyle bağımsız EV ön tahmini; varsayılan hava hariç, isteğe bağlı hareket saati meteorolojisi; ortak kota ve rakım önbelleği. Enerji, SOC, süre, duraklar ve bilinen yol üzeri maliyetler karşılaştırılır. Ön tahmin aktif planı değiştirmez; seçili aday normal ve nihai kontrole geçer. [Kullanım ve kabul kılavuzu](EV_AKILLI_ROTA_KARSILASTIRMA_KILAVUZU.md).
+
 ## v0.25.0c2 — Alternatif rota üretim motoru
 
 - Durak sihirbazından veya planlayıcıdan aynı sıralı duraklar için iki sağlayıcının gerçek yol adaylarını isteyin. En çok üç farklı yol; benzer geometri birleştirme, renkli harita, seçili gerçek yolun ilk planlamada yeniden kullanılması. c3 enerji karşılaştırması ve c4 güzergâh sabitleme henüz yoktur. Ayrıntılar: `EV_ALTERNATIF_ROTA_KILAVUZU.md`.

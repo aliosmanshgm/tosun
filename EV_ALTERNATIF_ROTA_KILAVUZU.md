@@ -1,3 +1,5 @@
+> **c3 güncellemesi:** EV ön karşılaştırması için `EV_AKILLI_ROTA_KARSILASTIRMA_KILAVUZU.md` belgesine bakın. Aşağıdaki c2 yol keşfi ve seçim kuralları devam eder.
+
 # TOSUN v0.25.0c2 — Alternatif Rota Üretim Motoru
 
 ## Kullanım

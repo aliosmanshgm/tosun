@@ -1,3 +1,5 @@
+> **c3:** Yol keşfi hâlâ yalnız yol API kullanır. Açık EV karşılaştırması, OSRM adaylarına ekonomik/dengeli DEM ve istenirse her adayın hareket saati hava tahminini ortak kota ile uygular; eksik veriyle sıralama yapılmaz. Bkz. `EV_AKILLI_ROTA_KARSILASTIRMA_KILAVUZU.md`.
+
 > **c2:** Alternatif yol keşfinde yalnız yol servisleri kullanılır, Open-Meteo çağrısı yapılmaz. OSRM alternatifleri ve kısa iki noktalı HeiGIT alternatif isteği mevcut kota katmanından geçer. Bkz. `EV_ALTERNATIF_ROTA_KILAVUZU.md`.
 
 > **v0.25.0b-r2:** Yeni verimlilik merkezi, hesap bazlı ölçümler, yerel nokta haritası ve performans iyileştirmesi için [Rakım Verimlilik Kılavuzu](EV_RAKIM_VERIMLILIK_KILAVUZU.md). Mevcut rakım ve kota anahtarları korunur.
