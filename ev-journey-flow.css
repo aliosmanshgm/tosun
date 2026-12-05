@@ -1,0 +1,23 @@
+/* c consolidation: compact five-step workflow; no duplicate input controls. */
+#evRoute #journeyFlow{min-width:0;margin:0 0 12px;padding:14px;overflow-wrap:anywhere;}
+#evRoute #journeyFlow[hidden]{display:none!important;}
+#journeyFlow .journey-flow-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;}
+#journeyFlow .journey-flow-head h3{margin:0;font-size:1rem;}
+#journeyFlowRoute{margin:4px 0 0;font-size:.82rem;}
+#journeyFlow .journey-flow-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:12px 0;}
+#journeyFlow .journey-flow-steps button{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;min-width:0;min-height:56px;white-space:normal;text-align:left;padding:7px 9px;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:9px;font-size:.83rem;box-shadow:none;}
+#journeyFlow .journey-flow-steps button small{font-size:.72rem;font-weight:400;color:var(--muted);line-height:1.15;}
+#journeyFlow .journey-flow-steps button[aria-current=step]{border-color:var(--c-accent,#168a98);background:var(--c-accent-soft,rgba(22,138,152,.10));}
+#journeyFlow .journey-flow-steps button[data-state=done]{border-color:#218862;}
+#journeyFlow .journey-flow-steps button[data-state=failed]{border-color:#d14343;}
+#journeyFlow .journey-flow-steps button:disabled{opacity:.65;cursor:not-allowed;}
+#journeyFlow .journey-flow-body{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;}
+#journeyFlowMessage{font-weight:650;line-height:1.35;margin:0 0 4px;}
+#journeyFlowDetail,#journeyFlowMetrics{margin:3px 0;line-height:1.4;font-size:.82rem;}
+#journeyFlow .journey-flow-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;}
+#journeyFlow .journey-flow-actions button{min-height:44px;white-space:normal;max-width:100%;}
+#journeyFlowBackForm,#journeyFlowBackResult{font-size:.8rem;min-height:36px;margin-top:4px;}
+#evRoute #evAlternatives>details>summary{font-weight:650;}
+#evRoute #evAlternatives,#evRoute #guidedPlanner,#evRoute #guidedResult,#evRoute #routeWorkspaceForm,#evRoute #journeyFlow{scroll-margin-top:85px;}
+@media(max-width:700px){#evRoute #journeyFlow{padding:12px;}#journeyFlow .journey-flow-steps{grid-template-columns:repeat(3,minmax(0,1fr));}#journeyFlow .journey-flow-steps button{min-height:52px;}#journeyFlow .journey-flow-body{grid-template-columns:minmax(0,1fr);}#journeyFlow .journey-flow-actions{justify-content:stretch;}#journeyFlow .journey-flow-actions button{flex:1 1 100%;}#evRoute #routeWorkspaceFooter .workspace-plan-actions button{min-height:44px;}}
+@media(prefers-reduced-motion:reduce){#journeyFlow *{scroll-behavior:auto;}}

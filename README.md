@@ -1,3 +1,9 @@
+# v0.25.0c — Bütünleşik Akıllı Yolculuk Asistanı
+
+- c1–c5-r1 geliştirmeleri tek beş aşamalı canlı iş akışında: duraklar, isteğe bağlı alternatif/EV karşılaştırması, EV planı, son kontrol, GEZ/harita aktarımı. Aşama kısayolları mevcut denetleyicileri çağırır; yeni hesap motoru veya otomatik API sorgusu yoktur.
+- Alternatif önizleme açıkken standart doğrulama, kayıt ve aktarım engellenir; mevcut plan saklanır ve yeni sorgu olmadan geri dönülebilir. SOC teyidi standart karşılaştırma ve normal hesap için aynı kesin değer kontrolünü kullanır. Başarısızlık nedeni üst panelde görünür.
+- Fark paketi v0.25.0c5-r1 üzerine; c serisi toplu fark paketi v0.25.0b-r2 üzerine uygulanabilir. Firebase, yerel GEZ kayıtları, API kota/kalıcı DEM ve enerji motorları korunur. [Bütünleşik akış ve kabul kılavuzu](EV_BUTUNLESIK_AKILLI_YOLCULUK_KILAVUZU.md).
+
 > **v0.25.0c5-r1:** Gerçek iPhone testinde çalışan GEZ koordinat kopyala/yapıştır yöntemi ön plana alındı. Her hedefte kopyalama ve manuel ekleme teyidi; hesap ve yolculuk kimliğine bağlı yerel kayıt; deneysel paylaşım ayrı. [Manuel GEZ aktarım kılavuzu](EV_GEZ_MANUEL_AKTARIM_KILAVUZU.md).
 
 > **v0.25.0c5 güncellemesi:** GEZ için tekil konum URL paylaşımı, Google Maps üzerinden aktarım alternatifi, kullanıcı teyitli sıralı hedef takibi ve yedek DC konumu paylaşımı. Doğrudan Togg API/araç teslimi doğrulanmadı. [GEZ köprüsü ve iPhone kabul kılavuzu](EV_TRUMORE_GEZ_KOPRUSU_KILAVUZU.md).

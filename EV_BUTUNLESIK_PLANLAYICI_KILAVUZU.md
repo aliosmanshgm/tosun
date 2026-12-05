@@ -1,3 +1,5 @@
+> **v0.25.0c güncellemesi:** Yeni beş aşamalı iş akışı, alternatif rota ve GEZ bütünleşmesi için güncel [Bütünleşik Akıllı Yolculuk Asistanı kılavuzuna](EV_BUTUNLESIK_AKILLI_YOLCULUK_KILAVUZU.md) bakınız. Aşağıdaki bölüm v0.24.0 tarihsel kılavuzudur.
+
 # TOSUN v0.24.0 — Bütünleşik Etkileşimli Akıllı Seyahat Planlayıcı
 
 ## Kurulum
