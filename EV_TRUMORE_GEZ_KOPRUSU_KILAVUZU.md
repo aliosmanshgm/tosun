@@ -1,3 +1,5 @@
+> **c5-r1 notu (güncel yöntem):** Gerçek iPhone testinde iki paylaşım yolu da Trumore’u açtı ancak GEZ hedefi açılmadı; koordinatı elle yapıştırmak çalıştı. Aşağıdaki c5 açıklaması tarihsel kayıttır. Yeni varsayılan akış ve yerel teyit kaydı için [GEZ Manuel Aktarım kılavuzuna](EV_GEZ_MANUEL_AKTARIM_KILAVUZU.md) bakın.
+
 # TOSUN v0.25.0c5 — Trumore GEZ Yolculuk Köprüsü
 
 ## Kapsam ve kurulum

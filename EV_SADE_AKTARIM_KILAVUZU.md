@@ -1,3 +1,5 @@
+> **c5-r1:** Yedek DC için tekil koordinat kopyalama ana yöntemdir; deneysel paylaşım ayrıca bulunur. [GEZ Manuel Aktarım kılavuzu](EV_GEZ_MANUEL_AKTARIM_KILAVUZU.md).
+
 > **c5:** Yedek adaylar tekil GEZ paylaşımı için seçilebilir ancak plana otomatik eklenmez; [GEZ köprüsü](EV_TRUMORE_GEZ_KOPRUSU_KILAVUZU.md).
 
 # TOSUN v0.25.0c4-r2 — Sade navigasyon aktarımı ve yedek DC istasyonları

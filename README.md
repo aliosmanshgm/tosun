@@ -1,3 +1,5 @@
+> **v0.25.0c5-r1:** Gerçek iPhone testinde çalışan GEZ koordinat kopyala/yapıştır yöntemi ön plana alındı. Her hedefte kopyalama ve manuel ekleme teyidi; hesap ve yolculuk kimliğine bağlı yerel kayıt; deneysel paylaşım ayrı. [Manuel GEZ aktarım kılavuzu](EV_GEZ_MANUEL_AKTARIM_KILAVUZU.md).
+
 > **v0.25.0c5 güncellemesi:** GEZ için tekil konum URL paylaşımı, Google Maps üzerinden aktarım alternatifi, kullanıcı teyitli sıralı hedef takibi ve yedek DC konumu paylaşımı. Doğrudan Togg API/araç teslimi doğrulanmadı. [GEZ köprüsü ve iPhone kabul kılavuzu](EV_TRUMORE_GEZ_KOPRUSU_KILAVUZU.md).
 
 > **v0.25.0c4-r2 güncellemesi:** Navigasyon aktarımı varsayılan olarak gerçek yolculuk noktalarını içerir. Keşif geçişi veya bütün teknik sabitlemeler isteğe bağlıdır. Yedek EPDK CCS adayları ayrı listelenir; otomatik aktarılmaz. Ayrıntılar: [sade aktarım ve yedek istasyonlar](EV_SADE_AKTARIM_KILAVUZU.md).

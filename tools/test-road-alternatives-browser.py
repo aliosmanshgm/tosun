@@ -79,17 +79,38 @@ with sync_playwright() as w:
  # GEZ bridge uses actual eligible plan. Browser native share is mocked, never an actual Trumore delivery.
  page.evaluate("""()=>{window._shares=[];window._copies=[];window._shareBehavior='ok';Object.defineProperty(navigator,'share',{configurable:true,value:async d=>{_shares.push(d);if(_shareBehavior==='abort')throw Object.assign(Error('abort'),{name:'AbortError'});if(_shareBehavior==='error')throw Error('error');}});Object.defineProperty(navigator,'canShare',{configurable:true,value:()=>_shareBehavior!=='unsupported'});Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async t=>{_copies.push(t);}}});}""")
  assert page.locator('#gezTarget option').count()==1
+ assert page.locator('#gezTargetList li').count()==1
+ assert not page.locator('#gezTargetDetails .gez-experimental').evaluate('(e)=>e.open')
+ # Copy the coordinate from the primary card; copying must not imply delivery or completion.
+ page.locator('#gezTargetList button').first.click();page.wait_for_function('_copies.length===1')
+ assert page.evaluate('_copies[0]')=='39.920000,33.050000' and '0/1 GEZ’e eklendi' in page.locator('#gezProgress').inner_text()
+ page.locator('#gezTargetList input[type=checkbox]').check()
+ assert '1/1 GEZ’e eklendi' in page.locator('#gezProgress').inner_text() and '0/1 hedef tamamlandı' in page.locator('#gezProgress').inner_text()
+ assert page.evaluate("JSON.parse(localStorage.getItem(TOSUNNavigationExport.gezStorageKey('alice'))).records[0].marks[0][1]")=='added'
+ # Account switch forces fresh context and reads the persisted record on returning to Alice.
+ page.evaluate("_uid='bob';document.getElementById('evRoute').dispatchEvent(new Event('input'))")
+ page.wait_for_function("!document.getElementById('navExportDialog').open")
+ page.evaluate("document.getElementById('guidedNavExport').click()")
+ page.wait_for_function("document.getElementById('navExportDialog').open")
+ assert '0/1 GEZ’e eklendi' in page.locator('#gezProgress').inner_text()
+ page.evaluate("_uid='alice';document.getElementById('evRoute').dispatchEvent(new Event('input'))")
+ page.wait_for_function("!document.getElementById('navExportDialog').open")
+ page.evaluate("document.getElementById('guidedNavExport').click()")
+ page.wait_for_function("document.getElementById('navExportDialog').open")
+ assert '1/1 GEZ’e eklendi' in page.locator('#gezProgress').inner_text() and 'geri yüklendi' in page.locator('#gezStorageNote').inner_text()
+ # Experimental actions are still available but collapsed by default.
+ page.locator('#gezTargetDetails .gez-experimental summary').click()
  page.locator('#gezTargetDetails').get_by_role('button',name='Konumu GEZ için paylaş',exact=True).click()
  page.wait_for_function("_shares.length===1 && document.getElementById('gezStatus').textContent.includes('doğrulanmadı')")
  gez=page.evaluate("""()=>({shares:_shares,progress:document.getElementById('gezProgress').textContent,coords:document.getElementById('gezTargetDetails').textContent})""")
- assert list(gez['shares'][0])==['url'] and 'query=39.920000%2C33.050000' in gez['shares'][0]['url'] and '0/1' in gez['progress'],gez
+ assert list(gez['shares'][0])==['url'] and 'query=39.920000%2C33.050000' in gez['shares'][0]['url'] and '0/1 hedef tamamlandı' in gez['progress'],gez
  page.evaluate("window._shareBehavior='abort'")
  page.locator('#gezTargetDetails').get_by_role('button',name='Konumu GEZ için paylaş',exact=True).click();page.wait_for_function("document.getElementById('gezStatus').textContent.includes('iptal')")
  page.evaluate("window._shareBehavior='unsupported'")
  page.locator('#gezTargetDetails').get_by_role('button',name='Konumu GEZ için paylaş',exact=True).click();page.wait_for_function("document.getElementById('gezStatus').textContent.includes('desteklemiyor')")
  assert page.evaluate('_shares.length')==2
- page.locator('#gezTargetDetails').get_by_role('button',name='Koordinatı kopyala',exact=True).click();page.wait_for_function("_copies.length===1")
- assert page.evaluate('_copies[0]')=='39.920000,33.050000'
+ page.locator('#gezTargetDetails').get_by_role('button',name='Koordinatı kopyala',exact=True).click();page.wait_for_function("_copies.length===2")
+ assert page.evaluate('_copies[1]')=='39.920000,33.050000'
  page.locator('#gezTargetDetails').get_by_role('button',name='Hedef araçta göründü',exact=True).click()
  assert '1 araçta görüldü' in page.locator('#gezProgress').inner_text()
  page.locator('#gezTargetDetails').get_by_role('button',name='Durağa ulaştım / tamamladım',exact=True).click()
@@ -107,11 +128,24 @@ with sync_playwright() as w:
  assert 'Mock CCS' in backup['rows'] and backup['points']==2 and backup['targets']==1 and backup['network']==0 and backup['coords']==simple['coords'],backup
  # Backup handoff is deliberately not in the planned sequence, even after share.
  page.evaluate("window._shareBehavior='ok';window._backupShareStart=_shares.length")
+ page.locator('#navExportBackupList').get_by_role('button',name='Koordinatı kopyala',exact=True).first.click()
+ page.wait_for_function("_copies.at(-1)==='39.920000,32.950000'")
+ page.locator('#navExportBackupList .gez-experimental summary').first.click()
  page.locator('#navExportBackupList').get_by_role('button',name='Yedek konumu GEZ için paylaş',exact=True).first.click()
  page.wait_for_function("_shares.length===_backupShareStart+1 && document.getElementById('gezBackupStatus').textContent.includes('doğrulanmadı')")
  assert page.evaluate("_shares.at(-1).url.includes('query=39.920000%2C32.950000')")
  assert '1/1 hedef tamamlandı' in page.locator('#gezProgress').inner_text() and page.locator('#navExportPoints li').count()==2
  assert page.evaluate('_calls.length-_navStart')==0
+ # Preserve a real validated plan and its local-only record for a fresh-document restoration test.
+ restart_fixture=page.evaluate("""()=>JSON.parse(JSON.stringify({source:TOSUNChargeOptUI.getResultContext(),snapshot:TOSUNChargeOptUI.getJourneySnapshot(),stored:localStorage.getItem(TOSUNNavigationExport.gezStorageKey('alice')),stations:[_station]}))""")
+ page.locator('#gezReset').click()
+ assert '0/1 GEZ’e eklendi' in page.locator('#gezProgress').inner_text()
+ assert page.evaluate("JSON.parse(localStorage.getItem(TOSUNNavigationExport.gezStorageKey('alice'))).records.length")==0
+ # Blocked clipboard: explicit manual selection, no automatic status change.
+ page.evaluate("Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async()=>{throw Error('denied')}}})")
+ page.locator('#gezTargetList button').first.click()
+ page.wait_for_function("document.querySelector('#gezTargetList .gez-copy-fallback')?.value==='39.920000,33.050000'")
+ assert '0/1 GEZ’e eklendi' in page.locator('#gezProgress').inner_text()
  page.evaluate("document.getElementById('navExportClose').click()")
  print('Simple/technical export, backup CCS list on verified geometry, zero new service calls:',backup)
 
@@ -163,4 +197,20 @@ with sync_playwright() as w:
  page.evaluate("document.body.classList.add('auth-locked');document.getElementById('appShell').hidden=true")
  page.wait_for_timeout(150);assert page.evaluate("document.getElementById('evAlternativeResults').children.length===0 && document.getElementById('evAlternativeClearChoice').hidden")
  print('Cancellation, input changes, logout; JS errors:',errors);assert not errors,errors
+ # Fresh document and fresh UI memory, with the same validated plan restored by the fixture.
+ # Storage is mocked because the sandbox runs HTML from about:blank; no real browser origin is available.
+ fresh=b.new_page(viewport={'width':390,'height':844});fresh_errors=[];fresh.on('pageerror',lambda e:fresh_errors.append(str(e)));fresh.set_content(html)
+ fresh.evaluate("""f=>{const store=new Map([['tosun:gez-progress:v1:alice',f.stored]]);Object.defineProperty(window,'localStorage',{configurable:true,value:{getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,String(v))}});window.TOSUNEpvysRemote={uid:()=> 'alice'};window.TOSUNRoutePlannerUI={getStations:()=>f.stations};window.TOSUNChargeOptUI={getAssistantState:()=>({selected:0}),getResultContext:()=>f.source,getJourneySnapshot:()=>f.snapshot};window.TOSUNGuidedNavigation={canExport:()=>true};document.body.classList.remove('auth-locked');document.getElementById('appShell').hidden=false;document.getElementById('evRoute').classList.add('active');document.getElementById('evRoute').dataset.plannerMode='standard';}""",restart_fixture)
+ for f in ['ev-routing-provider-model.js','ev-route-model.js','ev-navigation-export-engine.js','ev-navigation-export-ui.js']:
+  fresh.add_script_tag(path=str(root/f))
+ fresh.wait_for_function("!document.getElementById('guidedNavExport').disabled")
+ fresh.evaluate("document.getElementById('guidedNavExport').click()")
+ fresh.wait_for_function("document.getElementById('navExportDialog').open")
+ assert '1/1 hedef tamamlandı' in fresh.locator('#gezProgress').inner_text() and 'geri yüklendi' in fresh.locator('#gezStorageNote').inner_text()
+ assert fresh.locator('#gezTargetList input[type=checkbox]').is_checked() and not fresh_errors,fresh_errors
+ # Storage write rejection leaves an honest session-only warning and does not falsely confirm a write.
+ fresh.evaluate("()=>{localStorage.setItem=()=>{throw Error('quota')};}")
+ fresh.locator('#gezTargetDetails').get_by_role('button',name='Bu hedefin teyidini kaldır',exact=True).click()
+ assert '0/1 GEZ’e eklendi' in fresh.locator('#gezProgress').inner_text() and 'Kalıcı kayıt kullanılamadı' in fresh.locator('#gezStorageNote').inner_text()
+ print('Fresh document restored same-account itinerary marks; storage write failure signalled; JS errors:',fresh_errors)
  b.close()

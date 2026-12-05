@@ -1,6 +1,6 @@
-/* TOSUN v0.25.0c5 - read-only, local navigation export. Coordinates in source are [lon,lat]. */
+/* TOSUN v0.25.0c5-r1 - read-only, local navigation export. Coordinates in source are [lon,lat]. */
 (function(root,factory){const req=typeof module==='object'&&module.exports;const api=factory(req?require('./ev-route-model'):root.TOSUNEVRoute);if(req)module.exports=api;root.TOSUNNavigationExport=api;})(globalThis,function(G){'use strict';
-const VERSION='0.25.0c5',MAX_URL=2048,MAX_POINTS=100,finite=Number.isFinite,arr=x=>Array.isArray(x)?x:[];
+const VERSION='0.25.0c5-r1',MAX_URL=2048,MAX_POINTS=100,finite=Number.isFinite,arr=x=>Array.isArray(x)?x:[];
 const text=x=>String(x??'').replace(/[\u0000-\u001f\u007f-\u009f]/g,' ').trim().slice(0,300);
 const rounded=x=>Number(x.toFixed(6));
 function coordinate(p){if(!G.validCoord(p))throw Error('Geçersiz enlem/boylam; hiçbir nokta atlanmadı.');return [rounded(p[0]),rounded(p[1])];}
@@ -35,8 +35,18 @@ function gezLocation(p){const c=coordinate(p.coordinate??p),q=ll(c);return {coor
 // Stable keys are positions in the full ordered export, not coordinates/station IDs;
 // repeated visits to the same station must remain distinct. Start is never a target.
 function gezTargets(model){const mode=model.mode||'stops';return arr(model.allPoints||model.points).flatMap((p,i)=>p.kind==='start'||p.technical&&!(mode==='technical'||mode==='discovery'&&p.originalKind==='discovery')?[]:[{...p,key:String(i),...gezLocation(p)}]);}
-function gezStatus(progress,key){const s=progress.get(key);return s==='seen'||s==='done'?s:'pending';}
+function gezStatus(progress,key){const s=progress.get(key);return ['added','seen','done'].includes(s)?s:'pending';}
 function gezNext(targets,progress){return targets.find(p=>gezStatus(progress,p.key)!=='done')||null;}
-function gezMark(progress,targets,key,status){if(!targets.some(p=>p.key===key)||!['pending','seen','done'].includes(status))throw Error('Geçersiz hedef veya teyit.');if(status==='pending')progress.delete(key);else progress.set(key,status);return progress;}
+function gezMark(progress,targets,key,status){if(!targets.some(p=>p.key===key)||!['pending','added','seen','done'].includes(status))throw Error('Geçersiz hedef veya teyit.');if(status==='pending')progress.delete(key);else progress.set(key,status);return progress;}
+// Local-only transfer confirmations, scoped by authenticated Firebase UID and exact itinerary.
+// Same physical station can occur more than once. Full ordered list (even hidden controls)
+// and planned departure are part of the identity; a changed scope alone does not reset it.
+const GEZ_KEEP=5,GEZ_SCHEMA=1,GEZ_PREFIX='tosun:gez-progress:v1:';
+function gezNextPending(targets,progress){return targets.find(p=>gezStatus(progress,p.key)==='pending')||null;}
+function gezSignature(model){const all=arr(model.allPoints||model.points);if(!model.departure||!all.length||all.length>MAX_POINTS||!Number.isFinite(Date.parse(model.departure)))throw Error('GEZ hedef kimliği geçersiz.');return JSON.stringify([new Date(model.departure).toISOString(),!!model.verified,!!model.dynamic,all.map(p=>[p.kind,p.originalKind||'',!!p.technical,coordinate(p.coordinate),text(p.label),text(p.charge?.stationId),finite(p.pauseMin)?p.pauseMin:0])]);}
+function gezStorageKey(uid){return typeof uid==='string'&&uid.length>0&&uid.length<=256?GEZ_PREFIX+encodeURIComponent(uid):null;}
+function gezRecords(storage,uid){const key=gezStorageKey(uid);if(!key||!storage)throw Error('Kalıcı pano kaydı kullanılamıyor.');const raw=storage.getItem(key);if(raw==null)return [];if(typeof raw!=='string'||raw.length>2000000)return [];let x;try{x=JSON.parse(raw);}catch{return [];}if(x?.schema!==GEZ_SCHEMA||!Array.isArray(x.records))return [];return x.records.slice(0,GEZ_KEEP).filter(r=>typeof r?.signature==='string'&&r.signature.length<=100000&&Array.isArray(r.marks));}
+function gezLoadProgress(storage,uid,model){const signature=gezSignature(model),keys=new Set(gezTargets(withMode(model,'technical')).map(t=>t.key)),progress=new Map();try{const record=gezRecords(storage,uid).find(r=>r.signature===signature);for(const row of record?.marks?.slice(0,MAX_POINTS)||[]){if(Array.isArray(row)&&row.length===2&&keys.has(row[0])&&['added','seen','done'].includes(row[1]))progress.set(row[0],row[1]);}return {progress,available:true,restored:progress.size>0};}catch{return {progress,available:false,restored:false};}}
+function gezSaveProgress(storage,uid,model,progress){try{const signature=gezSignature(model),validKeys=new Set(gezTargets(withMode(model,'technical')).map(t=>t.key)),marks=[...progress].filter(([k,s])=>validKeys.has(k)&&['added','seen','done'].includes(s)),records=gezRecords(storage,uid).filter(r=>r.signature!==signature);if(marks.length)records.unshift({signature,marks});storage.setItem(gezStorageKey(uid),JSON.stringify({schema:GEZ_SCHEMA,records:records.slice(0,GEZ_KEEP)}));return true;}catch{return false;}}
 function gezShareData(target){return {url:gezLocation(target).url};}
-return {VERSION,eligible,build,withMode,backupStations,links,google,apple,yandexMaps,yandexNavigatorRequest,sections,coordinateText,payload,geojson,gpx,ll,kinds,gezLocation,gezTargets,gezStatus,gezNext,gezMark,gezShareData};});
+return {VERSION,eligible,build,withMode,backupStations,links,google,apple,yandexMaps,yandexNavigatorRequest,sections,coordinateText,payload,geojson,gpx,ll,kinds,gezLocation,gezTargets,gezStatus,gezNext,gezNextPending,gezMark,gezSignature,gezStorageKey,gezLoadProgress,gezSaveProgress,gezShareData};});
