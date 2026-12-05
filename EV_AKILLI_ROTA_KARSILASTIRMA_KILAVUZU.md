@@ -26,3 +26,5 @@
 
 ## Otomatik testler
 `node --test tests/*.test.js`; `python tools/test-alternative-ev-browser.py`. Chromium testinde harita olayları, dış API'ler ve localStorage taklit edilir; gerçek uygulama ve şarj Worker kodları çalışır. Canlı API veya iPhone testi değildir.
+
+> **v0.25.0c3-r1:** Yeni keşif adayları c3 ile aynı EV karşılaştırma motorunu kullanır; teknik geçiş noktaları ziyaret/şarj sayılmaz. [Yeni keşif kılavuzu](EV_AKILLI_GUZERGAH_KESFI_KILAVUZU.md).

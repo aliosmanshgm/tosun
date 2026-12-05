@@ -34,3 +34,5 @@
 Node otomatik test dosyaları ve Chromium testlerinde gerçek uygulama modülleri, taklit rota/rakım/hava yanıtları ve harita olayları kullanılır. Gerçek servis, gerçek tarayıcı haritası/karoları, GitHub Pages ve iPhone kabulü kullanıcı cihazında yapılmalıdır.
 
 Belgeler: https://project-osrm.org/docs/v5.24.0/api/ ; https://giscience.github.io/openrouteservice/hosted-api-restrictions ; https://github.com/project-osrm/osrm-backend/issues/7270
+
+> **v0.25.0c3-r1 güncellemesi:** Doğal sonuçlar yetersizse akıllı koridor keşfi, elle geçiş noktası ve 2/3 aday hedefi eklenmiştir. Ayrıntılar: [Akıllı güzergâh keşfi](EV_AKILLI_GUZERGAH_KESFI_KILAVUZU.md). Aşağıdaki c2 açıklamaları tarihsel altyapıyı anlatır.

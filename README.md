@@ -1,3 +1,7 @@
+## v0.25.0c3-r1 — Akıllı alternatif güzergâh keşfi
+
+- Doğal adaylar yetersizse uzun etaplarda en fazla dört ek yol isteğiyle HeiGIT yol tercih filtreleri ve geometrik koridor denemeleri. 2/3 aday hedefi, keşif mesafe sınırı, elle harita/koordinat geçişi, ret açıklamaları. Teknik noktalar kullanıcı duraklarına dönüşmez. c3 EV ön hesabı korunur; c4 nihai güzergâh sabitleme henüz yoktur. [Kullanım ve kabul kılavuzu](EV_AKILLI_GUZERGAH_KESFI_KILAVUZU.md).
+
 ## v0.25.0c3 — Akıllı EV rota karşılaştırması
 
 - En fazla üç gerçek aday için aynı araç ve şarj stratejisiyle bağımsız EV ön tahmini; varsayılan hava hariç, isteğe bağlı hareket saati meteorolojisi; ortak kota ve rakım önbelleği. Enerji, SOC, süre, duraklar ve bilinen yol üzeri maliyetler karşılaştırılır. Ön tahmin aktif planı değiştirmez; seçili aday normal ve nihai kontrole geçer. [Kullanım ve kabul kılavuzu](EV_AKILLI_ROTA_KARSILASTIRMA_KILAVUZU.md).

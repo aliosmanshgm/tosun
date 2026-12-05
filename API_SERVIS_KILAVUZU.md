@@ -42,3 +42,6 @@ Open-Meteo rakım ve hava ortak yerel kota bütçesine bağlandı. API ayarları
 
 ### v0.25.0b3-r1 rakım kota koruması
 Rakım bağlantı testi aynı sayfa içindeki rota rakımı bütçesini kullanır. HTTP 429 sonrası ayrıntılı hata nedeni/bekleme süresi gösterilir. Uzun rota hesaplanırken gereksiz bağlantı testi yapmayın. Kota koruması sayfa düzeyindedir ve sunucu toplamını, diğer cihazları veya meteoroloji kullanımını bilmez.
+
+### v0.25.0c3-r1 alternatif güzergâh keşfi
+Doğal adaylar yetersizse en çok 4 ek yol denemesi yapılabilir; akıllı keşifte en az 60 km etap, elle keşifte tek teknik nokta. Mevcut HeiGIT/OSRM kota ve 429 koruması kullanılır. Open-Meteo sorgusu yapılmaz. Ayrıntılar: [Keşif kılavuzu](EV_AKILLI_GUZERGAH_KESFI_KILAVUZU.md).
