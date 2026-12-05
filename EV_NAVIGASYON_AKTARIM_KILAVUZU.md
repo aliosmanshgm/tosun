@@ -1,3 +1,5 @@
+> **v0.25.0c4-r2 güncellemesi:** Navigasyon aktarımı varsayılan olarak gerçek yolculuk noktalarını içerir. Keşif geçişi veya bütün teknik sabitlemeler isteğe bağlıdır. Yedek EPDK CCS adayları ayrı listelenir; otomatik aktarılmaz. Ayrıntılar: [sade aktarım ve yedek istasyonlar](EV_SADE_AKTARIM_KILAVUZU.md).
+
 # TOSUN v0.25.0a — Çoklu Platform Navigasyon Aktarım Motoru
 
 ## Amaç ve kurulum
