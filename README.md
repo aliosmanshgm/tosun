@@ -1,3 +1,9 @@
+## v0.25.0c3-r2 — Harita özeti eşitleme düzeltmesi
+
+- Manuel keşif noktası seçilince haritada teknik nokta ve hesaplanmamış keşif taslağı görünür. Yol sorgusu sonuçlanınca manuel aday varsa otomatik vurgulanır. Harita çizgisi veya kart seçimi ilgili adayın mesafe ve sürüş süresini gösterir; EV karşılaştırması bitince yalnız uygun adayın tahmini EV değerleri gösterilir.
+- Seçilen gerçek adayın çizgisi normal hesaplamadan önce de görünür. Önizlemede eski planın enerji/SOC değerleri, doğrulama ve aktarım kısayolları kullanılmaz. Eski aktif plan kullanıcı seçimine kadar korunur. Görünüm değişince normal plan özeti döner. Yeni API sorgusu, kayıt veya kota değişikliği yoktur.
+- c3-r1 üzerine fark paketi. [Kabul adımları](EV_HARITA_OZET_DUZELTME_KILAVUZU.md).
+
 ## v0.25.0c3-r1 — Akıllı alternatif güzergâh keşfi
 
 - Doğal adaylar yetersizse uzun etaplarda en fazla dört ek yol isteğiyle HeiGIT yol tercih filtreleri ve geometrik koridor denemeleri. 2/3 aday hedefi, keşif mesafe sınırı, elle harita/koordinat geçişi, ret açıklamaları. Teknik noktalar kullanıcı duraklarına dönüşmez. c3 EV ön hesabı korunur; c4 nihai güzergâh sabitleme henüz yoktur. [Kullanım ve kabul kılavuzu](EV_AKILLI_GUZERGAH_KESFI_KILAVUZU.md).

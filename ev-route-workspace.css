@@ -113,3 +113,6 @@
 #evProviderManagement table{table-layout:fixed;width:100%;min-width:0;font-size:11px;}
 #evProviderManagement table th,#evProviderManagement table td{white-space:normal;overflow-wrap:anywhere;padding:6px 4px;vertical-align:top;font-size:11px;}
 #evProviderManagement table th:first-child{width:38%;}
+
+#evRoute .workspace-summary-note{display:block;font-size:11px;color:var(--muted);margin-top:6px;overflow-wrap:anywhere;}
+#evRoute .workspace-summary-note[hidden]{display:none;}

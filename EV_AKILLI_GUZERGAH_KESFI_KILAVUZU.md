@@ -4,6 +4,10 @@
 
 c3 üzerine fark güncellemesidir. JSON yedeği alın, ZIP içeriğini depo köküne klasör yapısını koruyarak aktarın, Commit/Push yapın ve alt bilgide v0.25.0c3-r1 olduğunu doğrulayın. Site verisi, kalıcı rakım önbelleği, kota ve verimlilik geçmişini silmeyin. Firebase yapılandırması/güvenlik kuralları/araç verisi değişmez. Servis worker yeni sürüm anahtarı kullanır.
 
+## c3-r2 harita özeti düzeltmesi
+
+c3-r2 sürümünde harita özeti, aktif EV planı dışında incelenen keşif taslağını veya vurgulanan aday yolu da gösterir. Geçiş noktası seçimi yeni bir hesaplama değildir; rota seçenekleri getirilince uygun manuel aday vurgulanır. Ayrıntılar: [Harita özeti düzeltme kılavuzu](EV_HARITA_OZET_DUZELTME_KILAVUZU.md).
+
 ## Kullanım
 
 Akıllı EV planlayıcı > Yol rotası seçenekleri > Akıllı alternatif güzergâh keşfi:
