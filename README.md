@@ -1,3 +1,5 @@
+> **v0.25.0c4-r1 güncellemesi:** OSRM etap sınırı kontrolü, metre bazlı sınırlı uzlaştırma ve çakışan isteğe bağlı teknik nokta için tek kontrollü tekrar. Ayrıntılar: [OSRM etap düzeltme kılavuzu](EV_OSRM_ETAP_DUZELTME_KILAVUZU.md).
+
 ## v0.25.0c4 — Güzergâh sabitleme motoru
 
 - Seçili alternatifin keşif noktası, yol tercihleri ve sıralı otomatik DC durakları ile en fazla iki nihai yol denemesi; adaptif teknik geçişler, sınırlı yerel DC sapması ve aralık bazlı geometri doğrulaması. Teknik geçişler gerçek mola veya şarj değildir.

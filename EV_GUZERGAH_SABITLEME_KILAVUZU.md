@@ -1,3 +1,5 @@
+> **v0.25.0c4-r1 güncellemesi:** OSRM etap sınırı kontrolü, metre bazlı sınırlı uzlaştırma ve çakışan isteğe bağlı teknik nokta için tek kontrollü tekrar. Ayrıntılar: [OSRM etap düzeltme kılavuzu](EV_OSRM_ETAP_DUZELTME_KILAVUZU.md).
+
 # TOSUN v0.25.0c4 — Güzergâh Sabitleme Motoru
 
 ## Amaç

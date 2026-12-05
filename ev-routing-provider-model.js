@@ -18,25 +18,53 @@ function validate(r,pointCount){
  if(Math.abs(sumD-d)>Math.max(100,d*.005)||Math.abs(sumT-t)>Math.max(30,t*.005))throw Error('Etap toplamları rota özetiyle uyuşmuyor.');return r;
 }
 function fromORS(raw,pointCount,index=0){const f=raw?.features?.[index],p=f?.properties;if(f?.geometry?.type!=='LineString')throw Error('Rota yanıtında geçerli yol geometrisi bulunamadı.');return validate({schema:SCHEMA,routing:metadata(ORS),coordinates:f.geometry.coordinates,distanceMeters:p?.summary?.distance,durationSeconds:p?.summary?.duration,waypointIndices:p?.way_points,segments:p?.segments?.map(s=>({distance:s.distance,duration:s.duration}))},pointCount);}
-// OSRM step geometries identify each ordered leg even on loops or revisited roads.
-// A waypoint must never be located by a global nearest-point search.
+// OSRM step geometry gives the ordered leg boundaries, including repeated visits.
+// A waypoint is never found by a global nearest-point search. Keep full overview
+// authoritative and only reconcile small numerical differences, not road choices.
+const OSRM_BOUNDARY_TOL_M=2;
+function osrmLegError(code,i,n,detail,extra={}){return Object.assign(Error(`OSRM etap ${i+1}/${n}: ${detail}`),{code,legIndex:i,legCount:n,...extra});}
 function fromOSRM(raw,pointCount,index=0){
  if(raw?.code!=='Ok')throw Error('OSRM: '+(['NoRoute','NoSegment','TooBig','InvalidQuery','InvalidValue','InvalidOptions'].includes(raw?.code)?raw.code:'Geçersiz servis yanıtı')+'.');
  const r=raw.routes?.[index],w=raw.waypoints,legs=r?.legs,overview=r?.geometry?.coordinates;
  if(r?.geometry?.type!=='LineString'||!Array.isArray(overview)||overview.length<2||!overview.every(coord)||!Array.isArray(w)||w.length<2||(pointCount!=null&&w.length!==pointCount)||!w.every(x=>coord(x?.location))||!Array.isArray(legs)||legs.length!==w.length-1)throw Error('OSRM yol geometrisi veya etap bilgileri eksik.');
  const near=(a,b)=>Math.abs(a[0]-b[0])<=1e-6+1e-12&&Math.abs(a[1]-b[1])<=1e-6+1e-12;
+ const close=(a,b)=>air(a,b)<=OSRM_BOUNDARY_TOL_M;
  const identical=(a,b)=>a[0]===b[0]&&a[1]===b[1];
  const compact=arr=>arr.reduce((out,p)=>{if(!out.length||!identical(out.at(-1),p))out.push(p.slice(0,2));return out;},[]);
- const coordinates=[],waypointIndices=[0];
+ const whole=compact(overview),coordinates=[],waypointIndices=[0],boundaries=new Set([0]);
+ // Locate ordered boundaries by the count of vertices from consecutive steps.
+ // Only step joins/leg boundaries may use the metre tolerance. Interior geometry
+ // still must match the full unsimplified overview.
  for(const [i,leg] of legs.entries()){
-  if(!Array.isArray(leg?.steps)||!leg.steps.length)throw Error('OSRM etap adımları eksik.');
-  const points=[];
-  for(const step of leg.steps){const g=step?.geometry,c=g?.coordinates;if(g?.type!=='LineString'||!Array.isArray(c)||!c.length||!c.every(coord))throw Error('OSRM adım geometrisi geçersiz.');if(points.length&&!near(points.at(-1),c[0]))throw Error('OSRM adım geometrileri birbirine bağlanmıyor.');for(let j=points.length?1:0;j<c.length;j++)points.push(c[j].slice(0,2));}
-  const clean=compact(points);if(clean.length<2||!near(clean[0],w[i].location)||!near(clean.at(-1),w[i+1].location))throw Error('OSRM etap sınırı durakla uyuşmuyor.');
-  if(coordinates.length&&!near(coordinates.at(-1),clean[0]))throw Error('OSRM etapları birbirine bağlanmıyor.');
-  for(let j=i?1:0;j<clean.length;j++)coordinates.push(clean[j]);waypointIndices.push(coordinates.length-1);
+  const fail=(code,detail,extra)=>osrmLegError(code,i,legs.length,detail,extra);
+  const zeroMetrics=Number.isFinite(leg?.distance)&&leg.distance>=0&&leg.distance<=OSRM_BOUNDARY_TOL_M&&Number.isFinite(leg.duration)&&leg.duration>=0&&leg.duration<=10;
+  if(!Array.isArray(leg?.steps)||!leg.steps.length){const collapsed=Array.isArray(leg?.steps)&&zeroMetrics&&close(w[i].location,w[i+1].location);throw fail(collapsed?'OSRM_COLLAPSED_LEG':'OSRM_STEPS_MISSING',collapsed?`boş etap; iki yol eşlemesi ${air(w[i].location,w[i+1].location).toFixed(2)} m uzaklıkta (${leg.distance} m, ${leg.duration} sn).`:'etap adımları eksik.',{collapsed});}
+  const points=[],joins=new Set([0]);
+  for(const [j,step] of leg.steps.entries()){
+   const g=step?.geometry,rawPoints=g?.coordinates;if(g?.type!=='LineString'||!Array.isArray(rawPoints)||!rawPoints.length||!rawPoints.every(coord))throw fail('OSRM_STEP_GEOMETRY',`adım ${j+1} geometrisi geçersiz.`);const c=compact(rawPoints);
+   if(points.length&&!close(points.at(-1),c[0]))throw fail('OSRM_STEP_JOIN',`adım ${j+1} bağlantı farkı ${air(points.at(-1),c[0]).toFixed(1)} m (sınır ${OSRM_BOUNDARY_TOL_M} m).`);
+   if(points.length)joins.add(points.length-1);
+   for(let k=points.length?1:0;k<c.length;k++){const p=c[k].slice(0,2);if(!points.length||!identical(points.at(-1),p))points.push(p);}
+  }
+  const clean=points,startGap=air(clean[0],w[i].location),endGap=air(clean.at(-1),w[i+1].location);
+  // A genuinely collapsed leg can be retried only by dropping an optional
+  // automatic lock point. Never silently erase real events or discovery pins.
+  if(clean.length<2||!positive(leg.distance)||!positive(leg.duration)){
+   const collapsed=zeroMetrics&&clean.every(p=>close(p,clean[0]))&&startGap<=OSRM_BOUNDARY_TOL_M&&endGap<=OSRM_BOUNDARY_TOL_M&&close(w[i].location,w[i+1].location);
+   throw fail(collapsed?'OSRM_COLLAPSED_LEG':'OSRM_INVALID_LEG',`boş/geçersiz etap (${clean.length} geometri noktası, ${leg.distance} m, ${leg.duration} sn). Başlangıç farkı ${startGap.toFixed(2)} m, bitiş farkı ${endGap.toFixed(2)} m.`,{collapsed});
+  }
+  if(startGap>OSRM_BOUNDARY_TOL_M||endGap>OSRM_BOUNDARY_TOL_M)throw fail('OSRM_LEG_BOUNDARY',`durakla etap sınırı uyuşmuyor. Başlangıç farkı ${startGap.toFixed(2)} m, bitiş farkı ${endGap.toFixed(2)} m (sınır ${OSRM_BOUNDARY_TOL_M} m).`);
+  if(coordinates.length&&!close(coordinates.at(-1),clean[0]))throw fail('OSRM_LEG_JOIN',`önceki etap bağlantı farkı ${air(coordinates.at(-1),clean[0]).toFixed(2)} m.`);
+  const offset=i?coordinates.length-1:0;
+  for(const j of joins)boundaries.add(offset+j);
+  for(let j=i?1:0;j<clean.length;j++)coordinates.push(clean[j]);
+  waypointIndices.push(coordinates.length-1);boundaries.add(coordinates.length-1);
  }
- const whole=compact(overview);if(whole.length!==coordinates.length||!whole.every((p,i)=>near(p,coordinates[i])))throw Error('OSRM etap geometrileri tam rota ile uyuşmuyor.');
+ if(whole.length!==coordinates.length)throw Error(`OSRM etap geometrileri tam rota ile uyuşmuyor (tam rota ${whole.length}, etaplar ${coordinates.length} nokta).`);
+ for(let i=0;i<whole.length;i++)if(!(boundaries.has(i)?close(whole[i],coordinates[i]):near(whole[i],coordinates[i])))throw Error(`OSRM etap geometrileri tam rota ile uyuşmuyor (geometri noktası ${i+1}, fark ${air(whole[i],coordinates[i]).toFixed(2)} m).`);
+ // Check the actual authoritative overview against each declared snapped stop,
+ // not just the reconstructed step boundary (avoid accumulated tolerances).
+ for(let i=0;i<waypointIndices.length;i++){const gap=air(whole[waypointIndices[i]],w[i].location);if(gap>OSRM_BOUNDARY_TOL_M)throw osrmLegError('OSRM_LEG_BOUNDARY',Math.max(0,i-1),legs.length,`tam rota ile durak ${i+1} farkı ${gap.toFixed(2)} m (sınır ${OSRM_BOUNDARY_TOL_M} m).`);}
  return validate({schema:SCHEMA,routing:metadata(OSRM),coordinates:whole,distanceMeters:r.distance,durationSeconds:r.duration,waypointIndices,segments:legs.map(l=>({distance:l.distance,duration:l.duration}))},pointCount);
 }
 function validElevation(v){return Number.isFinite(v)&&Math.abs(v)<10000;}
@@ -93,6 +121,16 @@ function makeLockRequest(base,events,discovery,attempt=1,failedRange=null){
  for(const pos of positions){if(pins.length-(anchor&&!real.some(x=>x.discovery)?1:0)>=cap)break;const c=atDistance(path,pos);if(real.some(r=>Math.abs(r.position-pos)<(r.automatic?Math.min(5000,Math.max(1200,r.offset+700)):Math.min(500,path.total*.04))||air(c,r.coordinate)<100)||pins.some(p=>Math.abs(p.position-pos)<Math.min(1000,path.total*.05)||air(c,p.coordinate)<100))continue;pins.push({coordinate:c.map(x=>+x.toFixed(6)),position:pos,discovery:false});}
  const ordered=[...real,...pins].sort((a,b)=>a.position-b.position||(a.eventIndex??Infinity)-(b.eventIndex??Infinity));if(ordered.length>LOCK_MAX_POINTS||ordered[0]!==real[0]||ordered.at(-1)!==real.at(-1))throw Error('Sabitleme noktalarının sırası veya sayısı geçersiz.');
  return {ordered,coordinates:ordered.map(x=>x.coordinate),eventCount:events.length,avoidFeatures:discovery?.avoidFeatures||[],attempt};
+}
+// One controlled retry can remove only a non-discovery, non-event technical pin
+// implicated in a server-confirmed collapsed leg. The same full lock checks follow.
+function retryCollapsedLock(request,error){
+ if(error?.code!=='OSRM_COLLAPSED_LEG'||error.collapsed!==true||!Number.isInteger(error.legIndex)||request.attempt>=LOCK_ATTEMPTS)return null;
+ const i=error.legIndex,ordered=request.ordered;if(i<0||i+1>=ordered.length)return null;
+ const optional=c=>c&&c.eventIndex==null&&!c.discovery&&!c.automatic;
+ const remove=optional(ordered[i+1])?i+1:optional(ordered[i])?i:-1;if(remove<0)return null;
+ const next=ordered.filter((_,j)=>j!==remove);
+ return {...request,attempt:request.attempt+1,ordered:next,coordinates:next.map(x=>x.coordinate),removedOptional:remove+1};
 }
 function lockSlice(path,from,to){const out=[atDistance(path,from)];for(let i=1;i<path.lengths.length-1;i++)if(path.lengths[i]>from&&path.lengths[i]<to)out.push(path.coords[i]);out.push(atDistance(path,to));return out;}
 function lockSamples(path){const step=Math.max(100,path.total/7999),out=[];for(let d=0;d<path.total;d+=step)out.push({d,p:atDistance(path,d)});out.push({d:path.total,p:path.coords.at(-1)});return {step,out};}
@@ -156,4 +194,4 @@ function comparisonMetrics(route,{energyModel,options=null}={}){
  if(options)try{const n=energyModel.estimate(profile,options,[]).normal;Object.assign(out,{kwh:n.kwh,arrivalSoc:n.arrivalSoc,firstEmpty:n.firstEmpty,firstReserve:n.firstReserve,energyAvailable:true});}catch{}
  return out;
 }
-const defaultRouter=createRouter();return {SCHEMA,DEFAULT,ORS,OSRM,TIMEOUT_MS,metadata,providerIdentity,cacheKey,sameProvider,assertPinned,validElevation,hasElevation,validate,fromORS,fromOSRM,createRouter,heigitAdapter,osrmAdapter,defaultRouter,preferences,createPreferenceStore,recommend,comparisonMetrics,similarity,distinctCandidates,orsAlternativeEligible,DISCOVERY_MAX,DISCOVERY_MIN_LEG,discoverySettings,discoveryProbes,insertDiscoveryProbe,collapseDiscoveryProbe,discoveryRejection,LOCK_MAX_POINTS,LOCK_ATTEMPTS,makeLockRequest,checkLock,collapseLock};});
+const defaultRouter=createRouter();return {SCHEMA,DEFAULT,ORS,OSRM,TIMEOUT_MS,metadata,providerIdentity,cacheKey,sameProvider,assertPinned,validElevation,hasElevation,validate,fromORS,fromOSRM,createRouter,heigitAdapter,osrmAdapter,defaultRouter,preferences,createPreferenceStore,recommend,comparisonMetrics,similarity,distinctCandidates,orsAlternativeEligible,DISCOVERY_MAX,DISCOVERY_MIN_LEG,discoverySettings,discoveryProbes,insertDiscoveryProbe,collapseDiscoveryProbe,discoveryRejection,LOCK_MAX_POINTS,LOCK_ATTEMPTS,makeLockRequest,checkLock,collapseLock,retryCollapsedLock,OSRM_BOUNDARY_TOL_M};});
