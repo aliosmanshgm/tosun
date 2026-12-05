@@ -1,6 +1,6 @@
-/* TOSUN v0.25.0c4-r2 - read-only, local navigation export. Coordinates in source are [lon,lat]. */
+/* TOSUN v0.25.0c5 - read-only, local navigation export. Coordinates in source are [lon,lat]. */
 (function(root,factory){const req=typeof module==='object'&&module.exports;const api=factory(req?require('./ev-route-model'):root.TOSUNEVRoute);if(req)module.exports=api;root.TOSUNNavigationExport=api;})(globalThis,function(G){'use strict';
-const VERSION='0.25.0c4-r2',MAX_URL=2048,MAX_POINTS=100,finite=Number.isFinite,arr=x=>Array.isArray(x)?x:[];
+const VERSION='0.25.0c5',MAX_URL=2048,MAX_POINTS=100,finite=Number.isFinite,arr=x=>Array.isArray(x)?x:[];
 const text=x=>String(x??'').replace(/[\u0000-\u001f\u007f-\u009f]/g,' ').trim().slice(0,300);
 const rounded=x=>Number(x.toFixed(6));
 function coordinate(p){if(!G.validCoord(p))throw Error('Geçersiz enlem/boylam; hiçbir nokta atlanmadı.');return [rounded(p[0]),rounded(p[1])];}
@@ -30,4 +30,13 @@ function coordinateText(model){return model.points.map(p=>`${p.order+1}. ${p.tec
 function payload(model){return {schema:'tosun-navigation-export/1',appVersion:VERSION,routeStatus:model.dynamic?'dynamic-checked':model.verified?'road-checked':'no-charge-estimate',note:'TOSUN formatı; Trumore içe aktarma protokolü değildir. lat/lng WGS84.',title:model.title,departure:model.departure,transferMode:model.mode||'stops',points:model.points.map(({coordinate,...p})=>({...p,lat:coordinate[1],lng:coordinate[0]}))};}
 function geojson(model){return {type:'FeatureCollection',features:[{type:'Feature',properties:{kind:'route',source:'TOSUN',verified:model.verified},geometry:{type:'LineString',coordinates:model.geometry}},...model.points.map(({coordinate,...p})=>({type:'Feature',properties:p,geometry:{type:'Point',coordinates:coordinate}}))]};}
 function gpx(model){const pt=(tag,p,n)=>`<${tag} lat="${p[1].toFixed(6)}" lon="${p[0].toFixed(6)}">${n==null?'':`<name>${xml(n)}</name>`}</${tag}>`;return '<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="TOSUN '+VERSION+'" xmlns="http://www.topografix.com/GPX/1/1"><metadata><name>'+xml(model.title)+'</name></metadata><rte><name>'+xml(model.title)+'</name>'+model.points.map(p=>pt('rtept',p.coordinate,`${p.order+1}. ${p.label}`)).join('')+'</rte><trk><name>'+xml(model.title)+'</name><trkseg>'+model.geometry.map(p=>pt('trkpt',p)).join('')+'</trkseg></trk></gpx>';}
-return {VERSION,eligible,build,withMode,backupStations,links,google,apple,yandexMaps,yandexNavigatorRequest,sections,coordinateText,payload,geojson,gpx,ll,kinds};});
+// GEZ is a user-confirmed single-location handoff, not an authenticated Togg API.
+function gezLocation(p){const c=coordinate(p.coordinate??p),q=ll(c);return {coordinate:c,coordinateText:q,url:url('https://www.google.com/maps/search/',new URLSearchParams({api:'1',query:q}))};}
+// Stable keys are positions in the full ordered export, not coordinates/station IDs;
+// repeated visits to the same station must remain distinct. Start is never a target.
+function gezTargets(model){const mode=model.mode||'stops';return arr(model.allPoints||model.points).flatMap((p,i)=>p.kind==='start'||p.technical&&!(mode==='technical'||mode==='discovery'&&p.originalKind==='discovery')?[]:[{...p,key:String(i),...gezLocation(p)}]);}
+function gezStatus(progress,key){const s=progress.get(key);return s==='seen'||s==='done'?s:'pending';}
+function gezNext(targets,progress){return targets.find(p=>gezStatus(progress,p.key)!=='done')||null;}
+function gezMark(progress,targets,key,status){if(!targets.some(p=>p.key===key)||!['pending','seen','done'].includes(status))throw Error('Geçersiz hedef veya teyit.');if(status==='pending')progress.delete(key);else progress.set(key,status);return progress;}
+function gezShareData(target){return {url:gezLocation(target).url};}
+return {VERSION,eligible,build,withMode,backupStations,links,google,apple,yandexMaps,yandexNavigatorRequest,sections,coordinateText,payload,geojson,gpx,ll,kinds,gezLocation,gezTargets,gezStatus,gezNext,gezMark,gezShareData};});

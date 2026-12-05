@@ -1,3 +1,5 @@
+> **v0.25.0c5 güncellemesi:** GEZ için tekil konum URL paylaşımı, Google Maps üzerinden aktarım alternatifi, kullanıcı teyitli sıralı hedef takibi ve yedek DC konumu paylaşımı. Doğrudan Togg API/araç teslimi doğrulanmadı. [GEZ köprüsü ve iPhone kabul kılavuzu](EV_TRUMORE_GEZ_KOPRUSU_KILAVUZU.md).
+
 > **v0.25.0c4-r2 güncellemesi:** Navigasyon aktarımı varsayılan olarak gerçek yolculuk noktalarını içerir. Keşif geçişi veya bütün teknik sabitlemeler isteğe bağlıdır. Yedek EPDK CCS adayları ayrı listelenir; otomatik aktarılmaz. Ayrıntılar: [sade aktarım ve yedek istasyonlar](EV_SADE_AKTARIM_KILAVUZU.md).
 
 > **v0.25.0c4-r1 güncellemesi:** OSRM etap sınırı kontrolü, metre bazlı sınırlı uzlaştırma ve çakışan isteğe bağlı teknik nokta için tek kontrollü tekrar. Ayrıntılar: [OSRM etap düzeltme kılavuzu](EV_OSRM_ETAP_DUZELTME_KILAVUZU.md).

@@ -1,3 +1,5 @@
+> **c5 güncellemesi:** Tekil GEZ hedefleri, standart paylaşım URL’si, manuel araç/varış teyidi ve yedek DC paylaşımı için [GEZ köprüsü kılavuzuna](EV_TRUMORE_GEZ_KOPRUSU_KILAVUZU.md) bakın. Toplu koordinat metni ve JSON, GEZ içe aktarma biçimi değildir.
+
 > **v0.25.0c4-r2 güncellemesi:** Navigasyon aktarımı varsayılan olarak gerçek yolculuk noktalarını içerir. Keşif geçişi veya bütün teknik sabitlemeler isteğe bağlıdır. Yedek EPDK CCS adayları ayrı listelenir; otomatik aktarılmaz. Ayrıntılar: [sade aktarım ve yedek istasyonlar](EV_SADE_AKTARIM_KILAVUZU.md).
 
 # TOSUN v0.25.0a — Çoklu Platform Navigasyon Aktarım Motoru

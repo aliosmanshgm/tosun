@@ -76,6 +76,28 @@ with sync_playwright() as w:
  page.wait_for_function("document.getElementById('navExportDialog').open")
  simple=page.evaluate("""()=>{const $=id=>document.getElementById(id);return {points:$('navExportPoints').children.length,targets:$('navExportTarget').options.length,mode:$('navExportMode').value,coords:$('navExportCoordinates').value,links:[...$('navExportPlatforms').querySelectorAll('a')].map(x=>x.href),google:$('optGoogle').getAttribute('href')}}""")
  assert simple['points']==2 and simple['targets']==1 and simple['mode']=='stops' and 'Sabitleme' not in simple['coords'] and 'waypoints=' not in simple['links'][0] and simple['google'] and 'waypoints=' not in simple['google'],simple
+ # GEZ bridge uses actual eligible plan. Browser native share is mocked, never an actual Trumore delivery.
+ page.evaluate("""()=>{window._shares=[];window._copies=[];window._shareBehavior='ok';Object.defineProperty(navigator,'share',{configurable:true,value:async d=>{_shares.push(d);if(_shareBehavior==='abort')throw Object.assign(Error('abort'),{name:'AbortError'});if(_shareBehavior==='error')throw Error('error');}});Object.defineProperty(navigator,'canShare',{configurable:true,value:()=>_shareBehavior!=='unsupported'});Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async t=>{_copies.push(t);}}});}""")
+ assert page.locator('#gezTarget option').count()==1
+ page.locator('#gezTargetDetails').get_by_role('button',name='Konumu GEZ için paylaş',exact=True).click()
+ page.wait_for_function("_shares.length===1 && document.getElementById('gezStatus').textContent.includes('doğrulanmadı')")
+ gez=page.evaluate("""()=>({shares:_shares,progress:document.getElementById('gezProgress').textContent,coords:document.getElementById('gezTargetDetails').textContent})""")
+ assert list(gez['shares'][0])==['url'] and 'query=39.920000%2C33.050000' in gez['shares'][0]['url'] and '0/1' in gez['progress'],gez
+ page.evaluate("window._shareBehavior='abort'")
+ page.locator('#gezTargetDetails').get_by_role('button',name='Konumu GEZ için paylaş',exact=True).click();page.wait_for_function("document.getElementById('gezStatus').textContent.includes('iptal')")
+ page.evaluate("window._shareBehavior='unsupported'")
+ page.locator('#gezTargetDetails').get_by_role('button',name='Konumu GEZ için paylaş',exact=True).click();page.wait_for_function("document.getElementById('gezStatus').textContent.includes('desteklemiyor')")
+ assert page.evaluate('_shares.length')==2
+ page.locator('#gezTargetDetails').get_by_role('button',name='Koordinatı kopyala',exact=True).click();page.wait_for_function("_copies.length===1")
+ assert page.evaluate('_copies[0]')=='39.920000,33.050000'
+ page.locator('#gezTargetDetails').get_by_role('button',name='Hedef araçta göründü',exact=True).click()
+ assert '1 araçta görüldü' in page.locator('#gezProgress').inner_text()
+ page.locator('#gezTargetDetails').get_by_role('button',name='Durağa ulaştım / tamamladım',exact=True).click()
+ assert '1/1 hedef tamamlandı' in page.locator('#gezProgress').inner_text()
+ page.evaluate("document.getElementById('navExportClose').click();document.getElementById('guidedNavExport').click()")
+ page.wait_for_function("document.getElementById('navExportDialog').open")
+ assert '1/1 hedef tamamlandı' in page.locator('#gezProgress').inner_text()
+ print('GEZ single URL, cancelled/unsupported share, clipboard, manual receipt/arrival, same-plan reopen:',gez)
  page.evaluate("""()=>{const $=id=>document.getElementById(id);$('navExportMode').value='technical';$('navExportMode').dispatchEvent(new Event('change'));}""")
  technical=page.evaluate("""()=>{const $=id=>document.getElementById(id);return {points:$('navExportPoints').children.length,targets:$('navExportTarget').options.length,coords:$('navExportCoordinates').value,links:[...$('navExportPlatforms').querySelectorAll('a')].map(x=>x.href)}}""")
  assert technical['points']>simple['points'] and technical['targets']==technical['points']-1 and 'Teknik geçiş' in technical['coords'] and 'waypoints=' in technical['links'][0],technical
@@ -83,6 +105,13 @@ with sync_playwright() as w:
  page.wait_for_function("document.getElementById('navExportBackupMap').querySelector('svg')")
  backup=page.evaluate("""()=>{const $=id=>document.getElementById(id);return {count:$('navExportBackupCount').textContent,rows:$('navExportBackupList').textContent,points:$('navExportPoints').children.length,targets:$('navExportTarget').options.length,network:_calls.length-_navStart,coords:$('navExportCoordinates').value}}""")
  assert 'Mock CCS' in backup['rows'] and backup['points']==2 and backup['targets']==1 and backup['network']==0 and backup['coords']==simple['coords'],backup
+ # Backup handoff is deliberately not in the planned sequence, even after share.
+ page.evaluate("window._shareBehavior='ok';window._backupShareStart=_shares.length")
+ page.locator('#navExportBackupList').get_by_role('button',name='Yedek konumu GEZ için paylaş',exact=True).first.click()
+ page.wait_for_function("_shares.length===_backupShareStart+1 && document.getElementById('gezBackupStatus').textContent.includes('doğrulanmadı')")
+ assert page.evaluate("_shares.at(-1).url.includes('query=39.920000%2C32.950000')")
+ assert '1/1 hedef tamamlandı' in page.locator('#gezProgress').inner_text() and page.locator('#navExportPoints li').count()==2
+ assert page.evaluate('_calls.length-_navStart')==0
  page.evaluate("document.getElementById('navExportClose').click()")
  print('Simple/technical export, backup CCS list on verified geometry, zero new service calls:',backup)
 
