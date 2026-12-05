@@ -1,3 +1,5 @@
+> **v0.25.0d:** OSRM için yerel ve karma DEM, bölgesel raster yönetimi ve çevrimdışı rakım; [güncel kılavuz](EV_CEVRIMDISI_DEM_KILAVUZU.md). Aşağıdaki çevrimiçi davranış korunur.
+
 > **v0.25.0b-r2:** Yeni verimlilik merkezi, hesap bazlı ölçümler, yerel nokta haritası ve performans iyileştirmesi için [Rakım Verimlilik Kılavuzu](EV_RAKIM_VERIMLILIK_KILAVUZU.md). Mevcut rakım ve kota anahtarları korunur.
 
 > **v0.25.0b-r1 güncellemesi:** Rakım örnekleme, ortak yol önbelleği, 60 birimlik meteoroloji payı, dinamik paket boyutu ve nihai hassas kontrol davranışları için güncel [Akıllı Rakım ve Kota Kılavuzu](EV_AKILLI_RAKIM_KOTA_KILAVUZU.md) geçerlidir. Aşağıdaki açıklamalar önceki sürümü belgelemektedir.

@@ -13,7 +13,7 @@ with sync_playwright() as w:
   p.evaluate('''u=>{window._user=u;window.TOSUNEpvysRemote={uid:()=>_user};document.body.classList.add('auth-locked');document.getElementById('appShell').hidden=true;window._calls=0;window.fetch=async url=>{_calls++;const n=new URL(url).searchParams.get('latitude').split(',').length;return {ok:true,status:200,json:async()=>({elevation:Array(n).fill(850)})};};}''',user)
   for f in ['api-quota-cache-model.js','ev-routing-provider-model.js','ev-route-model.js','ev-elevation-provider-model.js','terrain-efficiency-ui.js']:p.add_script_tag(path=str(root/f))
   p.evaluate('''()=>{document.body.classList.remove('auth-locked');document.getElementById('appShell').hidden=false;document.getElementById('settings').classList.add('active');document.getElementById('terrainEfficiency').open=true;window._road=(()=>{const c=[[32.85,39.92],[32.88,39.93]],d=TOSUNEVRoute.distance(...c)*1000,P=TOSUNRoutingProvider;return P.validate({schema:P.SCHEMA,routing:P.metadata(P.OSRM),coordinates:c,waypointIndices:[0,1],segments:[{distance:d,duration:d/22}],distanceMeters:d,durationSeconds:d/22});})();}''')
-  p.wait_for_function("document.getElementById('terrainStatsTotals').children.length===6")
+  p.wait_for_function("document.getElementById('terrainStatsTotals').children.length===7")
   return p
  p=load();assert p.evaluate('TOSUNApiBudget.shared.snapshot().persistent')
  p.evaluate("TOSUNApiBudget.terrain.configure(true)")

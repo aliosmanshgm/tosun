@@ -167,7 +167,7 @@ function createRouter({adapters=[heigitAdapter,osrmAdapter],fetcher,timeoutMs=TI
 }
 // Device/account-specific preferences. Only provider IDs are persisted, never keys or points.
 const PREFERENCE_PREFIX='tosun_route_provider_b_v1_';
-function preferences(raw){return {providerId:raw?.providerId==='osrm'?'osrm':'heigit',osrmElevation:raw?.osrmElevation==='none'?'none':'open-meteo'};}
+function preferences(raw){return {providerId:raw?.providerId==='osrm'?'osrm':'heigit',osrmElevation:['none','open-meteo','offline-dem','hybrid-dem'].includes(raw?.osrmElevation)?raw.osrmElevation:'open-meteo'};}
 function createPreferenceStore({storage,scope=()=>null}={}){const name=()=>{const id=scope();return typeof id==='string'&&id?PREFERENCE_PREFIX+encodeURIComponent(id):null;};return {load(){const k=name();try{return preferences(k&&storage?JSON.parse(storage.getItem(k)||'null'):null);}catch{return preferences(null);}},save(value){const k=name();if(!k||!storage)return false;try{storage.setItem(k,JSON.stringify(preferences(value)));return true;}catch{return false;}}};}
 // Local advice, not a health check, not an automatic fallback. A road-only request stays road-only.
 function recommend({selected='heigit',hasKey=false,osrmElevation='open-meteo',budget=null,now=Date.now()}={}){
@@ -175,7 +175,7 @@ function recommend({selected='heigit',hasKey=false,osrmElevation='open-meteo',bu
  const blocked=id=>Number(budget?.cooldowns?.[id]?.until)>now;
  const cap=budget?.limits||{},exhausted=['hour','day','month'].some(k=>Number.isFinite(cap[k])&&Number(budget?.[k])>=cap[k]);
  const meteoBlocked=blocked('open-meteo')||exhausted;
- const heigitReady=hasKey&&!blocked('heigit'),osrmRoadReady=!blocked('osrm'),osrmReady=osrmRoadReady&&(!wantTerrain||!meteoBlocked);
+ const heigitReady=hasKey&&!blocked('heigit'),osrmRoadReady=!blocked('osrm'),osrmReady=osrmRoadReady&&(!wantTerrain||osrmElevation==='offline-dem'||!meteoBlocked);
  const activeReady=selected==='osrm'?osrmReady:heigitReady;
  const suggested=activeReady?selected:selected==='heigit'?(osrmReady?'osrm':null):(heigitReady?'heigit':null);
  const issues=[];
@@ -183,7 +183,7 @@ function recommend({selected='heigit',hasKey=false,osrmElevation='open-meteo',bu
  if(!osrmRoadReady)issues.push('OSRM bekleme kilidi etkin');
  if(meteoBlocked)issues.push('Open-Meteo ortak kota/bekleme engeli; rakım ve meteoroloji sınırlı');
  if(!meteoBlocked&&Number(budget?.minute)>=cap.minute)issues.push('Open-Meteo dakikalık bütçesi dolu; yeni rakım paketleri bekleyebilir');
- return {providerId:suggested,osrmElevation:wantTerrain?'open-meteo':'none',wantTerrain,heigitReady,osrmRoadReady,meteoBlocked,issues};
+ return {providerId:suggested,osrmElevation:wantTerrain?(osrmElevation==='none'?'open-meteo':preferences({osrmElevation}).osrmElevation):'none',wantTerrain,heigitReady,osrmRoadReady,meteoBlocked,issues};
 }
 // Comparative metrics use the same pure energy model/options, without weather or charging.
 // A missing elevation or invalid options cannot manufacture energy or SOC values.

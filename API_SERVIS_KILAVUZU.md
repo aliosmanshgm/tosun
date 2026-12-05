@@ -1,3 +1,5 @@
+> **v0.25.0d:** OSRM için yerel ve karma DEM, bölgesel raster yönetimi ve çevrimdışı rakım; [güncel kılavuz](EV_CEVRIMDISI_DEM_KILAVUZU.md). Aşağıdaki çevrimiçi davranış korunur.
+
 > **c3:** Yol keşfi hâlâ yalnız yol API kullanır. Açık EV karşılaştırması, OSRM adaylarına ekonomik/dengeli DEM ve istenirse her adayın hareket saati hava tahminini ortak kota ile uygular; eksik veriyle sıralama yapılmaz. Bkz. `EV_AKILLI_ROTA_KARSILASTIRMA_KILAVUZU.md`.
 
 > **c2:** Alternatif yol keşfinde yalnız yol servisleri kullanılır, Open-Meteo çağrısı yapılmaz. OSRM alternatifleri ve kısa iki noktalı HeiGIT alternatif isteği mevcut kota katmanından geçer. Bkz. `EV_ALTERNATIF_ROTA_KILAVUZU.md`.

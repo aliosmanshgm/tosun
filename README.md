@@ -1,3 +1,9 @@
+# v0.25.0d — Çevrimdışı DEM entegrasyonu
+
+- OSRM için yerel Copernicus GLO-90 ve karma rakım modları; 1° rasterlar IndexedDB, gerçek yol örneklerinde bilineer enterpolasyon. Tam yerel kapsamda rakım HTTP 0, karma modda yalnız eksikler mevcut çevrimiçi önbellek/kotaya gider. Eksik yerel profilden EV hesabı yapılmaz.
+- Windows paket hazırlama: `tools/prepare_offline_dem.py` / `.cmd`. Kaynak veri bu fark ZIP'inde yoktur; Ankara, Ankara–Aydın ve Türkiye kutusu seçenekleri, özel eksik parça listesi.
+- c üzerine fark güncellemesi. [Çevrimdışı DEM kurulum, veri kaynağı ve kabul kılavuzu](EV_CEVRIMDISI_DEM_KILAVUZU.md).
+
 # v0.25.0c — Bütünleşik Akıllı Yolculuk Asistanı
 
 - c1–c5-r1 geliştirmeleri tek beş aşamalı canlı iş akışında: duraklar, isteğe bağlı alternatif/EV karşılaştırması, EV planı, son kontrol, GEZ/harita aktarımı. Aşama kısayolları mevcut denetleyicileri çağırır; yeni hesap motoru veya otomatik API sorgusu yoktur.
