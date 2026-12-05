@@ -20,7 +20,7 @@
 - Aday keşfinde Open-Meteo rakım/meteoroloji isteği yok. HeiGIT kendi rotasının rakımını döndürebilir. Mevcut API kota katmanı, OSRM hız sınırı, iptal ve sağlayıcı hataları korunur. Kısmi sonuçlar açıkça açıklanır; alternatif sayısı garanti edilmez.
 - Adaylar yalnız açık oturum belleğinde, hesap, sıralı koordinatlar ve anahtar bağlamıyla ilişkilidir. Firebase, araç kayıtları, yerel kalıcı DEM noktaları ve sayaç şeması değişmez. Koordinatlar açıkça başlatılan istekle iki dış yol servisine iletilir. Harita dış karo/kitaplık sağlayıcısını kullanabilir.
 - Adaylar doğrulanmış EV yolculuğu değildir. c2 yol, mesafe ve sürüş süresi karşılaştırır. Enerji, SOC, maliyet ve şarj alternatifleri c3 kapsamıdır.
-- Nihai yol kontrolünde servis belirgin şekilde farklı bir yol döndürürse, seçilmiş adayla koridor eşleşmesi kontrol edilir; eşleşme yoksa nihai doğrulama ve aktarım engellenir, ilave DEM isteği başlamaz. Meşru şarj sapmaları da bu ihtiyatlı kontrolü tetikleyebilir. c4 güzergâh sabitleme henüz yoktur. Harici navigasyonun aynı yolu hesaplaması garanti değildir.
+- Nihai yol kontrolünde servis belirgin şekilde farklı bir yol döndürürse, seçilmiş adayla koridor eşleşmesi kontrol edilir; eşleşme yoksa nihai doğrulama ve aktarım engellenir, ilave DEM isteği başlamaz. c4 itibarıyla teknik sabitleme ve sınırlı yerel DC sapması değerlendirmesi uygulanır; başarısızlıkta engel sürer. Bkz. EV_GUZERGAH_SABITLEME_KILAVUZU.md. Harici navigasyonun aynı yolu hesaplaması garanti değildir.
 
 ## Kabul testi
 - c1 üzerine fark paketini klasör yapısını koruyarak uygulayın. Alt bilgi v0.25.0c2 olmalıdır. Site verisini/kalıcı rakım önbelleğini silmeyin.

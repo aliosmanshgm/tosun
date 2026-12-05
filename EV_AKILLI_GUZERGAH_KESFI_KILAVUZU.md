@@ -35,7 +35,7 @@ Benzerlik: mevcut %97 çift yönlü eşleşme ve %3 geometrik uzunluk ölçütü
 
 Doğal sorgular artı en fazla dört ek yol denemesi; bu aşama Open-Meteo rakım/meteoroloji kullanmaz (HeiGIT mevcut adaptörü ile yerleşik rakım döndürebilir). Diğer bağımsız cihaz hava sorguları hariç. Kota, 429 ve önbellek anahtarları değişmedi. Harita karoları ayrıca ağ kullanabilir. Doğal ve keşif sonuçları yalnız açık oturumda, hesap/itinerary/anahtar bağlamıyla saklanır; Firebase'e yazılmaz. Giriş/anahtar/nokta değişimi, iptal ve planlayıcıdan ayrılma aktif keşfi geçersiz kılar. Sağlayıcı geçişi yalnız seçimle yapılır.
 
-Keşfedilen aday ilk EV planlamasında tam servis geometrisiyle kullanılır. Keşif noktası yeni bir kullanıcı durağı değildir. c4 güzergâh sabitleme henüz uygulanmadı: nihai yol kontrolü teknik nokta ya da yol tercih filtresini yeniden uygulamadan sağlayıcıdan yol ister; belirgin rota değişiminde doğrulama ve navigasyon aktarımı engellenir. Yeni adaylar ön plan/karşılaştırma için kullanılabilir. Bu engeli atlamayın.
+Keşfedilen aday ilk EV planlamasında tam servis geometrisiyle kullanılır. Keşif noktası yeni bir kullanıcı durağı değildir. c4 itibarıyla nihai yol kontrolü teknik keşif noktasını ve yol tercih filtresini korur; sabitleme denemeleri başarısızsa doğrulama ve navigasyon aktarımı engellenir. Bkz. EV_GUZERGAH_SABITLEME_KILAVUZU.md. Yeni adaylar ön plan/karşılaştırma için kullanılabilir. Bu engeli atlamayın.
 
 ## Kabul testi (gerçek cihaz)
 

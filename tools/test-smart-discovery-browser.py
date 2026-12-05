@@ -61,6 +61,12 @@ with sync_playwright() as w:
  selected=page.evaluate("""()=>({calls:_calls.slice(_afterChoice).map(x=>x.kind),road:TOSUNRoutePlannerUI.getContext()?.route?.waypoints,geometry:TOSUNRoutePlannerUI.getContext()?.route?.coordinates,energy:TOSUNRouteEnergyUI.getEstimate()?.result?.normal?.kwh})""")
  assert selected['road'] and len(selected['road'])==3 and selected['road'][1]['pauseMin']==45 and [32.6,39.09] in [x[:2] for x in selected['geometry']] and all(x not in ['heigit','osrm'] for x in selected['calls']) and selected['energy']>0,selected
  print('EV comparison and selected discovered route used without new road call; technical point not a visit.')
+ # Final road check must pass the original discovered road point to the provider, but not create a new user stop.
+ page.wait_for_timeout(1200);page.evaluate("window._finalStart=_calls.length;document.getElementById('guidedVerify').click()")
+ page.wait_for_function("!TOSUNChargeOptUI.getAssistantState().roadBusy",timeout=45000);page.wait_for_timeout(300)
+ locked=page.evaluate("""()=>({status:document.getElementById('optRoadStatus').textContent,verified:TOSUNChargeOptUI.getJourneySnapshot()?.verified,points:TOSUNChargeOptUI.getJourneySnapshot()?.points,lock:TOSUNChargeOptUI.getResultContext()?.plan.route.routeLock,calls:_calls.slice(_finalStart)})""")
+ assert locked.get('verified') and len(locked['points'])==3 and locked['points'][1]['pauseMin']==45 and any(p['kind']=='discovery' and p['coordinate']==[32.6,39.09] for p in locked['lock']['technical']) and any([32.6,39.09] in c.get('points',[]) for c in locked['calls']),locked
+ print('Final dynamic check preserved the manually discovered waypoint; 45-minute user visit remained one event.')
  # Smart mode again: simulated rate limit on first probe stops further OSRM discovery, active plan is not touched.
  page.wait_for_timeout(1200)
  page.evaluate("""()=>{const $=id=>document.getElementById(id);$('evDiscoveryMode').value='smart';$('evDiscoveryMode').dispatchEvent(new Event('change'));_discoveryMode='quota';window._before=TOSUNRoutePlannerUI.getContext().route;window._beforeCalls=_calls.length;$('evAlternativeRefresh').click();}""")

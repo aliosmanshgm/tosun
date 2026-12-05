@@ -64,12 +64,26 @@ with sync_playwright() as w:
  # Full refresh does not silently replace the active candidate or discard the preliminary plan.
  page.evaluate("document.getElementById('guidedRefreshAll').click()")
  assert page.evaluate("_calls.length===6 && TOSUNRoutePlannerUI.getContext()!==null && document.getElementById('guidedStatus').textContent.includes('Seçili alternatif yolu')")
- # Provider primary is deliberately different during final check. Must stop before DEM/weather and never verify.
+ # In c4, the provider primary would be different without technical controls; actual ordered controls now preserve the alternate.
  page.wait_for_timeout(1200);page.evaluate("document.getElementById('guidedVerify').click()")
  page.wait_for_function("!TOSUNChargeOptUI.getAssistantState().roadBusy",timeout=30000);page.wait_for_timeout(250)
- checked=page.evaluate("""()=>({status:document.getElementById('optRoadStatus').textContent,verified:TOSUNChargeOptUI.getJourneySnapshot()?.verified,calls:_calls.slice(6).map(x=>x.kind)})""")
- assert not checked.get('verified') and checked['calls']==['osrm'] and 'belirgin biçimde farklı' in checked['status'],checked
- print('Final corridor change blocked before extra DEM/weather:',checked)
+ checked=page.evaluate("""()=>({status:document.getElementById('optRoadStatus').textContent,verified:TOSUNChargeOptUI.getJourneySnapshot()?.verified,calls:_calls.slice(6).map(x=>x.kind),lock:TOSUNChargeOptUI.getResultContext()?.plan.route.routeLock,points:TOSUNChargeOptUI.getJourneySnapshot()?.points})""")
+ assert checked.get('verified') and checked['calls']==['osrm','elevation','weather'] and checked['lock']['technical'] and len(checked['points'])==2,checked
+ print('Selected alternative now verified with technical controls and genuine EV events:',checked)
+ # Simulate a provider that visits all pins but detours between them. Two attempts, no DEM/weather, no export.
+ page.wait_for_timeout(1200)
+ page.evaluate("""()=>{const prev=window.fetch;window._rejectLock=true;window.fetch=async(url,opt)=>{const u=new URL(url);if(!_rejectLock||!u.host.includes('project-osrm'))return prev(url,opt);const c=u.pathname.split('/').at(-1).split(';').map(x=>x.split(',').map(Number));_calls.push({kind:'osrm',points:c});const paths=c.slice(1).map((p,i)=>[c[i],[(c[i][0]+p[0])/2,(c[i][1]+p[1])/2+.08],p]);const legs=paths.map(p=>{const d=TOSUNEVRoute.distance(p[0],p[1])*1000+TOSUNEVRoute.distance(p[1],p[2])*1000;return {distance:d,duration:d/22,steps:[{geometry:{type:'LineString',coordinates:p}}]}});const route={distance:legs.reduce((n,l)=>n+l.distance,0),duration:legs.reduce((n,l)=>n+l.duration,0),geometry:{type:'LineString',coordinates:paths.flatMap((p,i)=>i?p.slice(1):p)},legs};return {ok:true,status:200,text:async()=>JSON.stringify({code:'Ok',waypoints:c.map(location=>({location})),routes:[route]})};};window._lockStart=_calls.length;document.getElementById('guidedVerify').click();}""")
+ page.wait_for_function("!TOSUNChargeOptUI.getAssistantState().roadBusy",timeout=30000);page.wait_for_timeout(300)
+ checked=page.evaluate("""()=>({status:document.getElementById('optRoadStatus').textContent,verified:TOSUNChargeOptUI.getJourneySnapshot()?.verified,calls:_calls.slice(_lockStart).map(x=>x.kind),rejected:_map.sources['lock-rejected'].data.features.length,summary:document.getElementById('workspaceSummaryNote').textContent,blocked:document.getElementById('workspaceExport').disabled})""")
+ assert not checked.get('verified') and checked['calls']==['osrm','osrm'] and 'belirgin biçimde farklı' in checked['status'] and checked['rejected']==1 and checked['blocked'] and 'sabitleme' in checked['summary'],checked
+ print('Persistent divergent route rejected after two attempts, map diagnostics and navigation block:',checked)
+ page.evaluate("window._rejectLock=false")
+ # Retry the unchanged chosen itinerary after the provider can follow the controls again.
+ page.wait_for_timeout(1200);page.evaluate("document.getElementById('guidedVerify').click()")
+ page.wait_for_function("!TOSUNChargeOptUI.getAssistantState().roadBusy",timeout=30000);page.wait_for_timeout(300)
+ recovered=page.evaluate("""()=>({verified:TOSUNChargeOptUI.getJourneySnapshot()?.verified,red:_map.sources['lock-rejected'].data.features.length,disabled:document.getElementById('workspaceExport').disabled,canFinish:TOSUNGuidedNavigation.canExport(),status:document.getElementById('optRoadStatus').textContent})""")
+ assert recovered.get('verified') and recovered['red']==0 and recovered['canFinish'],recovered
+ print('User retry recovered without changing selected route; rejected map line cleared.')
  # Candidate discovery does not mutate current plan; cancellation and input edits remove stale results.
  page.wait_for_timeout(1200);page.evaluate("""()=>{window._before=TOSUNRoutePlannerUI.getContext().route;_delay=400;document.getElementById('evAlternativeRefresh').click();document.getElementById('evAlternativeCancel').click();}""")
  page.wait_for_timeout(650);assert page.evaluate("TOSUNRoutePlannerUI.getContext().route===_before && document.getElementById('evAlternativeResults').children.length===0")

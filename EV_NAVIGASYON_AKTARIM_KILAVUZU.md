@@ -31,7 +31,7 @@ Sıradaki hedef seçicisinden yolculuk sırasındaki bir hedefi seçin. Bağlant
 - **Pano:** Tüm noktalar isimleri ve sıralarıyla `enlem,boylam` biçiminde, altı ondalık basamakla paylaşılır. Bu yuvarlama konum doğruluğu garantisi değildir. Pano izni yoksa metin seçilir ve elle kopyalanabilir.
 - **Paylaşım:** Web Share API destekli cihazda sistem paylaşım menüsü açılır; desteklenmezse panoya kopyalama denenir. Hedef uygulamanın içe aktarımı garanti edilmez.
 - **JSON:** `tosun-navigation-export/1` şeması, sıralı `points`, `lat`, `lng`, mola ve DC bilgileri. Trumore'a özel protokol değildir; fiyat/hesap anahtarı/Firebase kimlik bilgisi içermez.
-- **GPX:** Sıralı `rtept` ve mevcut yol geometrisinin `trkpt` noktaları; XML olarak güvenli yazılır. **GeoJSON:** LineString ve sıralı Point özellikleri; koordinatlar `[boylam,enlem]` biçimindedir. Geometri dinamik kontrol tamamlandıysa onun rotasından, şarjsız tahminde ilk rotadan gelir. Dosya, navigasyonun içe aktarma desteğine bağlıdır; bu sürümde rota sabitleme noktaları üretilmez.
+- **GPX:** Sıralı `rtept` ve mevcut yol geometrisinin `trkpt` noktaları; XML olarak güvenli yazılır. **GeoJSON:** LineString ve sıralı Point özellikleri; koordinatlar `[boylam,enlem]` biçimindedir. Geometri dinamik kontrol tamamlandıysa onun rotasından, şarjsız tahminde ilk rotadan gelir. Dosya, navigasyonun içe aktarma desteğine bağlıdır; c4 doğrulaması tamamlandıysa teknik sabitleme noktaları ayrıca aktarılır; gerçek mola veya şarj değildir.
 
 ## Veri güvenliği ve güncellik
 

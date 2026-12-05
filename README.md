@@ -1,3 +1,9 @@
+## v0.25.0c4 — Güzergâh sabitleme motoru
+
+- Seçili alternatifin keşif noktası, yol tercihleri ve sıralı otomatik DC durakları ile en fazla iki nihai yol denemesi; adaptif teknik geçişler, sınırlı yerel DC sapması ve aralık bazlı geometri doğrulaması. Teknik geçişler gerçek mola veya şarj değildir.
+- Nihai EV hesabı gerçek yol mesafe/sürelerini kullanır. Korunamayan yol kırmızı kesikli gösterilir; harita özetinde neden, aktarımda doğrulanmış teknik noktalar. Şarjsız seçili alternatif için de nihai kontrol gerekir.
+- Kullanıcı zorunlu nokta listesini değiştirirse aday yeniden seçilir. Firebase ve kota/rakım kayıtları korunur. v0.25.0c3-r2 üzerine fark paketi. [Kullanım, sınırlar ve kabul testi](EV_GUZERGAH_SABITLEME_KILAVUZU.md).
+
 ## v0.25.0c3-r2 — Harita özeti eşitleme düzeltmesi
 
 - Manuel keşif noktası seçilince haritada teknik nokta ve hesaplanmamış keşif taslağı görünür. Yol sorgusu sonuçlanınca manuel aday varsa otomatik vurgulanır. Harita çizgisi veya kart seçimi ilgili adayın mesafe ve sürüş süresini gösterir; EV karşılaştırması bitince yalnız uygun adayın tahmini EV değerleri gösterilir.

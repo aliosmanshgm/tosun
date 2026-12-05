@@ -15,7 +15,7 @@
 - Şarj fiyatı yol üzeri DC enerjisi içindir; başlangıç batarya enerjisi, varış sonrası enerji, otoyol ücretleri, otopark/işgaliye ve kuyruk dahil değildir. Rotalar farklı varış SOC üretebilir. Eski ve değişken fiyatlar işaretlenir; güncel fiyat/müsaitlik operatörden teyit edilmelidir.
 - Hava seçeneği açıkken her aday için sürüş ve planlı ziyaret saatlerine göre tahmin alınır. Eksik hava ya da rakım adayın EV hesabını engeller. Şarj nedeniyle değişen saatler, gerçek istasyon sapmaları ve güzergâh erişimi yalnız nihai doğrulamada ele alınır. DEM gerçek yol rakımı olmayabilir, özellikle köprü/tünellerde.
 - Karşılaştırma aktif planı değiştirmez. Sonuçlar oturumluk; ayar/bağlam değişikliği, iptal, girişten çıkış veya yeni normal planlama ile temizlenir. Mevcut kalıcı rakım önbelleği ve kota sayaçları kullanılır. Aynı moddaki aday profilleri 60 dakikalık yol adayı ömrü boyunca bellekte yeniden kullanılabilir. Hava seçeneği ile her yeni karşılaştırmada yeni hava isteği gerekebilir.
-- c4 güzergâh sabitleme henüz yoktur. Nihai servis belirgin farklı güzergâh döndürürse c2 güvenlik kontrolü devam eder. Karşılaştırma, nihai kontrol veya canlı trafik/şarj müsaitliği yerine geçmez.
+- c4 güzergâh sabitleme uygulanır; nihai servis teknik noktalarla da belirgin farklı güzergâh döndürürse güvenlik kontrolü devam eder. Karşılaştırma, nihai kontrol veya canlı trafik/şarj müsaitliği yerine geçmez.
 
 ## Kabul testi
 - Kısa rotada iki/üç farklı yol getirin; SOC teyidi sonrası varsayılan hava hariç ön karşılaştırma yapın. Aday renkleri ile tablodaki numaraları eşleştirin. Önceki plan değişmemelidir.
