@@ -53,14 +53,14 @@ function tasks(d,odo,at=today()){
  const items=[...urgent,...near].map(t=>({...t,tab:T.SOURCES[t.source]?.tab||'reminders'}));return{items,critical:urgent.length,near:near.length,snoozed:all.filter(x=>x.status==='snoozed').length};
 }
 function period(d,mode,at=today()){
- const owner=day(d.settings?.ownershipStartDate),dates=[...arr(d.trips).map(x=>day(x.date)),...arr(d.driveSessions).map(x=>day(x.startAt)),...arr(d.socSnapshots).map(x=>day(x.date)),...arr(d.charges).filter(x=>x.scope!=='previous_owner').map(x=>day(x.date)),...g.TOSUNOwnershipCost.entries(d).filter(x=>x.sourceNote!=='Önceki sahibin şarj kaydı'&&(x.odo===null||num(d.settings?.ownershipStartOdo)===null||x.odo>=Number(d.settings.ownershipStartOdo))).map(x=>x.date)].filter(x=>x&&x<=at).sort();
+ const owner=day(d.settings?.ownershipStartDate),dates=[...arr(d.trips).map(x=>day(x.date)),...arr(d.driveSessions).map(x=>day(x.startAt)),...arr(d.socSnapshots).map(x=>day(x.date)),...arr(d.consumptionSnapshots).map(x=>day(x.date)),...arr(d.charges).filter(x=>x.scope!=='previous_owner').map(x=>day(x.date)),...g.TOSUNOwnershipCost.entries(d).filter(x=>x.sourceNote!=='Önceki sahibin şarj kaydı'&&(x.odo===null||num(d.settings?.ownershipStartOdo)===null||x.odo>=Number(d.settings.ownershipStartOdo))).map(x=>x.date)].filter(x=>x&&x<=at).sort();
  const start=mode==='month'?at.slice(0,7)+'-01':owner||dates[0]||at;return{from:owner&&owner>start?owner:start,to:at,ownerKnown:!!owner,mode};
 }
 function analytics(d,mode,at=today()){
  const p=period(d,mode,at),C=g.TOSUNOwnershipCost, s=d.settings||{},inRange=x=>day(x)&&day(x)>=p.from&&day(x)<=p.to;
  const owned=arr(d.charges).filter(x=>x.scope!=='previous_owner'),charges=owned.filter(x=>inRange(x.date));
- const r=g.TOSUNMonthlyEnergy.report({from:p.from,to:p.to,trips:arr(d.trips),driveSessions:arr(d.driveSessions),charges:owned,socSnapshots:arr(d.socSnapshots),capacity:s.batteryUsableCapacity||s.referenceCapacity,rangeApi:g.T10XRange});
- const t=r.totals,rate=t?.reportedPer100??t?.socPer100??null,method=t?.reportedPer100!=null?'Kayıtlı sürüş':t?.socPer100!=null?'SOC tahmini':'Kayıt yok';let net=0,paid=0,ac=0,dc=0,other=0;
+ const r=g.TOSUNMonthlyEnergy.report({from:p.from,to:p.to,trips:arr(d.trips),driveSessions:arr(d.driveSessions),charges:owned,socSnapshots:arr(d.socSnapshots),capacity:s.batteryUsableCapacity||s.referenceCapacity,rangeApi:g.T10XRange,db:d});
+ const t=r.totals,rate=t?.reportedPer100??t?.socPer100??null,method=t?.reportedPer100!=null?(t.counterCount?'Sürüş + sayaç aralıkları':'Kayıtlı sürüş'):t?.socPer100!=null?'SOC tahmini':'Kayıt yok';let net=0,paid=0,ac=0,dc=0,other=0;
  for(const x of charges){const e=num(x.energy),c=num(x.cost);if(!(e>0))continue;if(x.type==='AC')ac+=e;else if(x.type==='DC')dc+=e;else other+=e;const efficiency=num(x.type==='AC'?s.acChargeEfficiency:x.type==='DC'?s.dcChargeEfficiency:null);if(c!==null&&c>=0&&efficiency>0&&efficiency<=100){net+=e*efficiency/100;paid+=c;}}
  const cost=C.report(d,{mode:'range',from:p.from,to:p.to}),lastCost=arr(cost.rows).find(x=>!x.excluded&&!C.CAPITAL.has(x.category))||null;
  const readings=C.readings({...d,charges:owned}).filter(x=>inRange(x.date)&&(num(s.ownershipStartOdo)===null||x.odo>=Number(s.ownershipStartOdo)));

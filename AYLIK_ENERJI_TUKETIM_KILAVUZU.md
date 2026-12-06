@@ -1,5 +1,9 @@
 # TOSUN v0.20.1 – Aylık enerji ve tüketim raporu
 
+## v0.26.2 güncellemesi
+
+Analizler ekranındaki Akıllı Tüketim ve Şarj Çevrimi Analizi ile teyitli birikimli sayaç kayıtları, mevcut bağımsız sürüşler ile aynı raporda değerlendirilir. Öncelik ayrıntılı sürüştedir; çakışan sayaç aralığı hariç tutulur. Tamamen seçilen dönemin içinde kalan ancak ay sınırını aşan aralık dönem toplamında ayrıca korunur, aylara bölünmez. Ayrıntılar ve şarj öncesi okuma için `TOSUN_AKILLI_TUKETIM_SARJ_CEVRIMI_KILAVUZU.md`. Aşağıdaki v0.20.1 açıklaması tarihsel sürüş raporu davranışını anlatır.
+
 ## Nerede?
 
 **Analizler → Aylık Enerji & Tüketim Raporu**. Başlangıç ve bitiş tarihlerini seçin, **Raporu Göster** düğmesine basın. En çok 120 aylık aralık seçilebilir. **Aylık CSV İndir** ile kayıtların özetini bilgisayarınıza alabilirsiniz.

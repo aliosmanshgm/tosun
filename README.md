@@ -1,3 +1,9 @@
+# v0.26.2 — Akıllı Tüketim ve Şarj Çevrimi Analizi
+
+- Ortak bağımsız sürüş/sayaç aralığı hesabı: Dashboard, aylık rapor, sahiplik karşılaştırması ve kişisel EV kalibrasyonuna aynı sayaç çözümleyici. Şarj öncesi tüketim alanı isteğe bağlı; yeni çevrim kaydı oluşturmaz.
+- Analizler ekranında kalıcı sayaç teyidi ve isteğe bağlı teyit başlangıcı; ayrı sahiplik kWh defteri teyidi korunur. Şarj çevrimleri, eksik/çakışan aralıklar, dönemsel ve sıcaklık grupları, CSV. Ay/tarih sınırları keyfi bölünmez. SOC tahmini ve istasyon enerjisi ayrı gösterilir.
+- Mevcut v0.26.1 üzerine fark paketi. [Kurulum, hesaplama ve kayıt kılavuzu](TOSUN_AKILLI_TUKETIM_SARJ_CEVRIMI_KILAVUZU.md). Firebase şema sürümü, güvenlik kuralları ve yerel veri anahtarları değişmedi.
+
 # v0.26.1 — Akıllı Güzergâh Doğrulama Optimizasyonu
 
 - Seçilen adayın ilk nihai yol kontrolü yalnız gerçek olaylar ve varsa zorunlu keşif kısıtı ile; otomatik sabitleme yalnız uyuşmayan geçerli yol yanıtında. En fazla iki ek kontrollü deneme; koridor ve SOC güvenlik şartları korunur.

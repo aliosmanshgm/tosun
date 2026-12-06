@@ -38,18 +38,27 @@
     }
     return out;
   }
-  function report({from,to,trips=[],driveSessions=[],charges=[],socSnapshots=[],capacity=88.5,rangeApi=null}={}){
+  function report({from,to,trips=[],driveSessions=[],charges=[],socSnapshots=[],capacity=88.5,rangeApi=null,db=null,asOf=Date.now()}={}){
     const keys=allMonths(from,to);
     if(!keys)return {error:'Geçerli bir başlangıç/bitiş tarihi ve en çok 120 aylık aralık seçin.',rows:[],totals:null};
     const start=localDate(from),end=localDate(to);
     const rows=keys.map(month=>({month,
-      reportedKm:0,reportedKwh:0,reportedCount:0,
+      reportedKm:0,reportedKwh:0,reportedCount:0,counterKm:0,counterKwh:0,counterCount:0,
       socKm:0,socKwh:0,socCount:0,socDrops:0,
       chargeKwh:0,chargeCount:0,chargeMissingKwh:0,chargeCost:0,chargeCostCount:0,chargeMissingCost:0,
       excludedTrips:0,estimatedSource:'none',consumptionPer100:null,method:'none',displayKwh:null,displayKm:null,
       partial:month===start.slice(0,7)&&start.slice(8)!=='01'||month===end.slice(0,7)&&end!==lastDayOfMonth(end)}));
     const lookup=Object.fromEntries(rows.map(x=>[x.month,x]));
     const inside=date=>Boolean(date&&date>=start&&date<=end);
+    const personal=globalThis.TOSUNPersonalModel||(typeof module==='object'&&module.exports?require('./ev-personal-model'):null);
+    const evidence=db&&personal?personal.evidence(db,Math.min(+new Date(asOf),Date.parse(end+'T23:59:59.999+03:00'))):null;
+    const period=evidence?personal.periodEvidence(evidence,start,end):null;
+    if(period){
+      for(const x of period.rows){const r=lookup[x.day.slice(0,7)];if(x.startDay.slice(0,7)!==x.day.slice(0,7))continue;
+        r.reportedKm+=x.km;r.reportedKwh+=x.km*x.rate/100;r.reportedCount++;
+        if(x.source==='counter'){r.counterKm+=x.km;r.counterKwh+=x.km*x.rate/100;r.counterCount++;}
+      }
+    }else{
     const linked=new Set((trips||[]).filter(t=>t.linkedDriveId).map(t=>String(t.linkedDriveId)));
     const seenTrips=new Set();
     for(const t of trips||[]){
@@ -70,6 +79,7 @@
         r.excludedTrips++;continue;
       }
       r.reportedKm+=km;r.reportedKwh+=km*rate/100;r.reportedCount++;
+    }
     }
     for(const c of charges||[]){
       if(c.scope==='previous_owner')continue;
@@ -107,9 +117,12 @@
       socKm:sum('socKm'),socKwh:sum('socKwh'),socCount:sum('socCount'),
       chargeKwh:sum('chargeKwh'),chargeCount:sum('chargeCount'),chargeMissingKwh:sum('chargeMissingKwh'),
       chargeCost:sum('chargeCost'),chargeCostCount:sum('chargeCostCount'),chargeMissingCost:sum('chargeMissingCost')};
+    // Period total includes whole cross-month intervals; monthly rows never allocate them.
+    totals.counterKm=sum('counterKm');totals.counterKwh=sum('counterKwh');totals.counterCount=sum('counterCount');
+    if(period){totals.reportedKm=period.combined.km;totals.reportedKwh=period.combined.kwh;totals.reportedCount=period.combined.count;totals.counterKm=period.counter.km;totals.counterKwh=period.counter.kwh;totals.counterCount=period.counter.count;}
     totals.reportedPer100=totals.reportedKm>0?100*totals.reportedKwh/totals.reportedKm:null;
     totals.socPer100=totals.socKm>0?100*totals.socKwh/totals.socKm:null;
-    return {error:null,from:start,to:end,rows,totals,capacityBasis:cap?'ayarlı/nominal':'none'};
+    return {error:null,from:start,to:end,rows,totals,period,evidence,capacityBasis:cap?'ayarlı/nominal':'none'};
   }
   function lastDayOfMonth(date){
     const y=Number(date.slice(0,4)),m=Number(date.slice(5,7));
