@@ -68,11 +68,37 @@ function fromOSRM(raw,pointCount,index=0){
  for(let i=0;i<waypointIndices.length;i++){const gap=air(whole[waypointIndices[i]],w[i].location);if(gap>OSRM_BOUNDARY_TOL_M)throw osrmLegError('OSRM_LEG_BOUNDARY',Math.max(0,i-1),legs.length,`tam rota ile durak ${i+1} farkı ${gap.toFixed(2)} m (sınır ${OSRM_BOUNDARY_TOL_M} m).`);}
  return validate({schema:SCHEMA,routing:metadata(OSRM),coordinates:whole,distanceMeters:r.distance,durationSeconds:r.duration,waypointIndices,segments:legs.map(l=>({distance:l.distance,duration:l.duration}))},pointCount);
 }
+// Orbis traffic is a snapshot, not a live navigation feed. All values are optional
+// unless they are necessary to normalize the road. No API keys or event IDs retained.
+const TOMTOM_TRAFFIC_TTL=Object.freeze({live:5*60000,historical:60*60000});
+function tomtomOptions(raw={},pointCount,now=Date.now()){
+ const mode=raw.mode??'historical',departure=raw.departureDateTime??'now';
+ if(!['historical','live'].includes(mode))throw Error('TomTom trafik modu geçersiz.');
+ let departureDateTime='now';if(departure!=='now'){const ms=typeof departure==='string'&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:\d{2})$/.test(departure)?Date.parse(departure):NaN;if(!Number.isFinite(ms)||ms<Math.floor(now/60000)*60000||ms>now+15*86400000)throw Error('TomTom hareket zamanı bugün ile önümüzdeki 15 gün arasında olmalı.');departureDateTime=new Date(ms).toISOString();}
+ const pauses=raw.pauseSeconds??Array(Math.max(0,pointCount-1)).fill(0);
+ if(!Array.isArray(pauses)||pauses.length!==pointCount-1||pauses.some(x=>!Number.isInteger(x)||x<0||x>172800)||pauses.at(-1)!==0)throw Error('TomTom sıralı durak süreleri geçersiz.');
+ return {mode,departureDateTime,pauseSeconds:pauses.slice()};
+}
+function trafficTTL(road){const t=road?.traffic;return t? t.mode==='live'?TOMTOM_TRAFFIC_TTL.live:t.departureRequest==='now'?15*60000:TOMTOM_TRAFFIC_TTL.historical:60*60000;}
+const trafficClock=v=>typeof v==='string'&&/(?:Z|[+-]\d{2}:\d{2})$/.test(v)&&Number.isFinite(Date.parse(v))?Date.parse(v):null;
+const trafficNumber=(v,max)=>Number.isFinite(v)&&v>=0&&v<=max?v:null;
+const trafficCategories=new Set(['accident','brokenDownVehicle','dangerousConditions','flooding','fog','ice','jam','laneClosed','rain','roadClosed','roadWorks','wind','unknown']);
+function trafficMetadata(r,options,queriedAt,driveSeconds){
+ const summary=r.summary,legs=r.legs,pauses=options.pauseSeconds,totalPause=pauses.reduce((a,b)=>a+b,0),departureMs=trafficClock(summary.departureDateTime),arrivalMs=trafficClock(summary.arrivalDateTime);
+ // Service times may be rounded. Verify clocks separately from the drive sum.
+ const scheduleKnown=legs.every(l=>trafficClock(l.summary.departureDateTime)!==null&&trafficClock(l.summary.arrivalDateTime)!==null)&&departureMs!==null&&arrivalMs!==null;
+ const scheduleMatches=scheduleKnown&&Math.abs(departureMs-trafficClock(legs[0].summary.departureDateTime))<=3000&&Math.abs(arrivalMs-trafficClock(legs.at(-1).summary.arrivalDateTime))<=3000&&legs.every((l,i)=>Math.abs((trafficClock(l.summary.arrivalDateTime)-trafficClock(l.summary.departureDateTime))/1000-l.summary.travelDurationInSeconds)<=3&&(i===0||Math.abs((trafficClock(l.summary.departureDateTime)-trafficClock(legs[i-1].summary.arrivalDateTime))/1000-pauses[i-1])<=3));
+ const validDeparture=options.departureDateTime==='now'||departureMs===null||Math.abs(departureMs-Date.parse(options.departureDateTime))<=60000;
+ if(!validDeparture)throw Error('TomTom yanıtının hareket zamanı istekle uyuşmuyor.');
+ const sections=Array.isArray(r.sections?.traffic)?r.sections.traffic:null,incidentCounts={};let invalidSections=0;
+ if(sections)for(const section of sections){if(!section||!Number.isInteger(section.startPathIndex)||!Number.isInteger(section.endPathIndex)||section.startPathIndex<0||section.endPathIndex<section.startPathIndex||section.endPathIndex>=legs.reduce((n,l)=>n+l.path.coordinates.length,0)){invalidSections++;continue;}const kind=trafficCategories.has(section.iconCategory)?section.iconCategory:'unknown';incidentCounts[kind]=(incidentCounts[kind]||0)+1;}
+ return {mode:options.mode,departureRequest:options.departureDateTime,queriedAt,departureMs,arrivalMs,delaySeconds:options.mode==='live'?trafficNumber(summary.trafficDelayDurationInSeconds,driveSeconds):null,affectedMeters:options.mode==='live'?trafficNumber(summary.trafficLengthInMeters,summary.lengthInMeters):null,incidentCounts:sections?incidentCounts:null,invalidSections,requestedPauseSeconds:totalPause,serviceDurationSeconds:summary.travelDurationInSeconds,scheduleStatus:scheduleKnown?(scheduleMatches?'matched':'mismatch'):'unknown'};
+}
 // Orbis v3 returns ordered GeoJSON leg paths; no global nearest-point lookup.
-function fromTomTom(raw,pointCount,index=0){
+function fromTomTom(raw,pointCount,index=0,request={},queriedAt=Date.now()){
  const r=raw?.routes?.[index],legs=r?.legs,summary=r?.summary;
  if(!Array.isArray(legs)||!legs.length||(pointCount!=null&&legs.length!==pointCount-1))throw Error('TomTom: sıralı etap bilgileri eksik.');
- const coordinates=[],waypointIndices=[0],segments=[];
+ const options=tomtomOptions(request,legs.length+1,queriedAt),coordinates=[],waypointIndices=[0],segments=[];
  for(const [i,l] of legs.entries()){
   const c=l?.path?.coordinates,m=l?.summary;
   if(l?.path?.type!=='LineString'||!Array.isArray(c)||c.length<2||!c.every(coord)||!positive(m?.lengthInMeters)||!positive(m?.travelDurationInSeconds))throw Error(`TomTom: etap ${i+1} geometrisi veya özeti geçersiz.`);
@@ -82,7 +108,13 @@ function fromTomTom(raw,pointCount,index=0){
   if(coordinates.length-1<=waypointIndices.at(-1))throw Error(`TomTom: etap ${i+1} boş.`);
   waypointIndices.push(coordinates.length-1);segments.push({distance:m.lengthInMeters,duration:m.travelDurationInSeconds});
  }
- return validate({schema:SCHEMA,routing:metadata(TOMTOM),coordinates,waypointIndices,segments,distanceMeters:summary?.lengthInMeters,durationSeconds:summary?.travelDurationInSeconds},pointCount);
+ const drive=segments.reduce((n,l)=>n+l.duration,0),wait=options.pauseSeconds.reduce((n,v)=>n+v,0),reported=summary?.travelDurationInSeconds;
+ // Route summary can be driving-only or elapsed including supplied pauses;
+ // only accept a coherent sum. TOSUN always adds its own stop durations once.
+ if(!positive(reported)||Math.min(Math.abs(reported-drive),Math.abs(reported-drive-wait))>Math.max(30,drive*.005))throw Error('TomTom etap süreleri rota özetiyle uyuşmuyor.');
+ const traffic=trafficMetadata(r,options,queriedAt,drive);
+ if(traffic.scheduleStatus==='mismatch'&&wait>0)throw Error('TomTom etap saatleri gönderilen mola süreleriyle uyuşmuyor.');
+ return validate({schema:SCHEMA,routing:metadata(TOMTOM),coordinates,waypointIndices,segments,distanceMeters:summary?.lengthInMeters,durationSeconds:drive,traffic},pointCount);
 }
 function validElevation(v){return Number.isFinite(v)&&Math.abs(v)<10000;}
 function hasElevation(r){return !!r?.coordinates?.length&&r.coordinates.every(a=>Array.isArray(a)&&validElevation(a[2]));}
@@ -93,9 +125,9 @@ const heigitAdapter=Object.freeze({descriptor:ORS,needsKey:true,buildRequest(coo
 const osrmAdapter=Object.freeze({descriptor:OSRM,needsKey:false,buildRequest(coordinates,key,alternatives=0,discovery={}){const query=new URLSearchParams({overview:'full',geometries:'geojson',steps:'true',alternatives:alternatives?String(alternatives):'false',generate_hints:'false',...(discovery.probe?{continue_straight:'true'}:{})});return {url:OSRM.endpoint+'/'+coordinates.map(p=>p.join(',')).join(';')+'?'+query,options:{method:'GET',referrerPolicy:'strict-origin-when-cross-origin'}};},normalize:fromOSRM,normalizeMany:(data,n)=>normalizeMany(data,n,fromOSRM,'routes')});
 const tomtomAdapter=Object.freeze({descriptor:TOMTOM,needsKey:true,buildRequest(coordinates,key,alternatives=0,discovery={}){
  const point=coordinate=>({type:'Point',coordinates:coordinate});const routePlanningLocations={origin:point(coordinates[0]),destination:point(coordinates.at(-1)),...(coordinates.length>2?{waypoints:{type:'MultiPoint',coordinates:coordinates.slice(1,-1)}}:{})};
- const body={routePlanningLocations,vehicleEngineType:'electric',routeType:'fast',traffic:'historical',maxPathAlternativeRoutes:alternatives,...(discovery.avoidFeatures?.length?{avoids:discovery.avoidFeatures.map(x=>x==='tollways'?'tollRoads':'motorways')}:{})};
- return {url:TOMTOM.endpoint,options:{method:'POST',headers:{'TomTom-Api-Key':key,'TomTom-Api-Version':'3','Attributes':'routes.summary,routes.legs.summary,routes.legs.path','Content-Type':'application/json'},body:JSON.stringify(body),referrerPolicy:'strict-origin-when-cross-origin'}};
- },normalize:fromTomTom,normalizeMany:(data,n)=>normalizeMany(data,n,fromTomTom,'routes')});
+ const traffic=tomtomOptions(discovery.tomtom,coordinates.length,discovery.queriedAt??Date.now());const body={routePlanningLocations,vehicleEngineType:'electric',routeType:'fast',traffic:traffic.mode,departureDateTime:traffic.departureDateTime,...(traffic.pauseSeconds.some(Boolean)?{legs:traffic.pauseSeconds.map(p=>p?{routeStop:{pauseDurationInSeconds:p}}:{})}:{}),maxPathAlternativeRoutes:alternatives,...(discovery.avoidFeatures?.length?{avoids:discovery.avoidFeatures.map(x=>x==='tollways'?'tollRoads':'motorways')}:{})};
+ return {url:TOMTOM.endpoint,options:{method:'POST',headers:{'TomTom-Api-Key':key,'TomTom-Api-Version':'3','Attributes':'routes.summary,routes.legs.summary,routes.legs.path,routes.sections.traffic','Content-Type':'application/json'},body:JSON.stringify(body),referrerPolicy:'strict-origin-when-cross-origin'}};
+ },normalize:fromTomTom,normalizeMany:(data,n,opts,at)=>normalizeMany(data,n,(raw,count,index)=>fromTomTom(raw,count,index,opts,at),'routes')});
 // Validate every candidate independently; a malformed alternative cannot discard a valid main route.
 function normalizeMany(data,n,normalize,field){const rows=data?.[field];if(!Array.isArray(rows)||!rows.length){normalize(data,n);throw Error('Rota adayı bulunamadı.');}const routes=[],rejected=[];for(let i=0;i<Math.min(rows.length,3);i++){try{routes.push({route:normalize(data,n,i),rank:i+1});}catch(e){rejected.push({rank:i+1,message:e.message});}}if(!routes.length)throw Error(rejected[0]?.message||'Geçerli rota adayı yok.');return {routes,rejected};}
 // Geometry similarity is a heuristic, not a road-ID or turn-by-turn match. Compare both directions.
@@ -193,7 +225,7 @@ function rebaseDirectRoad(base,request,raw,events,discovery){
  if(kept.length!==base.waypoints.length)throw Error('Yeni yol özgün durak sırasını korumuyor.');
  let nextDiscovery=discovery;
  if(discovery?.anchor){const idx=request.ordered.findIndex(c=>c.discovery),leg=discovery.anchor.leg;if(idx<0||!Number.isInteger(leg)||!kept[leg+1]||w[idx]<kept[leg]||w[idx]>kept[leg+1])throw Error('Keşif noktası yeni etap ile uyuşmuyor.');const total=path.lengths[kept[leg+1]]-path.lengths[kept[leg]];if(!(total>0))throw Error('Keşif etabı geçersiz.');const fraction=(path.lengths[w[idx]]-path.lengths[kept[leg]])/total;nextDiscovery={...discovery,anchor:{...discovery.anchor,alongFraction:fraction}};}
- const {routeLock,...plain}=raw;
+ const {routeLock,...plain}=raw;if(plain.traffic)plain.traffic={...plain.traffic,scheduleStatus:'recovery'};
  return {road:validate({...plain,waypointIndices:kept,segments},base.waypoints.length),discovery:nextDiscovery};
 }
 function collapseLock(raw,request,check){if(!check?.ok)throw Error('Sabitleme doğrulanmadan etaplar birleştirilemez.');validate(raw,request.ordered.length);const indices=[],segments=[];let d=0,t=0;for(let i=0;i<request.ordered.length;i++){if(i){d+=raw.segments[i-1].distance;t+=raw.segments[i-1].duration;}const c=request.ordered[i];if(c.eventIndex!=null){if(indices.length)segments.push({distance:d,duration:t});indices.push(raw.waypointIndices[i]);d=0;t=0;}}const technical=request.ordered.flatMap((c,i)=>c.eventIndex==null?[{coordinate:raw.coordinates[raw.waypointIndices[i]].slice(0,2),kind:c.discovery?'discovery':'lock',afterEvent:request.ordered.slice(0,i).filter(x=>x.eventIndex!=null).length-1}]:[]);return validate({...raw,waypointIndices:indices,segments,routeLock:{attempt:request.attempt,overlap:check.overlap,localIntervals:check.local,technical,controls:request.ordered.map((c,i)=>({coordinate:raw.coordinates[raw.waypointIndices[i]].slice(0,2),kind:c.eventIndex==null?(c.discovery?'discovery':'lock'):'event',...(c.eventIndex!=null?{eventIndex:c.eventIndex}:{})})),avoidFeatures:request.avoidFeatures}},request.eventCount);}
@@ -202,19 +234,19 @@ function createRouter({adapters=[heigitAdapter,osrmAdapter,tomtomAdapter],fetche
  const registry=new Map();for(const a of adapters){const m=metadata(a.descriptor);if(registry.has(m.providerId)||typeof a.buildRequest!=='function'||typeof a.normalize!=='function')throw Error('Geçersiz veya yinelenen rota adaptörü.');registry.set(m.providerId,a);}
  function adapter(id){const a=registry.get(id);if(!a)throw Error('Bu rota sağlayıcısı henüz etkin değil: '+id);return a;}
  function descriptor(id=DEFAULT){return metadata(adapter(id).descriptor);}
- async function requestRoute({providerId=DEFAULT,coordinates,apiKey='',signal,alternatives=0,many=false,avoidFeatures=[],probe=false}={}){
+ async function requestRoute({providerId=DEFAULT,coordinates,apiKey='',signal,alternatives=0,many=false,avoidFeatures=[],probe=false,tomtom={}}={}){
   const a=adapter(providerId),expected=descriptor(providerId);if(!Array.isArray(coordinates)||coordinates.length<2||!coordinates.every(coord))throw Error('Geçerli sıralı yol noktaları gerekli.');if(a.needsKey&&!apiKey)throw Error('Missing key');if(!Array.isArray(avoidFeatures)||avoidFeatures.some(x=>!['tollways','highways'].includes(x))||avoidFeatures.length&&(!['heigit','tomtom'].includes(providerId)||alternatives))throw Error('Desteklenmeyen keşif yol tercihi.');if(signal?.aborted)throw abortError();
   const limited=providerId==='osrm'&&!fetcher;if(limited&&(osrmBusy||Date.now()-lastOSRM<1100))throw Error('OSRM demo hız sınırı: Önceki isteğin tamamlanmasını ve en az 1,1 saniye geçmesini bekleyip tekrar deneyin.');
-  const req=a.buildRequest(coordinates.map(c=>c.slice(0,2)),apiKey,alternatives,{avoidFeatures,probe:!!probe}),controller=new AbortController(),abort=()=>controller.abort();let rejectAbort;const aborted=new Promise((_,reject)=>{rejectAbort=()=>reject(abortError());controller.signal.addEventListener('abort',rejectAbort,{once:true});});
+  const queriedAt=Date.now(),trafficOptions=providerId==='tomtom'?tomtomOptions(tomtom,coordinates.length,queriedAt):undefined;const req=a.buildRequest(coordinates.map(c=>c.slice(0,2)),apiKey,alternatives,{avoidFeatures,probe:!!probe,tomtom:trafficOptions,queriedAt}),controller=new AbortController(),abort=()=>controller.abort();let rejectAbort;const aborted=new Promise((_,reject)=>{rejectAbort=()=>reject(abortError());controller.signal.addEventListener('abort',rejectAbort,{once:true});});
   signal?.addEventListener('abort',abort,{once:true});const timer=setTimeout(abort,timeoutMs);if(limited){lastOSRM=Date.now();osrmBusy=true;}
-  try{const task=(async()=>{const f=fetcher||globalThis.fetch;const opts={...req.options,signal:controller.signal,credentials:'omit',cache:'no-store'},budget=!fetcher&&globalThis.TOSUNApiBudget?.shared;if(providerId==='tomtom'&&!fetcher&&!budget)throw Error('TomTom yerel kota koruması hazır değil.');const response=await (budget?budget.request(providerId,req.url,opts):f(req.url,opts));if(!response.ok)throw Error('HTTP '+response.status);const data=JSON.parse(await response.text());const check=r=>{validate(r,coordinates.length);if(!sameProvider(expected,r.routing))throw Error('Rota yanıtı sağlayıcı kimliğiyle uyuşmuyor.');return r;};if(many){const group=a.normalizeMany?await a.normalizeMany(data,coordinates.length):{routes:[{route:await a.normalize(data,coordinates.length),rank:1}],rejected:[]};group.routes.forEach(x=>check(x.route));return group;}return check(await a.normalize(data,coordinates.length));})();return await Promise.race([task,aborted]);}
+  try{const task=(async()=>{const f=fetcher||globalThis.fetch;const opts={...req.options,signal:controller.signal,credentials:'omit',cache:'no-store'},budget=!fetcher&&globalThis.TOSUNApiBudget?.shared;if(providerId==='tomtom'&&!fetcher&&!budget)throw Error('TomTom yerel kota koruması hazır değil.');const response=await (budget?budget.request(providerId,req.url,opts):f(req.url,opts));if(!response.ok)throw Error('HTTP '+response.status);const data=JSON.parse(await response.text());const check=r=>{validate(r,coordinates.length);if(!sameProvider(expected,r.routing))throw Error('Rota yanıtı sağlayıcı kimliğiyle uyuşmuyor.');return r;};if(many){const group=a.normalizeMany?await a.normalizeMany(data,coordinates.length,trafficOptions,queriedAt):{routes:[{route:await a.normalize(data,coordinates.length,0,trafficOptions,queriedAt),rank:1}],rejected:[]};group.routes.forEach(x=>check(x.route));return group;}return check(await a.normalize(data,coordinates.length,0,trafficOptions,queriedAt));})();return await Promise.race([task,aborted]);}
   finally{if(limited)osrmBusy=false;clearTimeout(timer);signal?.removeEventListener('abort',abort);controller.signal.removeEventListener('abort',rejectAbort);}
  }
  return {descriptor,osrmWaitMs:()=>osrmBusy?1200:Math.max(0,lastOSRM+1100-Date.now()),needsKey:(id=DEFAULT)=>adapter(id).needsKey,route:args=>requestRoute({...args,alternatives:0,many:false}),routes:args=>requestRoute({...args,alternatives:Math.max(0,Math.min(2,Number.isInteger(args?.alternatives)?args.alternatives:0)),many:true}),list:()=>[...registry.keys()].map(descriptor)};
 }
 // Device/account-specific preferences. Only provider IDs are persisted, never keys or points.
 const PREFERENCE_PREFIX='tosun_route_provider_b_v1_';
-function preferences(raw){return {providerId:['osrm','tomtom'].includes(raw?.providerId)?raw.providerId:'heigit',osrmElevation:['none','open-meteo','offline-dem','hybrid-dem'].includes(raw?.osrmElevation)?raw.osrmElevation:'open-meteo'};}
+function preferences(raw){return {providerId:['osrm','tomtom'].includes(raw?.providerId)?raw.providerId:'heigit',osrmElevation:['none','open-meteo','offline-dem','hybrid-dem'].includes(raw?.osrmElevation)?raw.osrmElevation:'open-meteo',...(raw?.tomtomTraffic==='live'?{tomtomTraffic:'live'}:{})};}
 function createPreferenceStore({storage,scope=()=>null}={}){const name=()=>{const id=scope();return typeof id==='string'&&id?PREFERENCE_PREFIX+encodeURIComponent(id):null;};return {load(){const k=name();try{return preferences(k&&storage?JSON.parse(storage.getItem(k)||'null'):null);}catch{return preferences(null);}},save(value){const k=name();if(!k||!storage)return false;try{storage.setItem(k,JSON.stringify(preferences(value)));return true;}catch{return false;}}};}
 // Local advice, not a health check, not an automatic fallback. A road-only request stays road-only.
 function recommend({selected='heigit',hasKey=false,hasTomTomKey=false,osrmElevation='open-meteo',budget=null,now=Date.now()}={}){
@@ -241,4 +273,4 @@ function comparisonMetrics(route,{energyModel,options=null}={}){
  if(options)try{const n=energyModel.estimate(profile,options,[]).normal;Object.assign(out,{kwh:n.kwh,arrivalSoc:n.arrivalSoc,firstEmpty:n.firstEmpty,firstReserve:n.firstReserve,energyAvailable:true});}catch{}
  return out;
 }
-const defaultRouter=createRouter();return {SCHEMA,DEFAULT,ORS,OSRM,TOMTOM,TIMEOUT_MS,metadata,providerIdentity,cacheKey,sameProvider,assertPinned,validElevation,hasElevation,validate,fromORS,fromOSRM,fromTomTom,createRouter,heigitAdapter,osrmAdapter,tomtomAdapter,defaultRouter,preferences,createPreferenceStore,recommend,comparisonMetrics,similarity,distinctCandidates,orsAlternativeEligible,DISCOVERY_MAX,DISCOVERY_MIN_LEG,discoverySettings,discoveryProbes,insertDiscoveryProbe,collapseDiscoveryProbe,discoveryRejection,LOCK_MAX_POINTS,LOCK_ATTEMPTS,makeLockRequest,checkLock,collapseLock,retryCollapsedLock,verificationDifference,rebaseDirectRoad,OSRM_BOUNDARY_TOL_M};});
+const defaultRouter=createRouter();return {SCHEMA,DEFAULT,ORS,OSRM,TOMTOM,TIMEOUT_MS,tomtomOptions,trafficTTL,TOMTOM_TRAFFIC_TTL,metadata,providerIdentity,cacheKey,sameProvider,assertPinned,validElevation,hasElevation,validate,fromORS,fromOSRM,fromTomTom,createRouter,heigitAdapter,osrmAdapter,tomtomAdapter,defaultRouter,preferences,createPreferenceStore,recommend,comparisonMetrics,similarity,distinctCandidates,orsAlternativeEligible,DISCOVERY_MAX,DISCOVERY_MIN_LEG,discoverySettings,discoveryProbes,insertDiscoveryProbe,collapseDiscoveryProbe,discoveryRejection,LOCK_MAX_POINTS,LOCK_ATTEMPTS,makeLockRequest,checkLock,collapseLock,retryCollapsedLock,verificationDifference,rebaseDirectRoad,OSRM_BOUNDARY_TOL_M};});

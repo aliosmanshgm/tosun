@@ -1,3 +1,9 @@
+# v0.26.3b — Akıllı Trafik Entegrasyonu
+
+- TomTom canlı/tarihsel trafik, hareket saati, olay kesitleri, trafik gecikmesi ve sıralı mola süreleri. Gecikme ikinci kez eklenmez; gerçek durak doğrulaması ve bağımsız DEM korunur.
+- Oturum içi trafik güncelliği, değişen hareket zamanı/modu ile rota geçersizliği; otomatik sorgu yok. Pilot arşiv/aktarım sınırları devam eder.
+- v0.26.3a üzerine fark paketi. [Trafik ve kabul kılavuzu](EV_TOMTOM_TRAFIK_KILAVUZU.md). Araç veri şeması ve Firebase kuralları değişmez.
+
 # v0.26.3a — TomTom Orbis v3 rota sağlayıcısı (pilot)
 
 - Üçüncü rota sağlayıcısı; tarihsel trafik, sıralı etaplar, alternatifler, bağımsız DEM ve TOSUN EV doğrulaması. Mevcut OSRM ve HeiGIT korunur.
