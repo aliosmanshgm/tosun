@@ -1,3 +1,9 @@
+# v0.26.0c - Bütünleşik araç dosyası ve belge merkezi
+
+- Kategori ve kayıt bazlı araç dosyası, belge referansları ve mevcut kaynak bağlantıları; filtre, ilişki kontrolü, mükerrer önleme ve CSV.
+- MTV dönem/ödeme takibi ve yol yardım kapsamı/tarih/km kayıtları, görev merkezi entegrasyonu. Mevcut giderler ikinci kez sayılmaz, tarihler tahmin edilmez.
+- v0.26.0b üzerine fark paketi. 63 JS ve ilgili üç Chromium kabul testi başarılı. [Kurulum ve kabul kılavuzu](TOSUN_BUTUNLESIK_ARAC_DOSYASI_KILAVUZU.md).
+
 # v0.26.0b - Dijital Araç Kimliği, Ruhsat, Ekspertiz ve Yakın İstasyonlar
 
 - Onaylı Dashboard V4 üzerinde ruhsat ve ekspertiz kayıtları, tarih/km, özel bilgi maskeleme, mevcut belge arşivi ilişkileri.

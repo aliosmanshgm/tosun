@@ -220,6 +220,7 @@ function migrate(obj){
   out.inspection=window.T10XInspection.normalize(obj?.inspection);
   out.phase5=window.T10XPhase5.normalize(obj?.phase5);
   if(obj?.vehicleIdentity!=null)out.vehicleIdentity=window.TOSUNVehicleIdentity.normalize(obj.vehicleIdentity);
+  if(obj?.vehicleFileExtras!=null)out.vehicleFileExtras=window.TOSUNVehicleFile.normalize(obj.vehicleFileExtras);
   out.tires=window.T10XTire.normalize(obj?.tires);
   out.tasks=window.TOSUNTaskCenter.normalize(obj?.tasks);
   out.costs=window.TOSUNOwnershipCost.normalize(obj?.costs);
@@ -258,7 +259,7 @@ window.T10XApp={
   getData:()=>structuredClone(db),
   replaceData:(next,{emit=false}={})=>{db=migrate(next||{});persistLocal({emit});window.dispatchEvent(new Event('tosun-personal-data-changed'));return structuredClone(db)},
   updateData:(modifier)=>{if(typeof modifier!=='function')throw new Error('Güncelleme işlevi eksik.');modifier(db);save();return structuredClone(db)},
-  hasMeaningfulData:()=>Boolean(db.charges.length||db.trips.length||db.consumptionSnapshots.length||db.sohTests.length||db.socSnapshots.length||db.driveSessions.length||!!db.activeDrive||db.maintenance?.records?.length||db.maintenance?.config?.startDate||db.coverage?.policies?.length||db.coverage?.extensions?.length||db.coverage?.warranties?.vehicle?.startDate||db.coverage?.warranties?.battery?.startDate||db.service?.visits?.length||db.service?.issues?.length||db.service?.actions?.length||db.service?.components?.length||db.service?.interactions?.length||db.service?.partOrders?.length||db.service?.followUps?.length||db.inspection?.records?.length||db.phase5?.documents?.length||db.tires?.sets?.length||db.tires?.events?.length||db.tires?.hotels?.length||db.tires?.units?.length||db.tires?.positions?.length||db.tires?.unitMeasurements?.length||db.tasks?.manual?.length||db.tasks?.decisions?.length||db.costs?.manual?.length||db.costs?.excluded?.length||db.costs?.includedAuto?.length||db.tariffs?.records?.length||db.tariffs?.aliases?.length||db.journeys?.records?.length||db.travelTemplates?.records?.length||window.TOSUNVehicleIdentity.hasData(db.vehicleIdentity)||db.meta?.updatedAt),
+  hasMeaningfulData:()=>Boolean(db.charges.length||db.trips.length||db.consumptionSnapshots.length||db.sohTests.length||db.socSnapshots.length||db.driveSessions.length||!!db.activeDrive||db.maintenance?.records?.length||db.maintenance?.config?.startDate||db.coverage?.policies?.length||db.coverage?.extensions?.length||db.coverage?.warranties?.vehicle?.startDate||db.coverage?.warranties?.battery?.startDate||db.service?.visits?.length||db.service?.issues?.length||db.service?.actions?.length||db.service?.components?.length||db.service?.interactions?.length||db.service?.partOrders?.length||db.service?.followUps?.length||db.inspection?.records?.length||db.phase5?.documents?.length||db.tires?.sets?.length||db.tires?.events?.length||db.tires?.hotels?.length||db.tires?.units?.length||db.tires?.positions?.length||db.tires?.unitMeasurements?.length||db.tasks?.manual?.length||db.tasks?.decisions?.length||db.costs?.manual?.length||db.costs?.excluded?.length||db.costs?.includedAuto?.length||db.tariffs?.records?.length||db.tariffs?.aliases?.length||db.journeys?.records?.length||db.travelTemplates?.records?.length||window.TOSUNVehicleIdentity.hasData(db.vehicleIdentity)||window.TOSUNVehicleFile.hasData(db.vehicleFileExtras)||db.meta?.updatedAt),
   storageKey:STORAGE_KEY,
   schemaVersion:25
 };
@@ -844,6 +845,7 @@ function renderDashboard(){
   renderBars('providerBars',group(c,x=>x.provider||'Belirtilmedi','energy'),' kWh');
   const bands={};for(const x of c){const r=chargeCRate(x),b=cRateClass(r).label;bands[b]=(bands[b]||0)+1;}renderBars('crateSummary',bands,' kayıt');
   window.TOSUNVehicleIdentityUI?.render();
+  window.TOSUNVehicleFileUI?.render();
   window.TOSUNDashboard26UI?.render(db,{odo:latestOdo(),range,rangePeriod:rangePeriodView,soh,hs,sr,bsi,energyTotal,dcEnergy,complianceWeighted});
 }
 
