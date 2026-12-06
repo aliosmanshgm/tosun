@@ -1,3 +1,9 @@
+# v0.26.0b - Dijital Araç Kimliği, Ruhsat, Ekspertiz ve Yakın İstasyonlar
+
+- Onaylı Dashboard V4 üzerinde ruhsat ve ekspertiz kayıtları, tarih/km, özel bilgi maskeleme, mevcut belge arşivi ilişkileri.
+- İstasyon merkezinde isteğe bağlı cihaz konumu, yerel EPDK verisi ile kuş uçuşu mesafe, yarıçap ve mevcut filtreler.
+- Önceki Firebase/JSON, enerji, navigasyon ve DEM depolama sistemleri korunur. Kurulum: `TOSUN_ARAC_KIMLIGI_YAKIN_ISTASYON_KILAVUZU.md`.
+
 # v0.26.0a — Yeni Dashboard ve Navigasyon Menüsü
 
 - Onaylı V4: yedi ana kart, kayıtlı tarih/km bilgileri, 12 araç dosyası alt kartı, masaüstü sol menü ve mobil alt menü. Eski menüler, hızlı kayıt ve teknik analizler korunur.

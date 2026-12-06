@@ -13,3 +13,6 @@ html[data-theme="dark"]{--d26-accent:#77d4c7}
 
 /* Keep shortcuts clear of the sticky app header. */
 #quickCurrentOdo,#chargeForm,#costManualForm,#p5DocumentForm,#tripForm,#monthlyEnergyFrom,#d26Legacy{scroll-margin-top:90px}
+
+/* v0.26.0b vehicle file */
+.vi-pairs,.vi-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin:12px 0}.vi-pairs>div{border:1px solid var(--line,#87999b55);padding:9px;border-radius:8px;min-width:0}.vi-pairs dt{font-size:.82rem;opacity:.75}.vi-pairs dd{margin:4px 0 0;font-weight:600;white-space:pre-wrap;overflow-wrap:anywhere}.vi-inputs label{display:flex;flex-direction:column;min-width:0;gap:5px}.vi-inputs input,.vi-inputs textarea,.vi-inputs select{width:100%;min-width:0}.vi-report{border:1px solid var(--line,#87999b55);padding:12px;margin:10px 0;border-radius:10px}.vi-report summary{cursor:pointer;font-weight:600}.vi-document{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin:8px 0;overflow-wrap:anywhere}.vi-dialog{max-width:min(94vw,780px)}.vi-section{scroll-margin-top:75px}.vi-section .card-head{flex-wrap:wrap}.vi-section .ev-actions{flex-wrap:wrap}
