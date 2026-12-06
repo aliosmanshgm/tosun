@@ -1,3 +1,9 @@
+# v0.26.3a — TomTom Orbis v3 rota sağlayıcısı (pilot)
+
+- Üçüncü rota sağlayıcısı; tarihsel trafik, sıralı etaplar, alternatifler, bağımsız DEM ve TOSUN EV doğrulaması. Mevcut OSRM ve HeiGIT korunur.
+- Açık onay, yalnız oturumda anahtar, ayrı 24 saat/30 UTC gün yerel kota koruması. TomTom geometrisi/planı pilotta arşive veya GEZ/GPX/GeoJSON aktarılmaz. Canlı servis ve lisans kabulü kullanıcıya bağlı.
+- v0.26.2 üzerine fark paketi. [Kurulum, kota ve kabul kılavuzu](EV_TOMTOM_ORBIS_KILAVUZU.md). Firebase şeması ve güvenlik kuralları değişmez.
+
 # v0.26.2 — Akıllı Tüketim ve Şarj Çevrimi Analizi
 
 - Ortak bağımsız sürüş/sayaç aralığı hesabı: Dashboard, aylık rapor, sahiplik karşılaştırması ve kişisel EV kalibrasyonuna aynı sayaç çözümleyici. Şarj öncesi tüketim alanı isteğe bağlı; yeni çevrim kaydı oluşturmaz.
