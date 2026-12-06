@@ -1,3 +1,9 @@
+# v0.26.1 — Akıllı Güzergâh Doğrulama Optimizasyonu
+
+- Seçilen adayın ilk nihai yol kontrolü yalnız gerçek olaylar ve varsa zorunlu keşif kısıtı ile; otomatik sabitleme yalnız uyuşmayan geçerli yol yanıtında. En fazla iki ek kontrollü deneme; koridor ve SOC güvenlik şartları korunur.
+- Tek doğal ana yol etiketi, yaklaşık fark ölçütleri, açık onayla yeni ön plana geçiş ve yeniden doğrulama. OSRM yerel hız sınırı gözetilir. Mevcut kayıt ve veri şeması değişmez.
+- v0.26.0 üzerine fark paketi. [Kurulum, akış ve kabul kılavuzu](EV_AKILLI_GUZERGAH_DOGRULAMA_KILAVUZU.md).
+
 # v0.26.0 — Bütünleşik Akıllı Araç Yönetim Merkezi
 
 v0.26.0a–e konsolide edildi. V4 Dashboard, araç kimliği, ekspertiz, bütünleşik belge/araç dosyası, zaman çizelgesi ve akıllı uyarılar korunur. Kararlı sürümde eksik sahiplik SOC’sinin mevcut km/SOC’yi sıfırlaması engellendi; statik PWA önbelleği uygulama kapsamına ayrıldı; araç dosyası ve belge listesi görünürken oluşturulur; salt okunur veri tutarlılık kontrolü genişletildi. Firebase veri şeması/kuralları ve yerel veri anahtarları değişmedi. [Kurulum, değişiklikler ve kabul kılavuzu](TOSUN_V0260_KARARLI_SURUM_KILAVUZU.md).

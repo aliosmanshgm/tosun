@@ -1,3 +1,5 @@
+> **v0.26.1 güncellemesi:** Bu kılavuz c4 dönemindeki algoritmayı açıklar. Güncel sürüm önce gerçek duraklarla doğrulama yapar; otomatik sabitleme yalnız gerekirse devreye girer. Yeni yolun açık onayla ön plan yapılması ve ayrıntılı hata tanısı için [güncel kılavuzu](EV_AKILLI_GUZERGAH_DOGRULAMA_KILAVUZU.md) kullanın.
+
 > **v0.25.0c4-r2 güncellemesi:** Navigasyon aktarımı varsayılan olarak gerçek yolculuk noktalarını içerir. Keşif geçişi veya bütün teknik sabitlemeler isteğe bağlıdır. Yedek EPDK CCS adayları ayrı listelenir; otomatik aktarılmaz. Ayrıntılar: [sade aktarım ve yedek istasyonlar](EV_SADE_AKTARIM_KILAVUZU.md).
 
 > **v0.25.0c4-r1 güncellemesi:** OSRM etap sınırı kontrolü, metre bazlı sınırlı uzlaştırma ve çakışan isteğe bağlı teknik nokta için tek kontrollü tekrar. Ayrıntılar: [OSRM etap düzeltme kılavuzu](EV_OSRM_ETAP_DUZELTME_KILAVUZU.md).
