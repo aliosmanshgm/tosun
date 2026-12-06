@@ -1,0 +1,68 @@
+/* v0.26.0a: read-only adapters for the V4 dashboard. No vehicle data writes. */
+(function(root,factory){const api=factory(root);if(typeof module==='object'&&module.exports)module.exports=api;root.TOSUNDashboard26Model=api;})(globalThis,function(g){
+'use strict';
+const shortcuts=Object.freeze([
+ ['status','Km / SOC','gauge','dashboard','quickCurrentOdo'],['charge','Şarj kaydet','zap','charges','chargeForm'],['route','Yolculuk planla','route','evRoute'],['station','İstasyon bul','pin','stationCenter'],['planner','Şarj planla','battery','planner'],['expense','Gider kaydet','wallet','costs','costManualForm'],['doc','Belge ekle','file','documents','p5DocumentForm'],['service','Servis / arıza','wrench','service'],['soh','SOH testi','battery','soh'],['trip','Sürüş kaydet','route','trips','tripForm'],['tires','Lastikler','disc','tires'],['tasks','Görev merkezi','calendar','reminders'],['insurance','Poliçeler','shield','insurance'],['costs','Maliyetler','wallet','costs']
+].map(([id,label,icon,tab,anchor])=>({id,label,icon,tab,anchor})));
+const defaultShortcuts=Object.freeze(shortcuts.slice(0,8).map(x=>x.id));
+function normalizeShortcuts(input){return Array.isArray(input)?[...new Set(input.filter(id=>shortcuts.some(x=>x.id===id)))].slice(0,12):[...defaultShortcuts];}
+const arr=x=>Array.isArray(x)?x:[];
+const num=x=>x===null||x===undefined||x===''||!Number.isFinite(Number(x))?null:Number(x);
+const day=x=>g.TOSUNOwnershipCost.date(x);
+const today=()=>g.TOSUNTaskCenter.localToday();
+const fmt=(v,d=0)=>num(v)===null?'Kayıt yok':Number(v).toLocaleString('tr-TR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const km=x=>num(x)===null?'Kayıt yok':fmt(x)+' km';
+const date=x=>day(x)?day(x).split('-').reverse().join('.'):'Kayıt yok';
+const latest=(list,key='date',to='9999-12-31')=>arr(list).filter(x=>day(x?.[key])&&day(x[key])<=to).sort((a,b)=>String(b[key]).localeCompare(String(a[key]))||String(b.createdAt||'').localeCompare(String(a.createdAt||''))||(num(b.odo)??-1)-(num(a.odo)??-1))[0]||null;
+const remaining=(x,unit)=>num(x)===null?'':Number(x)<0?`${fmt(-Number(x))} ${unit} aşıldı`:`${fmt(x)} ${unit} kaldı`;
+const stateNames={active:'Geçerli',soon:'Yaklaşıyor',expired:'Sınır doldu',future:'Henüz başlamadı',unknown:'Eksik bilgi',ok:'Kayıtlara göre güncel',due:'Sınır doldu',overdue:'Süre aşıldı',repeat:'Tekrar muayenesi gerekli',needs_report:'Rapor tarihi eksik',setup:'Eksik bilgi'};
+const stateTone=s=>['expired','due','overdue','repeat'].includes(s)?'bad':s==='soon'?'warn':['active','ok'].includes(s)?'good':'neutral';
+function files(d,odo,at=today()){
+ const s=d.settings||{},m=g.T10XMaintenance.compute({config:d.maintenance?.config,records:arr(d.maintenance?.records),currentOdo:odo,today:at}),i=g.T10XInspection.compute(d.inspection,{today:at}),ins=g.T10XCoverage.insuranceSummary(d.coverage,at),w=g.T10XCoverage.warrantyList(d.coverage,odo,at),t=d.tires||{},srv=d.service||{},C=g.TOSUNOwnershipCost;
+ const cards=[];const add=(id,label,icon,tab,rows,state='unknown',status=stateNames[state]||'Eksik bilgi')=>cards.push({id,label,icon,tab,rows,status,tone:stateTone(state)});
+ add('registration','Ruhsat','id','settings',[['Araç',s.vehicleName||'Kayıt yok'],['Model yılı','Henüz yapılandırılmadı'],['İlk tescil','Henüz yapılandırılmadı'],['Bakım başlangıcı (mevcut kayıt)',date(d.maintenance?.config?.startDate)],['Sahiplik başlangıcı',date(s.ownershipStartDate)],['Satın alma km',km(s.ownershipStartOdo)],['Plaka / VIN','Maskeli · ruhsat modeli v0.26.0b']],'unknown','Araç kimliği · v0.26.0b');
+ add('expert','Ekspertiz','clipboard','documents',[['Ekspertiz tarihi','Henüz yapılandırılmadı'],['Ekspertiz km','Henüz yapılandırılmadı']],'unknown','Ekspertiz modeli v0.26.0b');
+ for(const [type,label] of [['traffic','Trafik sigortası'],['casco','Kasko']]){const p=ins[type].highlighted;const rows=[['Başlangıç',date(p?.startDate)],['Bitiş',date(p?.endDate)],['Kalan süre',remaining(p?.remainingDays,'gün')||'Kayıt yok']];if(p?.state==='future')rows[2]=['Başlangıca',remaining(g.T10XCoverage.days(at,p.startDate),'gün')];add(type,label,'shield','insurance',rows,p?.state||'unknown',p?stateNames[p.state]:'Poliçe kaydı yok');}
+ add('inspection','Muayene','calendar','inspection',[['Son muayene',date(i.last?.date)],['Son muayene km',km(i.last?.odo)],['Sonraki tarih',date(i.dueDate)],['Kalan süre',remaining(i.daysLeft,'gün')||'Kayıt yok']],i.status);
+ add('maintenance','Periyodik bakım','wrench','maintenance',[['Son bakım',date(m.latestPeriodic?.date)],['Son bakım km',km(m.latestPeriodic?.odo)],['Sonraki tarih',date(m.dueDate)],['Sonraki km',km(m.dueOdo)],['Kalan sınırlar',[remaining(m.remainingDays,'gün'),remaining(m.remainingKm,'km')].filter(Boolean).join(' · ')||'Kayıt yok']],m.status);
+ const worst=w.find(x=>x.state==='expired')||w.find(x=>x.state==='soon')||w.find(x=>x.state==='unknown')||w.find(x=>x.state==='future')||w[0];
+ add('warranty','Garantiler','shield','warranty',w.flatMap(x=>{const n=x.type==='vehicle'?'Araç':'Batarya';return [[`${n} başlangıç`,date(x.startDate)],[`${n} bitiş`,date(x.endDate)],[`${n} km sınırı`,km(x.maxOdo)],[`${n} durumu`,[stateNames[x.state],remaining(x.remainingDays,'gün'),remaining(x.remainingKm,'km')].filter(Boolean).join(' · ')]];}),worst?.state||'unknown','Araç ve batarya ayrı');
+ const mounted=arr(t.sets).filter(x=>x.status==='mounted'),setIds=new Set(mounted.map(x=>x.id)),pl=g.TOSUNTireUnits?.latestPlacement?.(t),unitIds=new Set(Object.values(pl?.placements||{}).filter(Boolean)),units=arr(t.units).filter(x=>unitIds.has(x.id));
+ const event=latest(arr(t.events).filter(x=>x.type==='install'&&setIds.has(x.setId)),'date',at),measure=latest([...arr(t.measurements).filter(x=>setIds.has(x.setId)),...arr(t.unitMeasurements).filter(x=>unitIds.has(x.unitId))],'date',at);
+ const dots=[...new Set((units.length?units:mounted).filter(x=>x.dotYear&&x.dotWeek).map(x=>`${x.dotYear}/${String(x.dotWeek).padStart(2,'0')}`))];
+ add('tires','Lastikler','disc','tires',[['Takılı set',mounted.map(x=>g.T10XTire.SEASONS[x.season]||'Set').join(', ')||(units.length?`${units.length} fiziksel lastik`:'Kayıt yok')],['Takılma (set)',date(event?.date)],['Takılma km',km(event?.odo)],['Son konum kaydı',date(pl?.date)],['Konum kaydı km',km(pl?.odo)],['DOT',dots.join(' · ')||'Kayıt yok'],['Son ölçüm',date(measure?.date)],['Ölçüm km',km(measure?.odo)]],'unknown','Set, konum ve ölçümler');
+ const visit=latest(srv.visits,'entryDate',at),issue=latest(arr(srv.issues).filter(x=>x.status!=='resolved'),'reportDate',at),action=latest(srv.actions,'date',at);
+ add('service','Servis geçmişi','wrench','service',[['Son servis',date(visit?.entryDate)],['Son servis km',km(visit?.odo)],['Servisten çıkış',date(visit?.exitDate)],['Son işlem',date(action?.date)],['Son açık arıza',date(issue?.reportDate)],['Arıza km',km(issue?.odo)]],issue?'soon':'unknown',`${arr(srv.issues).filter(x=>x.status!=='resolved').length} açık arıza`);
+ // Tax costs are not proof of MTV payment or a tax deadline. Do not infer either.
+ const tax=latest(arr(d.costs?.manual).filter(x=>x.category==='tax'),'date',at);
+ add('tax','MTV','wallet','costs',[['Son vergi gideri',date(tax?.date)],['Sonraki MTV tarihi','Henüz yapılandırılmadı']],'unknown','Vergi giderleri · MTV takvimi ayrı');
+ add('roadhelp','Yol yardım','phone','warranty',[['Başlangıç','Henüz yapılandırılmadı'],['Bitiş','Henüz yapılandırılmadı']],'unknown','Yol yardım modeli planlandı');
+ const docs=arr(d.phase5?.documents),doc=latest(docs,'date',at);let linked=null;
+ if(doc){const lookup={maintenance:d.maintenance?.records,inspection:d.inspection?.records,visit:srv.visits,issue:srv.issues,action:srv.actions,tire_service:t.services};linked=arr(lookup[doc.linkType]).find(x=>String(x.id)===String(doc.linkId));}
+ add('archive','Belge arşivi','folder','documents',[['Son belge tarihi',date(doc?.date)],['İlişkili kayıt km',km(linked?.odo)],['Belge sayısı',fmt(docs.length)]],'unknown',docs.length?'Kayıtlı belge referansları':'Belge kaydı yok');
+ return cards;
+}
+function tasks(d,odo,at=today()){
+ // Keep task-center decisions, but don't let acknowledgement hide a critical source deadline.
+ const copy={...d,settings:{...d.settings,currentOdo:odo}};const all=g.TOSUNTaskCenter.allTasks(copy,{today:at}),pref=g.TOSUNTaskCenter.normalize(d.tasks).preferences;
+ const urgent=all.filter(t=>t.priority==='critical'&&(t.origin==='automatic'||t.status==='open'));
+ const near=all.filter(t=>t.status==='open'&&t.priority!=='critical'&&(t.priority==='soon'||t.daysLeft===null||t.daysLeft<=pref.horizonDays));
+ const items=[...urgent,...near].map(t=>({...t,tab:g.TOSUNTaskCenter.SOURCES[t.source]?.tab||'reminders',dueOdo:t.kmRemaining!==null&&num(odo)!==null?Number(odo)+t.kmRemaining:null}));return{items,critical:urgent.length,near:near.length,snoozed:all.filter(x=>x.status==='snoozed').length};
+}
+function period(d,mode,at=today()){
+ const owner=day(d.settings?.ownershipStartDate),dates=[...arr(d.trips).map(x=>day(x.date)),...arr(d.driveSessions).map(x=>day(x.startAt)),...arr(d.socSnapshots).map(x=>day(x.date)),...arr(d.charges).filter(x=>x.scope!=='previous_owner').map(x=>day(x.date)),...g.TOSUNOwnershipCost.entries(d).filter(x=>x.sourceNote!=='Önceki sahibin şarj kaydı'&&(x.odo===null||num(d.settings?.ownershipStartOdo)===null||x.odo>=Number(d.settings.ownershipStartOdo))).map(x=>x.date)].filter(x=>x&&x<=at).sort();
+ const start=mode==='month'?at.slice(0,7)+'-01':owner||dates[0]||at;return{from:owner&&owner>start?owner:start,to:at,ownerKnown:!!owner,mode};
+}
+function analytics(d,mode,at=today()){
+ const p=period(d,mode,at),C=g.TOSUNOwnershipCost, s=d.settings||{},inRange=x=>day(x)&&day(x)>=p.from&&day(x)<=p.to;
+ const owned=arr(d.charges).filter(x=>x.scope!=='previous_owner'),charges=owned.filter(x=>inRange(x.date));
+ const r=g.TOSUNMonthlyEnergy.report({from:p.from,to:p.to,trips:arr(d.trips),driveSessions:arr(d.driveSessions),charges:owned,socSnapshots:arr(d.socSnapshots),capacity:s.batteryUsableCapacity||s.referenceCapacity,rangeApi:g.T10XRange});
+ const t=r.totals,rate=t?.reportedPer100??t?.socPer100??null,method=t?.reportedPer100!=null?'Kayıtlı sürüş':t?.socPer100!=null?'SOC tahmini':'Kayıt yok';let net=0,paid=0,ac=0,dc=0,other=0;
+ for(const x of charges){const e=num(x.energy),c=num(x.cost);if(!(e>0))continue;if(x.type==='AC')ac+=e;else if(x.type==='DC')dc+=e;else other+=e;const efficiency=num(x.type==='AC'?s.acChargeEfficiency:x.type==='DC'?s.dcChargeEfficiency:null);if(c!==null&&c>=0&&efficiency>0&&efficiency<=100){net+=e*efficiency/100;paid+=c;}}
+ const cost=C.report(d,{mode:'range',from:p.from,to:p.to}),lastCost=arr(cost.rows).find(x=>!x.excluded&&!C.CAPITAL.has(x.category))||null;
+ const readings=C.readings({...d,charges:owned}).filter(x=>inRange(x.date)&&(num(s.ownershipStartOdo)===null||x.odo>=Number(s.ownershipStartOdo)));
+ return{p,t,error:r.error,rate,method,cost100:rate!==null&&net>0?rate*paid/net:null,ac,dc,other,lastCharge:latest(charges,'date',at),cost,lastCost,firstReading:readings[0]||null,lastReading:readings.at(-1)||null};
+}
+function sohRecord(d,ref){if(!ref)return null;return arr(d.sohTests).find(x=>x.method===ref.method&&x.date===ref.date&&Number(ref.method==='bms'?x.measuredSoh??x.soh:x.soh)===Number(ref.soh))||null;}
+return{shortcuts,defaultShortcuts,normalizeShortcuts,num,day,date,fmt,km,latest,remaining,files,tasks,period,analytics,sohRecord,today};
+});

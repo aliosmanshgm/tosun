@@ -1,3 +1,9 @@
+# v0.26.0a — Yeni Dashboard ve Navigasyon Menüsü
+
+- Onaylı V4: yedi ana kart, kayıtlı tarih/km bilgileri, 12 araç dosyası alt kartı, masaüstü sol menü ve mobil alt menü. Eski menüler, hızlı kayıt ve teknik analizler korunur.
+- Gerçek mevcut araç/enerji/maliyet/görev modellerinden salt okunur özet; eksik değerler belirtilir. Ruhsat ve ekspertiz yapılandırması v0.26.0b, MTV/yol yardım yapılandırması sonraki aşamalar. Yeni Firebase şeması yok; kısayollar cihaz ve hesap bazında yerel tercih olarak saklanır.
+- v0.25.0d üzerine fark paketi. 60 JS ve 13 Chromium test paketi başarılı (simüle dış servisler/kimlik/depolama; gerçek cihaz kabulü gerekli). [Kurulum ve kabul kılavuzu](TOSUN_DASHBOARD_V26_KILAVUZU.md).
+
 # v0.25.0d — Çevrimdışı DEM entegrasyonu
 
 - OSRM için yerel Copernicus GLO-90 ve karma rakım modları; 1° rasterlar IndexedDB, gerçek yol örneklerinde bilineer enterpolasyon. Tam yerel kapsamda rakım HTTP 0, karma modda yalnız eksikler mevcut çevrimiçi önbellek/kotaya gider. Eksik yerel profilden EV hesabı yapılmaz.

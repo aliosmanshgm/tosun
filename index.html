@@ -12,7 +12,7 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
-  <title>TOSUN · T10X Araç & Batarya Takip v0.25.0d · Akıllı EV Seyahat Asistanı + Sahiplik Maliyetleri</title>
+  <title>TOSUN · T10X Araç & Batarya Takip v0.26.0a · Akıllı EV Seyahat Asistanı + Sahiplik Maliyetleri</title>
   <script>(function(){try{var p=localStorage.getItem("t10xTheme");var d=p==="dark"||(p!=="light"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-theme",d?"dark":"light")}catch(e){}})()</script>
   <link rel="stylesheet" href="app.css" />
   <link rel="stylesheet" href="theme.css" />
@@ -24,6 +24,7 @@
   <link rel="stylesheet" href="ev-navigation-export.css" />
   <link rel="stylesheet" href="ev-map-editor.css" />
   <link rel="stylesheet" href="ev-route-workspace.css" />
+  <link rel="stylesheet" href="dashboard-v26.css" />
 </head>
 <body>
   <section id="authGate" class="auth-gate" aria-live="polite">
@@ -49,7 +50,7 @@
   <header class="appbar">
     <div class="brand">
       <img class="brand-vehicle-image" src="assets/icon-192.png" alt="" />
-      <span class="brand-text"><strong>T10X</strong><small>Araç & Batarya Takip</small></span>
+      <span class="brand-text"><strong>TOSUN</strong><small>Akıllı araç yönetim merkezi</small></span>
     </div>
     <div class="appbar-actions">
       <span id="cloudStatusPill" class="cloud-pill local">Bulut: Local</span>
@@ -64,64 +65,47 @@
       </details>
     </div>
   </header>
-  <nav class="appnav" aria-label="Ana bölümler">
-    <div class="nav-group" data-group="general">
-      <button type="button" class="nav-trigger" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><span class="lbl-long">Genel</span><span class="lbl-short">Genel</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-      <div class="nav-menu">
-        <button type="button" class="tab active" data-tab="dashboard">Gösterge Paneli</button>
-        <button type="button" class="tab" data-tab="reminders">Akıllı Görev Merkezi</button>
-        <button type="button" class="tab" data-tab="costs">Sahiplik Maliyetleri</button>
-      </div>
-    </div>
-    <div class="nav-group" data-group="battery">
-      <button type="button" class="nav-trigger" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7" width="16" height="10" rx="2"/><path d="M21 11v2"/><path d="M11 9.5l-2 3h4l-2 3"/></svg><span class="lbl-long">Batarya & Şarj</span><span class="lbl-short">Batarya</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-      <div class="nav-menu">
-        <button type="button" class="tab" data-tab="charges">Şarj Kayıtları</button>
-        <button type="button" class="tab" data-tab="tariffs">Şarj Tarifeleri</button>
-        <button type="button" class="tab" data-tab="trips">Tüketim / Sürüş</button>
-        <button type="button" class="tab" data-tab="planner">Şarj Planlayıcı</button>
-        <button type="button" class="tab" data-tab="evRoute">Akıllı EV Seyahat Asistanı</button>
-        <button type="button" class="tab" data-tab="journeys">Yolculuk Karşılaştırması</button>
-        <button type="button" class="tab" data-tab="stationCenter">Türkiye Şarj İstasyonları</button>
-        <button type="button" class="tab" data-tab="soh">SOH Testleri</button>
-        <button type="button" class="tab" data-tab="crate">C-rate Simülatörü</button>
-        <button type="button" class="tab" data-tab="analytics">Analizler</button>
-        <button type="button" class="tab" data-tab="stress">Stres Analizi</button>
-        <button type="button" class="tab" data-tab="technical-report">Teknik Rapor</button>
-      </div>
-    </div>
-    <div class="nav-group" data-group="service">
-      <button type="button" class="nav-trigger" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8 6.2 21l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg><span class="lbl-long">Bakım & Servis</span><span class="lbl-short">Servis</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-      <div class="nav-menu">
-        <button type="button" class="tab" data-tab="maintenance">Periyodik Bakım</button>
-        <button type="button" class="tab" data-tab="tires">Lastikler & Lastik Oteli</button>
-        <button type="button" class="tab" data-tab="service">Servis & Arızalar</button>
-        <button type="button" class="tab" data-tab="inspection">Araç Muayenesi</button>
-        <button type="button" class="tab" data-tab="reports">Servis Raporları</button>
-      </div>
-    </div>
-    <div class="nav-group" data-group="cover">
-      <button type="button" class="nav-trigger" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span class="lbl-long">Güvence & Belgeler</span><span class="lbl-short">Belgeler</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-      <div class="nav-menu">
-        <button type="button" class="tab" data-tab="warranty">Garantiler & Uzatmalar</button>
-        <button type="button" class="tab" data-tab="insurance">Sigorta & Kasko</button>
-        <button type="button" class="tab" data-tab="documents">Belgeler</button>
-      </div>
-    </div>
-    <div class="nav-group" data-group="info">
-      <button type="button" class="nav-trigger" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10"/></svg><span class="lbl-long">Bilgi</span><span class="lbl-short">Bilgi</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-      <div class="nav-menu">
-        <button type="button" class="tab" data-tab="glossary">Terimler & Kısaltmalar</button>
-        <button type="button" class="tab" data-tab="knowledge">Bilgi / Bilimsel Dayanak</button>
-      </div>
-    </div>
-    <button type="button" class="tab nav-direct" data-tab="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span class="lbl-long">Ayarlar</span><span class="lbl-short">Ayarlar</span></button>
-  </nav>
+<nav class="appnav d26-nav" aria-label="Ana bölümler"><div class="d26-nav-brand"><span>T</span><div><strong>TOSUN</strong><small>Akıllı araç yönetimi</small></div></div><button type="button" class="tab active" data-tab="dashboard"><span class="d26-nav-icon" data-icon="home"></span><span>Ana ekran</span></button><div class="nav-group" data-group="vehicle"><button type="button" class="nav-trigger" aria-haspopup="true" aria-expanded="false"><span class="d26-nav-icon" data-icon="car"></span><span>Aracım</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-menu"><button type="button" class="tab" data-tab="vehicleFile">Dijital araç dosyam</button><button type="button" class="tab" data-tab="maintenance">Periyodik Bakım</button><button type="button" class="tab" data-tab="tires">Lastikler & Lastik Oteli</button><button type="button" class="tab" data-tab="service">Servis & Arızalar</button><button type="button" class="tab" data-tab="inspection">Araç Muayenesi</button><button type="button" class="tab" data-tab="warranty">Garantiler & Uzatmalar</button><button type="button" class="tab" data-tab="insurance">Sigorta & Kasko</button><button type="button" class="tab" data-tab="documents">Belgeler</button><button type="button" class="tab" data-tab="reports">Servis Raporları</button></div></div><div class="nav-group" data-group="energy"><button type="button" class="nav-trigger" aria-haspopup="true" aria-expanded="false"><span class="d26-nav-icon" data-icon="battery"></span><span>Enerji</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-menu"><button type="button" class="tab" data-tab="charges">Şarj Kayıtları</button><button type="button" class="tab" data-tab="tariffs">Şarj Tarifeleri</button><button type="button" class="tab" data-tab="trips">Tüketim / Sürüş</button><button type="button" class="tab" data-tab="planner">Şarj Planlayıcı</button><button type="button" class="tab" data-tab="soh">SOH Testleri</button><button type="button" class="tab" data-tab="crate">C-rate Simülatörü</button><button type="button" class="tab" data-tab="analytics">Analizler</button><button type="button" class="tab" data-tab="stress">Stres Analizi</button><button type="button" class="tab" data-tab="technical-report">Teknik Rapor</button></div></div><div class="nav-group" data-group="journey"><button type="button" class="nav-trigger" aria-haspopup="true" aria-expanded="false"><span class="d26-nav-icon" data-icon="route"></span><span>Yolculuk</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-menu"><button type="button" class="tab" data-tab="evRoute">Akıllı EV Seyahat Asistanı</button><button type="button" class="tab" data-tab="journeys">Yolculuk Karşılaştırması</button><button type="button" class="tab" data-tab="stationCenter">Türkiye Şarj İstasyonları</button></div></div><div class="nav-group" data-group="other"><button type="button" class="nav-trigger" aria-haspopup="true" aria-expanded="false"><span class="d26-nav-icon" data-icon="menu"></span><span>Diğer</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-menu"><button type="button" class="tab" data-tab="reminders">Akıllı Görev Merkezi</button><button type="button" class="tab" data-tab="costs">Sahiplik Maliyetleri</button><button type="button" class="tab" data-tab="glossary">Terimler & Kısaltmalar</button><button type="button" class="tab" data-tab="knowledge">Bilgi / Bilimsel Dayanak</button><button type="button" class="tab" data-tab="settings">Ayarlar</button></div></div><div class="d26-nav-version">v0.26.0a · Araç yönetim merkezi</div></nav>
   <div id="navScrim" class="nav-scrim" aria-hidden="true"></div>
 
   <main>
     <section id="dashboard" class="panel active">
-      <section class="cockpit-head" aria-label="Araç genel görünümü">
+      <div class="d26-heading"><div><h1>Araç dashboard'u</h1><p>Günlük kullanım ve sahiplik özeti · kayıtlı veriler, canlı araç bağlantısı değil</p></div><button type="button" class="secondary" data-d26-tab="reminders">Görev merkezi</button></div>
+      <p id="d26RenderStatus" class="d26-render-error" role="alert" hidden>Yeni özet oluşturulamadı. Mevcut kayıt ekranları ve aşağıdaki ayrıntılı göstergeler kullanılabilir. Ayarlar ve yedekler korunur.</p>
+      <div id="d26Grid" class="d26-grid">
+        <article class="d26-card d26-cockpit"><div class="d26-title"><h2>Araç kokpiti</h2><small id="d26LastUpdate">Son SOC kaydı: —</small></div><div class="d26-hero"><div><h3 id="d26VehicleName">Aracım</h3><p id="d26VehicleSpec"></p><div id="d26Soc" class="d26-soc">—</div><progress id="d26SocBar" max="100" value="0" aria-label="SOC"></progress><p>Batarya doluluğu (SOC)</p></div><img src="assets/t10x-vehicle.jpg" alt="T10X referans araç görseli"></div><div id="d26CockpitMetrics" class="d26-hero-data"></div><div class="d26-hero-footer"><button type="button" data-d26-tab="dashboard" data-d26-anchor="quickCurrentOdo">Araç durumunu güncelle</button><button type="button" class="d26-link" data-d26-tab="vehicleFile">Araç dosyam ›</button></div></article>
+        <article class="d26-card d26-tasks"><div class="d26-title"><h2>Yaklaşan görevler</h2><span id="d26TaskCount" class="d26-state"></span></div><div id="d26TaskRows"></div><p id="d26PolicyNote" class="d26-context"></p><button type="button" class="d26-link" data-d26-tab="reminders">Tüm görevleri gör ›</button></article>
+        <article class="d26-card d26-wide"><div class="d26-title"><h2>Hızlı işlemler</h2><button type="button" class="d26-link" id="d26EditShortcuts">Düzenle</button></div><div id="d26Shortcuts" class="d26-shortcuts"></div><p id="d26PreferenceNote" class="d26-context" aria-live="polite"></p></article>
+        <article class="d26-card d26-wide"><div class="d26-title"><h2>Dijital araç dosyam</h2><button type="button" class="d26-link" data-d26-tab="vehicleFile">Dosyayı aç ›</button></div><div id="d26Files" class="d26-files"></div></article>
+        <div class="d26-period d26-wide"><div><strong>Analiz dönemi</strong><small id="d26PeriodLabel"></small></div><div class="d26-segments" role="group" aria-label="Analiz dönemi"><button type="button" id="d26PeriodMonth" aria-pressed="true">Bu ay</button><button type="button" id="d26PeriodAll" aria-pressed="false">Sahiplik</button></div></div>
+        <article class="d26-card d26-analysis"><div class="d26-title"><h2>Enerji özeti</h2></div><div id="d26EnergyBody"></div></article>
+        <article class="d26-card d26-analysis"><div class="d26-title"><h2>Sahiplik maliyetleri</h2></div><div id="d26CostBody"></div></article>
+        <article class="d26-card d26-analysis"><div class="d26-title"><h2>Batarya sağlığı</h2></div><div id="d26HealthBody"></div></article>
+      </div>
+      <details id="d26QuickEntry" class="d26-details"><summary>Hızlı araç durumu / sürüş kaydı</summary>        <article class="card quick-entry-card">
+          <div class="card-head"><h2>Araç Durumunu Güncelle</h2></div>
+          <form id="quickStatusForm" class="quick-status-form drive-quick-form">
+            <label>Kilometre<input id="quickCurrentOdo" type="number" min="0" step="1" inputmode="numeric" required></label>
+            <label>SOC (%)<input id="quickCurrentSoc" type="number" min="0" max="100" step="1" inputmode="numeric" required></label>
+            <label class="drive-optional">Güncel dış hava sıcaklığı (°C) · isteğe bağlı<input id="quickDriveTemp" type="number" min="-50" max="60" step="0.1" inputmode="decimal" placeholder="Örn. 5,0"></label>
+            <div class="drive-weather-action"><button type="button" class="secondary" id="quickDriveWeatherBtn">Konumdan Sıcaklık Al</button><small id="quickDriveWeatherStatus">Kayıt anındaki dış hava sıcaklığıdır; batarya sıcaklığı değildir, konum saklanmaz.</small></div>
+            <label class="drive-optional">Son şarjdan beri araç ortalaması (kWh/100 km) · isteğe bağlı<input id="quickSinceCharge" type="number" min="0" max="100" step="0.1" inputmode="decimal" placeholder="Örn. 18,0 (araç ekranından)"></label>
+            <div class="drive-actions simplified-actions">
+              <button type="submit" class="primary-status-save">Güncel Km + SOC Kaydet</button>
+            </div>
+            <p id="quickSaveFeedback" class="quick-save-feedback" role="status" aria-live="polite"></p>
+            <p id="driveStatusInfo" class="drive-status-info" aria-live="polite"></p>
+            <p class="muted drive-help"><strong>Her sürüşe başlamanız gerekmiyor.</strong> Gün sonunda veya şarj öncesi/sonrasında km ve SOC'yi güncellemeniz yeterli. Sistem uygun iki kayıt arasındaki km/SOC değişiminden menzil tahmini yapar. Şarj yaptıysanız mutlaka Şarj Kayıtları'na ekleyin.</p>
+            <p class="muted drive-help">Son şarjdan beri tüketim değerini biliyorsanız girebilirsiniz; sahiplik dönemi ortalaması otomatik hesaplanır. Kayıt aralıklarından kesin sürüş süresi veya batarya sıcaklığı üretilmez.</p>
+            <details class="legacy-drive-tools">
+              <summary>İsteğe bağlı ayrıntılı sürüş kaydı (eski yöntem)</summary>
+              <p class="muted">Bu bölüm eski sürüş kayıtlarınıza uyumluluk için tutulur. Günlük kullanım için gerekli değildir.</p>
+              <label class="drive-optional">Sürüş ortalama tüketimi (kWh/100 km)<input id="quickDriveConsumption" type="number" min="0" max="100" step="0.1" inputmode="decimal" placeholder="Örn. 18,2"></label>
+              <div class="drive-actions"><button type="button" class="secondary" id="quickDriveStartBtn">Sürüşe Başla (isteğe bağlı)</button><button type="button" id="quickDriveEndBtn">Sürüşü Bitirdim</button></div>
+            </details>
+          </form>
+        </article></details>
+      <details id="d26Legacy" class="d26-details"><summary>Ayrıntılı araç, menzil ve batarya göstergeleri (önceki dashboard)</summary>      <section class="cockpit-head" aria-label="Araç genel görünümü">
         <div class="cockpit-title"><div><span class="cockpit-eyebrow">T10X · KİŞİSEL ARAÇ PANELİ</span><h2>Aracımın durumu</h2><p>Girilen kayıtlardan oluşturulan özet · canlı OBD bağlantısı değildir</p></div><span class="cockpit-type">NMC · 88,5 kWh nominal</span></div>
         <div id="cockpitLiveMetrics" class="cockpit-live" aria-live="polite"></div>
         <div class="cockpit-quick-actions">
@@ -148,7 +132,7 @@
       <article class="card seasonal-dashboard-card" id="seasonalRangeDashboard" aria-live="polite"></article>
       <div class="grid two">
         <article class="card consumption-card">
-          <div class="card-head"><h2>Ortalama Tüketim</h2><button type="button" class="link-btn" onclick="document.getElementById('quickCurrentOdo').focus()">Hızlı Kayıt</button></div>
+          <div class="card-head"><h2>Ortalama Tüketim</h2><button type="button" class="link-btn" onclick="document.getElementById('jumpToQuickStatus').click()">Hızlı Kayıt</button></div>
           <div id="consumptionSummary"></div>
           <details class="ledger-details">
             <summary>Toplam tüketimi nasıl hesaplıyoruz?</summary>
@@ -157,29 +141,7 @@
             <p id="energyBalanceDetail" class="muted" aria-live="polite"></p>
           </details>
         </article>
-        <article class="card quick-entry-card">
-          <div class="card-head"><h2>Araç Durumunu Güncelle</h2></div>
-          <form id="quickStatusForm" class="quick-status-form drive-quick-form">
-            <label>Kilometre<input id="quickCurrentOdo" type="number" min="0" step="1" inputmode="numeric" required></label>
-            <label>SOC (%)<input id="quickCurrentSoc" type="number" min="0" max="100" step="1" inputmode="numeric" required></label>
-            <label class="drive-optional">Güncel dış hava sıcaklığı (°C) · isteğe bağlı<input id="quickDriveTemp" type="number" min="-50" max="60" step="0.1" inputmode="decimal" placeholder="Örn. 5,0"></label>
-            <div class="drive-weather-action"><button type="button" class="secondary" id="quickDriveWeatherBtn">Konumdan Sıcaklık Al</button><small id="quickDriveWeatherStatus">Kayıt anındaki dış hava sıcaklığıdır; batarya sıcaklığı değildir, konum saklanmaz.</small></div>
-            <label class="drive-optional">Son şarjdan beri araç ortalaması (kWh/100 km) · isteğe bağlı<input id="quickSinceCharge" type="number" min="0" max="100" step="0.1" inputmode="decimal" placeholder="Örn. 18,0 (araç ekranından)"></label>
-            <div class="drive-actions simplified-actions">
-              <button type="submit" class="primary-status-save">Güncel Km + SOC Kaydet</button>
-            </div>
-            <p id="quickSaveFeedback" class="quick-save-feedback" role="status" aria-live="polite"></p>
-            <p id="driveStatusInfo" class="drive-status-info" aria-live="polite"></p>
-            <p class="muted drive-help"><strong>Her sürüşe başlamanız gerekmiyor.</strong> Gün sonunda veya şarj öncesi/sonrasında km ve SOC'yi güncellemeniz yeterli. Sistem uygun iki kayıt arasındaki km/SOC değişiminden menzil tahmini yapar. Şarj yaptıysanız mutlaka Şarj Kayıtları'na ekleyin.</p>
-            <p class="muted drive-help">Son şarjdan beri tüketim değerini biliyorsanız girebilirsiniz; sahiplik dönemi ortalaması otomatik hesaplanır. Kayıt aralıklarından kesin sürüş süresi veya batarya sıcaklığı üretilmez.</p>
-            <details class="legacy-drive-tools">
-              <summary>İsteğe bağlı ayrıntılı sürüş kaydı (eski yöntem)</summary>
-              <p class="muted">Bu bölüm eski sürüş kayıtlarınıza uyumluluk için tutulur. Günlük kullanım için gerekli değildir.</p>
-              <label class="drive-optional">Sürüş ortalama tüketimi (kWh/100 km)<input id="quickDriveConsumption" type="number" min="0" max="100" step="0.1" inputmode="decimal" placeholder="Örn. 18,2"></label>
-              <div class="drive-actions"><button type="button" class="secondary" id="quickDriveStartBtn">Sürüşe Başla (isteğe bağlı)</button><button type="button" id="quickDriveEndBtn">Sürüşü Bitirdim</button></div>
-            </details>
-          </form>
-        </article>
+
       </div>
       <details class="cockpit-more-metrics">
         <summary><span>Diğer araç ve şarj göstergeleri</span><small>C-rate, maliyet, SOH, şarj dağılımı ve geçmiş</small></summary>
@@ -258,8 +220,9 @@
         </form>
         <div class="table-wrap"><table><thead><tr><th>Tarih</th><th>Km</th><th>Son Şarjdan Beri</th><th>Not</th><th></th></tr></thead><tbody id="consumptionTable"></tbody></table></div>
       </details>
+</details>
     </section>
-
+    <section id="vehicleFile" class="panel"><div class="section-title"><div><h2>Dijital araç dosyam</h2><p>Mevcut modüllerdeki kayıtların ortak özeti. Ruhsat ve ekspertiz veri modeli sonraki aşamada geliştirilecek.</p></div><button type="button" class="secondary" data-d26-tab="dashboard">Ana ekrana dön</button></div><article class="d26-card"><div id="d26VehicleFiles" class="d26-files"></div></article></section>
         <section id="tires" class="panel tire-panel">
       <div class="section-title"><div><h2>Lastikler & Lastik Oteli</h2><p>Set ve bireysel lastik kimliği, DOT, gerçek kullanım kilometresi, rotasyon, otel, diş derinliği ve bakım geçmişi.</p></div><button id="tireExport" class="secondary" type="button">CSV Dışa Aktar</button></div>
       <article class="card tire-overview"><div class="card-head"><h2>Lastik Durum Özeti</h2><span class="badge info">Kullanım kayıtlarına göre</span></div><div id="tireSummary" aria-live="polite"></div><div id="tireWarnings" aria-live="polite"></div></article>
@@ -1362,9 +1325,9 @@
     </section>
 
     <section id="evRoute" class="panel ev-route-panel">
-      <article class="card guided-mode" id="guidedModeCard"><div><span class="cockpit-eyebrow">TOSUN · v0.25.0d</span><h2>Bütünleşik Akıllı Yolculuk Asistanı</h2><p class="muted">Duraklar, yol seçimi, EV planı, son kontrol ve GEZ aktarımı tek akışta. Teknik ayarlar Gelişmiş modda korunur.</p></div><div class="ev-actions"><button type="button" id="guidedStandard" aria-pressed="true">Standart</button><button type="button" id="guidedAdvanced" class="secondary" aria-pressed="false">Gelişmiş</button></div></article>
+      <article class="card guided-mode" id="guidedModeCard"><div><span class="cockpit-eyebrow">TOSUN · v0.26.0a</span><h2>Bütünleşik Akıllı Yolculuk Asistanı</h2><p class="muted">Duraklar, yol seçimi, EV planı, son kontrol ve GEZ aktarımı tek akışta. Teknik ayarlar Gelişmiş modda korunur.</p></div><div class="ev-actions"><button type="button" id="guidedStandard" aria-pressed="true">Standart</button><button type="button" id="guidedAdvanced" class="secondary" aria-pressed="false">Gelişmiş</button></div></article>
 <section id="journeyFlow" class="card guided-only" hidden aria-label="Bütünleşik yolculuk akışı"><div class="journey-flow-head"><div><h3>Yolculuk akışı</h3><p id="journeyFlowRoute" class="muted"></p></div></div><nav class="journey-flow-steps" aria-label="Yolculuk aşamaları"><button type="button" id="flowStep-itinerary" class="secondary"><strong>1 · Duraklar</strong><small>Bekliyor</small></button><button type="button" id="flowStep-alternatives" class="secondary"><strong>2 · Yol seçimi</strong><small>Bekliyor</small></button><button type="button" id="flowStep-energy" class="secondary"><strong>3 · EV planı</strong><small>Bekliyor</small></button><button type="button" id="flowStep-verify" class="secondary"><strong>4 · Son kontrol</strong><small>Bekliyor</small></button><button type="button" id="flowStep-transfer" class="secondary"><strong>5 · GEZ / aktarım</strong><small>Bekliyor</small></button></nav><div class="journey-flow-body"><div role="status" aria-live="polite"><p id="journeyFlowMessage"></p><p id="journeyFlowDetail" class="muted"></p><p id="journeyFlowMetrics" class="muted" hidden></p></div><div class="journey-flow-actions"><button id="journeyFlowNext" type="button" disabled>Bekliyor</button><button id="journeyFlowReturn" type="button" class="secondary" hidden>Mevcut plana dön</button><button id="journeyFlowFailure" type="button" class="secondary" hidden>Teknik hata ayrıntısını aç</button></div></div></section>
-      <article class="card travel-assistant" id="travelAssistant"><div class="card-head"><div><span class="cockpit-eyebrow">TOSUN · v0.25.0d</span><h2>Akıllı EV Seyahat Asistanı</h2></div></div><p class="muted">Tek çalışma alanında güzergâh, hava, tüketim, şarj stratejileri, maliyet ve yolculuk defteri. Adımlar mevcut modülleri kullanır; her harici istek sizin seçiminizle başlar. Canlı trafik ve doluluk yoktur.</p>
+      <article class="card travel-assistant" id="travelAssistant"><div class="card-head"><div><span class="cockpit-eyebrow">TOSUN · v0.26.0a</span><h2>Akıllı EV Seyahat Asistanı</h2></div></div><p class="muted">Tek çalışma alanında güzergâh, hava, tüketim, şarj stratejileri, maliyet ve yolculuk defteri. Adımlar mevcut modülleri kullanır; her harici istek sizin seçiminizle başlar. Canlı trafik ve doluluk yoktur.</p>
 <section class="info-box travel-templates"><h3>Kayıtlı yolculuk şablonları</h3><p class="muted">Sık kullanılan başlangıç, ara durak ve varışı, seçili kalıcı tercihleri saklayın. Eski rota, hareket SOC ve saat, hava, tarife, üyelik, sağlayıcı filtresi, kişisel model onayı veya bütçe taşınmaz. Zorunlu DC noktaları güncel EPDK verisinden yeniden kontrol edilir.</p><div class="ev-input-grid"><label>Şablon<select id="travelTemplates"></select></label><label>Şablon adı<input id="travelTemplateName" maxlength="120" placeholder="Örn. Ankara – Aydın"></label></div><p id="travelTemplateCount" class="muted"></p><div class="ev-actions"><button type="button" id="travelLoad" disabled>Şablonu yükle</button><button type="button" id="travelSave" class="secondary">Mevcut rotayı yeni şablon olarak kaydet</button><button type="button" id="travelReplace" class="secondary" disabled>Seçili şablonu güncelle</button><button type="button" id="travelDelete" class="secondary" disabled>Şablonu sil</button></div><p id="travelFeedback" role="status" aria-live="polite"></p></section>
 <h3>Seyahat hazırlığı</h3><div class="travel-steps"><article class="travel-step"><span class="travel-step-number">1</span><div><h3>Güzergâh</h3><p class="muted" id="travelRouteState">Bekliyor</p><div class="ev-actions"><button type="button" class="secondary" id="travelJumpRoute">Ayar / ayrıntı</button><button type="button" id="travelRouteAction" disabled>Rota hesapla</button></div></div></article><article class="travel-step"><span class="travel-step-number">2</span><div><h3>Meteoroloji</h3><p class="muted" id="travelWeatherState">Bekliyor</p><div class="ev-actions"><button type="button" class="secondary" id="travelJumpWeather">Ayar / ayrıntı</button><button type="button" id="travelWeatherAction" disabled>Hava tahmini al</button></div></div></article><article class="travel-step"><span class="travel-step-number">3</span><div><h3>Enerji / SOC</h3><p class="muted" id="travelEnergyState">Bekliyor</p><div class="ev-actions"><button type="button" class="secondary" id="travelJumpEnergy">Ayar / ayrıntı</button><button type="button" id="travelEnergyAction" disabled>Enerji hesapla</button></div></div></article><article class="travel-step"><span class="travel-step-number">4</span><div><h3>Şarj planı</h3><p class="muted" id="travelOptState">Bekliyor</p><div class="ev-actions"><button type="button" class="secondary" id="travelJumpOpt">Ayar / ayrıntı</button><button type="button" id="travelOptAction" disabled>Optimize et</button></div></div></article><article class="travel-step"><span class="travel-step-number">5</span><div><h3>Yol ve hava kontrolü</h3><p class="muted" id="travelVerifyState">Bekliyor</p><div class="ev-actions"><button type="button" class="secondary" id="travelJumpVerify">Ayar / ayrıntı</button><button type="button" id="travelVerifyAction" disabled>Seçili planı doğrula</button></div></div></article><article class="travel-step"><span class="travel-step-number">6</span><div><h3>Yolculuk defteri</h3><p class="muted" id="travelSaveState">Bekliyor</p><div class="ev-actions"><button type="button" class="secondary" id="travelJumpSave">Ayar / ayrıntı</button><button type="button" id="travelSaveAction" disabled>Planı kaydet</button></div></div></article></div><h3>Seçili plan özeti</h3><label>Şarj stratejisi / alternatif<select id="travelPlanChoice" disabled><option>Önce optimize edin</option></select></label><div id="travelSummary" class="ev-energy-grid"></div><p id="travelPlanTiming" class="muted"></p><div class="ev-actions"><button type="button" id="travelNavExport" disabled>Rotayı haritaya / araca aktar</button><a id="travelGoogle" target="_blank" rel="noopener noreferrer" hidden>Seçili planı Google Maps’e aktar</a><button type="button" id="travelMapPlan" class="secondary" disabled>Şarj istasyonlarını haritada seç</button><button id="travelNavigationDetails" type="button" class="secondary" disabled>Şarj durakları ve navigasyon ayrıntıları</button></div>
 <section class="info-box"><h3>Tahmini seyahat bütçesi</h3><p class="muted">Seçili planın yol üzeri DC bedeli otomatik gelir. Diğer kalemler tek yön / tüm plan için sizin tahmininizdir; boş bilinmiyor, 0 ücretsiz veya yok anlamına gelir. Başlangıç bataryasındaki enerji, araç sahiplik maliyeti ve canlı geçiş ücretleri hariç. Bütçe optimizasyonu değiştirmez.</p><div class="ev-input-grid"><label>Otoyol / köprü / feribot (TL)<input id="travel_tolls" type="number" min="0" max="1000000" step="0.01" placeholder="Bilinmiyor"></label><label>Otopark (TL)<input id="travel_parking" type="number" min="0" max="1000000" step="0.01" placeholder="Bilinmiyor"></label><label>Diğer yolculuk giderleri (TL)<input id="travel_other" type="number" min="0" max="1000000" step="0.01" placeholder="Bilinmiyor"></label></div><div id="travelBudgetResult" class="ev-energy-grid"></div><p id="travelBudgetNote" class="muted" role="status"></p><div class="ev-actions"><button id="travelBudgetClear" type="button" class="secondary">Ek giderleri temizle</button><button id="travelTariffs" type="button" class="secondary">Tarifeleri yönet</button><button id="travelDiary" type="button" class="secondary">Yolculuk defterini aç</button></div><p class="muted">Ek giderler bu oturum içindir; planı yolculuk defterine kaydettiğinizde bütçe tahmini de sabitlenir. Rotayı veya şarj planını değiştirirseniz ek giderleri yeniden kontrol edin.</p></section></article>
@@ -1825,9 +1788,11 @@
     </section>
   </main>
 
-  <footer>v0.25.0d · Akıllı EV Seyahat Asistanı + Sahiplik Maliyetleri + Aylık Enerji ve Tüketim Denetimi + Bireysel Lastik ve Konum Takibi + Akıllı Görev Merkezi + Veri Güvenliği + Lastikler · Gruplu menü + açık/koyu tema · Servis Süreç Yönetimi + Drive Belge Seçimi + Belgeler, Servis Raporları ve Takvim Hatırlatmaları + Kolay Günlük Kayıt · Engineer Edition · Tek kullanıcı giriş kapısı · Firebase Sync · GitHub Pages · iPhone uyumlu · km/SOC eksik geçmiş kayıt desteği · süre→ortalama güç/C-rate</footer>
+  <footer>v0.26.0a · V4 Dashboard · Akıllı EV Seyahat Asistanı + çevrimdışı DEM + Sahiplik Maliyetleri + Akıllı Görev Merkezi · Yeni navigasyon + açık/koyu tema · Servis Süreç Yönetimi + Drive Belge Seçimi + Belgeler, Servis Raporları ve Takvim Hatırlatmaları + Kolay Günlük Kayıt · Engineer Edition · Tek kullanıcı giriş kapısı · Firebase Sync · GitHub Pages · iPhone uyumlu · km/SOC eksik geçmiş kayıt desteği · süre→ortalama güç/C-rate</footer>
   </div>
 
+<dialog id="d26ShortcutDialog" class="d26-dialog" aria-labelledby="d26ShortcutTitle"><div class="d26-title"><h2 id="d26ShortcutTitle">Hızlı işlemleri düzenle</h2><button type="button" class="secondary" data-d26-close>Kapat</button></div><p class="d26-context">Kısayollar hesap bazında bu cihazda saklanır. Araç kayıtları değişmez.</p><p id="d26ShortcutEditCount"></p><div id="d26ShortcutEditList"></div><div class="d26-edit-add"><select id="d26ShortcutAdd" aria-label="Eklenecek kısayol"></select><button type="button" id="d26ShortcutAddBtn">Ekle</button></div><button type="button" class="secondary" id="d26ShortcutReset">Varsayılan düzene dön</button></dialog>
+<dialog id="d26FileDialog" class="d26-dialog" aria-labelledby="d26FileTitle"><div class="d26-title"><h2 id="d26FileTitle">Araç dosyası</h2><button type="button" class="secondary" data-d26-close>Kapat</button></div><div id="d26FileBody"></div><p id="d26FileNote" class="d26-context"></p><button type="button" id="d26FileGo" data-d26-tab="documents">Kaynak kaydı yönet</button></dialog>
 <dialog id="navExportDialog" aria-labelledby="navExportHeading">
   <div class="nav-export-header"><h2 id="navExportHeading">Rotayı haritaya / araca aktar</h2><button type="button" class="secondary" id="navExportClose">Kapat</button></div>
   <h3 id="navExportTitle"></h3><p id="navExportSummary" class="muted"></p>
@@ -1874,6 +1839,8 @@
   <script src="tire-units-model.js"></script>
   <script src="data-safety.js"></script>
   <script src="task-center-model.js"></script>
+  <script src="dashboard-v26-model.js"></script>
+  <script src="dashboard-v26-ui.js"></script>
   <script src="app.js"></script>
   <script src="monthly-energy-ui.js"></script>
   <script src="ownership-cost-ui.js"></script>

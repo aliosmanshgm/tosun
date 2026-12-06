@@ -646,7 +646,7 @@ function renderDashboard(){
   const cRateHistory=chargeHistoryCRateMetrics(c);
   const cards=[
     ['Kilometre',latestOdo()?fmt(latestOdo(),0)+' km':'—','Son kayıt'],
-    ['Sahiplik Mesafesi',ownershipKm()!=null?fmt(ownershipKm(),0)+' km':'—','32.356 km başlangıç'],
+    ['Sahiplik Mesafesi',ownershipKm()!=null?fmt(ownershipKm(),0)+' km':'—',db.settings.ownershipStartOdo!=null?fmt(db.settings.ownershipStartOdo,0)+' km başlangıç':'Başlangıç km yok'],
     ['Son Şarjdan Beri',cons?fmt(cons.sinceCharge,1)+' kWh/100 km':'—','Son tüketim sayaç kaydı'],
     ['100 km Tüketim',cost100.consumption!=null?(cost100.calculated.source==='balance'||cost100.calculated.source!=='measured'?'≈ ':'')+fmt(cost100.consumption,1)+' kWh/100 km':'—',ownershipConsumptionHint(cost100.calculated)],
     ['100 km Maliyet · yaklaşık',cost100.costPer100!=null?'≈ '+fmt(cost100.costPer100,2)+' ₺/100 km':'—',cost100.batteryPrice!=null?fmt(cost100.batteryPrice,2)+' ₺/tahmini net kWh · AC/DC kayıp varsayımlı':'Sürüş, enerji ve maliyet kaydı gerekli'],
@@ -842,6 +842,7 @@ function renderDashboard(){
   renderBars('chargeTypeBars',Object.fromEntries(Object.entries(group(c,x=>x.type)).map(([k,v])=>[k,v])),' oturum');
   renderBars('providerBars',group(c,x=>x.provider||'Belirtilmedi','energy'),' kWh');
   const bands={};for(const x of c){const r=chargeCRate(x),b=cRateClass(r).label;bands[b]=(bands[b]||0)+1;}renderBars('crateSummary',bands,' kayıt');
+  window.TOSUNDashboard26UI?.render(db,{odo:latestOdo(),range,rangePeriod:rangePeriodView,soh,hs,sr,bsi,energyTotal,dcEnergy,complianceWeighted});
 }
 
 function chargeBadge(c){const cp=chargeCompliance(c);if(!cp.available)return'<span class="badge neutral">SOC yok</span>';return cp.full?'<span class="badge good">Band içinde</span>':cp.above>0?'<span class="badge warn">%80+</span>':'<span class="badge info">%20 altı</span>'}
@@ -1359,7 +1360,7 @@ D.consumptionForm.addEventListener('submit',e=>{
   save();resetConsumption();
 });
 function resetConsumption(){D.consumptionForm.reset();D.consumptionId.value='';setDefaultDateTimes();D.consumptionOdo.value=db.settings.currentOdo||latestOdo()||''}D.consumptionReset.onclick=resetConsumption;
-window.editConsumption=id=>{const x=db.consumptionSnapshots.find(v=>v.id===id);if(!x)return;showTab('dashboard');byId('consumptionEditor').open=true;for(const [el,val] of [[D.consumptionId,x.id],[D.consumptionDate,String(x.date||'').slice(0,16)],[D.consumptionOdo,x.odo],[D.consumptionSinceCharge,x.sinceCharge],[D.consumptionNotes,x.notes]])el.value=val??'';D.consumptionDate.scrollIntoView({block:'center',behavior:'smooth'})};
+window.editConsumption=id=>{const x=db.consumptionSnapshots.find(v=>v.id===id);if(!x)return;showTab('dashboard');if(byId('d26Legacy'))byId('d26Legacy').open=true;byId('consumptionEditor').open=true;for(const [el,val] of [[D.consumptionId,x.id],[D.consumptionDate,String(x.date||'').slice(0,16)],[D.consumptionOdo,x.odo],[D.consumptionSinceCharge,x.sinceCharge],[D.consumptionNotes,x.notes]])el.value=val??'';D.consumptionDate.scrollIntoView({block:'center',behavior:'smooth'})};
 window.deleteConsumption=id=>{if(confirm('Bu tüketim sayaç kaydı silinsin mi?')){db.consumptionSnapshots=db.consumptionSnapshots.filter(x=>x.id!==id);save()}};
 
 D.tripForm.addEventListener('submit',e=>{e.preventDefault();const id=D.tripId.value||uid();const item={id,date:D.tripDate.value,distance:+D.tripDistance.value,consumption:+D.tripConsumption.value,startSoc:D.tripStartSoc.value===''?'':+D.tripStartSoc.value,endSoc:D.tripEndSoc.value===''?'':+D.tripEndSoc.value,temp:D.tripTemp.value===''?null:+D.tripTemp.value,route:D.tripRoute.value.trim(),notes:D.tripNotes.value.trim()};const i=db.trips.findIndex(x=>x.id===id);i>=0?db.trips[i]=item:db.trips.push(item);save();resetTrip()});
@@ -1607,7 +1608,7 @@ byId('seasonalRangeDashboard').addEventListener('click',e=>{
   if(b.dataset.seasonView!=='calendar'&&b.dataset.seasonView!=='temperature')return;
   if(seasonalRangeView!==b.dataset.seasonView){seasonalRangeView=b.dataset.seasonView;renderDashboard();}
 });
-byId('jumpToQuickStatus').onclick=()=>{showTab('dashboard');byId('quickCurrentOdo').scrollIntoView({behavior:'smooth',block:'center'});byId('quickCurrentOdo').focus({preventScroll:true});};document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>showTab(b.dataset.goto));
+byId('jumpToQuickStatus').onclick=()=>{showTab('dashboard');if(byId('d26QuickEntry'))byId('d26QuickEntry').open=true;byId('quickCurrentOdo').scrollIntoView({behavior:'smooth',block:'center'});byId('quickCurrentOdo').focus({preventScroll:true});};document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>showTab(b.dataset.goto));
 
 function download(name,text,type='text/plain'){const a=document.createElement('a'),url=URL.createObjectURL(new Blob([text],{type}));a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000)}
 D.exportJsonBtn.onclick=()=>download(`t10x_batarya_yedek_${new Date().toISOString().slice(0,10)}.json`,JSON.stringify(db,null,2),'application/json');
