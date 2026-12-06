@@ -4,6 +4,8 @@
 const shortcuts=Object.freeze([
  ['status','Km / SOC','gauge','dashboard','quickCurrentOdo'],['charge','Şarj kaydet','zap','charges','chargeForm'],['route','Yolculuk planla','route','evRoute'],['station','İstasyon bul','pin','stationCenter'],['planner','Şarj planla','battery','planner'],['expense','Gider kaydet','wallet','costs','costManualForm'],['doc','Belge ekle','file','documents','p5DocumentForm'],['service','Servis / arıza','wrench','service'],['soh','SOH testi','battery','soh'],['trip','Sürüş kaydet','route','trips','tripForm'],['tires','Lastikler','disc','tires'],['tasks','Görev merkezi','calendar','reminders'],['insurance','Poliçeler','shield','insurance'],['costs','Maliyetler','wallet','costs'],['nearstation','Yakınımdaki istasyonlar','pin','stationCenter','scNearSection'],['timeline','Araç geçmişi','calendar','vehicleTimeline']
 ].map(([id,label,icon,tab,anchor])=>({id,label,icon,tab,anchor})));
+const defaultDisplay=Object.freeze({density:'balanced',taskLimit:3,period:'month',extraHealth:true});
+function normalizeDisplay(input){const x=input&&typeof input==='object'?input:{};return {density:['balanced','compact','spacious'].includes(x.density)?x.density:'balanced',taskLimit:[3,5,8].includes(Number(x.taskLimit))?Number(x.taskLimit):3,period:x.period==='all'?'all':'month',extraHealth:x.extraHealth!==false};}
 const defaultShortcuts=Object.freeze(shortcuts.slice(0,8).map(x=>x.id));
 function normalizeShortcuts(input){return Array.isArray(input)?[...new Set(input.filter(id=>shortcuts.some(x=>x.id===id)))].slice(0,12):[...defaultShortcuts];}
 const arr=x=>Array.isArray(x)?x:[];
@@ -45,11 +47,10 @@ function files(d,odo,at=today()){
  return cards;
 }
 function tasks(d,odo,at=today()){
- // Keep task-center decisions, but don't let acknowledgement hide a critical source deadline.
- const copy={...d,settings:{...d.settings,currentOdo:odo}};const all=g.TOSUNTaskCenter.allTasks(copy,{today:at}),pref=g.TOSUNTaskCenter.normalize(d.tasks).preferences;
- const urgent=all.filter(t=>t.priority==='critical'&&(t.origin==='automatic'||t.status==='open'));
- const near=all.filter(t=>t.status==='open'&&t.priority!=='critical'&&(t.priority==='soon'||t.daysLeft===null||t.daysLeft<=pref.horizonDays));
- const items=[...urgent,...near].map(t=>({...t,tab:g.TOSUNTaskCenter.SOURCES[t.source]?.tab||'reminders',dueOdo:t.kmRemaining!==null&&num(odo)!==null?Number(odo)+t.kmRemaining:null}));return{items,critical:urgent.length,near:near.length,snoozed:all.filter(x=>x.status==='snoozed').length};
+ const T=g.TOSUNTaskCenter,copy={...d,settings:{...d.settings,currentOdo:odo}},all=T.allTasks(copy,{today:at}),pref=T.normalize(d.tasks).preferences;
+ const urgent=all.filter(t=>T.attention(t)&&t.priority==='critical');
+ const near=all.filter(t=>t.priority!=='critical'&&T.nearTask(t,pref));
+ const items=[...urgent,...near].map(t=>({...t,tab:T.SOURCES[t.source]?.tab||'reminders'}));return{items,critical:urgent.length,near:near.length,snoozed:all.filter(x=>x.status==='snoozed').length};
 }
 function period(d,mode,at=today()){
  const owner=day(d.settings?.ownershipStartDate),dates=[...arr(d.trips).map(x=>day(x.date)),...arr(d.driveSessions).map(x=>day(x.startAt)),...arr(d.socSnapshots).map(x=>day(x.date)),...arr(d.charges).filter(x=>x.scope!=='previous_owner').map(x=>day(x.date)),...g.TOSUNOwnershipCost.entries(d).filter(x=>x.sourceNote!=='Önceki sahibin şarj kaydı'&&(x.odo===null||num(d.settings?.ownershipStartOdo)===null||x.odo>=Number(d.settings.ownershipStartOdo))).map(x=>x.date)].filter(x=>x&&x<=at).sort();
@@ -66,5 +67,5 @@ function analytics(d,mode,at=today()){
  return{p,t,error:r.error,rate,method,cost100:rate!==null&&net>0?rate*paid/net:null,ac,dc,other,lastCharge:latest(charges,'date',at),cost,lastCost,firstReading:readings[0]||null,lastReading:readings.at(-1)||null};
 }
 function sohRecord(d,ref){if(!ref)return null;return arr(d.sohTests).find(x=>x.method===ref.method&&x.date===ref.date&&Number(ref.method==='bms'?x.measuredSoh??x.soh:x.soh)===Number(ref.soh))||null;}
-return{shortcuts,defaultShortcuts,normalizeShortcuts,num,day,date,fmt,km,latest,remaining,files,tasks,period,analytics,sohRecord,today};
+return{shortcuts,defaultShortcuts,normalizeShortcuts,defaultDisplay,normalizeDisplay,num,day,date,fmt,km,latest,remaining,files,tasks,period,analytics,sohRecord,today};
 });

@@ -1,3 +1,7 @@
+## v0.26.0e — Akıllı Uyarılar ve Kişiselleştirme
+
+Kategori bazlı erken/öncelikli tarih-km uyarıları, kritik kaynak uyarılarının korunması, kişisel km görevleri ve V4 Dashboard görünüm tercihleri. Kurulum ve sınırlar: [TOSUN_AKILLI_UYARILAR_KILAVUZU.md](TOSUN_AKILLI_UYARILAR_KILAVUZU.md). Mevcut araç verilerini, Firebase kurallarını ve yerel DEM verilerini silmeyin.
+
 # v0.26.0d - Araç yaşam döngüsü ve zaman çizelgesi
 
 Aracım menüsünde salt okunur kronolojik araç geçmişi, tarih/km ve kategori filtreleri, ayrı plan/sınır görünümü, mevcut maliyet mutabakatı, belge referansları ve filtreli CSV. Onaylı V4 Dashboard kartları ve mevcut kayıt modelleri korunur. Kurulum ve kabul: `TOSUN_ARAC_YASAM_DONGUSU_KILAVUZU.md`.
