@@ -1,3 +1,7 @@
+# v0.26.0d - Araç yaşam döngüsü ve zaman çizelgesi
+
+Aracım menüsünde salt okunur kronolojik araç geçmişi, tarih/km ve kategori filtreleri, ayrı plan/sınır görünümü, mevcut maliyet mutabakatı, belge referansları ve filtreli CSV. Onaylı V4 Dashboard kartları ve mevcut kayıt modelleri korunur. Kurulum ve kabul: `TOSUN_ARAC_YASAM_DONGUSU_KILAVUZU.md`.
+
 # v0.26.0c - Bütünleşik araç dosyası ve belge merkezi
 
 - Kategori ve kayıt bazlı araç dosyası, belge referansları ve mevcut kaynak bağlantıları; filtre, ilişki kontrolü, mükerrer önleme ve CSV.

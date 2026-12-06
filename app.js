@@ -1314,7 +1314,7 @@ function initServiceListeners(){
  for(const type of ['component','visit','issue','action'])clearService(type);
 }
 
-function renderAll(){renderMaintenance();renderCoverage();renderService();window.T10XServiceWorkflowUI?.render();window.T10XServiceBoardUI?.render();renderDashboard();renderCharges();renderConsumptionSnapshots();renderTrips();renderSoh();renderAnalytics();renderStress();renderSettings();updateSohPreview();updateChargePreview();renderCrate();renderPlanner();renderIntegrity();window.T10XInspectionUI?.render();window.T10XPhase5UI?.render();window.T10XTireUI?.render();window.TOSUNTireUnitsUI?.render();window.TOSUNTaskCenterUI?.render();window.TOSUNMonthlyEnergyUI?.render();window.TOSUNOwnershipCostUI?.render();window.TOSUNTariffUI?.render();window.TOSUNJourneyUI?.render();window.TOSUNTravelAssistantUI?.renderTemplates()}
+function renderAll(){renderMaintenance();renderCoverage();renderService();window.T10XServiceWorkflowUI?.render();window.T10XServiceBoardUI?.render();renderDashboard();renderCharges();renderConsumptionSnapshots();renderTrips();renderSoh();renderAnalytics();renderStress();renderSettings();updateSohPreview();updateChargePreview();renderCrate();renderPlanner();renderIntegrity();window.T10XInspectionUI?.render();window.T10XPhase5UI?.render();window.T10XTireUI?.render();window.TOSUNTireUnitsUI?.render();window.TOSUNTaskCenterUI?.render();window.TOSUNMonthlyEnergyUI?.render();window.TOSUNOwnershipCostUI?.render();window.TOSUNTariffUI?.render();window.TOSUNJourneyUI?.render();window.TOSUNTravelAssistantUI?.renderTemplates();window.TOSUNVehicleTimelineUI?.render()}
 
 D.chargeForm.addEventListener('submit',e=>{
   e.preventDefault();const id=D.chargeId.value||uid(),odoUnknown=!!D.chargeOdoUnknown.checked;
