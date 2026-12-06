@@ -1,6 +1,6 @@
-/* TOSUN v0.25.0d - read-only, local navigation export. Coordinates in source are [lon,lat]. */
+/* TOSUN v0.26.0 - read-only, local navigation export. Coordinates in source are [lon,lat]. */
 (function(root,factory){const req=typeof module==='object'&&module.exports;const api=factory(req?require('./ev-route-model'):root.TOSUNEVRoute);if(req)module.exports=api;root.TOSUNNavigationExport=api;})(globalThis,function(G){'use strict';
-const VERSION='0.25.0d',MAX_URL=2048,MAX_POINTS=100,finite=Number.isFinite,arr=x=>Array.isArray(x)?x:[];
+const VERSION='0.26.0',MAX_URL=2048,MAX_POINTS=100,finite=Number.isFinite,arr=x=>Array.isArray(x)?x:[];
 const text=x=>String(x??'').replace(/[\u0000-\u001f\u007f-\u009f]/g,' ').trim().slice(0,300);
 const rounded=x=>Number(x.toFixed(6));
 function coordinate(p){if(!G.validCoord(p))throw Error('Geçersiz enlem/boylam; hiçbir nokta atlanmadı.');return [rounded(p[0]),rounded(p[1])];}

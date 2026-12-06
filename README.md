@@ -1,3 +1,7 @@
+# v0.26.0 — Bütünleşik Akıllı Araç Yönetim Merkezi
+
+v0.26.0a–e konsolide edildi. V4 Dashboard, araç kimliği, ekspertiz, bütünleşik belge/araç dosyası, zaman çizelgesi ve akıllı uyarılar korunur. Kararlı sürümde eksik sahiplik SOC’sinin mevcut km/SOC’yi sıfırlaması engellendi; statik PWA önbelleği uygulama kapsamına ayrıldı; araç dosyası ve belge listesi görünürken oluşturulur; salt okunur veri tutarlılık kontrolü genişletildi. Firebase veri şeması/kuralları ve yerel veri anahtarları değişmedi. [Kurulum, değişiklikler ve kabul kılavuzu](TOSUN_V0260_KARARLI_SURUM_KILAVUZU.md).
+
 ## v0.26.0e — Akıllı Uyarılar ve Kişiselleştirme
 
 Kategori bazlı erken/öncelikli tarih-km uyarıları, kritik kaynak uyarılarının korunması, kişisel km görevleri ve V4 Dashboard görünüm tercihleri. Kurulum ve sınırlar: [TOSUN_AKILLI_UYARILAR_KILAVUZU.md](TOSUN_AKILLI_UYARILAR_KILAVUZU.md). Mevcut araç verilerini, Firebase kurallarını ve yerel DEM verilerini silmeyin.

@@ -1,10 +1,14 @@
-const CACHE='tosun-v0.26.0e-smart-alerts';
+/* v0.26.0: versioned static shell, scoped to this installation. */
+const PREFIX='tosun-static:'+self.registration.scope+':';
+const CACHE=PREFIX+'v0.26.0';
 const ASSETS=['./','./index.html','./app.css','./theme.css','./dashboard-v26.css','./vehicle-timeline.css','./vehicle-timeline-model.js','./vehicle-timeline-ui.js','./vehicle-file-model.js','./vehicle-file-ui.js','./vehicle-identity-model.js','./vehicle-identity-ui.js','./dashboard-v26-model.js','./dashboard-v26-ui.js','./assets/t10x-vehicle.jpg','./nav.js','./ev-routing-provider-model.js','./ev-route-model.js','./ev-offline-dem-model.js','./ev-elevation-provider-model.js','./ev-offline-dem-ui.js','./ev-alternative-ev-model.js','./ev-route-ui.js','./ev-energy-model.js','./ev-energy-ui.js','./ev-personal-model.js','./ev-personal-ui.js','./ev-charge-opt-model.js','./ev-dynamic-weather-model.js','./ev-charge-opt-worker.js','./ev-charge-opt-ui.js','./ev-charge-opt.css','./ev-travel-assistant.css','./ev-travel-assistant-model.js','./ev-travel-assistant-ui.js','./ev-guided-planner-model.js','./ev-guided-planner-ui.js','./ev-journey-result-model.js','./ev-journey-result-ui.js','./ev-navigation-export-engine.js','./ev-navigation-export-ui.js','./ev-navigation-export.css','./ev-route-workspace.css','./ev-route-workspace-ui.js','./ev-journey-flow-model.js','./ev-journey-flow-ui.js','./ev-journey-flow.css','./ev-guided-planner.css','./ev-map-editor-model.js','./ev-map-editor-ui.js','./ev-stop-wizard-ui.js','./ev-map-editor.css','./api-services.js','./terrain-efficiency-ui.js','./station-data.js','./epdk-xls.js','./epdk-xlsx.js','./epdk-registry.js','./epdk-rest.js','./epdk-registry-ui.js','./epdk-center-model.js','./epdk-center-ui.js','./epdk-center.css','./epdk-geocode.js','./epdk-cloud.js','./api-quota-cache-model.js','./weather.js','./soc-model.js','./consumption-model.js','./monthly-energy-model.js','./monthly-energy-ui.js','./ownership-cost-model.js','./ownership-cost-ui.js','./charge-tariff-model.js','./charge-tariff-ui.js','./journey-review-model.js','./journey-review-ui.js','./soh-model.js','./range-model.js','./seasonal-range.js','./maintenance-model.js','./inspection-model.js','./inspection-ui.js','./coverage-model.js','./service-model.js','./service-workflow-ui.js','./service-board-ui.js','./phase5-model.js','./phase5-ui.js','./tire-model.js','./tire-ui.js','./tire-units-model.js','./tire-units-ui.js','./data-safety.js','./task-center-model.js','./task-center-ui.js','./app.js','./firebase-sync.js','./firebase-config.js','./manifest.webmanifest','./assets/icon-192.png','./assets/icon-512.png','./assets/apple-touch-icon.png'];
-self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+const STATIC=new Set(ASSETS.map(p=>new URL(p,self.registration.scope).href));
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll([...STATIC].map(url=>new Request(url,{cache:'reload'})))).then(()=>self.skipWaiting())));
+// Do not delete caches belonging to another PWA, origin-level legacy caches,
+// or user data. Only retire our own scope's earlier versioned static shells.
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith(PREFIX)&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
-  if(e.request.method!=='GET')return;
-  const url=new URL(e.request.url);
-  if(url.origin!==self.location.origin)return; // Never cache Firebase/identity/weather endpoints.
-  e.respondWith(fetch(e.request).then(r=>{if(!r.ok||r.type!=='basic')return r;const copy=r.clone();caches.open(CACHE).then(c=>c.put(e.request,copy)).catch(()=>{});return r;}).catch(()=>caches.match(e.request)));
+  if(e.request.method!=='GET'||!STATIC.has(e.request.url))return;
+  // Serve the installed release together; no dynamic or authenticated data caching.
+  e.respondWith(caches.open(CACHE).then(c=>c.match(e.request)).then(hit=>hit||fetch(e.request)));
 });

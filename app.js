@@ -202,11 +202,10 @@ function migrate(obj){
   out.meta={...structuredClone(defaults.meta),...(obj?.meta||{}),schemaVersion:25};
   out.settings={...structuredClone(defaults.settings),...(obj?.settings||{})};
   delete out.settings.targetDcShare;delete out.settings.balanceWindow;
-  if(obj?.settings&&obj.settings.ownershipStartSoc==null){
-    if(Number(out.settings.ownershipStartOdo)===32000)out.settings.ownershipStartOdo=32356;
-    if(Number(out.settings.trackingStartOdo)===33000)out.settings.trackingStartOdo=33537;
-    out.settings.ownershipStartSoc=59;out.settings.currentOdo=33537;out.settings.currentSoc=76;
-  }
+  // Legacy missing ownership SOC must never reset recorded odometer/SOC values.
+  // Preserve explicit nulls and avoid supplying a historical estimate to an existing profile.
+  if(obj?.settings&&obj.settings.ownershipStartSoc==null)out.settings.ownershipStartSoc=null;
+
   out.charges=(Array.isArray(obj?.charges)?obj.charges:[]).map(x=>({...x,scope:x.scope||'owner_current'}));
   out.trips=Array.isArray(obj?.trips)?obj.trips:[];
   out.consumptionSnapshots=Array.isArray(obj?.consumptionSnapshots)?obj.consumptionSnapshots:[];
@@ -1092,7 +1091,7 @@ function renderProviders(){
 }
 function renderSettings(){
   const s=db.settings;
-  D.vehicleName.value=s.vehicleName;D.batteryChemistry.value=s.batteryChemistry;D.ownershipStartOdo.value=s.ownershipStartOdo??32356;D.ownershipStartSoc.value=s.ownershipStartSoc??59;D.ownershipStartDate.value=s.ownershipStartDate||'';D.trackingStartOdo.value=s.trackingStartOdo??33537;D.currentOdo.value=s.currentOdo??33537;D.currentSoc.value=s.currentSoc??76;D.referenceCapacity.value=s.referenceCapacity;D.wltpRangeKm.value=s.wltpRangeKm??523;D.preferredMinSoc.value=s.preferredMinSoc;D.preferredMaxSoc.value=s.preferredMaxSoc;D.stressWindow.value=s.stressWindow??12;D.plannerReserveDefault.value=s.plannerReserveSoc??15;D.plannerMarginDefault.value=s.plannerMarginPct??10;D.mgmCity.value=s.mgmCity||'ANKARA';D.batteryUsableCapacity.value=s.batteryUsableCapacity??'';D.acChargeEfficiency.value=s.acChargeEfficiency??90;D.dcChargeEfficiency.value=s.dcChargeEfficiency??96;if(!D.crateCapacity.matches(':focus'))D.crateCapacity.value=s.referenceCapacity;if(D.plannerReserveSoc&&!D.plannerReserveSoc.matches(':focus'))D.plannerReserveSoc.value=s.plannerReserveSoc??15;if(D.plannerMargin&&!D.plannerMargin.matches(':focus'))D.plannerMargin.value=s.plannerMarginPct??10;renderProviders();
+  D.vehicleName.value=s.vehicleName;D.batteryChemistry.value=s.batteryChemistry;D.ownershipStartOdo.value=s.ownershipStartOdo??32356;D.ownershipStartSoc.value=s.ownershipStartSoc??'';D.ownershipStartDate.value=s.ownershipStartDate||'';D.trackingStartOdo.value=s.trackingStartOdo??33537;D.currentOdo.value=s.currentOdo??33537;D.currentSoc.value=s.currentSoc??76;D.referenceCapacity.value=s.referenceCapacity;D.wltpRangeKm.value=s.wltpRangeKm??523;D.preferredMinSoc.value=s.preferredMinSoc;D.preferredMaxSoc.value=s.preferredMaxSoc;D.stressWindow.value=s.stressWindow??12;D.plannerReserveDefault.value=s.plannerReserveSoc??15;D.plannerMarginDefault.value=s.plannerMarginPct??10;D.mgmCity.value=s.mgmCity||'ANKARA';D.batteryUsableCapacity.value=s.batteryUsableCapacity??'';D.acChargeEfficiency.value=s.acChargeEfficiency??90;D.dcChargeEfficiency.value=s.dcChargeEfficiency??96;if(!D.crateCapacity.matches(':focus'))D.crateCapacity.value=s.referenceCapacity;if(D.plannerReserveSoc&&!D.plannerReserveSoc.matches(':focus'))D.plannerReserveSoc.value=s.plannerReserveSoc??15;if(D.plannerMargin&&!D.plannerMargin.matches(':focus'))D.plannerMargin.value=s.plannerMarginPct??10;renderProviders();
 }
 
 // v0.11.0 · Maintenance is a separate durable module. Manufacturer milestones remain fixed after early service.
@@ -1459,14 +1458,14 @@ D.maintenanceExportCsv.addEventListener('click',()=>exportCsv('t10x_bakim_kayitl
 
 D.settingsForm.addEventListener('submit',e=>{
   e.preventDefault();
-  const next={vehicleName:D.vehicleName.value.trim(),batteryChemistry:D.batteryChemistry.value.trim(),ownershipStartOdo:+D.ownershipStartOdo.value||0,ownershipStartSoc:+D.ownershipStartSoc.value,ownershipStartDate:D.ownershipStartDate.value||'',trackingStartOdo:+D.trackingStartOdo.value||0,currentOdo:+D.currentOdo.value||0,currentSoc:+D.currentSoc.value,currentSocUpdatedAt:db.settings.currentSocUpdatedAt||'',referenceCapacity:+D.referenceCapacity.value,wltpRangeKm:+D.wltpRangeKm.value,preferredMinSoc:+D.preferredMinSoc.value,preferredMaxSoc:+D.preferredMaxSoc.value,stressWindow:+D.stressWindow.value,plannerReserveSoc:+D.plannerReserveDefault.value,plannerMarginPct:+D.plannerMarginDefault.value,mgmCity:(D.mgmCity.value.trim()||'ANKARA').toLocaleUpperCase('tr-TR'),chargingLedgerComplete:!!db.settings.chargingLedgerComplete,batteryUsableCapacity:D.batteryUsableCapacity.value===''?null:Number(D.batteryUsableCapacity.value),acChargeEfficiency:Number(D.acChargeEfficiency.value),dcChargeEfficiency:Number(D.dcChargeEfficiency.value)};
+  const next={vehicleName:D.vehicleName.value.trim(),batteryChemistry:D.batteryChemistry.value.trim(),ownershipStartOdo:+D.ownershipStartOdo.value||0,ownershipStartSoc:D.ownershipStartSoc.value===''?null:Number(D.ownershipStartSoc.value),ownershipStartDate:D.ownershipStartDate.value||'',trackingStartOdo:+D.trackingStartOdo.value||0,currentOdo:+D.currentOdo.value||0,currentSoc:+D.currentSoc.value,currentSocUpdatedAt:db.settings.currentSocUpdatedAt||'',referenceCapacity:+D.referenceCapacity.value,wltpRangeKm:+D.wltpRangeKm.value,preferredMinSoc:+D.preferredMinSoc.value,preferredMaxSoc:+D.preferredMaxSoc.value,stressWindow:+D.stressWindow.value,plannerReserveSoc:+D.plannerReserveDefault.value,plannerMarginPct:+D.plannerMarginDefault.value,mgmCity:(D.mgmCity.value.trim()||'ANKARA').toLocaleUpperCase('tr-TR'),chargingLedgerComplete:!!db.settings.chargingLedgerComplete,batteryUsableCapacity:D.batteryUsableCapacity.value===''?null:Number(D.batteryUsableCapacity.value),acChargeEfficiency:Number(D.acChargeEfficiency.value),dcChargeEfficiency:Number(D.dcChargeEfficiency.value)};
   if((next.batteryUsableCapacity!==null&&(!(next.batteryUsableCapacity>30)||next.batteryUsableCapacity>150))||next.acChargeEfficiency<75||next.acChargeEfficiency>100||next.dcChargeEfficiency<75||next.dcChargeEfficiency>100)return alert('Kapasite veya şarj verimi değerlerini kontrol edin.');
   if(!(next.wltpRangeKm>=100&&next.wltpRangeKm<=1200))return alert('WLTP referans menzili 100–1200 km arasında olmalı.');
   if(next.preferredMaxSoc<=next.preferredMinSoc)return alert('Üst SOC sınırı alt sınırdan büyük olmalı.');
   if(!(next.stressWindow>=3&&next.stressWindow<=100))return alert('Stres analizi penceresi 3–100 şarj arasında olmalı.');
   if(!(next.plannerReserveSoc>=0&&next.plannerReserveSoc<=40&&next.plannerMarginPct>=0&&next.plannerMarginPct<=50))return alert('Planlayıcı rezerv/güvenlik payı değerlerini kontrol edin.');
-  if(!(next.ownershipStartSoc>=0&&next.ownershipStartSoc<=100&&next.currentSoc>=0&&next.currentSoc<=100))return alert('SOC değerleri %0–100 arasında olmalı.');
-  db.settings=next;D.crateCapacity.value=next.referenceCapacity;if(D.plannerReserveSoc)D.plannerReserveSoc.value=next.plannerReserveSoc;if(D.plannerMargin)D.plannerMargin.value=next.plannerMarginPct;save();alert('Ayarlar kaydedildi.');
+  if(!((next.ownershipStartSoc===null||next.ownershipStartSoc>=0&&next.ownershipStartSoc<=100)&&next.currentSoc>=0&&next.currentSoc<=100))return alert('SOC değerleri %0–100 arasında olmalı.');
+  db.settings={...db.settings,...next};D.crateCapacity.value=next.referenceCapacity;if(D.plannerReserveSoc)D.plannerReserveSoc.value=next.plannerReserveSoc;if(D.plannerMargin)D.plannerMargin.value=next.plannerMarginPct;save();alert('Ayarlar kaydedildi.');
 });
 function quickReading(){
   const odo=Number(D.quickCurrentOdo.value),soc=Number(D.quickCurrentSoc.value);
@@ -1596,7 +1595,7 @@ D.clearAllBtn.onclick=()=>{
   db=structuredClone(defaults);save();
 };
 
-function showTab(id){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===id));if(id==='crate')renderCrate();if(id==='planner')renderPlanner()}
+function showTab(id){const wasDocuments=byId('documents')?.classList.contains('active');document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===id));if(id==='crate')renderCrate();if(id==='planner')renderPlanner();if(wasDocuments||id==='documents')window.T10XPhase5UI?.refreshDocuments?.()}
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
 // Event delegation survives every Dashboard re-render. The view is temporary, no data is overwritten.
 byId('rangeDashboard').addEventListener('click',e=>{

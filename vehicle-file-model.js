@@ -44,7 +44,7 @@ function records(db){const out=[],add=(type,r,group,label,date,odo,end='',limit=
  const e=normalize(db.vehicleFileExtras);many(e.tax,r=>add('tax',r,'tax',labelTax(r),r.paidDate,r.odo,r.dueDate));many(e.roadhelp,r=>add('roadhelp',r,'roadhelp','Yol yardım hizmeti',r.startDate,r.startOdo,r.endDate,r.maxOdo));
  return out.sort((a,b)=>String(b.date||b.end).localeCompare(String(a.date||a.end))||a.label.localeCompare(b.label,'tr'));
 }
-function index(db){const rec=records(db),map=new Map(rec.map(r=>[key(r.type,r.id),r])),rows=[],seen=new Set();const links=new Set(P().availableLinks(db).map(r=>key(r.type,r.id)));
+function index(db,rec=records(db)){const map=new Map(rec.map(r=>[key(r.type,r.id),r])),rows=[],seen=new Set();const links=new Set(P().availableLinks(db).map(r=>key(r.type,r.id)));
  function add(r,source){const k=refKey(r),linked=map.get(key(r.linkType,r.linkId)),group=linked?.group||types[r.linkType]||'archive',valid=P().https(r.url),relation=r.linkType==='general'?'general':links.has(key(r.linkType,r.linkId))?'linked':'orphan';if(source==='legacy'&&seen.has(k))return;seen.add(k);rows.push({...r,source,group,valid,relation,record:linked||null});}
  for(const r of arr(db.phase5?.documents).filter(obj))add(r,'archive');
  for(const r of rec)if(present(r.legacy))add({id:'legacy:'+key(r.type,r.id),name:r.label+' · Kaynak belge',kind:r.kind,linkType:r.type,linkId:r.id,url:r.legacy,date:'',notes:'',createdAt:''},'legacy');

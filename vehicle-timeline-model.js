@@ -18,7 +18,7 @@ const defaultTabs={identity:'vehicleFile',expert:'vehicleFile',coverage:'insuran
 const basisNames={'reported-paid':'Kayıtlı ödeme / tutar',invoice:'Fatura / iş emri',premium:'Poliçe primi',declared:'Beyan edilen tutar'};
 function build(db={},today=g.TOSUNTaskCenter.localToday()){
  const F=g.TOSUNVehicleFile,C=g.TOSUNOwnershipCost,rows=[],sourceEvents=new Map(),docMap=new Map(),recMap=new Map();
- const records=F.records(db),docs=F.index(db),owner=day(db.settings?.ownershipStartDate),ownerOdo=odo(db.settings?.ownershipStartOdo);
+ const records=F.records(db),docs=F.index(db,records),owner=day(db.settings?.ownershipStartDate),ownerOdo=odo(db.settings?.ownershipStartOdo);
  for(const r of records)recMap.set(key(r.type,r.id),r);
  for(const d of docs){const k=key(d.linkType,d.linkId);if(d.relation==='linked'){if(!docMap.has(k))docMap.set(k,[]);docMap.get(k).push(d);}}
  const sameScope=(r,explicit)=>{if(explicit==='previous_owner')return 'previous';const pastDate=owner&&r.date?r.date<owner:null,pastKm=ownerOdo!==null&&r.odo!==null?r.odo<ownerOdo:null;if(pastDate===false&&pastKm===true||pastDate===true&&pastKm===false&&r.odo>ownerOdo)return 'unknown';if(explicit==='owner_current'&&(pastDate===true||pastKm===true))return 'unknown';return pastDate===true||pastKm===true?'previous':explicit==='owner_current'||pastDate===false?'owner':'unknown';};
