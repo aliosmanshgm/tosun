@@ -52,7 +52,17 @@ with sync_playwright() as w:
  assert after['snapshot'] and after['snapshot']['verified'] and after['snapshot']['metrics']['arrivalSoc']>=49.99 and after['snapshot']['metrics']['chargeCount']==1 and after['lock']['attempt']==0 and after['lock']['technical']==[] and len(after['requests'])==1 and len(after['requests'][0])==3 and after['canExport'],after
  assert 'otomatik sabitleme gerekmedi' in after['status'],after['status']
  print('Final: exactly one road call, 3 real points, zero optional pins, verified dynamic arrival SOC:',after['snapshot']['metrics']['arrivalSoc'],flush=True)
- # A persistently different road is NEVER silently accepted. The user can reject
+ # Adaptive mode accepts a different actual route only after re-energy and SOC verification.
+ page.wait_for_timeout(1200)
+ page.evaluate("window._naturalMode='different';window._verifyStart=_calls.length;document.getElementById('guidedVerify').click()")
+ page.wait_for_function("!TOSUNChargeOptUI.getAssistantState().roadBusy",timeout=65000);page.wait_for_timeout(300)
+ adapted=page.evaluate("""()=>({snapshot:TOSUNChargeOptUI.getJourneySnapshot(),lock:TOSUNChargeOptUI.getResultContext()?.plan.route.routeLock,requests:_calls.slice(_verifyStart).map(x=>x.kind),status:document.getElementById('optRoadStatus').textContent,canExport:TOSUNGuidedNavigation.canExport()})""")
+ assert adapted['snapshot'] and adapted['snapshot']['verified'] and adapted['snapshot']['metrics']['arrivalSoc']>=49.99 and adapted['lock']['adaptive'] and adapted['canExport'],adapted
+ print('Adaptive different road: verified actual geometry, SOC, bounded alternative search; export allowed.',flush=True)
+ # Explicit strict mode still offers a rejected geometry for manual rebase.
+ page.evaluate("document.getElementById('optAdaptiveRoad').checked=false;document.getElementById('optAdaptiveRoad').dispatchEvent(new Event('input'));window._naturalMode='normal';window._newDirect=null;document.getElementById('guidedCalculate').click()")
+ page.wait_for_function("!document.getElementById('guidedCalculate').disabled",timeout=45000);page.wait_for_timeout(300)
+ # In strict mode a persistently different road is NEVER silently accepted. The user can reject
  # the offer or adopt exactly the displayed direct road as an UNVERIFIED new plan.
  page.wait_for_timeout(1200)
  page.evaluate("window._naturalMode='different';window._verifyStart=_calls.length;document.getElementById('guidedVerify').click()")

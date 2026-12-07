@@ -37,18 +37,20 @@ function evaluate(c,read,delays){
  const legEnergy=c.route.legs.map(()=>0);let leg=0;for(const s of estimate.segments){while(leg<c.route.legs.length-1&&s.km>c.route.legs[leg].endKm+EPS)leg++;legEnergy[leg]+=Math.max(0,s[o.scenario+'Kwh']);}
  // Every charging target must cover all following legs up to the next charger or destination.
  // Preserve the original target when possible; raise in 5-point increments if necessary.
- const need=new Map();let energyToNext=0,endTarget=o.destinationSoc;
+ const adaptiveNeeds=M.chargeNeeds(c.events,legEnergy,o),need=new Map();let energyToNext=0,endTarget=o.destinationSoc;
  for(let i=c.events.length-1;i>0;i--){if(c.events[i].stopIndex!=null){need.set(i,endTarget+100*energyToNext/o.capacity);energyToNext=0;endTarget=o.reserve;}energyToNext+=legEnergy[i-1]+G.visitAux(c.events[i]);}
  let soc=o.startSoc,clock=0,gridKwh=0,chargeMin=0,overheadMin=0,extraPauseMin=0,auxiliaryKwh=0;const stops=[],visits=[],legs=[],nextDelays=c.events.map(()=>0);
  const fail=reason=>({feasible:false,reason,legs,roadChecked:true,route:c.route,totalKm:c.route.distanceKm,detourKm:c.detourKm,deltaMin:c.deltaMin,weatherMissing:coverage.missing});
+ if(soc<o.reserve-EPS)return fail('Hareket SOC rezerv altında.');
  for(let i=0;i<c.route.legs.length;i++){
   const l=c.route.legs[i],e=c.events[i+1],en=legEnergy[i];soc-=en/o.capacity*100;clock+=l.durationMin;const arrivalSoc=soc,arrivalMinute=clock;
   legs.push({km:l.endKm,toLabel:e.label,distanceKm:l.distanceKm,durationMin:l.durationMin,arrivalSoc,kwh:en,arrivalMinute});
-  const required=i===c.route.legs.length-1?o.destinationSoc:o.reserve;
+  const required=i===c.route.legs.length-1?M.destinationFloor(o):o.reserve;
   if(soc+EPS<required)return fail(`${i+1}. yol bölümünde güncel meteorolojiyle SOC hedefi sağlanmıyor. Başka şarj noktası/plan seçin; rezervi koruyun.`);
   const wait=e.pauseMin||0,aux=G.visitAux(e);clock+=wait;auxiliaryKwh+=aux;soc-=aux/o.capacity*100;if(soc+EPS<o.reserve)return fail('Mola tüketimi nedeniyle rezerv SOC sağlanmıyor.');
   if(e.stopIndex!=null){const s=c.plan.stops[e.stopIndex],n=need.get(i+1),policy=s.station.stopPolicy,original=s.chargeTargetSoc??s.departureSoc;let ch=null;
-   if(policy&&policy.mode!=='auto'){ch=M.stopAction(soc,original,s.station.power,o,policy,true);if(!ch||ch.departureSoc+EPS<n)return fail(`${s.station.name||s.station.id}: seçilen sabit şarj süresi/SOC hedefi güncel enerji ihtiyacına yetmiyor. Süreyi/hedefi değiştirin veya ilave durak seçin.`);}
+   if(o.adaptiveRoad){ch=M.adaptiveAction(soc,s,o,adaptiveNeeds.get(i+1));if(!ch)return fail(`${s.station.name||s.station.id}: gerçek etap enerjisi ve şarj koşulları ile güvenli hedef sağlanamıyor. Yeni durak planı gerekli.`);}
+   else if(policy&&policy.mode!=='auto'){ch=M.stopAction(soc,original,s.station.power,o,policy,true);if(!ch||ch.departureSoc+EPS<n)return fail(`${s.station.name||s.station.id}: seçilen sabit şarj süresi/SOC hedefi güncel enerji ihtiyacına yetmiyor. Süreyi/hedefi değiştirin veya ilave durak seçin.`);}
    else{let target=Math.max(original,soc);if(n>target+EPS)target=Math.max(target,Math.min(o.maxSoc,Math.ceil((n-EPS)/5)*5));if(s.station.requiredId!=null&&target-soc<.01)target=Math.min(o.maxSoc,Math.ceil((soc+.01)/5)*5);if(target>Math.max(soc,o.maxSoc)+EPS)return fail('Güncel şarj hedefi üst sınırı aşıyor.');for(let t=target;t<=Math.max(soc,o.maxSoc)+EPS;){const a=M.stopAction(soc,t,s.station.power,o,policy,s.station.requiredId!=null);if(a&&a.departureSoc+EPS>=n){ch=a;break;}if(t>=o.maxSoc-EPS)break;t=Math.min(o.maxSoc,Math.max(t+EPS,Math.ceil((t+.01)/5)*5));}if(!ch)return fail(`${s.station.name||s.station.id}: sonraki şarj/varış için gereken SOC, şarj üst sınırını aşıyor veya mola koşulları sağlanamıyor. Yeni durak planı gerekli.`);}
    const arrive=clock;clock+=ch.totalStopMin;nextDelays[i+1]=ch.totalStopMin;gridKwh+=ch.gridKwh;chargeMin+=ch.minutes;overheadMin+=o.overhead;extraPauseMin+=ch.extraPauseMin;auxiliaryKwh+=ch.auxiliaryKwh;stops.push({...s,arrivalSoc:soc,departureSoc:ch.departureSoc,chargeTargetSoc:ch.chargeTargetSoc,arrivalMinute:arrive,departureMinute:clock,chargeMin:ch.minutes,gridKwh:ch.gridKwh,batteryKwh:ch.batteryKwh,extraPauseMin:ch.extraPauseMin,auxiliaryKwh:ch.auxiliaryKwh,legKm:l.distanceKm,actualKm:l.endKm});soc=ch.departureSoc;
   }

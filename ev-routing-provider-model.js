@@ -228,6 +228,14 @@ function rebaseDirectRoad(base,request,raw,events,discovery){
  const {routeLock,...plain}=raw;if(plain.traffic)plain.traffic={...plain.traffic,scheduleStatus:'recovery'};
  return {road:validate({...plain,waypointIndices:kept,segments},base.waypoints.length),discovery:nextDiscovery};
 }
+// Flexible route preference: accept only the original real-stop request, never a failed pin request.
+// This is a road candidate, NOT a successful geometry lock or an energy-verified plan.
+function adaptiveDirectRoad(base,request,raw,events,discovery,check){
+ if(request.attempt!==0||check?.code!=='geometry'||!events.some(e=>e.kind==='auto-charge'||e.kind==='charge'))throw Error('Adaptif yol yalnız gerçek şarj duraklı geometri farkında kullanılabilir.');
+ rebaseDirectRoad(base,request,raw,events,discovery); // all snap, mandatory discovery and user-stop checks
+ const road=collapseLock(raw,request,{ok:true,overlap:check.overlap,local:0});
+ return validate({...road,routeLock:{...road.routeLock,adaptive:true,difference:verificationDifference(base,raw,check)}},request.eventCount);
+}
 function collapseLock(raw,request,check){if(!check?.ok)throw Error('Sabitleme doğrulanmadan etaplar birleştirilemez.');validate(raw,request.ordered.length);const indices=[],segments=[];let d=0,t=0;for(let i=0;i<request.ordered.length;i++){if(i){d+=raw.segments[i-1].distance;t+=raw.segments[i-1].duration;}const c=request.ordered[i];if(c.eventIndex!=null){if(indices.length)segments.push({distance:d,duration:t});indices.push(raw.waypointIndices[i]);d=0;t=0;}}const technical=request.ordered.flatMap((c,i)=>c.eventIndex==null?[{coordinate:raw.coordinates[raw.waypointIndices[i]].slice(0,2),kind:c.discovery?'discovery':'lock',afterEvent:request.ordered.slice(0,i).filter(x=>x.eventIndex!=null).length-1}]:[]);return validate({...raw,waypointIndices:indices,segments,routeLock:{attempt:request.attempt,overlap:check.overlap,localIntervals:check.local,technical,controls:request.ordered.map((c,i)=>({coordinate:raw.coordinates[raw.waypointIndices[i]].slice(0,2),kind:c.eventIndex==null?(c.discovery?'discovery':'lock'):'event',...(c.eventIndex!=null?{eventIndex:c.eventIndex}:{})})),avoidFeatures:request.avoidFeatures}},request.eventCount);}
 
 function createRouter({adapters=[heigitAdapter,osrmAdapter,tomtomAdapter],fetcher,timeoutMs=TIMEOUT_MS}={}){
@@ -273,4 +281,4 @@ function comparisonMetrics(route,{energyModel,options=null}={}){
  if(options)try{const n=energyModel.estimate(profile,options,[]).normal;Object.assign(out,{kwh:n.kwh,arrivalSoc:n.arrivalSoc,firstEmpty:n.firstEmpty,firstReserve:n.firstReserve,energyAvailable:true});}catch{}
  return out;
 }
-const defaultRouter=createRouter();return {SCHEMA,DEFAULT,ORS,OSRM,TOMTOM,TIMEOUT_MS,tomtomOptions,trafficTTL,TOMTOM_TRAFFIC_TTL,metadata,providerIdentity,cacheKey,sameProvider,assertPinned,validElevation,hasElevation,validate,fromORS,fromOSRM,fromTomTom,createRouter,heigitAdapter,osrmAdapter,tomtomAdapter,defaultRouter,preferences,createPreferenceStore,recommend,comparisonMetrics,similarity,distinctCandidates,orsAlternativeEligible,DISCOVERY_MAX,DISCOVERY_MIN_LEG,discoverySettings,discoveryProbes,insertDiscoveryProbe,collapseDiscoveryProbe,discoveryRejection,LOCK_MAX_POINTS,LOCK_ATTEMPTS,makeLockRequest,checkLock,collapseLock,retryCollapsedLock,verificationDifference,rebaseDirectRoad,OSRM_BOUNDARY_TOL_M};});
+const defaultRouter=createRouter();return {SCHEMA,DEFAULT,ORS,OSRM,TOMTOM,TIMEOUT_MS,tomtomOptions,trafficTTL,TOMTOM_TRAFFIC_TTL,metadata,providerIdentity,cacheKey,sameProvider,assertPinned,validElevation,hasElevation,validate,fromORS,fromOSRM,fromTomTom,createRouter,heigitAdapter,osrmAdapter,tomtomAdapter,defaultRouter,preferences,createPreferenceStore,recommend,comparisonMetrics,similarity,distinctCandidates,orsAlternativeEligible,DISCOVERY_MAX,DISCOVERY_MIN_LEG,discoverySettings,discoveryProbes,insertDiscoveryProbe,collapseDiscoveryProbe,discoveryRejection,LOCK_MAX_POINTS,LOCK_ATTEMPTS,makeLockRequest,checkLock,collapseLock,retryCollapsedLock,verificationDifference,rebaseDirectRoad,adaptiveDirectRoad,OSRM_BOUNDARY_TOL_M};});

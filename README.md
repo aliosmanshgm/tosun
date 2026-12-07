@@ -1,3 +1,9 @@
+# v0.26.3f — Hedef Odaklı Adaptif EV Yolculuk Optimizasyonu
+
+- Ayarlanabilir varış SOC toleransı (varsayılan 5 yüzde puan), rezerv ve zorunlu duraklar korunur.
+- Gerçek duraklı alternatif yol üzerinde yeniden enerji, şarj ve meteoroloji hesabı; sınırlı alternatif aday araması.
+- [Kullanım ve kabul testi kılavuzu](EV_HEDEF_ODAKLI_ADAPTIF_KILAVUZU.md).
+
 # v0.26.3e — Güzergâh Doğrulama ve EV Plan Karşılaştırması
 
 - [Kullanım ve kabul testi](EV_TOMTOM_EV_KARSILASTIRMA_KILAVUZU.md).
