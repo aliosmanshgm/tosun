@@ -200,14 +200,14 @@ function checkLock(base,request,raw){
  const fixed=controls.map((c,i)=>c.automatic?null:i).filter(i=>i!==null);let overlap=1,local=0;
  for(let k=1;k<fixed.length;k++){const i=fixed[k-1],j=fixed[k],a=controls[i].position,b=controls[j].position,aa=actual.lengths[w[i]],bb=actual.lengths[w[j]];if(b-a<1||bb-aa<1)return {ok:false,code:'degenerate',reason:'Ardışık sabitleme noktaları geçersiz.',overlap:0};const charges=[];for(let h=i+1;h<j;h++){const c=controls[h];if(!c.automatic)continue;const offset=c.offset; // Large deviations are not granted an exemption.
  if(offset>3500)continue;charges.push({a:c.position-a,b:actual.lengths[w[h]]-aa,aRadius:Math.min(4500,1500+offset),bRadius:Math.min(6000,2500+2*offset),center:atDistance(path,c.position),geoRadius:Math.min(6500,2500+2*offset)});}
- const r=lockInterval(lockSlice(path,a,b),raw.coordinates.slice(w[i],w[j]+1),charges,request.attempt===0);overlap=Math.min(overlap,r.overlap);if(!r.ok)return {ok:false,code:'geometry',reason:`${k}. ${request.attempt===0?'gerçek durak':'sabitleme'} aralığı ana yoldan farklı (eşleşme %${(r.overlap*100).toFixed(1)}${r.unmatchedRun>1000?`; kesintisiz eşleşmeyen bölüm yaklaşık ${(r.unmatchedRun/1000).toFixed(1)} km`:''}).`,overlap,range:[a,b]};if(r.local)local++;}
+ const r=lockInterval(lockSlice(path,a,b),raw.coordinates.slice(w[i],w[j]+1),charges,request.attempt===0||base.routing?.providerId==='tomtom');overlap=Math.min(overlap,r.overlap);if(!r.ok)return {ok:false,code:'geometry',reason:`${k}. ${request.attempt===0?'gerçek durak':'sabitleme'} aralığı ana yoldan farklı (eşleşme %${(r.overlap*100).toFixed(1)}${r.unmatchedRun>1000?`; kesintisiz eşleşmeyen bölüm yaklaşık ${(r.unmatchedRun/1000).toFixed(1)} km`:''}).`,overlap,range:[a,b]};if(r.local)local++;}
  return {ok:true,overlap,local};
 }
 // v0.26.1: report approximate geometry coverage independently of per-interval checks.
 function verificationDifference(base,raw,check){
  const {path}=lockReference(base),actual=pathMeasure(raw.coordinates),sim=geometrySimilarity(base,raw);
  const toKm=pos=>{const leg=base.legs.find(l=>pos<=path.lengths[l.to]+1e-6)||base.legs.at(-1);const d=path.lengths[leg.to]-path.lengths[leg.from];return leg.startKm+(d>0?Math.max(0,Math.min(1,(pos-path.lengths[leg.from])/d))*leg.distanceKm:0);};
- return {globalOverlap:sim.overlap,referenceUnmatchedKm:(1-sim.a)*path.total/1000,returnedUnmatchedKm:(1-sim.b)*actual.total/1000,distanceDeltaKm:raw.distanceMeters/1000-base.distanceKm,timeDeltaMin:raw.durationSeconds/60-base.durationMin,rangeKm:check?.range?.map(toKm)||null};
+ return {globalOverlap:sim.overlap,referenceUnmatchedKm:(1-sim.a)*path.total/1000,returnedUnmatchedKm:(1-sim.b)*actual.total/1000,geometryLengthDeltaKm:(actual.total-path.total)/1000,distanceDeltaKm:raw.distanceMeters/1000-base.distanceKm,timeDeltaMin:raw.durationSeconds/60-base.durationMin,rangeKm:check?.range?.map(toKm)||null};
 }
 // A rejected direct road is never a verified plan. Rebase ONLY for an explicit new
 // planning operation. Keep every user stop, collapse the auto-charge and technical

@@ -1,3 +1,8 @@
+# v0.26.3e — Güzergâh Doğrulama ve EV Plan Karşılaştırması
+
+- [Kullanım ve kabul testi](EV_TOMTOM_EV_KARSILASTIRMA_KILAVUZU.md).
+- Geometrik uyuşmazlıkta iki farklı sabitleme denemesi; TomTom için sıralı eşleşme, geometri uzunluk farkı, bağımsız EV karşılaştırması ve kontrollü EPDK durak taslağı aktarımı.
+
 # v0.26.3d — Bağımsız EV Planlama Entegrasyonu
 
 - TomTom Long Distance EV Routing v1 ayrı, salt okunur pilot; [kabul kılavuzu](EV_TOMTOM_BAGIMSIZ_EV_KILAVUZU.md).
