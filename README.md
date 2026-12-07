@@ -1,3 +1,7 @@
+# v0.26.3c — TomTom Arama ve Harita Katmanları
+
+Bkz. [kullanım kılavuzu](EV_TOMTOM_ARAMA_HARITA_KILAVUZU.md).
+
 # v0.26.3b — Akıllı Trafik Entegrasyonu
 
 - TomTom canlı/tarihsel trafik, hareket saati, olay kesitleri, trafik gecikmesi ve sıralı mola süreleri. Gecikme ikinci kez eklenmez; gerçek durak doğrulaması ve bağımsız DEM korunur.
