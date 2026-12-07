@@ -1,3 +1,7 @@
+# v0.26.3d — Bağımsız EV Planlama Entegrasyonu
+
+- TomTom Long Distance EV Routing v1 ayrı, salt okunur pilot; [kabul kılavuzu](EV_TOMTOM_BAGIMSIZ_EV_KILAVUZU.md).
+
 # v0.26.3c — TomTom Arama ve Harita Katmanları
 
 Bkz. [kullanım kılavuzu](EV_TOMTOM_ARAMA_HARITA_KILAVUZU.md).
