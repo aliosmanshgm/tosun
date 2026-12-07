@@ -1,3 +1,7 @@
+# v0.26.3 — Bütünleşik Çoklu Navigasyon Altyapısı
+
+v0.26.3a–f tam kaynak paketi konsolidasyonu. Standart/Gelişmiş modda ortak navigasyon merkezi, bağımsız sağlayıcı özeti, hedef ve rezerv SOC durumu, TOSUN/TomTom karşılaştırması ve mevcut güvenli aktarım kapısı. Adaptif motor ve pilot kısıtları korunur; dış EV sonucu tekil EPDK eşleşmesi ile yalnız yeni durak taslağına alınabilir. Mevcut araç/Firebase veri modeli değişmez. [Kurulum, işleyiş ve kabul kılavuzu](EV_ORTAK_NAVIGASYON_KILAVUZU.md).
+
 # v0.26.3f — Hedef Odaklı Adaptif EV Yolculuk Optimizasyonu
 
 - Ayarlanabilir varış SOC toleransı (varsayılan 5 yüzde puan), rezerv ve zorunlu duraklar korunur.
