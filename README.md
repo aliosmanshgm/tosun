@@ -1,3 +1,10 @@
+# v0.26.6 — Akıllı Bakım ve Garanti Takip Merkezi
+
+- Bakım takvimi ve kayıtlı kilometreye dayalı sınır tahminleri.
+- Garanti/ek teminat durumları, aktif servis işleri, işlem kararları ve parça geçmişi tek merkezde.
+- Mevcut sahiplik maliyeti uzlaştırması ve kaynak formlara kısayollar; yeni veri şeması yok.
+- [Kullanım ve kabul testi kılavuzu](TOSUN_V0266_KILAVUZU.md).
+
 # v0.26.5 — Bütünleşik servis ve arıza yaşam döngüsü, cihaz konumu ve TomTom anahtarı
 
 - Dosyalar & gelişmeler: bağlı ziyaretler, işlemler, bekleyen işler ve gerekçeli durum geçmişi.
