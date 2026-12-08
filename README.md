@@ -1,3 +1,10 @@
+# v0.26.5 — Bütünleşik servis ve arıza yaşam döngüsü, cihaz konumu ve TomTom anahtarı
+
+- Dosyalar & gelişmeler: bağlı ziyaretler, işlemler, bekleyen işler ve gerekçeli durum geçmişi.
+- Yolculuk haritasında izinli cihaz konumu ve doğruluk çemberi; isteğe bağlı takip.
+- TomTom anahtarı ve pilot onayı isteğe bağlı olarak bu tarayıcıda hatırlanır, araç verilerine gönderilmez.
+- [Kullanım ve kabul testi kılavuzu](TOSUN_V0265_KILAVUZU.md).
+
 # v0.26.4 — Servis ve bakım görev eşitlemesi
 
 Dashboard, Görev Merkezi ve hatırlatmalar servis kayıtlarının güncel durumundan üretilir. Eski randevu bildirimleri tarihçe olarak korunur; tamamlanmış arızalar veya bağlantılı tamamlanmış/iptal edilmiş randevular artık eski randevu uyarısı üretmez. Güncel planlı ziyaretler ve açık parça/takip kayıtları korunur. [Kullanım ve test kılavuzu](SERVIS_BAKIM_GOREV_KILAVUZU.md).
@@ -34,7 +41,7 @@ Bkz. [kullanım kılavuzu](EV_TOMTOM_ARAMA_HARITA_KILAVUZU.md).
 # v0.26.3a — TomTom Orbis v3 rota sağlayıcısı (pilot)
 
 - Üçüncü rota sağlayıcısı; tarihsel trafik, sıralı etaplar, alternatifler, bağımsız DEM ve TOSUN EV doğrulaması. Mevcut OSRM ve HeiGIT korunur.
-- Açık onay, yalnız oturumda anahtar, ayrı 24 saat/30 UTC gün yerel kota koruması. TomTom geometrisi/planı pilotta arşive veya GEZ/GPX/GeoJSON aktarılmaz. Canlı servis ve lisans kabulü kullanıcıya bağlı.
+- Açık onay, varsayılan oturumluk anahtar (v0.26.5 ile isteğe bağlı cihazda hatırlama), ayrı 24 saat/30 UTC gün yerel kota koruması. TomTom geometrisi/planı pilotta arşive veya GEZ/GPX/GeoJSON aktarılmaz. Canlı servis ve lisans kabulü kullanıcıya bağlı.
 - v0.26.2 üzerine fark paketi. [Kurulum, kota ve kabul kılavuzu](EV_TOMTOM_ORBIS_KILAVUZU.md). Firebase şeması ve güvenlik kuralları değişmez.
 
 # v0.26.2 — Akıllı Tüketim ve Şarj Çevrimi Analizi

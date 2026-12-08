@@ -35,13 +35,13 @@ const defaultOrder={issue:0,visit:1,interaction:2,part:3,action:4,outcome:4.5,fo
 function timeline(data,issueId){const d=normalize(data);
  const entries=[
  ...d.issues.filter(x=>x.id===issueId).map(x=>({id:x.id,date:x.reportDate,time:x.reportTime||'',type:'issue',label:'Şikâyet açıldı',description:x.symptom||x.title})),
- ...d.interactions.filter(x=>x.issueId===issueId).map(x=>({id:x.id,date:x.date,time:x.time||'',type:'interaction',label:CONTACT_TYPES[x.type]||'Gelişme',description:x.description})),
+ ...d.interactions.filter(x=>x.issueId===issueId).map(x=>({id:x.id,date:x.date,time:x.time||'',type:'interaction',label:x.lifecycleStatus?'Dosya durumu: '+(ISSUE_STATUS[x.lifecycleStatus]||x.lifecycleStatus):CONTACT_TYPES[x.type]||'Gelişme',description:x.description})),
  ...d.interactions.filter(x=>x.issueId===issueId&&dateOk(x.appointmentDate)).map(x=>({id:x.id,date:x.appointmentDate,time:x.appointmentTime||'',type:'appointment',label:'Planlanan '+(x.appointmentType==='repair'?'kesin onarım':x.appointmentType==='inspection'?'ön kontrol':'randevu'),description:x.contactName||x.description})),
  ...d.partOrders.filter(x=>x.issueId===issueId).map(x=>({id:x.id,date:x.requestDate,time:x.requestTime||'',type:'part',label:'Parça: '+(PART_STATUS[x.status]||''),description:x.description||x.partNo||''})),
  ...d.actions.filter(x=>x.issueId===issueId).map(x=>({id:x.id,date:x.date,time:x.time||'',type:'action',label:ACTION_TYPES[x.type]||'Müdahale',description:x.description||''})),
  ...d.visitIssues.filter(l=>l.issueId===issueId&&l.outcome&&l.outcome!=='pending'&&dateOk(l.decidedDate)).map(l=>({id:l.id,date:l.decidedDate,time:'',type:'outcome',label:'Randevu sonucu: '+(OUTCOMES[l.outcome]||''),description:l.note||''})),
  ...d.followUps.filter(x=>x.issueId===issueId).map(x=>({id:x.id,date:x.dueDate,time:x.dueTime||'',type:'follow',label:'Takip: '+(FOLLOW_STATUS[x.status]||''),description:x.description})),
- ...d.visits.filter(v=>v.id===d.issues.find(i=>i.id===issueId)?.firstVisitId||d.actions.some(a=>a.issueId===issueId&&a.visitId===v.id)||d.visitIssues.some(l=>l.issueId===issueId&&l.visitId===v.id)).map(v=>({id:v.id,date:v.entryDate,time:v.entryTime||'',type:'visit',label:'Servis ziyareti',description:v.center||''}))
+ ...d.visits.filter(v=>v.id===d.issues.find(i=>i.id===issueId)?.firstVisitId||d.actions.some(a=>a.issueId===issueId&&a.visitId===v.id)||d.visitIssues.some(l=>l.issueId===issueId&&l.visitId===v.id)).map(v=>({id:v.id,date:v.entryDate,time:v.entryTime||'',type:'visit',label:'Servis ziyareti · '+(TYPES[v.status]||'Durum belirtilmedi'),description:v.center||''}))
  ];
  // Sort by date. Known clock times are ordered chronologically; unspecified times follow.
  // Within a no-time day group, use saved manual order, then deterministic type defaults.
@@ -120,8 +120,9 @@ function setOutcome(d,visitId,issueId,outcome,note,{newId,today}={}){
  link.outcome=outcome;link.note=txt(note,2000);
  if(outcome==='pending')link.decidedDate='';else if(prev!==outcome||!dateOk(link.decidedDate))link.decidedDate=iso(today)||'';
  // Başka randevuda daha yeni bir karar varsa, bu (eski) kararın arıza durumunu geriye çevirmesine izin verme.
- const newer=d.visitIssues.some(l=>l.issueId===issueId&&l.id!==link.id&&l.outcome&&l.outcome!=='pending'&&String(l.decidedDate||'')>String(link.decidedDate||''));
- if(!newer)applyOutcome(issue,outcome,prev);
+ const visitDate=String(visit.entryDate||'');
+ const newer=d.visitIssues.some(l=>{if(l.issueId!==issueId||l.id===link.id||!l.outcome||l.outcome==='pending')return false;const other=d.visits.find(v=>v.id===l.visitId);if(!other||other.status==='cancelled')return false;const otherDate=String(other.entryDate||'');return otherDate>visitDate||(otherDate===visitDate&&String(l.decidedDate||'')>String(link.decidedDate||''));})||d.interactions.some(x=>x.issueId===issueId&&x.lifecycleStatus&&String(x.date||'')>visitDate);
+ if(!newer&&visit.status!=='cancelled')applyOutcome(issue,outcome,prev);
  return{ok:true,errors:[],link,issue};
 }
 function issuesOfVisit(data,visitId){
@@ -181,5 +182,23 @@ function boardStats(data){
  const pending=upcoming.reduce((n,v)=>n+issuesOfVisit(d,v.id).filter(r=>r.outcome==='pending').length,0);
  return{openIssues:open.length,unassigned:un.length,upcomingVisits:upcoming.length,pendingOutcomes:pending};
 }
-return{reminderSources,OUTCOMES,attachIssues,detachIssue,setOutcome,issuesOfVisit,unassignedOpenIssues,outcomeSummary,appointmentText,boardStats,defaultData,normalize,dateOk,https,txt,num,TYPES,ISSUE_STATUS,ACTION_TYPES,COVERAGE,DECISIONS,validateComponent,validateVisit,validateIssue,validateAction,validateInteraction,validatePartOrder,validateFollowUp,STAGES,CONTACT_CHANNELS,CONTACT_TYPES,PART_STATUS,FOLLOW_STATUS,timeline,moveTimeline,workflowStats,recurring,summarize};
+// Read-only issue dossier: all existing links (including legacy and intervention-only links).
+function lifecycle(data,issueId){
+ const d=normalize(data),issue=d.issues.find(i=>i.id===issueId);if(!issue)return null;
+ const visits=d.visits.filter(v=>v.id===issue.firstVisitId||d.visitIssues.some(l=>l.issueId===issueId&&l.visitId===v.id)||d.actions.some(a=>a.issueId===issueId&&a.visitId===v.id)).sort((a,b)=>String(b.entryDate||'').localeCompare(String(a.entryDate||''))||String(b.entryTime||'').localeCompare(String(a.entryTime||''))).map(v=>({id:v.id,date:v.entryDate,time:v.entryTime||'',center:v.center||'',status:v.status,outcome:issuesOfVisit(d,v.id).find(r=>r.issue.id===issueId)?.outcome||'',note:issuesOfVisit(d,v.id).find(r=>r.issue.id===issueId)?.note||''}));
+ const parts=d.partOrders.filter(p=>p.issueId===issueId),follows=d.followUps.filter(f=>f.issueId===issueId),actions=d.actions.filter(a=>a.issueId===issueId),contacts=d.interactions.filter(a=>a.issueId===issueId);
+ const waitingParts=parts.filter(p=>['requested','ordered','waiting'].includes(p.status)),pendingFollows=follows.filter(f=>f.status==='open'),activeVisits=visits.filter(v=>OPEN_VISIT.has(v.status));
+ const previous=d.issues.find(i=>i.id===issue.relatedIssueId),recurrences=d.issues.filter(i=>i.relatedIssueId===issueId);
+ return {issue,visits,parts,follows,actions,contacts,waitingParts,pendingFollows,activeVisits,previous:previous||null,recurrences,hasOpenWork:!!(waitingParts.length||pendingFollows.length||activeVisits.length)};
+}
+// Explicit state transition; retain a dated history record and never auto-close dependencies.
+function changeCaseStatus(d,issueId,status,note,{newId,today,time=''}={}){
+ const issue=d.issues.find(i=>i.id===issueId),description=String(note||'').trim();
+ if(!issue||!['open','monitoring','resolved'].includes(status)||!dateOk(today)||!timeOk(time)||typeof newId!=='function'||!description||description.length>4000||today<issue.reportDate)return {ok:false,errors:['Geçerli durum, tarih ve açıklama gerekli.']};
+ if(issue.status===status)return {ok:false,errors:['Dosya zaten bu durumda.']};
+ const previous=issue.status,id=newId();if(!id||d.interactions.some(x=>x.id===id))return {ok:false,errors:['Gelişme kimliği geçersiz.']};
+ const entry={id,issueId,date:today,time,channel:'other',type:'other',lifecycleStatus:status,previousStatus:previous,description:`${ISSUE_STATUS[previous]||previous} → ${ISSUE_STATUS[status]}: ${description}`};
+ issue.status=status;issue.stage=status==='resolved'?'closed':status==='monitoring'?'monitoring':'reported';d.interactions.push(entry);return {ok:true,errors:[],entry};
+}
+return{lifecycle,changeCaseStatus,reminderSources,OUTCOMES,attachIssues,detachIssue,setOutcome,issuesOfVisit,unassignedOpenIssues,outcomeSummary,appointmentText,boardStats,defaultData,normalize,dateOk,https,txt,num,TYPES,ISSUE_STATUS,ACTION_TYPES,COVERAGE,DECISIONS,validateComponent,validateVisit,validateIssue,validateAction,validateInteraction,validatePartOrder,validateFollowUp,STAGES,CONTACT_CHANNELS,CONTACT_TYPES,PART_STATUS,FOLLOW_STATUS,timeline,moveTimeline,workflowStats,recurring,summarize};
 });

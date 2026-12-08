@@ -20,7 +20,7 @@ Resmi kaynak: [Orbis v3 Calculate Route](https://docs.tomtom.com/routing-api/doc
 ## Güncellik, kota ve veri güvenliği
 
 - Oturum içi rota yeniden kullanım sınırları: canlı 5 dk, tarihsel/şimdi 15 dk, tarihsel/planlanan hareket 60 dk. Bunlar servis lisansı veya trafik tazeliği garantisi değil, yerel üst sınırdır. Eski tahmin etiketlenir. Mod/hareket zamanı/ara durak programı değişirse eski yol yeniden kullanılmaz. Otomatik ağ sorgusu/polling yoktur; kullanıcı planı veya son kontrolü yeniler.
-- Varsayılan kota son 24 saatte 100, son 30 UTC gününde 2.000 istek. Bu cihazdaki koruma, gerçek hesap kotası/ücret garantisi değildir. Anahtar açık oturumda; Firebase/JSON/rota arşivine yazılmaz. Pilot lisans sınırları aynen korunur: TomTom geometrisi, kalıcı rota arşivi, GEZ, GPX/GeoJSON ve harici navigasyon aktarımı kapalı. OSRM/HeiGIT davranışı korunur. Canlı trafik katmanı ve TomTom arama v0.26.3c konusu.
+- Varsayılan kota son 24 saatte 100, son 30 UTC gününde 2.000 istek. Bu cihazdaki koruma, gerçek hesap kotası/ücret garantisi değildir. Anahtar varsayılan olarak açık oturumda; v0.26.5 ile isteğe bağlı tarayıcıda saklanabilir. Firebase/JSON/rota arşivine yazılmaz. Pilot lisans sınırları aynen korunur: TomTom geometrisi, kalıcı rota arşivi, GEZ, GPX/GeoJSON ve harici navigasyon aktarımı kapalı. OSRM/HeiGIT davranışı korunur. Canlı trafik katmanı ve TomTom arama v0.26.3c konusu.
 
 ## Kabul
 
