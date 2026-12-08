@@ -1,3 +1,7 @@
+# v0.26.4 — Servis ve bakım görev eşitlemesi
+
+Dashboard, Görev Merkezi ve hatırlatmalar servis kayıtlarının güncel durumundan üretilir. Eski randevu bildirimleri tarihçe olarak korunur; tamamlanmış arızalar veya bağlantılı tamamlanmış/iptal edilmiş randevular artık eski randevu uyarısı üretmez. Güncel planlı ziyaretler ve açık parça/takip kayıtları korunur. [Kullanım ve test kılavuzu](SERVIS_BAKIM_GOREV_KILAVUZU.md).
+
 # v0.26.3 — Bütünleşik Çoklu Navigasyon Altyapısı
 
 v0.26.3a–f tam kaynak paketi konsolidasyonu. Standart/Gelişmiş modda ortak navigasyon merkezi, bağımsız sağlayıcı özeti, hedef ve rezerv SOC durumu, TOSUN/TomTom karşılaştırması ve mevcut güvenli aktarım kapısı. Adaptif motor ve pilot kısıtları korunur; dış EV sonucu tekil EPDK eşleşmesi ile yalnız yeni durak taslağına alınabilir. Mevcut araç/Firebase veri modeli değişmez. [Kurulum, işleyiş ve kabul kılavuzu](EV_ORTAK_NAVIGASYON_KILAVUZU.md).

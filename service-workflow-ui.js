@@ -72,6 +72,6 @@ function init(){if(!$('svFlowCases'))return;
  if(b.dataset.svcDel){const k=b.dataset.svcDel,id=b.dataset.svcId;if(!confirm('Bu gelişme kaydı silinsin mi? Servis dosyası ve diğer kayıtlar korunur.'))return;update(s=>{s[types[k]]=s[types[k]].filter(x=>x.id!==id);});return;}
  });render();
 }
-function openCase(id){selected=id;render();}
+function openCase(id){selected=id;const i=svc().issues.find(x=>x.id===id);if(i){const f=$('svFlowFilter');if(f&&((f.value==='closed'&&i.status!=='resolved')||(f.value!=='all'&&f.value!=='closed'&&i.status==='resolved')))f.value='all';}render();}
 window.T10XServiceWorkflowUI={render,openCase};init();
 })();

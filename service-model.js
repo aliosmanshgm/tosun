@@ -148,11 +148,38 @@ function appointmentText(data,visitId){
   let t=(i+1)+') '+x.title+' ('+extra.join(', ')+')';if(txt(x.symptom))t+='\n   Belirti: '+txt(x.symptom,600);if(x.evidenceUrl)t+='\n   Fotoğraf/video: '+x.evidenceUrl;return t;});
  return head.concat(rows.length?lines:['(Henüz arıza eklenmedi)']).join('\n');
 }
+// Source of truth for service reminders. Historical interactions are never deleted.
+function reminderSources(data){
+ const d=normalize(data),rows=[],covered=new Set(),issues=new Map(d.issues.map(i=>[i.id,i]));
+ const linked=new Map(d.visits.map(v=>[v.id,new Set()]));
+ for(const i of d.issues)if(linked.has(i.firstVisitId))linked.get(i.firstVisitId).add(i.id);
+ for(const l of d.visitIssues)if(linked.has(l.visitId)&&issues.has(l.issueId))linked.get(l.visitId).add(l.issueId);
+ for(const a of d.actions)if(linked.has(a.visitId)&&issues.has(a.issueId))linked.get(a.visitId).add(a.issueId);
+ const add=(id,title,date,target,ids=[])=>{rows.push({id,title,date:dateOk(date)?date:'',target});for(const i of ids)if(i)covered.add(i);};
+ for(const v of d.visits){if(!v.id||!OPEN_VISIT.has(v.status))continue;
+  const ids=[...linked.get(v.id)],name=v.center||'Servis';
+  add('service-visit-'+v.id,`${v.status==='active'?'Serviste devam eden ziyaret':'Servis randevusu'} · ${name}`,v.entryDate,{kind:'visit',id:v.id},ids);
+ }
+ for(const t of d.interactions){const i=issues.get(t.issueId);if(!t.id||!i||i.status==='resolved'||!dateOk(t.appointmentDate))continue;
+  // The current visit record, including closed/cancelled, supersedes the old
+  // interaction on the same date for the same issue; never match by date alone.
+  if(d.visits.some(v=>v.entryDate===t.appointmentDate&&linked.get(v.id)?.has(i.id)))continue;
+  add('service-appointment-'+t.id,`Servis randevusu · ${i.title||'Şikâyet'}`,t.appointmentDate,{kind:'issue',id:i.id},[i.id]);
+ }
+ // Explicitly open dependencies remain visible even if an issue was resolved.
+ // Do not fabricate completion of a separate part/follow-up record.
+ for(const o of d.partOrders){if(!o.id||!['requested','ordered','waiting'].includes(o.status))continue;const i=issues.get(o.issueId);
+  add('service-part-'+o.id,`${dateOk(o.expectedDate)?'Tahmini parça temin tarihi':'Parça temini bekleniyor'} · ${i?.title||o.description||'Servis'}`,o.expectedDate,{kind:'issue',id:i?.id||''},[i?.id]);}
+ for(const f of d.followUps){if(!f.id||f.status!=='open')continue;const i=issues.get(f.issueId);
+  add('service-followup-'+f.id,`Servis takip · ${i?.title||'Şikâyet'}: ${f.description||'Geri dönüş bekleniyor'}`,f.dueDate,{kind:'issue',id:i?.id||''},[i?.id]);}
+ for(const i of d.issues)if(i.id&&isOpenIssue(i)&&!covered.has(i.id))add('service-issue-'+i.id,`Açık servis dosyası · ${i.title||'Şikâyet'}`,'',{kind:'issue',id:i.id});
+ return rows;
+}
 function boardStats(data){
  const d=normalize(data),open=d.issues.filter(isOpenIssue),un=unassignedOpenIssues(d);
  const upcoming=d.visits.filter(v=>OPEN_VISIT.has(v.status));
  const pending=upcoming.reduce((n,v)=>n+issuesOfVisit(d,v.id).filter(r=>r.outcome==='pending').length,0);
  return{openIssues:open.length,unassigned:un.length,upcomingVisits:upcoming.length,pendingOutcomes:pending};
 }
-return{OUTCOMES,attachIssues,detachIssue,setOutcome,issuesOfVisit,unassignedOpenIssues,outcomeSummary,appointmentText,boardStats,defaultData,normalize,dateOk,https,txt,num,TYPES,ISSUE_STATUS,ACTION_TYPES,COVERAGE,DECISIONS,validateComponent,validateVisit,validateIssue,validateAction,validateInteraction,validatePartOrder,validateFollowUp,STAGES,CONTACT_CHANNELS,CONTACT_TYPES,PART_STATUS,FOLLOW_STATUS,timeline,moveTimeline,workflowStats,recurring,summarize};
+return{reminderSources,OUTCOMES,attachIssues,detachIssue,setOutcome,issuesOfVisit,unassignedOpenIssues,outcomeSummary,appointmentText,boardStats,defaultData,normalize,dateOk,https,txt,num,TYPES,ISSUE_STATUS,ACTION_TYPES,COVERAGE,DECISIONS,validateComponent,validateVisit,validateIssue,validateAction,validateInteraction,validatePartOrder,validateFollowUp,STAGES,CONTACT_CHANNELS,CONTACT_TYPES,PART_STATUS,FOLLOW_STATUS,timeline,moveTimeline,workflowStats,recurring,summarize};
 });

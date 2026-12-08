@@ -232,6 +232,7 @@
     });
     showView('defter'); render();
   }
-  window.T10XServiceBoardUI = { render, showView };
+  function openVisit(id){showView('randevu');openCards.add(id);render();const card=[...document.querySelectorAll('[data-svb-card]')].find(x=>x.dataset.svbCard===id);if(card){card.open=true;card.scrollIntoView({block:'start',behavior:'smooth'});}}
+  window.T10XServiceBoardUI = { render, showView, openVisit };
   init();
 })();
