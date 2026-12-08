@@ -15,3 +15,11 @@ console.log('NAVIGATION EXPORT: ordered visits, auto/mandatory DC, repeat charge
 // Backup stations are a separate local projection on the verified geometry; no change to any export.
 const official=(id,coordinate,power=120,extra={})=>({id,name:id,coordinate,source:'epvys',registrySource:'epdk-rest',planningEligible:true,locationSource:'epdk-rest',locationQuality:'EPDK',connections:[{type:'DC_CCS',currentType:'DC',powerKw:power}],...extra});
 const model={points:[{kind:'start',order:0,coordinate:[30,38]},{kind:'charge',order:1,coordinate:[30.1,38.05],charge:{stationId:'planned'}},{kind:'end',order:2,coordinate:[30.2,38]}],geometry:[[30,38],[30.1,38.05],[30.2,38]]};const rows=[official('planned',[30.1,38.05]),official('alias',[30.1,38.05]),official('far',[30.1,38.25]),official('slow',[30.05,38.025],40),official('bad',[30.05,38.025],150,{planningEligible:false}),official('non-CCS',[30.05,38.025],150,{connections:[{type:'DC_CHADEMO',currentType:'DC',powerKw:150}]}),official('first',[30.05,38.025]),official('second',[30.15,38.025]),official('first',[30.05,38.025]),official('off',[30.1,38.025])];const backup=E.backupStations(model,rows,{radiusKm:1,minPower:100,distanceKm:25});A.deepEqual(backup.map(x=>x.id),['first','second']);A.ok(backup[0].routeKm<backup[1].routeKm);A.equal(E.backupStations(model,rows,{radiusKm:5,minPower:100}).length,3);A.equal(E.backupStations(model,rows,{radiusKm:1,minPower:1}).length,3);A.equal(model.points.length,3);A.equal(E.payload({...model,mode:'stops'}).points.length,3);A.throws(()=>E.backupStations(model,rows,{radiusKm:0}),/filtre/);
+
+// Navigation handoff diagnostics and full local JSON geometry (no external provider claim).
+A.equal(E.eligibilityReason(snap,source),'');
+A.match(E.eligibilityReason(snap,{...source,baseRoute:{...baseRoute,routing:{providerId:'tomtom'}}}),/TomTom pilot/);
+A.match(E.eligibilityReason({...snap,weatherCoverage:.9},source),/meteoroloji/);
+A.match(E.eligibilityReason({...snap,verified:false},source),/kontrolü/);
+A.deepEqual(E.payload(m).geometry.coordinates,m.geometry);
+A.equal(E.payload(m).allPoints.length,m.allPoints.length);

@@ -1,3 +1,7 @@
+# v0.26.7 — Navigasyon aktarım merkezi ve aktarım teşhisi
+
+TOSUN planlar; harici navigasyon uygulaması kendi yolunu hesaplar. Aktarım engelleri görünür; ortak panel tek açılış işlevini kullanır. JSON çıktısı tüm noktaları, rota geometrisini ve SOC özetini de içerir. TomTom pilot kısıtı korunur. [Kullanım ve test kılavuzu](EV_AKTARIM_V0267_KILAVUZU.md).
+
 # v0.26.6 — Akıllı Bakım ve Garanti Takip Merkezi
 
 - Bakım takvimi ve kayıtlı kilometreye dayalı sınır tahminleri.
