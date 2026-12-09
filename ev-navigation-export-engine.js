@@ -1,6 +1,6 @@
 /* TOSUN v0.26.3b - read-only, local navigation export. Coordinates in source are [lon,lat]. */
 (function(root,factory){const req=typeof module==='object'&&module.exports;const api=factory(req?require('./ev-route-model'):root.TOSUNEVRoute);if(req)module.exports=api;root.TOSUNNavigationExport=api;})(globalThis,function(G){'use strict';
-const VERSION='0.26.7',MAX_URL=2048,MAX_POINTS=100,finite=Number.isFinite,arr=x=>Array.isArray(x)?x:[];
+const VERSION='0.26.8',MAX_URL=2048,MAX_POINTS=100,finite=Number.isFinite,arr=x=>Array.isArray(x)?x:[];
 const text=x=>String(x??'').replace(/[\u0000-\u001f\u007f-\u009f]/g,' ').trim().slice(0,300);
 const rounded=x=>Number(x.toFixed(6));
 function coordinate(p){if(!G.validCoord(p))throw Error('Geçersiz enlem/boylam; hiçbir nokta atlanmadı.');return [rounded(p[0]),rounded(p[1])];}
@@ -9,7 +9,7 @@ const xml=x=>String(x??'').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufff
 function eligibilityReason(snapshot,source){
  if(!snapshot||!source?.plan?.feasible||!source.baseRoute||!source.energy)return 'Güncel uygulanabilir EV planı yok; rotayı yeniden planlayın.';
  const p=source.plan;
- if([snapshot.routing,source.baseRoute.routing,p.route?.routing].some(r=>r?.providerId==='tomtom'))return 'TomTom pilot: dışa aktarım izni teyit edilmedi. HeiGIT veya OSRM seçip yeniden planlayın ve doğrulayın.';
+ if([snapshot.routing,source.baseRoute.routing,p.route?.routing].some(r=>r?.providerId==='tomtom'))return 'TomTom pilot: dışa aktarım izni teyit edilmedi. Bağımsız aktarım köprüsü ile HeiGIT / OSRM üzerinden yeni planı doğrulayabilirsiniz.';
  if(snapshot.economic?.tariffChanged)return 'Tarifeler değişti; planı yeniden optimize edin.';
  if(snapshot.allowMissingWeather||snapshot.weatherCoverage!==1)return 'Tam meteoroloji kapsamı gerekli; yol ve hava hesabını yenileyin.';
  if(!Number.isInteger(snapshot.metrics?.chargeCount)||snapshot.metrics.chargeCount!==arr(p.stops).length)return 'Şarj durağı sayısı uyuşmuyor; planı yeniden hesaplayın.';

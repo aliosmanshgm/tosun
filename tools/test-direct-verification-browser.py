@@ -41,7 +41,7 @@ with sync_playwright() as w:
  page.wait_for_function("!document.getElementById('evAlternativeRun').disabled && document.getElementById('evAlternativeResults').children.length===1",timeout=30000)
  page.evaluate("document.getElementById('evAlternativeResults').children[0].querySelectorAll('button')[1].click()")
  assert page.evaluate("document.getElementById('evAlternativeChoice').textContent.includes('Tek ana yol')")
- page.evaluate("document.getElementById('guidedCalculate').click()")
+ page.evaluate("document.getElementById('optSearchMode').value='fast';document.getElementById('optSearchMode').dispatchEvent(new Event('input'));document.getElementById('guidedCalculate').click()")
  page.wait_for_function("!document.getElementById('guidedCalculate').disabled",timeout=45000);page.wait_for_timeout(250)
  before=page.evaluate("""()=>({km:TOSUNRoutePlannerUI.getContext()?.route.distanceKm,snapshot:TOSUNChargeOptUI.getJourneySnapshot(),status:document.getElementById('guidedStatus').textContent,requests:_singleRequests.length})""")
  assert before['km']>139 and before['km']<142 and before['snapshot'] and before['snapshot']['metrics']['chargeCount']==1 and before['requests']==1,before

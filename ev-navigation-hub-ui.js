@@ -7,7 +7,7 @@ function render(){timer=null;const locked=document.body.classList.contains('auth
  set('hubPlan',`TOSUN EV · ${$('optAdaptiveRoad').checked?'Adaptif':'Sıkı güzergâh'} · ${s.label}`);host.dataset.state=s.state;
  set('hubSoc',s.soc?`Hedef %${fmt(s.soc.target)} · alt sınır %${fmt(s.soc.floor)} · rezerv %${fmt(s.soc.reserve)}${s.soc.arrival===null?'':` · tahmini varış %${fmt(s.soc.arrival)}`}${s.soc.classification==='tolerance'?' (tolerans dahilinde)':s.soc.classification==='below'?' (hedef alt sınırının altında)':s.soc.classification==='above'?' (hedef üstü)': ''}`:'SOC girdilerini tamamlayın.');
  set('hubTransfer','Navigasyon: '+(s.transfer==='Aktarım uygun'?s.transfer:(window.TOSUNNavigationExportUI?.reason?.()||s.transfer)));set('hubEVStatus','Bağımsız TomTom EV: '+($('evTTStatus').textContent||'İsteğe bağlı pilot sorgu.'));
- $('hubExport').disabled=s.transfer!=='Aktarım uygun';for(const id of ['hubSettings','hubCompare','hubPlanJump'])$(id).disabled=!!(r.busy||g.busy||a.busy||a.roadBusy);
+ $('hubExport').disabled=s.transfer!=='Aktarım uygun';$('bridgeOpen').hidden=!window.TOSUNTransferBridgeUI?.available?.();for(const id of ['hubSettings','hubCompare','hubPlanJump'])$(id).disabled=!!(r.busy||g.busy||a.busy||a.roadBusy);
 }
 function schedule(){if(timer===null)timer=setTimeout(render,70);}
 function jump(id){const n=$(id);if(!n)return;for(let p=n;p&&p!==root;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;n.scrollIntoView({block:'start'});}

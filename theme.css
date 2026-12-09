@@ -218,3 +218,6 @@ main{max-width:1440px}
 
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 @media print{.appbar,.appnav,.nav-scrim{display:none!important}}
+
+/* v0.26.8 device GPS marker */
+.tosun-device-position {width:20px;height:20px;border-radius:50%;background:#2563eb;border:3px solid white;box-shadow:0 0 0 5px rgba(37,99,235,.23),0 2px 8px #0006;pointer-events:none;box-sizing:border-box;}

@@ -1,3 +1,10 @@
+# v0.26.8 — Akıllı navigasyon aktarım köprüsü, EV optimizasyonu ve cihaz konumu
+
+- TomTom pilotunun doğrudan aktarım kısıtı korunur. Kullanıcı teyitli bağımsız noktalar ve EPDK verileriyle HeiGIT/OSRM üzerinde ayrı yol, rakım, hava, EV ve aktarım hesabı yapılır.
+- Hızlı / Akıllı (varsayılan) / Derin şarj araması; tercih edilen şarj istasyonu varış SOC aralığı (15–20, değiştirilebilir) güvenli rezervden ayrıdır.
+- Her iki haritada görünür cihaz konumu kontrolü; rota başlangıcı ve filtreler bağımsız kalır.
+- [Ayrıntılı kullanım, sınırlar ve kabul testi](EV_AKILLI_AKTARIM_KOPRUSU_V0268_KILAVUZU.md).
+
 # v0.26.7 — Navigasyon aktarım merkezi ve aktarım teşhisi
 
 TOSUN planlar; harici navigasyon uygulaması kendi yolunu hesaplar. Aktarım engelleri görünür; ortak panel tek açılış işlevini kullanır. JSON çıktısı tüm noktaları, rota geometrisini ve SOC özetini de içerir. TomTom pilot kısıtı korunur. [Kullanım ve test kılavuzu](EV_AKTARIM_V0267_KILAVUZU.md).
