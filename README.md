@@ -1,3 +1,13 @@
+# v0.27.1 — EPDK sağlayıcı/istasyon eşleştirme ve Excel tarife yönetimi
+
+- Tarife özeti ve yeni şarj kayıtları, EPDK REST marka listesine dayanır. Eski kişisel adlar arşivde ve geçmiş kayıt eşleştirme panelinde korunur.
+- Eski kayıtları topluca marka ile eşleştirme, kayıt bazında kesin EPDK istasyonu seçme ve yalnız kimliği değiştirme. Gerçekleşen tutar/enerji/SOC/km değişmez.
+- AC/DC boş şablon + yürürlükteki tarifeleri gerçek XLSX olarak indir, düzenle, doğrula ve onayla. Fiyat sürümü geçmişi, boş/ücretsiz fiyat ayrımı, mükerrer ve hatalı veri kontrolleri korunur.
+- 101/101 otomatik test ve iki kontrollü tarayıcı testi başarılı. Canlı kullanıcı kabulü bekleniyor.
+- [Ayrıntılı kullanım ve kabul notu](TOSUN_V0271_TARIFE_EPDK_KILAVUZU.md).
+
+---
+
 # v0.27.0 — Kararlı bütünleşik EV yolculuk planlama ve aktarım altyapısı
 
 - Bağımsız aktarım köprüsü ve doğrudan uygun planlar aynı aktarım panelini kullanır; GEZ teyitleri, yedek istasyonlar, etaplar ve dosyalar ortak.

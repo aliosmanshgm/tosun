@@ -866,7 +866,7 @@ function crateBadgeForCharge(c){
 }
 function renderCharges(){
   const rows=[...db.charges].sort((a,b)=>String(b.date).localeCompare(String(a.date)));
-  byId('chargesTable').innerHTML=rows.length?rows.map(x=>{const ap=chargeAveragePower(x),th=chargeThermalContext(x);return`<tr><td>${fmtDate(x.date)}</td><td>${x.odo?fmt(x.odo,0):'<span class="muted">Bilinmiyor</span>'}</td><td>${socLabel(x)}${x.preChargeConsumption!=null?`<div class="muted">Önceki sayaç: ${fmt(x.preChargeConsumption,1)}</div>`:''}</td><td>${x.type}</td><td><span class="badge ${x.scope==='previous_owner'?'neutral':x.scope==='owner_history'?'info':'good'}">${scopeLabel(x.scope)}</span></td><td>${x.durationMin?fmt(x.durationMin,0)+' dk':'-'}</td><td>${ap!=null?fmt(ap,1)+' kW':'-'}</td><td>${x.power?fmt(x.power,1)+' kW':'-'}</td><td>${crateBadgeForCharge(x)}</td><td>${x.energy?fmt(x.energy,2)+' kWh':'-'}</td><td>${escapeHtml(x.provider||'-')}</td><td>${x.cost?fmt(x.cost,2):'-'}</td><td>${chargeBadge(x)}<div class="muted">${escapeHtml(th.state)}</div></td><td><button class="link-btn" onclick="editCharge('${x.id}')">Düzenle</button><button class="link-btn" onclick="deleteCharge('${x.id}')">Sil</button></td></tr>`}).join(''):'<tr><td colspan="14" class="empty">Henüz kayıt yok.</td></tr>';
+  byId('chargesTable').innerHTML=rows.length?rows.map(x=>{const ap=chargeAveragePower(x),th=chargeThermalContext(x);return`<tr><td>${fmtDate(x.date)}</td><td>${x.odo?fmt(x.odo,0):'<span class="muted">Bilinmiyor</span>'}</td><td>${socLabel(x)}${x.preChargeConsumption!=null?`<div class="muted">Önceki sayaç: ${fmt(x.preChargeConsumption,1)}</div>`:''}</td><td>${x.type}</td><td><span class="badge ${x.scope==='previous_owner'?'neutral':x.scope==='owner_history'?'info':'good'}">${scopeLabel(x.scope)}</span></td><td>${x.durationMin?fmt(x.durationMin,0)+' dk':'-'}</td><td>${ap!=null?fmt(ap,1)+' kW':'-'}</td><td>${x.power?fmt(x.power,1)+' kW':'-'}</td><td>${crateBadgeForCharge(x)}</td><td>${x.energy?fmt(x.energy,2)+' kWh':'-'}</td><td>${escapeHtml(x.provider||'-')}${x.stationName||x.stationId?`<div class="muted">${escapeHtml(x.stationName||x.stationId)}${x.stationName&&x.stationId?' · '+escapeHtml(x.stationId):''}</div>`:''}</td><td>${x.cost?fmt(x.cost,2):'-'}</td><td>${chargeBadge(x)}<div class="muted">${escapeHtml(th.state)}</div></td><td><button class="link-btn" onclick="editCharge('${x.id}')">Düzenle</button><button class="link-btn" onclick="deleteCharge('${x.id}')">Sil</button></td></tr>`}).join(''):'<tr><td colspan="14" class="empty">Henüz kayıt yok.</td></tr>';
 }
 function updateChargePreview(){
   const peak=+D.chargePower.value,energy=+D.chargeEnergy.value,duration=+D.chargeDuration.value,start=+D.chargeStartSoc.value,end=+D.chargeEndSoc.value;
@@ -1089,13 +1089,8 @@ function monthlySum(arr,key){const m={};arr.forEach(x=>{const k=monthKey(x.date)
 function monthlyAvg(arr,key){const m={};arr.forEach(x=>{const k=monthKey(x.date),n=x[key]==null||x[key]===''?null:Number(x[key]);if(!k||n===null||!Number.isFinite(n))return;(m[k]??=[]).push(n)});return Object.fromEntries(Object.entries(m).map(([k,v])=>[k,avg(v)]))}
 
 function renderProviders(){
-  const current=D.chargeProvider?.value||'';
-  const providers=[...db.providers].sort((a,b)=>a.localeCompare(b,'tr'));
-  const options=['<option value="">Sağlayıcı seçin…</option>',...providers.map(x=>`<option value="${escapeHtml(x)}">${escapeHtml(x)}</option>`)];
-  if(current&&!providers.includes(current))options.push(`<option value="${escapeHtml(current)}">${escapeHtml(current)} (kayıtlı)</option>`);
-  D.chargeProvider.innerHTML=options.join('');
-  if(current)D.chargeProvider.value=current;
-  D.providerManager.innerHTML=db.providers.length?db.providers.map((x,i)=>`<span class="provider-chip">${escapeHtml(x)}<button type="button" aria-label="${escapeHtml(x)} sağlayıcısını kaldır" onclick="removeProvider(${i})">×</button></span>`).join(''):'<div class="empty">Sağlayıcı listesi boş.</div>';
+  window.TOSUNChargeRegistryUI?.render();
+  D.providerManager.innerHTML=db.providers.length?db.providers.map(x=>`<span class="provider-chip">${escapeHtml(x)}</span>`).join(''):'<div class="empty">Eski sağlayıcı listesi boş.</div>';
 }
 function renderSettings(){
   const s=db.settings;
@@ -1332,7 +1327,8 @@ D.chargeForm.addEventListener('submit',e=>{
   if(item.preChargeConsumption!==null&&(!(item.odo>0)||!Number.isFinite(item.preChargeConsumption)||item.preChargeConsumption<5||item.preChargeConsumption>60))return alert('Şarj öncesi sayaç için gerçek kilometre ve 5–60 kWh/100 km arası değer gerekli. Bilinmiyorsa boş bırakın.');
   if(hasSocValue(item.startSoc)&&hasSocValue(item.endSoc)&&item.endSoc<=item.startSoc)return alert('Bitiş SOC, başlangıç SOC değerinden büyük olmalı.');
   if(item.scope==='owner_current'&&((item.odo&&item.odo<Number(db.settings.trackingStartOdo))||odoUnknown))item.scope='owner_history';
-  const i=db.charges.findIndex(x=>x.id===id);i>=0?db.charges[i]={...db.charges[i],...item}:db.charges.push(item);
+  const i=db.charges.findIndex(x=>x.id===id);try{if(!window.TOSUNChargeRegistryUI)throw Error('EPDK seçim modülü yüklenemedi. Sayfayı yenileyin.');Object.assign(item,window.TOSUNChargeRegistryUI.fields(i>=0?db.charges[i]:null));}catch(err){return alert(err.message);}
+  i>=0?db.charges[i]={...db.charges[i],...item}:db.charges.push(item);
   if(item.scope==='owner_current'){
     const endMs=chargeEndMs(item),at=endMs?new Date(endMs).toISOString():item.date;
     updateCurrentState(item.odo,item.endSoc,at);
@@ -1340,12 +1336,12 @@ D.chargeForm.addEventListener('submit',e=>{
   save();resetCharge();
 });
 function resetCharge(){
-  D.chargeForm.reset();D.chargeId.value='';D.chargeType.value='AC';D.chargeScope.value='owner_current';D.chargeTempSource.value='manual';D.chargeParking.value='unknown';D.chargeOdo.disabled=false;D.chargeOdo.placeholder='Örn. 33537';if(D.chargeWeatherStatus){D.chargeWeatherStatus.textContent='Koordinat kaydedilmez.';D.chargeWeatherStatus.dataset.observedAt='';}setDefaultDateTimes();updateChargePreview();
+  D.chargeForm.reset();D.chargeId.value='';D.chargeType.value='AC';D.chargeScope.value='owner_current';D.chargeTempSource.value='manual';D.chargeParking.value='unknown';D.chargeOdo.disabled=false;D.chargeOdo.placeholder='Örn. 33537';if(D.chargeWeatherStatus){D.chargeWeatherStatus.textContent='Koordinat kaydedilmez.';D.chargeWeatherStatus.dataset.observedAt='';}setDefaultDateTimes();window.TOSUNChargeRegistryUI?.reset();updateChargePreview();
 }D.chargeReset.onclick=resetCharge;
 window.editCharge=id=>{
   const x=db.charges.find(v=>v.id===id);if(!x)return;showTab('charges');D.chargeOdoUnknown.checked=(x.odo==null&&x.scope==='owner_history');D.chargeOdo.disabled=D.chargeOdoUnknown.checked;
-  if(x.provider&&![...D.chargeProvider.options].some(o=>o.value===x.provider))D.chargeProvider.add(new Option(`${x.provider} (kayıtlı)`,x.provider));
   for(const [el,val] of [[D.chargeId,x.id],[D.chargeDate,x.date],[D.chargeOdo,x.odo],[D.chargeStartSoc,x.startSoc],[D.chargeEndSoc,x.endSoc],[D.chargePreConsumption,x.preChargeConsumption],[D.chargeType,x.type],[D.chargeScope,x.scope||'owner_current'],[D.chargePower,x.power],[D.chargeEnergy,x.energy],[D.chargeDuration,x.durationMin],[D.chargeProvider,x.provider],[D.chargeCost,x.cost],[D.chargeTemp,x.temp],[D.chargeTempSource,x.tempSource||'manual'],[D.chargeBatteryTemp,x.batteryTemp],[D.chargeParking,x.parking||'unknown'],[D.chargeParkHours,x.parkHours],[D.chargePreDriveMin,x.preDriveMin],[D.chargeLocation,x.location],[D.chargeNotes,x.notes]])el.value=val??'';
+  window.TOSUNChargeRegistryUI?.edit(x);
   if(D.chargeWeatherStatus){D.chargeWeatherStatus.dataset.observedAt=x.weatherObservedAt||'';D.chargeWeatherStatus.textContent=x.tempSource==='open-meteo'?'Otomatik hava verisi kaydı':'Koordinat kaydedilmez.';}updateChargePreview();window.scrollTo({top:120,behavior:'smooth'});
 };
 window.deleteCharge=id=>{if(confirm('Bu şarj kaydı silinsin mi?')){db.charges=db.charges.filter(x=>x.id!==id);save()}};
@@ -1663,7 +1659,7 @@ byId('localHistoryRestore')?.addEventListener('click',()=>{
 D.importJsonInput.onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const obj=JSON.parse(await f.text());if(!obj.settings||!Array.isArray(obj.charges)||!Array.isArray(obj.trips)||!Array.isArray(obj.sohTests))throw new Error();if(confirm('Mevcut veriler içe aktarılan yedekle değiştirilsin mi? Önce mevcut JSON yedeğiniz indirilecektir.')){window.TOSUNDataSafety?.captureLocal(db,{reason:'JSON içe aktarma öncesi',force:true});download(`TOSUN_ice_aktarma_oncesi_${new Date().toISOString().slice(0,10)}.json`,JSON.stringify(db,null,2),'application/json');db=migrate(obj);save()}}catch{alert('Geçersiz yedek dosyası.')}e.target.value=''};
 function csvEscape(v){const s=String(v??'');return '"'+s.replaceAll('"','""')+'"'}
 function exportCsv(name,headers,rows){const csv='\ufeff'+[headers,...rows].map(r=>r.map(csvEscape).join(';')).join('\n');download(name,csv,'text/csv;charset=utf-8')}
-D.exportChargesCsv.onclick=()=>exportCsv('sarj_kayitlari.csv',['Tarih','Km','Baslangic SOC','Bitis SOC','Tur','Donem','Sure dk','Ortalama Guc kW','Maks Guc kW','Ortalama C-rate','Maks C-rate','Enerji kWh','Saglayici','Maliyet TL','Ortam Sicakligi','Sicaklik Kaynagi','Batarya Sicakligi','Park Ortami','Park Saati','Sarj Oncesi Surus dk','Konum','Not','Sarj oncesi sayac kWh/100 km'],db.charges.map(x=>[x.date,x.odo,x.startSoc,x.endSoc,x.type,scopeLabel(x.scope),x.durationMin,chargeAveragePower(x),x.power,chargeAverageCRate(x),chargePeakCRate(x),x.energy,x.provider,x.cost,x.temp,x.tempSource,x.batteryTemp,x.parking,x.parkHours,x.preDriveMin,x.location,x.notes,x.preChargeConsumption]));
+D.exportChargesCsv.onclick=()=>exportCsv('sarj_kayitlari.csv',['Tarih','Km','Baslangic SOC','Bitis SOC','Tur','Donem','Sure dk','Ortalama Guc kW','Maks Guc kW','Ortalama C-rate','Maks C-rate','Enerji kWh','Saglayici','Maliyet TL','Ortam Sicakligi','Sicaklik Kaynagi','Batarya Sicakligi','Park Ortami','Park Saati','Sarj Oncesi Surus dk','Konum','Not','Sarj oncesi sayac kWh/100 km','EPDK istasyon no','EPDK istasyon adi','EPDK adres','EPDK il','Eski saglayici adi','Saglayici kaynagi'],db.charges.map(x=>[x.date,x.odo,x.startSoc,x.endSoc,x.type,scopeLabel(x.scope),x.durationMin,chargeAveragePower(x),x.power,chargeAverageCRate(x),chargePeakCRate(x),x.energy,x.provider,x.cost,x.temp,x.tempSource,x.batteryTemp,x.parking,x.parkHours,x.preDriveMin,x.location,x.notes,x.preChargeConsumption,x.stationId,x.stationName,x.stationAddress,x.stationProvince,x.providerOriginal,x.providerSource]));
 D.exportConsumptionCsv.onclick=()=>exportCsv('tuketim_sayac_kayitlari.csv',['Tarih','Km','Son Sarjdan Beri kWh/100km','Not'],db.consumptionSnapshots.map(x=>[x.date,x.odo,x.sinceCharge,x.notes]));
 D.exportTripsCsv.onclick=()=>exportCsv('surus_kayitlari.csv',['Tarih','Mesafe km','Tuketim kWh/100','Baslangic SOC','Bitis SOC','Sicaklik','Rota','Not'],db.trips.map(x=>[x.date,x.distance,x.consumption,x.startSoc,x.endSoc,x.temp,x.route,x.notes]));
 D.exportDriveSessionsCsv.onclick=()=>exportCsv('surus_park_zaman_kayitlari.csv',['Baslangic','Bitis','Baslangic km','Bitis km','Baslangic SOC','Bitis SOC','Mesafe km','Tuketim kWh/100 km','Tam kayit'],db.driveSessions.map(x=>[x.startAt,x.endAt,x.startOdo,x.endOdo,x.startSoc,x.endSoc,x.distance,x.consumption,x.complete?'Evet':'Hayir']));
