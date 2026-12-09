@@ -1,3 +1,9 @@
+# v0.27.0 — Kararlı bütünleşik EV yolculuk planlama ve aktarım altyapısı
+
+- Bağımsız aktarım köprüsü ve doğrudan uygun planlar aynı aktarım panelini kullanır; GEZ teyitleri, yedek istasyonlar, etaplar ve dosyalar ortak.
+- Bağımsız doğrulanmış geometriye göre sınırlı teknik geçişler, sağlayıcı ve SOC tutarlılık kontrolü. TomTom doğrudan aktarım izni bekleniyor.
+- 98/98 otomatik test; sentetik tarayıcı testleri ve gerçek cihaz kabul sınırları: [Kullanım ve kabul kılavuzu](TOSUN_V0270_KILAVUZU.md).
+
 # v0.26.8 — Akıllı navigasyon aktarım köprüsü, EV optimizasyonu ve cihaz konumu
 
 - TomTom pilotunun doğrudan aktarım kısıtı korunur. Kullanıcı teyitli bağımsız noktalar ve EPDK verileriyle HeiGIT/OSRM üzerinde ayrı yol, rakım, hava, EV ve aktarım hesabı yapılır.
