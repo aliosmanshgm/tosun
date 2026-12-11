@@ -79,12 +79,12 @@ async function reconcile(){
 }
 async function connect(next){
   if(user?.uid===next.uid&&ready)return;
-  const token=++session;clearTimeout(writeTimer);writeTimer=null;if(unsub)unsub();unsub=null;
+  window.TOSUNLogoSync?.stop();const token=++session;clearTimeout(writeTimer);writeTimer=null;if(unsub)unsub();unsub=null;
   user=next;dataRef=ref(rtdb,`users/${user.uid}/appData`);recoveryRef=ref(rtdb,`users/${user.uid}/recovery`);
   baseline=null;ready=false;dirty=false;conflict=false;writing=false;lastBackupDate='';showConflict(false);userUi();setGate(true,'Bulut verileri güvenli şekilde karşılaştırılıyor…');status('connecting','Bağlanıyor');
   try{
     await reconcile();if(token!==session)return;
-    ready=true;userUi();setGate(false);if(!conflict){status('online',dirty?'Bekliyor':'Senkron');if(dirty)schedule();}
+    ready=true;userUi();window.TOSUNLogoSync?.start(user.uid);setGate(false);if(!conflict){status('online',dirty?'Bekliyor':'Senkron');if(dirty)schedule();}
     unsub=onValue(dataRef,snap=>{
       if(token!==session||!ready||writing)return;
       const incoming=snap.exists()?snap.val():null;
@@ -107,7 +107,13 @@ window.TOSUNEpvysRemote={
   async publish(db,expected,progress){const uid=this.uid(),token=session;if(!uid)throw Error('Firebase oturumu hazır değil.');const root=`users/${uid}/epvysRegistry`,active=ref(rtdb,root+'/active'),before=(await get(active)).val();if((before?.rev||null)!==(expected||null))throw Error('Bulut sürümü değişti. Yerel veri korunuyor; önce bulut kontrolü yapın.');const packed=window.TOSUNEpvysCloud.pack(db),rev='v_'+Date.now()+'_'+crypto.randomUUID(),base=root+'/versions/'+rev;const check=()=>{if(token!==session||this.uid()!==uid)throw Error('Oturum değişti.');};check();for(let i=0;i<packed.chunks.length;i++){check();await set(ref(rtdb,`${base}/chunks/p${i}`),packed.chunks[i]);progress?.(i+1,packed.chunks.length);}check();await set(ref(rtdb,base+'/history'),packed.history);check();const m={schema:1,rev,chunks:packed.chunks.length,count:packed.count,bytes:packed.bytes,at:new Date().toISOString(),previous:before?.rev||''};const tx=await runTransaction(active,current=>(current?.rev||null)===(expected||null)?m:undefined,{applyLocally:false});if(!tx.committed){await set(ref(rtdb,base),null).catch(()=>{});throw Error('Bulut sürümü değişti. Yerel veri korunuyor.');}check(); // Keep current and immediately preceding immutable versions. Never delete an unpublished version from another device.
   if(before?.previous&&before.previous!==before.rev&&/^v_[a-zA-Z0-9_-]+$/.test(before.previous))await set(ref(rtdb,root+'/versions/'+before.previous),null).catch(()=>{});return m;}
 };
-function disconnect(){++session;clearTimeout(writeTimer);writeTimer=null;if(unsub)unsub();unsub=null;ready=false;dirty=false;writing=false;conflict=false;user=null;baseline=null;dataRef=null;recoveryRef=null;showConflict(false);userUi();setGate(true,'Uygulamayı kullanmak için Firebase hesabınızla giriş yapın.');status('local','Kilitli');}
+// Small independent, authenticated logo library. RTDB transactions merge disjoint brand edits.
+window.TOSUNLogoRemote={
+  connection(cb,onError){return onValue(ref(rtdb,'.info/connected'),s=>cb(s.val()===true),onError);},
+  watch(cb,onError){if(!ready||!user)throw Error('Firebase oturumu hazır değil.');const uid=user.uid,token=session;return onValue(ref(rtdb,`users/${uid}/brandLogos`),s=>{if(token===session&&user?.uid===uid)cb(s.val());},onError);},
+  async commit(ops){if(!ready||!user)throw Error('Firebase oturumu hazır değil.');const uid=user.uid,token=session,location=ref(rtdb,`users/${uid}/brandLogos`);const result=await runTransaction(location,current=>{if(token!==session||user?.uid!==uid)return undefined;const next=window.TOSUNLogoLibrary.propose(current,ops);return next===undefined?undefined:JSON.parse(JSON.stringify(next));},{applyLocally:false});if(token!==session||user?.uid!==uid)throw Error('Oturum değişti.');return {committed:result.committed};}
+};
+function disconnect(){window.TOSUNLogoSync?.stop();++session;clearTimeout(writeTimer);writeTimer=null;if(unsub)unsub();unsub=null;ready=false;dirty=false;writing=false;conflict=false;user=null;baseline=null;dataRef=null;recoveryRef=null;showConflict(false);userUi();setGate(true,'Uygulamayı kullanmak için Firebase hesabınızla giriş yapın.');status('local','Kilitli');}
 window.addEventListener('t10x:data-changed',()=>{dirty=true;if(!ready||!user)return;if(conflict){message('Bu cihazda yeni kayıtlar var. Çakışma çözülmeden buluta aktarılmayacak.',true);return;}schedule();});
 async function chooseRemote(){
   if(!user||!ready||writing)return;

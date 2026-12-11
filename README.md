@@ -1,3 +1,12 @@
+# v0.27.4 — Merkezi sağlayıcı logo kütüphanesi
+
+- Firebase Realtime Database üzerinde UID kapsamlı küçük logo kütüphanesi ve güvenli marka bazlı eşitleme.
+- Eski v0.27.3 yerel logolarını açık onayla kayıpsız aktarım; başka cihazdaki kayıtların üzerine otomatik yazılmaz.
+- Google Drive özel orijinal görsel ve JSON yedek arşivi, ayrı 96×96 eski kopya seçeneği, yerel önbellek ve arşiv durumu.
+- 114 otomatik test ve kontrollü Chromium kabul testi. Canlı Firebase/Drive doğrulaması kullanıcı kabulünde yapılır. [Kurulum ve kullanım](TOSUN_V0274_MERKEZI_LOGO_KILAVUZU.md).
+
+---
+
 # v0.27.3 — Güncel şarj fiyatları, harita etiketleri ve logo kataloğu
 
 - Kampanya yöntemine göre açık alan etiketi ve güncel genel fiyat üzerinden canlı taslak hesap.
