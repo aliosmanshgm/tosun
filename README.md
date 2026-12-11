@@ -1,3 +1,12 @@
+# v0.27.4b — Logo kütüphanesi kapasite düzeltmesi
+
+- 750.000 karakterlik görsel verisi sınırı 6.000.000 ASCII bayta, toplam UTF-8 JSON sınırı 7 MB’a çıkarıldı; 300 marka kaydı sınırı korundu.
+- Yeni 96×96 PNG görseller 14.000 karakteri geçmeyecek şekilde optimize edilir; orijinal dosya korunur. Eski logolar otomatik değiştirilmez.
+- UID bazlı IndexedDB önbelleği, eski yerel önbelleğin korunması, kapasite göstergesi, 9 MB JSON yedek sınırı ve büyük Drive yedeği için yükleme oturumu. Drive arşiv işaretlemesi tek marka kaydına uygulanır.
+- 116 otomatik test; 177 sentetik markalı kontrollü tarayıcı testi ve kaynak kataloğu regresyon testi. Gerçek Firebase, Google Drive ve tarayıcı IndexedDB saha kabulü yapılmadı. [Kılavuz](TOSUN_V0274B_LOGO_KAPASITE_KILAVUZU.md).
+
+---
+
 # v0.27.4a — Logo kaynak erişimi düzeltmesi
 
 - CORS/ağ, HTTP ve zaman aşımı ayrımı; tek satırdan yerel dosya ile devam.
