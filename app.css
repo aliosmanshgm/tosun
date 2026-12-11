@@ -939,3 +939,8 @@ input[type="time"]::-webkit-datetime-edit{
 
 /* v0.27.2 brand badges: no official logo is fabricated. */
 .tosun-provider-logo,.tosun-provider-abbr{display:inline-flex;width:36px;height:36px;vertical-align:middle;border-radius:8px;align-items:center;justify-content:center;flex-shrink:0;margin-right:6px}.tosun-provider-logo{object-fit:contain;background:white;border:1px solid #c6d0d3;padding:2px}.tosun-provider-abbr{background:var(--brand-bg,#176b7d);color:#fff;font-size:11px;font-weight:800;letter-spacing:.02em}.tosun-brand-inline{display:inline-flex;align-items:center}.sc-list-text .tosun-brand-inline{margin-bottom:3px}#campaignPanel,#logoPanel{min-width:0;max-width:100%;overflow-wrap:anywhere}#campaignPanel .oc-table-wrap{max-width:100%;overflow:auto}
+
+/* v0.27.3 read-only tariff information */
+.tosun-station-price{font-weight:650;color:var(--text,#17434a);overflow-wrap:anywhere}.maplibregl-popup .tosun-station-price{color:#17434a}.tosun-station-price small{font-weight:normal}#campaignLiveBox input{max-width:240px}#campaignLivePrice{overflow-wrap:anywhere;margin-bottom:0}#logoCatalogResults .oc-row-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:6px 0}#logoCatalogResults select{min-width:0;max-width:100%;flex:1 1 200px}#logoCatalogResults a{flex:1 1 130px;overflow-wrap:anywhere}
+
+#logoBatchResults .oc-row-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:6px 0}#logoBatchResults select{min-width:0;max-width:100%;flex:1 1 200px}#logoBatchResults span{flex:1 1 130px;overflow-wrap:anywhere}

@@ -58,11 +58,11 @@ with sync_playwright() as w, TemporaryDirectory() as td:
  out=Path(td)/'template.xlsx'
  with page.expect_download() as dl: page.locator('#tariffExcelExport').click()
  dl.value.save_as(str(out))
- wb=load_workbook(out);ws=wb['Tarifeler'];assert ws.max_row==5 and ws.max_column==17
+ wb=load_workbook(out);ws=wb['01 Genel Tarifeler'];assert ws.max_row==5 and ws.max_column==17
  today=page.evaluate('TOSUNChargeTariffs.localTime().date')
  row=next(i for i in range(2,ws.max_row+1) if ws.cell(i,2).value=='Trugo' and ws.cell(i,3).value=='DC')
  ws.cell(row,4,12.5);ws.cell(row,5,today);ws.cell(row,14,today);ws.cell(row,15,'Synthetic provider confirmation');file1=Path(td)/'edited.xlsx';wb.save(file1)
- page.locator('#tariffExcelFile').set_input_files(str(file1));page.locator('#tariffExcelConfirm').check();page.locator('#tariffExcelPreview').click();page.wait_for_function("!document.getElementById('tariffExcelApply').disabled")
+ page.locator('#tariffExcelFile').set_input_files(str(file1));page.locator('#tariffExcelPreview').click();page.wait_for_function("document.getElementById('tariffExcelFeedback').textContent.includes('tarife teyidi gerekli')");assert page.locator('#tariffExcelApply').is_disabled();page.locator('#tariffExcelConfirm').check();page.wait_for_function("!document.getElementById('tariffExcelApply').disabled")
  assert '1 yeni sürüm' in page.locator('#tariffExcelFeedback').inner_text()
  assert page.evaluate('TOSUNChargeTariffs.normalize(T10XApp.getData().tariffs).records.length===0')
  page.locator('#tariffExcelApply').click()
@@ -80,5 +80,5 @@ with sync_playwright() as w, TemporaryDirectory() as td:
   page.set_viewport_size({'width':width,'height':900});page.wait_for_timeout(50)
   assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),width
  assert not errors,errors
- print('PASS v0.27.1: EPDK-only list, bulk migration, exact station picker and metadata-only save, private choice, real XLSX export/openpyxl edit/import, idempotency, formula rejection, responsive layout.')
+ print('PASS v0.27.3: EPDK-only list, bulk migration, exact station picker and metadata-only save, private choice, real XLSX export/openpyxl edit/import, idempotency, formula rejection, responsive layout.')
  b.close()

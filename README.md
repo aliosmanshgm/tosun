@@ -1,3 +1,13 @@
+# v0.27.3 — Güncel şarj fiyatları, harita etiketleri ve logo kataloğu
+
+- Kampanya yöntemine göre açık alan etiketi ve güncel genel fiyat üzerinden canlı taslak hesap.
+- EPDK soket bazında AC/DC fiyatları, geçerli kişisel/kampanyalı fiyat, bilinmeyen ve farklı fiyat aralığı; istasyon listesi, detay ve iki haritada yerel fiyat etiketleri.
+- TümŞarjlar kaynak bağlantıları, yerel HTML katalog eşleştirmesi ve çoklu logo dosyası yükleme. Gerçek üçüncü taraf logoları pakete dahil edilmemiştir.
+- Excel önizlemesi kullanıcı teyidinden önce yapılabilir; onay ve ücretsiz tarife kontrolü kaydetme aşamasında zorunludur.
+- 108 otomatik test, kontrollü tarayıcı kabulü. [Kullanım ve sınırlar](TOSUN_V0273_FIYAT_HARITA_LOGO_KILAVUZU.md).
+
+---
+
 # v0.27.2 — Akıllı şarj tarifeleri, kampanya, kişisel hak ve marka simgeleri
 
 - Genel fiyat geçmişinden bağımsız tarihli yüzde, tutar ve sabit fiyat kampanyaları; sağlayıcıya özel kişisel hak, araç marka/model, nominal güç, istasyon/soket ve saat koşulları. Teyitsiz uzatma ve indirim birleştirme yok.
