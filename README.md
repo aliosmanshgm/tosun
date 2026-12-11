@@ -1,3 +1,14 @@
+# v0.27.2 — Akıllı şarj tarifeleri, kampanya, kişisel hak ve marka simgeleri
+
+- Genel fiyat geçmişinden bağımsız tarihli yüzde, tutar ve sabit fiyat kampanyaları; sağlayıcıya özel kişisel hak, araç marka/model, nominal güç, istasyon/soket ve saat koşulları. Teyitsiz uzatma ve indirim birleştirme yok.
+- Uygun normal fiyat üzerinden otomatik indirim, süre dolunca normal fiyata dönüş; EV maliyet optimizasyonu, fiyat kontrolü ve uygulama içi son gün hatırlatmaları.
+- Üç sayfalı XLSX export/import, hatada tamamı reddedilir. Eski Excel, genel tarife geçmişi ve gerçekleşen şarj tutarları korunur.
+- Marka kısaltmaları ve kullanıcı yüklemeli logo; Trugo ve ZES için onaylı kaynak alımı. İki haritanın yakınlaştırılmış istasyon katmanlarına eklenen semboller. Gerçek logo dosyaları paketlenmemiştir.
+- 105/105 otomatik test; izole DOM ve MapLibre simülasyonlu tarayıcı kabulü. Canlı kullanıcı kabulü gerekli.
+- [Kullanım, kaynak ve kabul notu](TOSUN_V0272_TARIFE_KAMPANYA_LOGO_KILAVUZU.md).
+
+---
+
 # v0.27.1 — EPDK sağlayıcı/istasyon eşleştirme ve Excel tarife yönetimi
 
 - Tarife özeti ve yeni şarj kayıtları, EPDK REST marka listesine dayanır. Eski kişisel adlar arşivde ve geçmiş kayıt eşleştirme panelinde korunur.

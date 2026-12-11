@@ -25,6 +25,7 @@ for(const e of c.extensions||[]){if(dateOk(e.endDate)||Number.isFinite(Number(e.
 const service=globalThis.T10XService||(typeof module==='object'&&module.exports?require('./service-model.js'):null);
 for(const r of service?.reminderSources(db.service)||[]){const days=daysBetween(today,r.date);rows.push({...r,source:'service',daysLeft:days,kmRemaining:null,dueOdo:null,state:days!==null&&days<0?'expired':'upcoming'});}
 if(globalThis.T10XTire){for(const alert of globalThis.T10XTire.tireAlerts(db.tires,{today})){add(alert.id,alert.title,alert.date,null,'tires');if(!alert.date)rows.push({id:alert.id,title:alert.title,date:'',daysLeft:null,kmRemaining:null,source:'tires',state:'expired'});}}
+const tariffs=globalThis.TOSUNChargeTariffs||(typeof module==='object'&&module.exports?require('./charge-tariff-model'):null);for(const r of tariffs?.benefitReminders(db.tariffs,today)||[])add(r.id,r.title,r.date,null,'tariffs');
 rows.push(...(globalThis.TOSUNVehicleFile?.reminders(db,today)||[]));
 return rows.sort((a,b)=>{const urgent=x=>x.state==='expired'?-1:x.daysLeft===null?999999:x.daysLeft;return urgent(a)-urgent(b)||a.title.localeCompare(b.title,'tr');});}
 function icsEscape(s){return String(s??'').replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/;/g,'\\;').replace(/,/g,'\\,');}
