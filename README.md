@@ -1,3 +1,11 @@
+# v0.27.4a — Logo kaynak erişimi düzeltmesi
+
+- CORS/ağ, HTTP ve zaman aşımı ayrımı; tek satırdan yerel dosya ile devam.
+- Kaydedilmiş tam HTML sayfası ve görsel klasörü ile toplu marka eşleştirme. Mevcut logolar korunur.
+- 114 önceki otomatik test ve yeni kontrollü Chromium kabul testi. Canlı kaynak erişimi doğrulanmadı. [Kullanım](TOSUN_V0274A_LOGO_KAYNAK_DUZELTME_KILAVUZU.md).
+
+---
+
 # v0.27.4 — Merkezi sağlayıcı logo kütüphanesi
 
 - Firebase Realtime Database üzerinde UID kapsamlı küçük logo kütüphanesi ve güvenli marka bazlı eşitleme.
