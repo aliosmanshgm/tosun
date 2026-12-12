@@ -35,13 +35,50 @@ const num=x=>present(x)&&Number.isFinite(Number(x))?Number(x):null;
 const record=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 const arr=(d,k)=>Array.isArray(d?.[k])?d[k].filter(record):[];
 const dateOk=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s+'T12:00:00Z'))&&new Date(s+'T12:00:00Z').toISOString().slice(0,10)===s;
-function inspect(d){
-  const issues=[];const add=(level,code,where,detail)=>{if(issues.length<MAX_ISSUES)issues.push({level,code,where,detail});};
-  if(!record(d)){add('error','DATA_INVALID','Veri tabanı','Kayıt yapısı okunamadı.');return{issues,errors:1,warnings:0,checkedAt:new Date().toISOString()};}
   const checks=[['charges','Şarj'],['trips','Sürüş'],['consumptionSnapshots','Tüketim'],['sohTests','SOH'],['socSnapshots','SOC'],['driveSessions','Sürüş dönemi'],['maintenance.records','Bakım'],['coverage.policies','Poliçe'],['coverage.extensions','Ek teminat'],['service.visits','Servis ziyareti'],['service.issues','Arıza'],['service.actions','Müdahale'],['service.components','Bileşen'],['service.interactions','Görüşme'],['service.partOrders','Parça talebi'],['service.followUps','Takip görevi'],['inspection.records','Muayene'],['phase5.documents','Belgeler'],['vehicleIdentity.reports','Ekspertiz'],['vehicleFileExtras.tax','MTV'],['vehicleFileExtras.roadhelp','Yol yardım'],['tires.sets','Lastik seti'],['tires.events','Lastik hareketi'],['tires.hotels','Lastik oteli'],['tires.measurements','Lastik ölçümü'],['tires.services','Lastik işlemleri'],['costs.manual','Kişisel giderler'],['tires.units','Fiziksel lastikler'],['tires.positions','Lastik konumları'],['tires.unitMeasurements','Lastik bazlı ölçümler'],['tasks.manual','Kişisel görevler'],['tasks.decisions','Görev işlem geçmişi'],['tariffs.records','Şarj tarifesi'],['tariffs.aliases','Tarife sağlayıcı eşleştirmesi'],['tariffs.campaigns','Şarj kampanyası'],['tariffs.entitlements','Kişisel şarj hakkı'],['journeys.records','Yolculuk karşılaştırması'],['travelTemplates.records','Seyahat şablonu']];
+const readPath=(d,path)=>path.split('.').reduce((a,key)=>a?.[key],d);
+function previewRestore(current,raw,migrate){
+  if(!record(raw)||!record(raw.settings)||!['charges','trips','sohTests'].every(k=>Array.isArray(raw[k])))
+    throw Error('Araç ayarları veya temel kayıt listeleri eksik.');
+  if(raw.meta!=null&&(!record(raw.meta)||Number(raw.meta.schemaVersion)>25))
+    throw Error('Uyumsuz yedek sürümü.');
+  for(const [path,label] of checks){
+    const group=path.split('.')[0],items=readPath(raw,path);
+    if(path.includes('.')&&raw[group]!=null&&!record(raw[group]))throw Error(label+' bölümü bozuk.');
+    if(items!==undefined&&(!Array.isArray(items)||!items.every(record)))throw Error(label+' listesi bozuk.');
+  }
+  const candidate=migrate(structuredClone(raw)),changes=[];
+  for(const [path,label] of checks){
+    const before=readPath(current,path)?.length||0,after=readPath(candidate,path)?.length||0;
+    if(after<(readPath(raw,path)?.length||0))throw Error(label+' kayıtları dönüştürmede eksildi.');
+    if(before!==after)changes.push({label,before,after});
+  }
+  const report=inspect(candidate);
+  return {candidate,changes,report};
+}
+function inspect(d){
+  const issues=[];let errors=0,warnings=0;
+  const add=(level,code,where,detail)=>{
+    const item={level,code,where,detail};
+    if(level==='error'){
+      errors++;
+      if(errors<=MAX_ISSUES){issues.splice(errors-1,0,item);if(issues.length>MAX_ISSUES)issues.pop();}
+    }else{warnings++;if(issues.length<MAX_ISSUES)issues.push(item);}
+  };
+  if(!record(d)){add('error','DATA_INVALID','Veri tabanı','Kayıt yapısı okunamadı.');return{issues,errors:1,warnings:0,checkedAt:new Date().toISOString()};}
+
   function read(path){return path.split('.').reduce((a,key)=>a?.[key],d);}
   for(const [path,label] of checks){const items=read(path);if(items!==undefined&&!Array.isArray(items)){add('error','ARRAY_EXPECTED',label,'Beklenen kayıt listesi yapısı geçersiz.');continue;}const seen=new Set();for(const item of items||[]){if(!record(item)){add('error','RECORD_INVALID',label,'Geçersiz kayıt bulundu.');continue;}if(!present(item.id)){add('warning','MISSING_ID',label,'Kimliği bulunmayan kayıt var.');continue;}const id=String(item.id);if(seen.has(id))add('error','DUPLICATE_ID',label,`Mükerrer kayıt kimliği: ${id.slice(0,50)}`);seen.add(id);}}
-  const c=arr(d,'charges');
+  const c=arr(d,'charges'),sessions=new Map();
+  for(const [i,x] of c.entries()){
+    const odo=num(x.odo),energy=num(x.energy),start=num(x.startSoc),end=num(x.endSoc);
+    if(typeof x.date!=='string'||!/^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(x.date)||!dateOk(x.date.slice(0,10))||
+       !Number.isFinite(Date.parse(x.date))||odo===null||!(energy>0)||start===null||end===null)continue;
+    const key=JSON.stringify([x.scope||'owner_current',x.date,odo,energy,start,end]);
+    if(sessions.has(key))add('warning','CHARGE_REPEAT','Olası çift şarj kaydı',
+      x.date+' · '+odo+' km · '+energy+' kWh · Liste sıraları '+sessions.get(key)+' ve '+(i+1)+'. Fişleri karşılaştırın.');
+    else sessions.set(key,i+1);
+  }
   for(const x of c){if(!x||typeof x!=='object')continue;const start=num(x.startSoc),end=num(x.endSoc),e=num(x.energy),duration=num(x.durationMin);if(start!==null&&(start<0||start>100)||end!==null&&(end<0||end>100))add('error','SOC_RANGE','Şarj kaydı',`${x.date||'Tarihsiz'}: SOC %0–100 aralığı dışında.`);if(start!==null&&end!==null&&end<start)add('warning','SOC_REVERSED','Şarj kaydı',`${x.date||'Tarihsiz'}: bitiş SOC başlangıçtan küçük.`);if(e!==null&&e<0||duration!==null&&duration<=0)add('warning','CHARGE_VALUE','Şarj kaydı',`${x.date||'Tarihsiz'}: enerji veya süre olağan dışı.`);if(e===null)add('warning','MISSING_ENERGY','Şarj kaydı',`${x.date||'Tarihsiz'}: kWh bilinmediği için enerji toplamında kullanılamaz.`);}
   const settings=d.settings||{};const current=num(settings.currentOdo),own=num(settings.ownershipStartOdo);if(current!==null&&own!==null&&current<own)add('error','ODO_REGRESSION','Araç kilometresi',`Güncel ${current} km, sahiplik başlangıcı ${own} km'den küçük.`);
   const sn=arr(d,'socSnapshots');const byStamp=new Map();for(const x of sn){if(!x||!x.at)continue;const stamp=String(x.at),soc=num(x.soc);if(soc!==null&&(soc<0||soc>100))add('error','SOC_RANGE','SOC gözlemleri',`${stamp}: geçersiz SOC.`);const old=byStamp.get(stamp);if(old!==undefined&&soc!==null&&old!==soc)add('warning','SOC_CONFLICT','SOC gözlemleri',`${stamp}: aynı anda farklı SOC değerleri.`);if(soc!==null)byStamp.set(stamp,soc);}
@@ -72,7 +109,7 @@ function inspect(d){
     if(r.relation==='orphan')add('warning','DOCUMENT_ORPHAN','Belge merkezi','Belgenin kaynak kaydı bulunamadı.');
     const k=F.refKey(r);if(refs.has(k))add('warning','DOCUMENT_DUPLICATE','Belge merkezi','Aynı kayıt ve bağlantı için birden fazla referans var.');refs.add(k);
   }}catch{add('warning','DOCUMENT_CHECK_UNAVAILABLE','Belge merkezi','Belge ilişkileri kontrol edilemedi; kayıt yapısını inceleyin.');}}
-  return{issues,errors:issues.filter(x=>x.level==='error').length,warnings:issues.filter(x=>x.level==='warning').length,checkedAt:new Date().toISOString(),truncated:issues.length===MAX_ISSUES};
+  return{issues,errors,warnings,checkedAt:new Date().toISOString(),truncated:errors+warnings>MAX_ISSUES};
 }
 function listLocal(){try{const v=JSON.parse(localStorage.getItem(BACKUP_KEY)||'[]');return Array.isArray(v)?v:[];}catch{return[];}}
 function captureLocal(data,{reason='Yerel değişiklik',force=false}={}){
@@ -90,5 +127,5 @@ function captureLocal(data,{reason='Yerel değişiklik',force=false}={}){
 }
 function trimLocal(keep=3){try{const list=listLocal();localStorage.setItem(BACKUP_KEY,JSON.stringify(list.slice(0,Math.max(0,keep))));return true;}catch{return false;}}
 function getLocal(id){const entry=listLocal().find(x=>x.id===id);return entry?.data||null;}
-return{canonical,serialize,same,fingerprint,proposeWrite,initialDecision,inspect,listLocal,captureLocal,getLocal,trimLocal};
+return{previewRestore,canonical,serialize,same,fingerprint,proposeWrite,initialDecision,inspect,listLocal,captureLocal,getLocal,trimLocal};
 });

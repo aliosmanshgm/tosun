@@ -1631,7 +1631,7 @@ function renderIntegrity(){
   summary.textContent=r.errors||r.warnings?`${r.errors} önemli tutarsızlık, ${r.warnings} inceleme notu. Kayıtlar değiştirilmedi.`:'Kontrol edilebilen alanlarda belirgin bir tutarsızlık bulunmadı. Bu, bütün kayıtların doğrulandığı anlamına gelmez.';
   const rows=r.issues.slice(0,40);
   list.innerHTML=rows.map(x=>`<div class="integrity-issue"><strong>${x.level==='error'?'● Hata':'○ Kontrol'} · ${escapeHtml(x.where)}</strong><span>${escapeHtml(x.detail)}</span></div>`).join('');
-  if(r.issues.length>40)list.insertAdjacentHTML('beforeend',`<p class="muted">İlk 40 kayıt gösterildi; toplam ${r.issues.length} bulgu var. Hiçbir kayıt otomatik değiştirilmedi.</p>`);
+  if(r.issues.length>40)list.insertAdjacentHTML('beforeend',`<p class="muted">İlk 40 kayıt gösterildi; toplam ${r.errors+r.warnings} bulgu var. Hiçbir kayıt otomatik değiştirilmedi.</p>`);
 }
 function refreshLocalHistory(){
   const box=byId('localHistorySelect');if(!box)return;
@@ -1646,17 +1646,39 @@ byId('localHistoryDownload')?.addEventListener('click',()=>{
   if(!d)return alert('Önce bir yerel yedek seçin.');
   download(`TOSUN_yerel_kurtarma_${new Date().toISOString().slice(0,10)}.json`,JSON.stringify(d,null,2),'application/json');
 });
+function restoreReviewed(raw){
+  const safety=window.TOSUNDataSafety;
+  const {candidate,changes,report}=safety.previewRestore(db,raw,migrate);
+  const lines=changes.sort((a,b)=>Number(b.before>b.after)-Number(a.before>a.after))
+    .map(x=>x.label+' '+x.before+' → '+x.after);
+  const summary=lines.slice(0,10).join('\n')||'Liste sayıları aynı. İçerikler farklı olabilir.';
+  if(!confirm('Yedek mevcut verilerin yerine geçecek. Bulut eşitlemesi açıksa değişiklikler buluta da gidebilir.\nMevcut → yedek (azalanlar önce)\n'+summary+
+    (lines.length>10?'\nDiğer değişen liste sayısı '+(lines.length-10):'')+
+    '\nKontrol sonucu '+report.errors+' hata, '+report.warnings+' uyarı.\nÖnce mevcut JSON indirilecek. Devam edilsin mi?'))return;
+  download('TOSUN_kurtarma_oncesi_'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(db,null,2),'application/json');
+  if(!safety.captureLocal(db,{reason:'Geri yükleme öncesi',force:true}))
+    throw Error('Yerel kurtarma kopyası oluşturulamadı. İşlem durduruldu.');
+  candidate.meta.updatedAt=new Date().toISOString();
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(candidate));}
+  catch{throw Error('Yedek kaydedilemedi. Mevcut kayıtlar korundu. Tarayıcı alanını kontrol edin.');}
+  db=candidate;
+  window.dispatchEvent(new CustomEvent('t10x:data-changed',{detail:{db:structuredClone(db)}}));
+  window.dispatchEvent(new Event('tosun-personal-data-changed'));
+  try{renderAll();refreshLocalHistory();}
+  catch{alert('Yedek kaydedildi. Ekranı yenileyin.');return;}
+  alert('Yedek yerel olarak açıldı. Bulut durumunu ayrıca kontrol edin.');
+}
 byId('localHistoryRestore')?.addEventListener('click',()=>{
   const d=window.TOSUNDataSafety?.getLocal(byId('localHistorySelect').value);
   if(!d)return alert('Önce bir yerel yedek seçin.');
-  if(!confirm('Seçili yedek bu cihazın verileri yerine açılacak. Önce mevcut veriler JSON olarak indirilecektir. Devam?'))return;
-  window.TOSUNDataSafety.captureLocal(db,{reason:'Yerel kurtarmadan önce',force:true});
-  download(`TOSUN_kurtarma_oncesi_${new Date().toISOString().slice(0,10)}.json`,JSON.stringify(db,null,2),'application/json');
-  db=migrate(d);save();refreshLocalHistory();
-  alert('Yerel kurtarma kopyası açıldı. Bulutta farklı güncellemeler varsa Firebase çakışma koruması devreye girecek.');
+  try{restoreReviewed(d);}catch(err){alert(err.message);}
 });
-
-D.importJsonInput.onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const obj=JSON.parse(await f.text());if(!obj.settings||!Array.isArray(obj.charges)||!Array.isArray(obj.trips)||!Array.isArray(obj.sohTests))throw new Error();if(confirm('Mevcut veriler içe aktarılan yedekle değiştirilsin mi? Önce mevcut JSON yedeğiniz indirilecektir.')){window.TOSUNDataSafety?.captureLocal(db,{reason:'JSON içe aktarma öncesi',force:true});download(`TOSUN_ice_aktarma_oncesi_${new Date().toISOString().slice(0,10)}.json`,JSON.stringify(db,null,2),'application/json');db=migrate(obj);save()}}catch{alert('Geçersiz yedek dosyası.')}e.target.value=''};
+D.importJsonInput.onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{restoreReviewed(JSON.parse(await f.text()));}
+  catch(err){alert(err instanceof SyntaxError?'Geçersiz JSON dosyası.':err.message);}
+  finally{e.target.value='';}
+};
 function csvEscape(v){const s=String(v??'');return '"'+s.replaceAll('"','""')+'"'}
 function exportCsv(name,headers,rows){const csv='\ufeff'+[headers,...rows].map(r=>r.map(csvEscape).join(';')).join('\n');download(name,csv,'text/csv;charset=utf-8')}
 D.exportChargesCsv.onclick=()=>exportCsv('sarj_kayitlari.csv',['Tarih','Km','Baslangic SOC','Bitis SOC','Tur','Donem','Sure dk','Ortalama Guc kW','Maks Guc kW','Ortalama C-rate','Maks C-rate','Enerji kWh','Saglayici','Maliyet TL','Ortam Sicakligi','Sicaklik Kaynagi','Batarya Sicakligi','Park Ortami','Park Saati','Sarj Oncesi Surus dk','Konum','Not','Sarj oncesi sayac kWh/100 km','EPDK istasyon no','EPDK istasyon adi','EPDK adres','EPDK il','Eski saglayici adi','Saglayici kaynagi'],db.charges.map(x=>[x.date,x.odo,x.startSoc,x.endSoc,x.type,scopeLabel(x.scope),x.durationMin,chargeAveragePower(x),x.power,chargeAverageCRate(x),chargePeakCRate(x),x.energy,x.provider,x.cost,x.temp,x.tempSource,x.batteryTemp,x.parking,x.parkHours,x.preDriveMin,x.location,x.notes,x.preChargeConsumption,x.stationId,x.stationName,x.stationAddress,x.stationProvince,x.providerOriginal,x.providerSource]));
