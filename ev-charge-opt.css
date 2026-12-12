@@ -44,3 +44,11 @@
 #rcRows p,#rcStatus{font-size:14px;line-height:1.5}
 #rcPanel button,#rcJump{min-height:44px;white-space:normal;max-width:100%}
 #rcPenalty{width:100%;min-width:0;font-size:16px;min-height:44px}
+
+#rcPanel select,#rcPanel input[type=number]{width:100%;min-width:0;min-height:44px}
+#rcPanel #conditions44{grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr));padding:12px;background:var(--c-surface-2);border-radius:14px}
+#summary44:not(:empty){padding:16px;margin:14px 0;background:#123942;color:white;border-radius:15px}
+#summary44 small{color:#afede3;font-weight:650}
+#summary44 h3,#summary44 p{color:white;margin:8px 0}
+#rcRows small{display:block;margin:6px 0;line-height:1.5}
+#rcRows .warning44{background:var(--c-warn-bg);color:var(--c-warn-fg);padding:10px;border-radius:10px}

@@ -22,37 +22,60 @@ function assess(row,memory,profile,options){
  });
  const sum=k=>stops.reduce((a,t)=>a+t[k],0);
  const wait=sum('wait'),extra=sum('extra'),risk=sum('risk');
- const rate=profile?.ready&&profile.rate>0?profile.rate:null;
- const capacity=profile?.manual?Math.min(s.capacity,profile.capacity):s.capacity;
+ const margin=options.strategy==='cautious'&&profile?.ready&&finite(profile.margin)&&profile.margin>=0?profile.margin:0;
+ const rate=profile?.ready&&finite(profile.rate)&&profile.rate>0?profile.rate*(1+margin):null;
+ const capacity=rate&&profile.manual&&finite(profile.capacity)&&profile.capacity>0?Math.min(s.capacity,profile.capacity):s.capacity;
+ const floor=Math.max(s.reserve,s.destinationTarget-tolerance);
+ const checks=[];
  let minBuffer=null,stressArrival=null;
- // Independent sensitivity check. Hold battery energy added fixed. Do not add weather twice.
- if(rate&&legs.length&&legs.every(l=>finite(l.kwh)&&finite(l.distanceKm)&&l.distanceKm>=0)&&Math.abs(legs.reduce((a,l)=>a+l.distanceKm,0)-p.totalKm)<1){
-  let excess=0;
+ // Compare fixed charges. The route estimate already includes terrain and weather.
+ const complete=legs.length>0&&legs.every(l=>finite(l.kwh)&&finite(l.distanceKm)&&l.distanceKm>=0)&&Math.abs(legs.reduce((a,l)=>a+l.distanceKm,0)-p.totalKm)<1;
+ if(complete){
+  let excess=0,km=0;
   for(const [i,l] of legs.entries()){
-   const modeled=l.kwh/s.capacity,personal=Math.max(l.kwh,l.distanceKm*rate/100)/capacity;
-   excess+=100*Math.max(0,personal-modeled);
-   const end=i===legs.length-1,floor=end?Math.max(s.reserve,s.destinationTarget-tolerance):s.reserve;
-   stressArrival=(end?p.arrivalSoc:l.arrivalSoc)-excess;
-   minBuffer=Math.min(minBuffer??Infinity,stressArrival-floor);
+   if(rate){
+    const modeled=l.kwh/s.capacity,personal=Math.max(l.kwh,l.distanceKm*rate/100)/capacity;
+    excess+=100*Math.max(0,personal-modeled);
+   }
+   const end=i===legs.length-1,limit=end?floor:s.reserve;
+   km+=l.distanceKm;
+   const here=v=>finite(v)&&Math.abs(v-km)<.001;
+   const levels=[l.arrivalSoc];
+   if(end)levels.push(p.arrivalSoc);
+   for(const stop of p.stops)if(here(stop.actualKm))levels.push(stop.arrivalSoc,stop.departureSoc);
+   for(const v of p.visits||[])if(here(v.km)&&soc(v.departureSoc))levels.push(v.departureSoc);
+   stressArrival=Math.min(...levels)-excess;
+   const buffer=stressArrival-limit;
+   checks.push({label:end?'Varış':l.toLabel||'Etap '+(i+1),limit,arrival:stressArrival,buffer});
+   minBuffer=Math.min(minBuffer??Infinity,buffer);
   }
  }
  const cost=finite(p.cost)&&p.cost>=0?p.cost:null;
- return {...row,stops,cost,wait,extra,risk,rate,capacity,minBuffer,stressArrival,
-  adjusted:p.totalMin+wait+extra,belowTarget:p.arrivalSoc+.1<s.destinationTarget,
-  caution:minBuffer!=null&&minBuffer< -1e-6};
+ const blocked=!complete&&(!!rate||options.strategy==='cautious');
+ return {...row,stops,cost,wait,extra,risk,rate,capacity,minBuffer,stressArrival,checks,margin,floor,blocked,
+  adjusted:p.totalMin+wait+extra,belowTarget:(stressArrival??p.arrivalSoc)+.1<s.destinationTarget,
+  caution:blocked||minBuffer!=null&&minBuffer< -1e-6};
 }
-function compare(candidates,memory=new Map(),profile=null,{timeValue=150,failureMinutes=20,preferFavorite=true}={}){
+function compare(candidates,memory=new Map(),profile=null,{timeValue=150,failureMinutes=20,preferFavorite=true,strategy='balanced'}={}){
+ if(!['balanced','fast','economy','cautious'].includes(strategy))throw Error('Stratejiyi kontrol edin.');
  if(!finite(timeValue)||timeValue<0||timeValue>10000||!finite(failureMinutes)||failureMinutes<0||failureMinutes>120)throw Error('Zaman ve aksama ayarlarını kontrol edin.');
- const rows=candidates.map(x=>assess(x,memory,profile,{failureMinutes})).filter(Boolean);
+ const rows=candidates.map(x=>assess(x,memory,profile,{failureMinutes,strategy})).filter(Boolean);
  const priced=rows.length>0&&rows.every(x=>x.cost!==null);
+ const unavailable=strategy==='economy'&&!priced;
  for(const r of rows){
-  r.score=priced?r.cost+(r.adjusted+r.risk)*timeValue/60:r.adjusted+r.risk;
+  r.minutes=r.adjusted+r.risk;
+  r.score=strategy==='fast'||!priced?r.minutes:strategy==='economy'?r.cost:r.cost+r.minutes*timeValue/60;
   r.favorite=preferFavorite&&r.stops.some(t=>t.history?.favorite);
   r.sequence=JSON.stringify(r.stops.map(t=>t.id));
  }
- rows.sort((a,b)=>Number(a.caution)-Number(b.caution)||Number(a.belowTarget)-Number(b.belowTarget)||a.score-b.score||Number(b.favorite)-Number(a.favorite)||a.plan.totalMin-b.plan.totalMin||a.index-b.index);
- for(const r of rows)r.alternative=rows.find(x=>x!==r&&!x.caution&&x.sequence!==r.sequence&&r.stops.some(t=>!x.stops.some(z=>z.id===t.id)))?.index??null;
- return {rows,priced,best:rows.find(x=>!x.caution)??null};
+ const priority=(a,b)=>Number(a.caution)-Number(b.caution)||Number(a.belowTarget)-Number(b.belowTarget);
+ rows.sort((a,b)=>priority(a,b)||(strategy==='cautious'?(b.minBuffer??-Infinity)-(a.minBuffer??-Infinity):0)||a.score-b.score||a.minutes-b.minutes||Number(b.favorite)-Number(a.favorite)||a.index-b.index);
+ for(const r of rows){
+  const others=rows.filter(x=>x!==r&&!x.caution&&x.sequence!==r.sequence);
+  for(const stop of r.stops)stop.backup=others.find(x=>!x.stops.some(z=>z.id===stop.id))?.label||null;
+  r.alternative=others.find(x=>r.stops.some(t=>!x.stops.some(z=>z.id===t.id)))?.index??null;
+ }
+ return {rows,priced,unavailable,best:unavailable?null:rows.find(x=>!x.caution)??null};
 }
 const api={compare};root.TOSUNRouteChoice=api;if(typeof module==='object'&&module.exports)module.exports=api;
 })(globalThis);
