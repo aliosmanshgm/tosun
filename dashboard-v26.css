@@ -107,3 +107,15 @@ html[data-theme="dark"]{--d26-accent:#77d4c7}
 @media(min-width:1200px){#d26Grid [data-span42="4"]{grid-column:span 4}}
 @media(max-width:680px){#dashboard .d26-heading{display:block}#dashboard .d26-heading-actions{margin-top:9px;gap:5px;display:grid;grid-template-columns:repeat(3,1fr)}#dashboard .d26-heading-actions button{padding:5px;font-size:12px;line-height:1.3;white-space:normal}}
 #dashboard .d26-heading-actions .urgent42{background:var(--c-bad-bg);color:var(--c-bad-fg);border-color:currentColor;font-weight:750}
+
+#profiles43{margin:16px 0;overflow-wrap:anywhere}
+#profiles43 select{width:100%;min-width:0;min-height:44px}
+.p43Grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.p43Grid div{background:var(--c-accent-soft);padding:12px 8px;border-radius:12px}
+.p43Grid strong{display:block;font-size:clamp(17px,4.9vw,23px);margin:5px 0}
+.p43Row{padding:12px 0;border-bottom:1px solid var(--c-line)}
+.p43Row>div:first-child{display:flex;justify-content:space-between;gap:8px}
+.p43Row small,.p43Grid small{font-size:12px;color:var(--c-muted)}
+.p43Track{height:7px;margin:8px 0;background:var(--c-surface-3);border-radius:5px;overflow:hidden}
+.p43Track span{display:block;height:100%;background:#128f84}
+#profiles43,#prPanel,#tripForm{scroll-margin-top:90px}

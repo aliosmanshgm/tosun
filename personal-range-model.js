@@ -28,12 +28,41 @@ function fit(rows,asOf){
  const w=r=>Math.min(200,r.km)*Math.pow(.5,(asOf-r.at)/90);
  return {km,days,rate:sum(rows,r=>r.rate*w(r))/sum(rows,w)};
 }
+const roads={urban:'Şehir içi',intercity:'Şehirler arası',mixed:'Karma'};
+const seasons=['Kış','İlkbahar','Yaz','Sonbahar'];
+const season=d=>seasons[Math.floor((Number(d.slice(5,7))%12)/3)];
+const inWindow=(r,today,days)=>r.startAt>=today-days+1&&r.at<=today;
+function profiles(data){
+ const all=data.list.filter(r=>inWindow(r,data.today,365));
+ const drives=all.filter(r=>r.source!=='counter');
+ function group(label,rows){
+  const km=sum(rows,r=>r.km),count=rows.length;
+  return {label,count,km,rate:km?sum(rows,r=>r.km*r.rate)/km:null,enough:fit(rows,data.today).rate!==null};
+ }
+ const speeds=[['40 altı',0,40],['40 – <70',40,70],['70 – <100',70,100],['100 ve üzeri',100,Infinity]];
+ return {
+  windows:[30,90,365].map(days=>group(days+' gün',all.filter(r=>inWindow(r,data.today,days)))),
+  roads:Object.entries(roads).map(([k,v])=>group(v,drives.filter(r=>r.road===k))),
+  seasons:seasons.map(v=>group(v,drives.filter(r=>season(r.startDay)===v&&season(r.day)===v))),
+  speed:speeds.map(([v,a,b])=>group(v,drives.filter(r=>r.speed>0&&r.speed>=a&&r.speed<b))),
+  distance:[group('50 km altı',drives.filter(r=>r.km<50)),group('50 km ve üzeri',drives.filter(r=>r.km>=50))],
+  temp:[['10 °C altı',-Infinity,10],['10 – <25 °C',10,25],['25 °C ve üzeri',25,Infinity]].map(([label,a,b])=>group(label,drives.filter(r=>r.temp!=null&&r.temp>=a&&r.temp<b))),
+  count:drives.length,tagged:drives.filter(r=>r.road).length,measured:drives.filter(r=>r.speed>0).length
+ };
+}
 function forecast(data,s,opts={}){
  const temp=opts.temp==null||opts.temp===''?null:numeric(opts.temp);
  if(opts.temp!=null&&opts.temp!==''&&!valid(temp,-40,55))throw Error('Sıcaklık −40 ile 55 °C arasında olmalı.');
  const mode=opts.mode||'all';
  if(!['all','short','long'].includes(mode))throw Error('Sürüş grubu geçersiz.');
- const rows=data.list.filter(r=>(mode==='all'||(r.source!=='counter'&&(mode==='short'?r.km<50:r.km>=50)))&&(temp===null||(r.temp!=null&&Math.abs(r.temp-temp)<=5)));
+ const days=Number(opts.days??365),road=opts.road||'',which=opts.season||'';
+ if(![30,90,365].includes(days)||road&&!Object.hasOwn(roads,road)||which&&!seasons.includes(which))throw Error('Profil seçimini kontrol edin.');
+ const speed=opts.speed==null||opts.speed===''?null:numeric(opts.speed);
+ if(opts.speed!=null&&opts.speed!==''&&!valid(speed,.1,250))throw Error('Ortalama hız 0,1–250 km/sa arasında olmalı.');
+ const rows=data.list.filter(r=>inWindow(r,data.today,days)&&
+  (!(road||which||speed!==null||temp!==null)||r.source!=='counter')&&
+  (!road||road===r.road)&&(!which||season(r.day)===which&&season(r.startDay)===which)&&
+  (speed===null||r.speed>0&&Math.abs(speed-r.speed)<=10)&&(mode==='all'||(r.source!=='counter'&&(mode==='short'?r.km<50:r.km>=50)))&&(temp===null||(r.temp!=null&&Math.abs(r.temp-temp)<=5)));
  const fitNow=fit(rows,data.today),sources={trip:0,drive:0,counter:0};
  for(const r of rows)sources[r.source]++;
  const result={...fitNow,count:rows.length,sources,last:rows.at(-1)?.day,lastAt:rows.at(-1)?.at,rows:rows.slice(-10).reverse(),ready:false,tests:0};
@@ -42,11 +71,14 @@ function forecast(data,s,opts={}){
  for(const r of rows.slice(-30)){
   const past=fit(rows.filter(p=>p.at<r.startAt),r.startAt);
   if(past.rate==null)continue;
-  errors.push({absolute:Math.abs(r.rate-past.rate),rel:Math.abs(r.rate-past.rate)/past.rate});
+  const general=fit(data.list.filter(p=>p.startAt>=data.today-days+1&&p.at<r.startAt),r.startAt);
+  errors.push({baseline:Math.abs(r.rate-general.rate),signed:r.rate-past.rate,absolute:Math.abs(r.rate-past.rate),rel:Math.abs(r.rate-past.rate)/past.rate});
  }
  const tested=errors.length>=3;
  result.tests=errors.length;
  if(tested){
+  result.baselineMae=sum(errors,x=>x.baseline)/errors.length;
+  result.bias=sum(errors,x=>x.signed)/errors.length;
   result.mae=sum(errors,x=>x.absolute)/errors.length;
   result.p90=errors.map(x=>x.rel).sort((a,b)=>a-b)[Math.ceil(.9*errors.length)-1];
  }
@@ -59,6 +91,6 @@ function forecast(data,s,opts={}){
  const energy=Math.max(0,soc-reserve)*capacity/100,margin=Math.max(tested ? .15 : .20,result.p90||0,dispersion);
  return {...result,ready:true,capacity,manual,soc,reserve,energy,margin,range:energy*100/fitNow.rate,cautious:energy*100/(fitNow.rate*(1+margin))};
 }
-const api={observations,forecast};
+const api={observations,forecast,profiles,roads};
 if(typeof module==='object'&&module.exports)module.exports=api;root.TOSUNPersonalRange=api;
 })(globalThis);

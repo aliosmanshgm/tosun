@@ -26,7 +26,8 @@ function driveRows(db,asOf,{dates=windowDates(asOf)}={}){const seen=new Set(),li
  if(!day||day<dates.start||day>dates.end||startDay<dates.start||(end!==null&&end>+new Date(asOf))||(!owned(db,startDay,lo))){outside++;return false;}
  if(!own(x)||!(km>0&&km<=2000&&validRate(rate))||(lo!==null&&hi!==null&&Math.abs(hi-lo-km)>Math.max(2,km*.03))){invalid++;return false;}
  const key=id?kind+':'+id:null;if(key&&seen.has(key)){duplicates++;return false;}if(key)seen.add(key);
- const r={day,startDay,start,end,lo:lo!==null&&hi>lo?lo:null,hi:lo!==null&&hi>lo?hi:null,km,rate,temp:tempValid(temp)?temp:null,source:kind==='t'?'trip':'drive',unit:key||kind+':'+rows.length};
+ const speed=n(x.averageSpeedKmh);
+ const r={road:['urban','intercity','mixed'].includes(x.roadClass)?x.roadClass:null,speed:speed>0&&speed<=250?speed:null,day,startDay,start,end,lo:lo!==null&&hi>lo?lo:null,hi:lo!==null&&hi>lo?hi:null,km,rate,temp:tempValid(temp)?temp:null,source:kind==='t'?'trip':'drive',unit:key||kind+':'+rows.length};
  // Odometer/time overlaps are not independent. Date-only manual records are
  // not merged with a tracked interval on the same day without a known boundary.
  if(rows.some(y=>(r.source==='trip'&&y.source==='trip'&&r.start===null&&y.start===null&&r.day===y.day&&r.km===y.km&&r.rate===y.rate)||(r.lo!==null&&y.lo!==null&&overlap(r.lo,r.hi,y.lo,y.hi))||(r.start!==null&&y.start!==null&&overlap(r.start,r.end,y.start,y.end))||((r.start===null||y.start===null)&&r.source!==y.source&&overlaps(r,y)))){ambiguous++;return false;}
