@@ -40,11 +40,21 @@ function entries(db){const d=db||{},result=[],service=d.service||{},tires=d.tire
  return result;
 }
 function readings(db){const d=db||{},a=[];const add=(dt,km)=>{const day=date(dt),odo=num(km);if(day&&odo!==null&&odo>=0&&odo<=2000000)a.push({date:day,odo});};
- (d.socSnapshots||[]).forEach(x=>add(x.date,x.odo));(d.charges||[]).forEach(x=>add(x.date,x.odo));(d.consumptionSnapshots||[]).forEach(x=>add(x.date,x.odo));
+ (d.socSnapshots||[]).forEach(x=>add(x.date,x.odo));(d.charges||[]).forEach(x=>{if(x.scope!=='previous_owner')add(x.date,x.odo)});(d.consumptionSnapshots||[]).forEach(x=>add(x.date,x.odo));
  (d.driveSessions||[]).forEach(x=>{add(x.startAt,x.startOdo);add(x.endAt,x.endOdo);});
  (d.maintenance?.records||[]).forEach(x=>add(x.date,x.odo));(d.service?.visits||[]).forEach(x=>add(x.entryDate,x.odo));
  (d.inspection?.records||[]).forEach(x=>add(x.date,x.odo));(d.tires?.events||[]).forEach(x=>add(x.date,x.odo));(d.tires?.positions||[]).forEach(x=>add(x.date,x.odo));
  add(d.settings?.currentSocUpdatedAt,d.settings?.currentOdo);return a.sort((x,y)=>x.date.localeCompare(y.date)||x.odo-y.odo);
+}
+function currentKm(db,at=new Date(Date.now()+10800000).toISOString().slice(0,10)){
+ const s=db.settings||{},owner=date(s.ownershipStartDate);
+ let best=0;
+ function see(v){const n=num(v);if(n>best&&n<=2000000)best=n}
+ see(s.currentOdo);see(s.trackingStartOdo);
+ function dated(d,v){const day=date(d);if(day&&day<=at&&(!owner||day>=owner))see(v)}
+ for(const rows of [db.charges,db.consumptionSnapshots,db.sohTests,db.socSnapshots])for(const r of rows||[])if(r&&r.scope!=='previous_owner')dated(r.date,r.odo);
+ for(const r of db.driveSessions||[]){dated(r.startAt,r.startOdo);dated(r.endAt,r.endOdo)}
+ return best||null;
 }
 function distance(db,{from='',to='',mode='all'}={}){
  const s=db?.settings||{};const start=num(s.ownershipStartOdo),end=num(s.currentOdo);
@@ -89,5 +99,5 @@ function report(db,{from='',to='',mode='all'}={}){
  const odometer=kmMeta;
  return{error:null,rows:selected.sort((a,b)=>b.date.localeCompare(a.date)||a.key.localeCompare(b.key)),omitted,missing,total,capitalTotal,paidKnown,billed,unknownPaymentCount:operational.filter(e=>e.basis!=='reported-paid').length,km:odometer.km,kmMeta:odometer,kmCostAmount,costPerKm:odometer.km>0&&kmEntries.length>0?kmCostAmount/odometer.km:null,categories,months,years,activeCount:operational.length,excludedCount:selected.filter(e=>e.excluded).length,ownerStartKnown:!!ownerDay,period:{mode,from,to},sourceCount:all.length};
 }
-return{CATEGORIES,CAPITAL,validDay,date,money,num,defaultData,normalize,validManual,entries,readings,distance,report};
+return{currentKm,CATEGORIES,CAPITAL,validDay,date,money,num,defaultData,normalize,validManual,entries,readings,distance,report};
 });

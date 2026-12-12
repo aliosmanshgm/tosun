@@ -47,14 +47,32 @@
     if(!x.method)return{...x,method:'legacy',evidence:'legacy-assumption'};
     return x;
   }
-  function reference(tests=[]){
-    const valid=tests.map(normalizedRecord).filter(x=>x.method==='bms'&&num(x.measuredSoh??x.soh)!==null&&num(x.measuredSoh??x.soh)>0&&num(x.measuredSoh??x.soh)<=120)
-      .sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
-    if(valid.length)return{soh:Number(valid[0].measuredSoh??valid[0].soh),mode:'Son girilen BMS/servis SOH değeri (kullanıcı beyanı)',date:valid[0].date,count:valid.length,method:'bms'};
-    const measured=tests.map(normalizedRecord).filter(x=>x.method==='net'&&num(x.soh)!==null&&num(x.soh)>0&&num(x.soh)<=120&&num(x.referenceCapacity)>0)
-      .sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
-    if(measured.length)return{soh:Number(measured[0].soh),mode:'Net enerji ve referansla hesaplanan saha kestirimi',date:measured[0].date,count:measured.length,method:'net'};
+  function evidence(tests=[],at=new Date(Date.now()+10800000).toISOString().slice(0,10)){
+const num=v=>['string','number'].includes(typeof v)&&String(v).trim()&&Number.isFinite(+v)?+v:null;
+const valid=d=>/^\d{4}-\d\d-\d\d$/.test(d)&&Number.isFinite(Date.parse(d))&&new Date(d).toISOString().slice(0,10)===d;
+
+ const days=new Map(),net=[];
+ let skipped=0,scenarios=0;
+ for(const t of tests||[]){
+  if(!t||!valid(t.date)||t.date>at){skipped++;continue}
+  if(!['bms','net'].includes(t.method)){scenarios++;continue}
+  const value=num(t.method==='bms'?t.measuredSoh??t.soh:t.soh);
+  if(!(value>0&&value<=120)||t.method==='net'&&!(num(t.referenceCapacity)>0)){skipped++;continue}
+  const point={date:t.date,value,odo:num(t.odo)};
+  if(t.method==='net'){net.push(point);continue}
+  const prior=days.get(t.date);
+  if(prior===null||prior&&(prior.value!==value||prior.odo!==point.odo))days.set(t.date,null);
+  else days.set(t.date,point);
+ }
+ const byDate=(a,b)=>a.date.localeCompare(b.date);
+ const points=[...days.values()].filter(Boolean).sort(byDate),first=points[0],last=points.at(-1);
+return {points,first,last,conflicts:days.size-points.length,net:net.sort(byDate).at(-1),skipped,scenarios};
+  }
+  function reference(tests=[],at){
+    const {last,points,net}=evidence(tests,at);
+    if(last)return{soh:last.value,mode:'Son girilen BMS/servis SOH değeri (kullanıcı beyanı)',date:last.date,count:points.length,method:'bms'};
+    if(net)return{soh:net.value,mode:'Net enerji ve referansla hesaplanan saha kestirimi',date:net.date,count:tests.filter(t=>t?.method==='net'&&t.date<=net.date&&num(t.soh)>0&&num(t.soh)<=120&&num(t.referenceCapacity)>0).length,method:'net'};
     return null;
   }
-  return{compute,reference,normalizedRecord,illustrativeLoss};
+  return{compute,evidence,reference,normalizedRecord,illustrativeLoss};
 });

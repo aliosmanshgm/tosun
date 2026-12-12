@@ -374,7 +374,8 @@ function weightedCRateDetail(stats){
 
 
 function referenceSoh(){return window.T10XSohModel.reference(db.sohTests);}
-function latestOdo(){const vals=[Number(db.settings.currentOdo)||0,Number(db.settings.trackingStartOdo)||0,...db.charges.map(x=>+x.odo||0),...db.consumptionSnapshots.map(x=>+x.odo||0),...db.sohTests.map(x=>+x.odo||0)].filter(Boolean);return vals.length?Math.max(...vals):null}
+let renderKm;
+function latestOdo(){return renderKm===undefined?window.TOSUNOwnershipCost.currentKm(db):renderKm}
 function ownerCharges(){return db.charges.filter(x=>x.scope!=='previous_owner')}
 function scopeLabel(scope){return scope==='previous_owner'?'Önceki sahip':scope==='owner_history'?'Benim · geçmiş':'Benim · güncel'}
 function ownershipKm(){const start=Number(db.settings.ownershipStartOdo)||0,last=Number(latestOdo())||0;return start&&last>=start?last-start:null}
@@ -1317,7 +1318,7 @@ function initServiceListeners(){
  for(const type of ['component','visit','issue','action'])clearService(type);
 }
 
-function renderAll(){consumptionEvidenceMemo=null;renderMaintenance();renderCoverage();renderService();window.TOSUNMaintenanceHubUI?.render(db,latestOdo());window.T10XServiceWorkflowUI?.render();window.T10XServiceBoardUI?.render();renderDashboard();renderCharges();renderConsumptionSnapshots();renderTrips();renderSoh();renderAnalytics();renderStress();renderSettings();updateSohPreview();updateChargePreview();renderCrate();renderPlanner();renderIntegrity();window.T10XInspectionUI?.render();window.T10XPhase5UI?.render();window.T10XTireUI?.render();window.TOSUNTireUnitsUI?.render();window.TOSUNTaskCenterUI?.render();window.TOSUNMonthlyEnergyUI?.render();window.TOSUNOwnershipCostUI?.render();window.TOSUNTariffUI?.render();window.TOSUNCampaignUI?.render();window.TOSUNJourneyUI?.render();window.TOSUNTravelAssistantUI?.renderTemplates();window.TOSUNVehicleTimelineUI?.render();window.TOSUNCalibrationUI?.render();window.TOSUNPersonalRangeUI?.refresh(db,consumptionEvidenceMemo)}
+function renderAll(){const oldKm=renderKm;try{renderKm=window.TOSUNOwnershipCost.currentKm(db);consumptionEvidenceMemo=null;renderMaintenance();renderCoverage();renderService();window.TOSUNMaintenanceHubUI?.render(db,latestOdo());window.T10XServiceWorkflowUI?.render();window.T10XServiceBoardUI?.render();renderDashboard();renderCharges();renderConsumptionSnapshots();renderTrips();renderSoh();renderAnalytics();renderStress();renderSettings();updateSohPreview();updateChargePreview();renderCrate();renderPlanner();renderIntegrity();window.T10XInspectionUI?.render();window.T10XPhase5UI?.render();window.T10XTireUI?.render();window.TOSUNTireUnitsUI?.render();window.TOSUNTaskCenterUI?.render();window.TOSUNMonthlyEnergyUI?.render();window.TOSUNOwnershipCostUI?.render();window.TOSUNTariffUI?.render();window.TOSUNCampaignUI?.render();window.TOSUNJourneyUI?.render();window.TOSUNTravelAssistantUI?.renderTemplates();window.TOSUNVehicleTimelineUI?.render();window.TOSUNCalibrationUI?.render();window.TOSUNPersonalRangeUI?.refresh(db,consumptionEvidenceMemo)}finally{renderKm=oldKm}}
 
 D.chargeForm.addEventListener('submit',e=>{
   e.preventDefault();const id=D.chargeId.value||uid(),odoUnknown=!!D.chargeOdoUnknown.checked;
@@ -1392,7 +1393,7 @@ D.sohForm.addEventListener('submit',e=>{
     measuredSoh:method==='bms'?r.soh:null, soh:r.soh, result:r,
     temp:D.sohTemp.value===''?null:Number(D.sohTemp.value),odo:D.sohOdo.value===''?null:Number(D.sohOdo.value),
     source:D.sohSource.value.trim(),notes:D.sohNotes.value.trim()};
-  db.sohTests.push(data);save();D.sohForm.reset();D.sohDate.value=new Date().toISOString().slice(0,10);updateSohMethod();
+  db.sohTests.push(data);save();D.sohForm.reset();D.sohDate.value=new Date(Date.now()+10800000).toISOString().slice(0,10);updateSohMethod();
 });
 window.deleteSoh=id=>{if(confirm('Bu SOH testi silinsin mi?')){db.sohTests=db.sohTests.filter(x=>x.id!==id);save()}};
 
@@ -1623,13 +1624,46 @@ function download(name,text,type='text/plain'){const a=document.createElement('a
 D.exportJsonBtn.onclick=()=>download(`t10x_batarya_yedek_${new Date().toISOString().slice(0,10)}.json`,JSON.stringify(db,null,2),'application/json');
 
 // Data checks are read-only: nothing in the user's records is auto-corrected or deleted.
+function renderCrossChecks(){
+ const host=byId('cross40');if(!host)return;
+ const today=new Date(Date.now()+10800000).toISOString().slice(0,10);
+ const c=window.TOSUNOwnershipCost,owner=c.date(db.settings.ownershipStartDate);
+ const charges=db.charges.filter(x=>x.scope!=='previous_owner'&&c.date(x.date)&&c.date(x.date)<=today&&(!owner||c.date(x.date)>=owner));
+ const paid=charges.filter(x=>c.money(x.cost)!==null).length;
+ const soh=window.T10XSohModel.evidence(db.sohTests,today);
+ const journeys=db.journeys?.records||[];
+ const actual=journeys.filter(x=>x?.actual).length;
+ const odo=latestOdo();
+ host.replaceChildren();
+ function row(tab,label,detail,issue){
+  const b=document.createElement('button');b.type='button';b.className='secondary';
+  const title=document.createElement('strong'),info=document.createElement('span');
+  title.textContent=label+' ↗';info.textContent=detail;
+  if(issue)b.classList.add('crossReview');
+  b.append(title,info);b.onclick=()=>showTab(tab);host.append(b);
+ }
+ row('dashboard','Kilometre',odo?fmt(odo,0)+' km · '+(odo>Number(db.settings.currentOdo||0)?'Sayaç girişinden daha yüksek bir değer var':'Kayıtlı en yüksek değer'):'Sayaç bilgisi eksik',!odo||odo>Number(db.settings.currentOdo||0));
+ row('charges','Şarj kayıtları',paid+' / '+charges.length+' ödeme girilmiş · '+charges.filter(x=>Number(x.energy)>0).length+' enerji kaydı',paid<charges.length||charges.some(x=>!(Number(x.energy)>0)));
+ row('soh','Batarya sağlığı',soh.points.length+' BMS günü · '+soh.conflicts+' çelişkili gün · '+soh.skipped+' geçersiz kayıt',soh.conflicts||soh.skipped);
+ row('journeys','Yolculuk defteri',journeys.length?actual+' / '+journeys.length+' planın gerçekleşme kaydı var':'Henüz kayıtlı plan yok',actual<journeys.length);
+ row('stationCenter','İstasyonlar',charges.filter(x=>x.stationId&&x.providerSource!=='private').length+' şarjda istasyon kimliği var',false);
+ row('costs','Şarj ekonomisi','Ödemeler ve tarife karşılaştırması',false);
+}
 function renderIntegrity(){
   const safety=window.TOSUNDataSafety,badge=byId('integrityBadge'),summary=byId('integritySummary'),list=byId('integrityIssues');
   if(!safety||!badge||!summary||!list)return;
   const r=safety.inspect(db);
+  renderCrossChecks();
   badge.className=`badge ${r.errors?'bad':r.warnings?'info':'good'}`;
   badge.textContent=r.errors?`${r.errors} hata`:r.warnings?`${r.warnings} uyarı`:'Kontrol edildi';
   summary.textContent=r.errors||r.warnings?`${r.errors} önemli tutarsızlık, ${r.warnings} inceleme notu. Kayıtlar değiştirilmedi.`:'Kontrol edilebilen alanlarda belirgin bir tutarsızlık bulunmadı. Bu, bütün kayıtların doğrulandığı anlamına gelmez.';
+  const reviewCount=byId('cross40')?.querySelectorAll('.crossReview').length||0;
+  if(reviewCount){
+   if(!r.errors&&!r.warnings){
+    badge.className='badge info';badge.textContent=reviewCount+' kartı inceleyin';
+    summary.textContent='Sarı çizgili kartlarda eksik veya farklı değerler var. Kayıtlar değiştirilmedi.';
+   }else summary.textContent+=' Ayrıca '+reviewCount+' kartı inceleyin.';
+  }
   const rows=r.issues.slice(0,40);
   list.innerHTML=rows.map(x=>`<div class="integrity-issue"><strong>${x.level==='error'?'● Hata':'○ Kontrol'} · ${escapeHtml(x.where)}</strong><span>${escapeHtml(x.detail)}</span></div>`).join('');
   if(r.issues.length>40)list.insertAdjacentHTML('beforeend',`<p class="muted">İlk 40 kayıt gösterildi; toplam ${r.errors+r.warnings} bulgu var. Hiçbir kayıt otomatik değiştirilmedi.</p>`);
@@ -1687,7 +1721,7 @@ D.exportConsumptionCsv.onclick=()=>exportCsv('tuketim_sayac_kayitlari.csv',['Tar
 D.exportTripsCsv.onclick=()=>exportCsv('surus_kayitlari.csv',['Tarih','Mesafe km','Tuketim kWh/100','Baslangic SOC','Bitis SOC','Sicaklik','Rota','Not'],db.trips.map(x=>[x.date,x.distance,x.consumption,x.startSoc,x.endSoc,x.temp,x.route,x.notes]));
 D.exportDriveSessionsCsv.onclick=()=>exportCsv('surus_park_zaman_kayitlari.csv',['Baslangic','Bitis','Baslangic km','Bitis km','Baslangic SOC','Bitis SOC','Mesafe km','Tuketim kWh/100 km','Tam kayit'],db.driveSessions.map(x=>[x.startAt,x.endAt,x.startOdo,x.endOdo,x.startSoc,x.endSoc,x.distance,x.consumption,x.complete?'Evet':'Hayir']));
 
-function setDefaultDateTimes(){const now=new Date();const local=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,16);if(!D.chargeDate.value)D.chargeDate.value=local;if(!D.consumptionDate.value)D.consumptionDate.value=local;if(!D.tripDate.value)D.tripDate.value=now.toISOString().slice(0,10);if(!D.sohDate.value)D.sohDate.value=now.toISOString().slice(0,10);if(D.plannerDeparture&&!D.plannerDeparture.value){const dep=new Date(now);dep.setDate(dep.getDate()+1);dep.setHours(7,30,0,0);D.plannerDeparture.value=new Date(dep.getTime()-dep.getTimezoneOffset()*60000).toISOString().slice(0,16)}}
+function setDefaultDateTimes(){const now=new Date();const local=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,16);if(!D.chargeDate.value)D.chargeDate.value=local;if(!D.consumptionDate.value)D.consumptionDate.value=local;if(!D.tripDate.value)D.tripDate.value=local.slice(0,10);if(!D.sohDate.value)D.sohDate.value=local.slice(0,10);if(D.plannerDeparture&&!D.plannerDeparture.value){const dep=new Date(now);dep.setDate(dep.getDate()+1);dep.setHours(7,30,0,0);D.plannerDeparture.value=new Date(dep.getTime()-dep.getTimezoneOffset()*60000).toISOString().slice(0,16)}}
 initCoverageListeners();
 initServiceListeners();
 setDefaultDateTimes();if(D.maintenanceRecordDate)D.maintenanceRecordDate.value=(()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;})();updateSohMethod();if(!D.consumptionOdo.value)D.consumptionOdo.value=db.settings.currentOdo||'';renderAll();

@@ -4,21 +4,8 @@ const num=v=>['string','number'].includes(typeof v)&&String(v).trim()&&Number.is
 const valid=d=>/^\d{4}-\d\d-\d\d$/.test(d)&&Number.isFinite(Date.parse(d))&&new Date(d).toISOString().slice(0,10)===d;
 const today=()=>new Date(Date.now()+10800000).toISOString().slice(0,10);
 function review(db,at=today(),period=0){
- const days=new Map(),net=[];
- let skipped=0,scenarios=0;
- for(const t of db.sohTests||[]){
-  if(!valid(t.date)||t.date>at){skipped++;continue}
-  if(!['bms','net'].includes(t.method)){scenarios++;continue}
-  const value=num(t.method==='bms'?t.measuredSoh??t.soh:t.soh);
-  if(!(value>0&&value<=120)||t.method==='net'&&!(num(t.referenceCapacity)>0)){skipped++;continue}
-  const point={date:t.date,value,odo:num(t.odo)};
-  if(t.method==='net'){net.push(point);continue}
-  const prior=days.get(t.date);
-  if(prior===null||prior&&(prior.value!==value||prior.odo!==point.odo))days.set(t.date,null);
-  else days.set(t.date,point);
- }
- const byDate=(a,b)=>a.date.localeCompare(b.date);
- const points=[...days.values()].filter(Boolean).sort(byDate),first=points[0],last=points.at(-1);
+ const evidence=(typeof module==='object'&&module.exports?require('./soh-model'):g.T10XSohModel).evidence(db.sohTests,at);
+ const {points,first,last}=evidence;
  const span=first?(Date.parse(last.date)-Date.parse(first.date))/86400000:0;
  const delta=span?last.value-first.value:null;
  const readings=points.filter(p=>p.odo!==null);
@@ -37,7 +24,7 @@ function review(db,at=today(),period=0){
   pairs++;
   [a,b].forEach((v,i)=>bins[v<=20?0:v<=50?1:v<=80?2:3][i]++);
  }
- return {points,first,last,span,delta,annual,per10k,km,conflicts:days.size-points.length,net:net.sort(byDate).at(-1),skipped,scenarios,mix,bins,pairs,missing};
+ return {...evidence,span,delta,annual,per10k,km,mix,bins,pairs,missing};
 }
 if(typeof module==='object'&&module.exports){module.exports={review};return}
 const fmt=n=>n==null?'—':n.toLocaleString('tr-TR',{maximumFractionDigits:2});

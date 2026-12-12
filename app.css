@@ -1002,3 +1002,8 @@ input[type="time"]::-webkit-datetime-edit{
 .st39Card small{font-size:12px}
 .st39Actions{margin-top:10px;flex-wrap:wrap;justify-content:flex-start}
 .st39Actions a{padding:12px;background:#08796e;color:white;border-radius:10px;font-weight:600;font-size:14px;text-decoration:none}
+
+#cross40{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr));gap:10px;margin:12px 0}
+#cross40 button{display:grid;gap:5px;text-align:left;justify-items:start;justify-content:stretch;padding:14px;white-space:normal;border-left:4px solid #14867c;line-height:1.4}
+#cross40 .crossReview{border-left-color:#d89b22}
+#cross40 span{font-weight:400;font-size:14px}

@@ -34,21 +34,25 @@ function freezeForError(err){status('error','Kaydedilemedi',friendly(err));messa
 // Daily Firebase recovery records never live under appData, so appData replacements cannot erase them.
 async function backupRemote(data,{force=false,reason='automatic'}={}){
   if(!data||!recoveryRef)return true;
-  const day=new Date().toISOString().slice(0,10).replace(/-/g,'');
+  const token=session,day=new Date(Date.now()+10800000).toISOString().slice(0,10).replace(/-/g,'');
   if(!force&&lastBackupDate===day)return true;
   const key=force?`manual_${Date.now()}_${Math.random().toString(36).slice(2,7)}`:`daily_${day}`;
   const location=ref(rtdb,`users/${user.uid}/recovery/${key}`);
   const snapshot={createdAt:new Date().toISOString(),reason,sourceVersion:data.meta?.schemaVersion||null,data};
   if(force)await set(location,snapshot);
   else await runTransaction(location,current=>current===null?snapshot:undefined,{applyLocally:false});
-  lastBackupDate=day;
+  if(token!==session)return false;
+  if(!force)lastBackupDate=day;
   return true;
 }
 async function commitGuarded(candidate,expected,{backup=true,forceBackup=false}={}){
+  const token=session,target=dataRef;
   // Backing up old cloud data before any write is required for the first daily save and manual replacements.
   if(backup&&expected)await backupRemote(expected,{force:forceBackup,reason:forceBackup?'before-manual-overwrite':'before-first-daily-change'});
+  if(token!==session||!target)return null;
   const expectedSerial=safe.serialize(expected);
-  const result=await runTransaction(dataRef,current=>{
+  const result=await runTransaction(target,current=>{
+    if(token!==session)return undefined;
     if(safe.serialize(current)!==expectedSerial)return undefined;
     return safe.proposeWrite(current,expected,candidate);
   },{applyLocally:false});
@@ -70,7 +74,8 @@ async function flush(){
 }
 function schedule(){clearTimeout(writeTimer);writeTimer=setTimeout(()=>{writeTimer=null;flush();},650);}
 async function reconcile(){
-  const snap=await get(dataRef),cloud=snap.exists()?snap.val():null,local=localData(),stored=storedBase();
+  const token=session,snap=await get(dataRef);if(token!==session)return;
+  const cloud=snap.exists()?snap.val():null,local=localData(),stored=storedBase();
   const decision=safe.initialDecision(local,cloud,stored,meaningful(local));
   if(decision==='seed'){setBaseline(null);dirty=true;return;}
   if(decision==='receive'){backupLocal('Bulut sürümü alınmadan önce');applyRemote(cloud);message('Buluttaki güncel kayıtlar hazır.');return;}
@@ -79,7 +84,7 @@ async function reconcile(){
 }
 async function connect(next){
   if(user?.uid===next.uid&&ready)return;
-  window.TOSUNLogoSync?.stop();const token=++session;clearTimeout(writeTimer);writeTimer=null;if(unsub)unsub();unsub=null;
+  window.TOSUNLogoSync?.stop();const token=++session;ui.recoverList?.replaceChildren?.();clearTimeout(writeTimer);writeTimer=null;if(unsub)unsub();unsub=null;
   user=next;dataRef=ref(rtdb,`users/${user.uid}/appData`);recoveryRef=ref(rtdb,`users/${user.uid}/recovery`);
   baseline=null;ready=false;dirty=false;conflict=false;writing=false;lastBackupDate='';showConflict(false);userUi();setGate(true,'Bulut verileri güvenli şekilde karşılaştırılıyor…');status('connecting','Bağlanıyor');
   try{
@@ -93,7 +98,7 @@ async function connect(next){
       if(dirty){markConflict(incoming,'Yerel değişiklikler henüz yüklenmeden bulutta farklı bir sürüm oluştu. Otomatik aktarım durduruldu.');return;}
       if(incoming){backupLocal('Buluttan yeni veri alınmadan önce');applyRemote(incoming);status('online','Senkron','Başka cihazdaki değişiklik güvenle alındı.');}
       else markConflict(null,'Bulut veri kaydı silinmiş görünüyor; yerel kopya korunuyor.');
-    },err=>freezeForError(err));
+    },err=>{if(token===session)freezeForError(err)});
   }catch(err){if(token!==session)return;ready=false;userUi();setGate(true,`Buluta erişim başarısız: ${friendly(err)}`,true);freezeForError(err);}
 }
 // EPVYS data lives outside appData and vehicle recovery snapshots.
@@ -113,11 +118,13 @@ window.TOSUNLogoRemote={
   watch(cb,onError){if(!ready||!user)throw Error('Firebase oturumu hazır değil.');const uid=user.uid,token=session;return onValue(ref(rtdb,`users/${uid}/brandLogos`),s=>{if(token===session&&user?.uid===uid)cb(s.val());},onError);},
   async commit(ops){if(!ready||!user)throw Error('Firebase oturumu hazır değil.');const uid=user.uid,token=session,M=window.TOSUNLogoLibrary,archiveOnly=ops.length===1&&ops[0].mode==='archive',key=archiveOnly?M.id(ops[0].brand):null,location=ref(rtdb,`users/${uid}/brandLogos`+(archiveOnly?'/entries/'+key:''));const result=await runTransaction(location,current=>{if(token!==session||user?.uid!==uid)return undefined;const input=archiveOnly?{schema:1,entries:current?{[key]:current}:{}}:current;const next=M.propose(input,ops);return next===undefined?undefined:JSON.parse(JSON.stringify(archiveOnly?next.entries[key]:next));},{applyLocally:false});if(token!==session||user?.uid!==uid)throw Error('Oturum değişti.');return {committed:result.committed};}
 };
-function disconnect(){window.TOSUNLogoSync?.stop();++session;clearTimeout(writeTimer);writeTimer=null;if(unsub)unsub();unsub=null;ready=false;dirty=false;writing=false;conflict=false;user=null;baseline=null;dataRef=null;recoveryRef=null;showConflict(false);userUi();setGate(true,'Uygulamayı kullanmak için Firebase hesabınızla giriş yapın.');status('local','Kilitli');}
+function disconnect(){window.TOSUNLogoSync?.stop();++session;ui.recoverList?.replaceChildren?.();clearTimeout(writeTimer);writeTimer=null;if(unsub)unsub();unsub=null;ready=false;dirty=false;writing=false;conflict=false;user=null;baseline=null;dataRef=null;recoveryRef=null;showConflict(false);userUi();setGate(true,'Uygulamayı kullanmak için Firebase hesabınızla giriş yapın.');status('local','Kilitli');}
 window.addEventListener('t10x:data-changed',()=>{dirty=true;if(!ready||!user)return;if(conflict){message('Bu cihazda yeni kayıtlar var. Çakışma çözülmeden buluta aktarılmayacak.',true);return;}schedule();});
 async function chooseRemote(){
   if(!user||!ready||writing)return;
-  const snap=await get(dataRef);if(!snap.exists())return message('Bulutta veri yok; indirme işlemi yapılmadı.',true);
+  const token=session,before=localData(),snap=await get(dataRef);if(token!==session)return;
+  if(writing||!same(before,localData()))return message("Kayıtlar değişti. Bulut seçimini yenileyin.",true);
+  if(!snap.exists())return message('Bulutta veri yok; indirme işlemi yapılmadı.',true);
   const current=localData();
   backupLocal('Bulut sürümüne geçmeden önce',true);
   downloadData(`TOSUN_yerel_once_${new Date().toISOString().slice(0,10)}.json`,current);
@@ -131,33 +138,39 @@ async function chooseLocal(){
   if(typed!=='YEREL')return;
   const token=session;writing=true;userUi();status('connecting','Yedekleniyor');
   try{
-    const snap=await get(dataRef),cloud=snap.exists()?snap.val():null;
+    const snap=await get(dataRef),cloud=snap.exists()?snap.val():null;if(token!==session)return;
     backupLocal('Buluta manuel aktarım öncesi',true);
     if(cloud)await backupRemote(cloud,{force:true,reason:'before-explicit-local-overwrite'});
+    if(token!==session)return;
     const candidate=localData(),result=await commitGuarded(candidate,cloud,{backup:false});
     if(token!==session)return;
     if(!result){markConflict(null,'Bu işlem sırasında bulut verileri tekrar değişti. Üzerine yazılmadı; yeniden karşılaştırın.');return;}
     setBaseline(result);conflict=false;showConflict(false);
     if(same(localData(),candidate)){applyRemote(result);status('online','Senkron');message('Yerel kopya açık onayınızla aktarıldı. Önceki bulut kopyası kurtarma yedeğinde saklandı.');}
     else{dirty=true;schedule();}
-  }catch(err){freezeForError(err);}
+  }catch(err){if(token===session)freezeForError(err);}
   finally{if(token===session){writing=false;userUi();}}
 }
 async function showRecovery(){
   if(!recoveryRef||!ui.recoverList)return;
   ui.recoverList.replaceChildren(new Option('Yedekler yükleniyor…',''));
-  try{const snap=await get(recoveryRef);const items=Object.entries(snap.val()||{}).filter(([,v])=>v?.data).sort((a,b)=>String(b[1].createdAt).localeCompare(String(a[1].createdAt))).slice(0,35);ui.recoverList.replaceChildren(new Option(items.length?'Bir yedek seçin':'Henüz bulut yedeği yok',''));for(const [id,b] of items)ui.recoverList.add(new Option(`${b.createdAt?.slice(0,16).replace('T',' ')} · ${b.reason||id}`,id));}
-  catch(err){message(`Yedekler listelenemedi: ${friendly(err)}`,true);}
+  const token=session;try{const snap=await get(recoveryRef);if(token!==session)return;const items=Object.entries(snap.val()||{}).filter(([,v])=>v?.data).sort((a,b)=>String(b[1].createdAt).localeCompare(String(a[1].createdAt))).slice(0,35);ui.recoverList.replaceChildren(new Option(items.length?'Bir yedek seçin':'Henüz bulut yedeği yok',''));for(const [id,b] of items)ui.recoverList.add(new Option(`${b.createdAt?.slice(0,16).replace('T',' ')} · ${b.reason||id}`,id));}
+  catch(err){if(token!==session)return;message(`Yedekler listelenemedi: ${friendly(err)}`,true);}
 }
-async function selectedRecovery(){const id=ui.recoverList?.value;if(!id||!user)return null;const snap=await get(ref(rtdb,`users/${user.uid}/recovery/${id}`));return snap.val()?.data||null;}
+async function selectedRecovery(){const token=session,id=ui.recoverList?.value;if(!id||!user)return null;const snap=await get(ref(rtdb,`users/${user.uid}/recovery/${id}`));return token===session&&id===ui.recoverList?.value?snap.val()?.data||null:null;}
 async function restoreRecovery(){
-  if(writing||!ready||conflict)return message('Önce bekleyen eşitlemeyi veya veri çakışmasını çözün.',true);
-  const data=await selectedRecovery();if(!data)return message('Geçerli bir yedek seçin.',true);
+  if(writing||dirty||!ready||conflict)return message('Önce bekleyen eşitlemeyi veya veri çakışmasını çözün.',true);
+  const token=session,before=localData(),chosen=ui.recoverList?.value;
+  const changed=()=>token!==session||chosen!==ui.recoverList?.value||writing||dirty||conflict||!ready||!same(before,localData());
+  const data=await selectedRecovery();if(changed())return;if(!data)return message('Geçerli bir yedek seçin.',true);
   if(!confirm('Seçili bulut yedeği bu cihazda açılacak. Önce mevcut yerel ve bulut verisi yedeklenecek. Devam edilsin mi?'))return;
   backupLocal('Kurtarma öncesi',true);
   const current=localData();downloadData(`TOSUN_kurtarma_oncesi_${new Date().toISOString().slice(0,10)}.json`,current);
   const currentSnap=await get(dataRef),cloud=currentSnap.exists()?currentSnap.val():null;
+  if(changed())return;
+  if(!same(cloud,baseline)){markConflict(cloud,'Bulut verileri değişti. Kurtarma durduruldu.');return;}
   if(cloud)await backupRemote(cloud,{force:true,reason:'before-restore-from-cloud-recovery'});
+  if(changed()){if(token===session)message('İşlem sırasında kayıtlar değişti. Kurtarma durduruldu.',true);return;}
   // Never blind-write restored copy; treat it as local, then CAS against freshest cloud.
   setBaseline(cloud);conflict=false;showConflict(false);window.T10XApp.replaceData(data,{emit:false});dirty=true;schedule();message('Seçilen yedek bu cihaza alındı; bulutla güvenli eşitleme başlatıldı.');
 }
