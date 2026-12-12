@@ -989,3 +989,16 @@ input[type="time"]::-webkit-datetime-edit{
 .ecoGrid strong{font-size:17px}
 .ecoRow{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 0;border-bottom:1px solid #8299aa44;font-size:14px}
 .ecoRow>div:last-child{text-align:right}
+
+#station39{margin-bottom:18px;overflow-wrap:anywhere}
+#station39 select{width:100%;margin:5px 0}
+.st39Card{padding:15px;border-radius:15px;border:1px solid #7895ab55;margin:12px 0}
+.st39Head,.st39Actions{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.st39Head button{font-size:22px;min-width:44px;padding:5px}
+.st39Head button[aria-pressed=true]{color:#a96404;background:#fff1cf}
+.st39Grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}
+.st39Grid div{padding:9px;background:#159e9412;border-radius:9px}
+.st39Grid b{display:block;margin-top:4px;font-size:14px}
+.st39Card small{font-size:12px}
+.st39Actions{margin-top:10px;flex-wrap:wrap;justify-content:flex-start}
+.st39Actions a{padding:12px;background:#08796e;color:white;border-radius:10px;font-weight:600;font-size:14px;text-decoration:none}

@@ -14,10 +14,68 @@ for(const [v,label] of Object.entries(M.amenities)){
  const l=el($('smFeatures'),'label',label),c=document.createElement('input');c.type='checkbox';c.value=v;l.prepend(c);
 }
 const boxes=()=>Array.from($('smFeatures').querySelectorAll('input'));
-function refresh(db){
+let directory=new Map(),limit=4,mode='frequent',owner;
+function board(){
+ const host=$('station39');if(!host)return;
+ host.replaceChildren();
+ if(locked())return;
+ const rows=M.ranked(map,mode);
+ el(host,'h3','Kişisel istasyonlarım');
+ const label=el(host,'label','Görünüm'),filter=el(label,'select','');
+ for(const [v,t] of [['frequent','Sık kullandıklarım'],['favorite','Favorilerim'],['latest','Son ziyaretler'],['failed','Sorun yaşadıklarım']])filter.add(new Option(t,v));
+ filter.value=mode;filter.onchange=()=>{mode=filter.value;limit=4;board()};
+ if(!rows.length)el(host,'p',map.size?'Bu görünümde kayıt yok.':'Rehberde istasyon detayından favori ekleyin veya şarj kaydınızı istasyona bağlayın.');
+ for(const g of rows.slice(0,limit)){
+  const e=directory.get(g.id),card=el(host,'article','');card.className='st39Card';
+  const header=el(card,'div','');header.className='st39Head';
+  el(header,'strong',e?.s.name||g.name);
+  const star=btn(header,g.favorite?'★':'☆',()=>{
+   if(locked()||owner!==account())return;
+   try{
+    app.updateData(db=>{
+     if(!!M.index(db).get(g.id)?.favorite!==g.favorite)throw Error('Favori değişmiş. Listeyi yenileyin.');
+     db.stationMemory=M.update(db,g,{kind:'favorite',id:id(),value:!g.favorite});
+    });refresh(app.getData());
+   }catch(error){el(card,'p',error.message)}
+  });
+  star.setAttribute('aria-label',g.favorite?'Favorilerden çıkar':'Favorilere ekle');star.setAttribute('aria-pressed',String(g.favorite));
+  el(card,'small',[e?.s.brand,g.id,g.last?date(g.last).slice(0,10):'Ziyaret yok'].filter(Boolean).join(' · '));
+  const grid=el(card,'div','');grid.className='st39Grid';
+  function metric(k,v){const tile=el(grid,'div','');el(tile,'small',k);el(tile,'b',v)}
+  metric('Başarılı / deneme',g.total?g.success+' / '+g.total+(g.total>=3?' · %'+fmt(g.rate):''):'—');
+  metric('Bekleme',g.waitCount?fmt(g.wait)+' dk · '+g.waitCount+' kayıt':'—');
+  for(const type of ['AC','DC']){
+   const p=g.power[type],v=g.spend[type];
+   if(!p&&!v)continue;
+   metric(type+' güç · '+(p?.count||0)+' kayıt',p?fmt(p.kw)+' kW':'—');
+   metric(type+' maliyet · '+(v?.count||0)+' kayıt',v?v.price.toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2})+' TL/kWh':'—');
+  }
+  const fail=g.visits.find(v=>!v.invalid&&!v.chargeId);
+  if(fail)el(card,'p','Son sorun · '+M.reasons[fail.reason]+' · '+date(fail.at).slice(0,10));
+  if(g.total&&g.total<3)el(card,'small','Karşılaştırma için üçten az deneme var.');
+  const actions=el(card,'div','');actions.className='st39Actions';
+  btn(actions,'Deneyimlerim',()=>open(g));
+  const url=M.directions(e,window.TOSUNEpdkRegistry?.valid);
+  if(url){const link=el(actions,'a','Yol tarifi ↗');link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.setAttribute('aria-label',g.name+' için Google Haritalar yol tarifi')}
+  else el(actions,'small','Yol tarifi için teyitli konum gerekli.');
+ }
+ if(rows.length>limit)btn(host,'Daha fazla göster ('+(rows.length-limit)+')',()=>{limit+=4;board()});
+ if(rows.length)el(host,'p','Kişisel geçmiş · Oranlar canlı müsaitliği göstermez. Güç süreye, fiyat enerjiye göre ağırlıklıdır. Yol tarifi Google Haritalar’da açılır.').className='muted';
+}
+function refresh(db,entries){
  if(locked())return clear();
  if(dialog.open&&uid!==account())clear();
+ if(owner!==account()){directory.clear();mode='frequent';limit=4;owner=account()}
  map=M.index(db);
+ if(entries){
+  directory=new Map();
+  for(const e of entries){
+   if(e.s.registrySource!=='epdk-rest')continue;
+   const k=M.key(e.s.id);
+   if(map.has(k))directory.set(k,directory.has(k)?null:e);
+  }
+ }
+ board();
  const rows=Array.from(map.values()).sort((a,b)=>Number(b.favorite)-Number(a.favorite)||(b.last||'').localeCompare(a.last||''));
  const pick=$('smPast'),last=pick.value;
  pick.replaceChildren(...rows.map(g=>new Option((g.favorite?'★ ':'')+g.name+' · '+g.id,g.id)));
@@ -69,6 +127,7 @@ function draw(){
   tile('Başarılı / toplam',g.success+' / '+g.total+' · %'+fmt(g.rate));
   tile('Ortalama bekleme',g.wait==null?'—':fmt(g.wait)+' dk · '+g.waitCount+' kayıt');
   for(const t of ['AC','DC']){const p=g.power[t];tile(t+' ortalama güç',p?fmt(p.kw)+' kW · '+p.count+' kayıt':'—');}
+  for(const [type,p] of Object.entries(g.spend))tile(type+' ödeme · '+p.count+' kayıt',fmt(p.cost)+' TL / '+fmt(p.energy)+' kWh');
   el(stats,'p','Son ziyaret '+date(g.last)+' · Son erişim değerlendirmesi '+(M.access[g.access]||'—'));
   if(g.features.length)el(stats,'p','Geçmişte gözlenenler · '+g.features.map(k=>M.amenities[k]).join(' · '));
   if(g.total<3)el(stats,'small','Üçten az deneme var. Bu oranla istasyonları karşılaştırmak yanıltıcı olabilir.');
@@ -108,6 +167,7 @@ $('smForm').onsubmit=e=>{
  commit({kind:'visit',id:editing||id(),chargeId:linked?$('smCharge').value:'',at:$('smDate').value,reason:$('smReason').value,wait:$('smWait').value,access:$('smAccess').value,note:$('smNote').value,features:boxes().filter(c=>c.checked).map(c=>c.value)});
 };
 function clear(){
+ directory.clear();owner=null;mode='frequent';limit=4;$('station39')?.replaceChildren();
  dialog.close();station=uid=editing=base=null;map.clear();$('smFilter').value='';$('smForm').reset();
  for(const k of ['smPast','smStats','smHistory','smTotals','smCharge','smMessage','smName','smFavorite'])$(k).replaceChildren();
 }

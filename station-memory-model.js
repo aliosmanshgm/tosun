@@ -10,7 +10,7 @@ const local=t=>new Date(t+10800000).toISOString().slice(0,16);
 function stamp(x){
  const s=text(x);if(!/^\d{4}-\d\d-\d\dT\d\d:\d\d(?::\d\d(?:\.\d+)?)?(Z|[+-]\d\d:\d\d)?$/.test(s))return '';
  const t=Date.parse(/(Z|[+-]\d\d:\d\d)$/.test(s)?s:s+'+03:00');
- return Number.isFinite(t)&&new Date(s.slice(0,10)+'T00:00:00Z').toISOString().slice(0,10)===s.slice(0,10)?local(t):'';
+ return Number.isFinite(t)&&Number.isFinite(Date.parse(s.slice(0,10)))&&new Date(s.slice(0,10)+'T00:00:00Z').toISOString().slice(0,10)===s.slice(0,10)?local(t):'';
 }
 function index(db,now=Date.now()){
  const map=new Map(),until=local(now),mem=db.stationMemory||{};
@@ -30,7 +30,7 @@ function index(db,now=Date.now()){
   if(ids.has(id)||(stamp(c.date)&&energy>0&&signatures.has(sig))){g.duplicates++;continue;}
   ids.add(id);if(stamp(c.date)&&energy>0)signatures.add(sig);
   if(!(energy>0||num(c.startSoc)!==null&&num(c.endSoc)>num(c.startSoc)&&num(c.startSoc)>=0&&num(c.endSoc)<=100))continue;
-  g.charges.push({id,at,type:c.type,energy,mins});
+  g.charges.push({id,at,type:c.type,energy,mins,cost:num(c.cost)});
  }
  for(const v of arr(mem.visits)){
   if(!v?.id)continue;
@@ -48,8 +48,13 @@ function index(db,now=Date.now()){
   g.wait=wait.length?wait.reduce((a,b)=>a+b,0)/wait.length:null;g.waitCount=wait.length;
   g.features=Object.keys(amenities).filter(k=>valid.some(v=>arr(v.features).includes(k)));
   g.access=valid.find(v=>Object.hasOwn(access,v.access))?.access;
-  g.power={};
+  g.power={};g.spend={};
   for(const type of ['AC','DC']){
+   const paid=g.charges.filter(c=>c.type===type&&c.energy>0&&c.cost!==null&&c.cost>=0);
+   if(paid.length){
+    const cost=paid.reduce((n,c)=>n+c.cost,0),energy=paid.reduce((n,c)=>n+c.energy,0);
+    g.spend[type]={count:paid.length,cost,energy,price:cost/energy};
+   }
    const cs=g.charges.filter(c=>c.type===type&&c.energy>0&&c.mins>0&&c.energy*60/c.mins<=500);
    if(cs.length)g.power[type]={count:cs.length,kw:60*cs.reduce((s,c)=>s+c.energy,0)/cs.reduce((s,c)=>s+c.mins,0)};
   }
@@ -87,5 +92,14 @@ function update(db,station,action,now=Date.now()){
  }else throw Error('Geçersiz işlem.');
  return {...mem,favorites,visits};
 }
-const api={index,update,key,local,reasons,access,amenities};root.TOSUNStationMemory=api;if(typeof module==='object'&&module.exports)module.exports=api;
+function ranked(map,mode='frequent'){
+ const rows=Array.from(map.values()).filter(g=>mode==='favorite'?g.favorite:mode==='failed'?g.failed:g.total||mode==='frequent'&&g.favorite);
+ return rows.sort((a,b)=>(mode==='frequent'?b.success-a.success:mode==='failed'?b.failed-a.failed:0)||(b.last||'').localeCompare(a.last||'')||a.name.localeCompare(b.name,'tr'));
+}
+function directions(e,valid){
+ const s=e?.s,c=s?.location?.coordinate;
+ if(!e?.public||s?.registrySource!=='epdk-rest'||s.missing||!['official','manual'].includes(e.quality)||!Array.isArray(c)||!valid?.(c))return null;
+ return 'https://www.google.com/maps/dir/?api=1&travelmode=driving&destination='+encodeURIComponent(c[1]+','+c[0]);
+}
+const api={ranked,directions,index,update,key,local,reasons,access,amenities};root.TOSUNStationMemory=api;if(typeof module==='object'&&module.exports)module.exports=api;
 })(globalThis);

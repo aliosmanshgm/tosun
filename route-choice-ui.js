@@ -57,7 +57,10 @@ function compare(){
    else if(r.rate)add(card,'p','Etap verileri eksik. Kişisel SOC sınaması yapılamadı.');
    for(const t of r.stops){
     const g=t.history;
+    const recent=g?.visits?.find(v=>!v.invalid&&!v.chargeId);
     add(card,'p',(g?.favorite?'★ ':'')+t.name+' · Varış %'+fmt(t.arrival)+(g?' · '+g.success+'/'+g.total+' başarılı'+(g.power.DC?' · DC '+fmt(g.power.DC.kw)+' kW':'')+(g.wait!=null?' · '+fmt(g.wait)+' dk bekleme':''):' · Kişisel kayıt yok'));
+    if(g?.spend?.DC)add(card,'small','Geçmiş DC ödemesi · '+fmt(g.spend.DC.price)+' TL/kWh · '+g.spend.DC.count+' kayıt');
+    if(recent)add(card,'small','Son başarısız deneme · '+recent.at.slice(0,10)+' · '+window.TOSUNStationMemory.reasons[recent.reason]);
    }
    const alt=rows.find(x=>x.index===r.alternative);
    if(r.stops.length)add(card,'small',alt?'Başlangıçtan alternatif · '+alt.label+' · '+(alt.stops.map(x=>x.name).join(' → ')||'Duraksız'):'Başlangıçtan farklı duraklı uygun alternatif doğrulanmadı.');
