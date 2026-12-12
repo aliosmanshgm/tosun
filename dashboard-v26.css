@@ -81,3 +81,29 @@ html[data-theme="dark"]{--d26-accent:#77d4c7}
 #prPanel strong{display:block;margin-top:5px;color:#fff;font-size:16px;line-height:1.3}
 #prPanel details{border-top:1px solid #37575f}
 @media(max-width:540px){#prPanel .pr-filters{grid-template-columns:1fr}#prPanel .pr-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#prPanel .pr-grid div:first-child{grid-column:1/-1}}
+
+#d26Grid>[hidden]{display:none!important}
+#d26Grid .solo42{grid-column:1/-1}
+#layout42{width:min(510px,95vw);max-height:90dvh;overflow:auto}
+#layout42 h2{margin:0}
+#list42>div,#layout42 label{display:flex;align-items:center;gap:8px}
+#layout42 label{flex:1;font-weight:600;font-size:14px;cursor:pointer}
+#layout42 input{width:20px;height:20px;flex:none;accent-color:#08786f}
+#list42>div{padding:7px 0;border-bottom:1px solid var(--c-line)}
+#list42 button{min-width:42px;min-height:42px;font-size:18px;padding:5px}
+#list42 button:disabled{opacity:.35}
+.quiet42{padding:12px;background:var(--c-accent-soft);border-radius:12px}
+#glance42{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+#glance42 button{min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:4px;text-align:left;padding:11px;border:1px solid #b6ede529;background:#ffffff0c;color:white;border-radius:12px;box-shadow:none;white-space:normal;overflow-wrap:anywhere}
+#glance42 button:hover{background:#ffffff1c}
+#glance42 strong{font-size:15px;line-height:1.3}
+#glance42 small,#glance42 span{font-size:12px;font-weight:500;color:#b9dedc;line-height:1.35}
+#glance42 span{font-size:11px}
+#dashboard .d26-heading-actions button{min-height:42px}
+@media(min-width:901px){
+#d26Grid [data-span42="12"]{grid-column:span 12}
+#d26Grid [data-span42="6"]{grid-column:span 6}
+}
+@media(min-width:1200px){#d26Grid [data-span42="4"]{grid-column:span 4}}
+@media(max-width:680px){#dashboard .d26-heading{display:block}#dashboard .d26-heading-actions{margin-top:9px;gap:5px;display:grid;grid-template-columns:repeat(3,1fr)}#dashboard .d26-heading-actions button{padding:5px;font-size:12px;line-height:1.3;white-space:normal}}
+#dashboard .d26-heading-actions .urgent42{background:var(--c-bad-bg);color:var(--c-bad-fg);border-color:currentColor;font-weight:750}
