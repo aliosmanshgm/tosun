@@ -1007,3 +1007,24 @@ input[type="time"]::-webkit-datetime-edit{
 #cross40 button{display:grid;gap:5px;text-align:left;justify-items:start;justify-content:stretch;padding:14px;white-space:normal;border-left:4px solid #14867c;line-height:1.4}
 #cross40 .crossReview{border-left-color:#d89b22}
 #cross40 span{font-weight:400;font-size:14px}
+
+#annual45{margin-bottom:18px;min-width:0;overflow-wrap:anywhere}
+#annual45 .bar45{display:flex;gap:8px;align-items:end;flex-wrap:wrap}
+#annual45 .bar45 label{flex:1;min-width:84px}
+#annual45 .bar45 select{width:100%;min-height:44px}
+#annual45 .bar45 button{font-size:13px;padding:9px;min-height:44px}
+.tiles45{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr));gap:8px}
+.tiles45>div{padding:12px;border-radius:12px;background:var(--c-accent-soft)}
+.tiles45 strong{display:block;font-size:18px;margin-top:6px}
+.note45{white-space:pre-line;font-size:13px;line-height:1.6}
+.chart45{display:grid;grid-template-columns:42px 1fr 55px;align-items:center;gap:8px;font-size:13px;margin:10px 0}
+.chart45 div{background:var(--c-surface-3);border-radius:6px;overflow:hidden}
+.chart45 i{display:block;height:9px;background:#14897b}
+.chart45 b{text-align:right}
+#annual45 summary{padding:13px 0;border-top:1px solid var(--c-line);font-weight:700;cursor:pointer}
+.wrap45{overflow:auto;max-height:460px}
+#annual45 table{width:100%;min-width:0;font-size:13px}
+#annual45 td,#annual45 th{padding:10px;text-align:right;white-space:nowrap}
+#annual45 tr>:first-child{text-align:left}
+#annual45 th{position:sticky;top:0;background:var(--c-surface-2)}
+@media(max-width:410px){.tiles45{grid-template-columns:1fr 1fr}.tiles45 strong{font-size:15px}}

@@ -67,5 +67,5 @@ function render(records){
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',data],{type:'text/csv;charset=utf-8'}));a.download='TOSUN-tahmin-ozeti.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
  };
 }
-root.TOSUNPerformance={render};
+root.TOSUNPerformance={render,summarize};
 })(globalThis,typeof module==='object'&&module.exports?require('./journey-review-model'):globalThis.TOSUNJourneyReview);
