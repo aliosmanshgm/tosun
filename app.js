@@ -926,6 +926,7 @@ function sohRecordView(x){
   return{type:x.method==='net'?'Net batarya enerjisi':'İstasyon sayacı (senaryo)',energy:sohInterval(r.netRange,1)+' kWh',capacity:sohInterval(r.capacityRange,1)+' kWh',soh:r.sohRange?'%'+sohInterval(r.sohRange,1):'—',status:r.level==='scenario'?'Varsayımsal; SOH ölçümü değil':r.level==='net-no-reference'?'Kapasite referansı yok':'Saha kestirimi'};
 }
 function renderSoh(){
+  window.TosunBatteryReview?.render(db,latestOdo());
   const rows=[...db.sohTests].sort((a,b)=>String(b.date).localeCompare(String(a.date)));
   byId('sohTable').innerHTML=rows.length?rows.map(x=>{const v=sohRecordView(x);return`<tr><td>${fmtDate(x.date)}</td><td>${escapeHtml(v.type)}<div class="muted">${escapeHtml(v.status)}</div></td><td>${x.method==='bms'?'—':socLabel(x)}</td><td>${escapeHtml(v.energy)}</td><td>${escapeHtml(v.capacity)}</td><td>${escapeHtml(v.soh)}</td><td>${x.odo?fmt(x.odo,0):'-'}</td><td><button class="link-btn" onclick="deleteSoh('${x.id}')">Sil</button></td></tr>`}).join(''):'<tr><td colspan="8" class="empty">Henüz SOH kaydı yok.</td></tr>';
 }
