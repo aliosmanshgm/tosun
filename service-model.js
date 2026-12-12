@@ -169,10 +169,11 @@ function reminderSources(data){
  }
  // Explicitly open dependencies remain visible even if an issue was resolved.
  // Do not fabricate completion of a separate part/follow-up record.
+ const pendingLabel=i=>i?.status==='resolved'?'Arıza çözüldü · ':'';
  for(const o of d.partOrders){if(!o.id||!['requested','ordered','waiting'].includes(o.status))continue;const i=issues.get(o.issueId);
-  add('service-part-'+o.id,`${dateOk(o.expectedDate)?'Tahmini parça temin tarihi':'Parça temini bekleniyor'} · ${i?.title||o.description||'Servis'}`,o.expectedDate,{kind:'issue',id:i?.id||''},[i?.id]);}
+  add('service-part-'+o.id,`${pendingLabel(i)}${dateOk(o.expectedDate)?'Tahmini parça temin tarihi':'Parça temini bekleniyor'} · ${i?.title||o.description||'Servis'}`,o.expectedDate,{kind:'issue',id:i?.id||''},[i?.id]);}
  for(const f of d.followUps){if(!f.id||f.status!=='open')continue;const i=issues.get(f.issueId);
-  add('service-followup-'+f.id,`Servis takip · ${i?.title||'Şikâyet'}: ${f.description||'Geri dönüş bekleniyor'}`,f.dueDate,{kind:'issue',id:i?.id||''},[i?.id]);}
+  add('service-followup-'+f.id,`${pendingLabel(i)}Servis takip · ${i?.title||'Şikâyet'}: ${f.description||'Geri dönüş bekleniyor'}`,f.dueDate,{kind:'issue',id:i?.id||''},[i?.id]);}
  for(const i of d.issues)if(i.id&&isOpenIssue(i)&&!covered.has(i.id))add('service-issue-'+i.id,`Açık servis dosyası · ${i.title||'Şikâyet'}`,'',{kind:'issue',id:i.id});
  return rows;
 }

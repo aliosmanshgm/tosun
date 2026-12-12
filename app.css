@@ -961,3 +961,10 @@ input[type="time"]::-webkit-datetime-edit{
 .jpLine progress{width:100%;height:9px;accent-color:#0a9487;display:block;margin:7px 0}
 .jpLine small{line-height:1.5}
 #jpCsv{margin-top:14px}
+
+#care36{margin:14px 0 20px;padding:16px;border:1px solid #8299aa55;border-radius:16px}
+#care36 select{width:100%;margin:6px 0}
+.careLine{display:grid;grid-template-columns:1.45fr 1fr;gap:10px;overflow-wrap:anywhere;padding:13px 0;border-bottom:1px solid #8096aa40;font-size:14px}
+.careLine>div:last-child{text-align:right}
+.careLine small{display:block;margin-top:5px;opacity:.83;font-size:12px}
+#care36 button{margin-top:14px;max-width:100%;white-space:normal}

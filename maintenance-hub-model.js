@@ -25,7 +25,49 @@ function build(db={},opts={}){
  const claimTypes=new Set(['vehicle','battery','extension','casco','traffic','goodwill']);const decisions=actionRows.filter(a=>claimTypes.has(a.coverageType)||['requested','approved','denied'].includes(a.decision));const counts={requested:0,approved:0,denied:0,unknown:0,not_applicable:0};for(const a of decisions)counts[a.decision]++;
  const replacements=actionRows.filter(a=>a.type==='replacement').map(a=>({...a,kmSince:currentOdo!==null&&a.odo!==null&&currentOdo>=a.odo?currentOdo-a.odo:null,daysSince:M.validDate(a.date)&&a.date<=today?M.daysBetween(a.date,today):null}));
  const r=C.report(db,{mode:'all'}),categories=new Set(['maintenance','service','extension']);const rows=r.rows.filter(e=>categories.has(e.category)&&!e.excluded),costs={total:rows.reduce((s,e)=>s+e.amount,0),paid:rows.filter(e=>e.basis==='reported-paid').reduce((s,e)=>s+e.amount,0),paidCount:rows.filter(e=>e.basis==='reported-paid').length,otherCount:rows.filter(e=>e.basis!=='reported-paid').length,other:rows.filter(e=>e.basis!=='reported-paid').reduce((s,e)=>s+e.amount,0),count:rows.length,missing:r.missing.filter(e=>categories.has(e.category)).length,excluded:r.rows.filter(e=>categories.has(e.category)&&e.excluded).length,byCategory:['maintenance','service','extension'].map(k=>({label:C.CATEGORIES[k],amount:rows.filter(e=>e.category===k).reduce((s,e)=>s+e.amount,0),count:rows.filter(e=>e.category===k).length}))};
- return {today,currentOdo,forecast:f,maintenance,upcoming,warranties,extensions,stats,workflow,serviceTasks:S.reminderSources(service).sort((a,b)=>(a.date||'9999-12-31').localeCompare(b.date||'9999-12-31')),decisions,counts,replacements,recurring:stats.recurringRows.filter(x=>x.isRecurring),unclassified:service.issues.filter(i=>!components.has(i.componentId)).length,costs};
+ return {today,currentOdo,warnKm:cov.warnings.km,forecast:f,maintenance,upcoming,warranties,extensions,stats,workflow,serviceTasks:S.reminderSources(service).sort((a,b)=>(a.date||'9999-12-31').localeCompare(b.date||'9999-12-31')),decisions,counts,replacements,recurring:stats.recurringRows.filter(x=>x.isRecurring),unclassified:service.issues.filter(i=>!components.has(i.componentId)).length,costs};
 }
-return{build,forecast,crossing};
+function agenda(x,limit=90){
+ const rows=[];
+ function add(id,title,date,detail,urgent=false,estimate=false,tab='service'){
+  const days=M.validDate(date)?M.daysBetween(x.today,date):null;
+  if(limit&&days!==null&&days>limit&&!urgent)return;
+  rows.push({id,title,date:days===null?'':date,days,detail,urgent,estimate,tab});
+ }
+ function boundary(id,title,r,tab,soon){
+  const hit=r.remainingKm!=null&&r.remainingKm<=0;
+  const estimate=!hit&&r.firstBy==='km'&&r.kmDate!==(r.dueDate||r.endDate);
+  const detail=r.remainingKm==null?(r.missingKm||r.dueOdo!=null?'Km bilgisi gerekli':'Takvim sınırı'):
+    (hit?(r.remainingKm===0?'Km sınırına ulaşıldı':Math.abs(r.remainingKm).toLocaleString('tr-TR')+' km aşıldı'):r.remainingKm.toLocaleString('tr-TR')+' km kaldı');
+  add(id,title,hit?'':r.firstEstimated,detail,hit||soon,estimate,tab);
+ }
+ const next=x.upcoming[0];
+ if(next)boundary('maintenance-'+next.milestone,next.milestone+'. periyodik bakım',next,'maintenance',next.remainingKm!=null&&next.remainingKm<=x.maintenance.config.warnKm);
+ for(const r of [...x.warranties,...x.extensions]){
+  if(['future','unknown'].includes(r.state)||r.remainingDays!=null&&r.remainingDays<0)continue;
+  boundary(r.id?'extension-'+r.id:'warranty-'+r.type,r.label+(r.provider?' · '+r.provider:''),r,'warranty',r.remainingKm!=null&&r.remainingKm<=x.warnKm);
+ }
+ for(const t of x.serviceTasks)add(t.id,t.title,t.date,t.date?'Servis kaydı':'Tarih belirlenmemiş');
+ const rank=r=>r.urgent&&!r.date?-Infinity:r.days??Infinity;
+ return rows.sort((a,b)=>rank(a)-rank(b)||a.title.localeCompare(b.title,'tr'));
+}
+function calendar(rows,today,now=new Date()){
+ const clean=s=>String(s).replace(/\\/g,'\\\\').replace(/[\r\n]+/g,' ').replace(/[,;]/g,'\\$&');
+ const compact=d=>d.replace(/-/g,'');
+ const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//TOSUN//Bakim//TR'];
+ for(const r of rows){
+  if(!M.validDate(r.date)||r.date<today)continue;
+  lines.push('BEGIN:VEVENT','UID:'+clean(r.id)+'@tosun.local','DTSTAMP:'+now.toISOString().replace(/[-:]/g,'').slice(0,15)+'Z',
+   'DTSTART;VALUE=DATE:'+compact(r.date),'SUMMARY:TOSUN · '+(r.estimate?'Tahmini km sınırı · ':'')+clean(r.title),
+   'DESCRIPTION:'+clean(r.detail),'TRANSP:TRANSPARENT','END:VEVENT');
+ }
+ lines.push('END:VCALENDAR');
+ const enc=new TextEncoder();
+ return lines.map(line=>{
+  let out='',len=0;
+  for(const ch of line){const n=enc.encode(ch).length;if(len+n>75){out+='\r\n ';len=1}out+=ch;len+=n}
+  return out;
+ }).join('\r\n')+'\r\n';
+}
+return{build,forecast,crossing,agenda,calendar};
 });
