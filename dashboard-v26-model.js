@@ -67,5 +67,13 @@ function analytics(d,mode,at=today()){
  return{p,t,error:r.error,rate,method,cost100:rate!==null&&net>0?rate*paid/net:null,ac,dc,other,lastCharge:latest(charges,'date',at),cost,lastCost,firstReading:readings[0]||null,lastReading:readings.at(-1)||null};
 }
 function sohRecord(d,ref){if(!ref)return null;return arr(d.sohTests).find(x=>x.method===ref.method&&x.date===ref.date&&Number(ref.method==='bms'?x.measuredSoh??x.soh:x.soh)===Number(ref.soh))||null;}
-return{shortcuts,defaultShortcuts,normalizeShortcuts,defaultDisplay,normalizeDisplay,num,day,date,fmt,km,latest,remaining,files,tasks,period,analytics,sohRecord,today};
+function daily(d,at=today()){
+ const from=new Date(Date.parse(at+'T12:00:00Z')-29*86400000).toISOString().slice(0,10);
+ const own=arr(d.charges).filter(x=>x&&x.scope!=='previous_owner'&&day(x.date)&&day(x.date)<=at);
+ const rows=own.filter(x=>day(x.date)>=from);
+ const total=(field,min)=>{const values=rows.map(x=>x[field]).filter(v=>typeof v==='number'||typeof v==='string'&&v.trim()).map(num).filter(x=>x!==null&&x>=min);
+ return {count:values.length,value:values.length?values.reduce((a,b)=>a+b,0):null};};
+ return {from,at,last:latest(own),count:rows.length,energy:total('energy',Number.MIN_VALUE),cost:total('cost',0)};
+}
+return{daily,shortcuts,defaultShortcuts,normalizeShortcuts,defaultDisplay,normalizeDisplay,num,day,date,fmt,km,latest,remaining,files,tasks,period,analytics,sohRecord,today};
 });

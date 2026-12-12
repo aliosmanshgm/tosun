@@ -25,3 +25,45 @@ html[data-theme="dark"]{--d26-accent:#77d4c7}
 .d26-heading-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.d26-heading-actions button{min-height:40px}.d26-grid[data-density="compact"]{gap:9px}.d26-grid[data-density="compact"] .d26-card{padding:12px;border-radius:12px}.d26-grid[data-density="compact"] .d26-files,.d26-grid[data-density="compact"] .d26-shortcuts{gap:6px}.d26-grid[data-density="spacious"]{gap:20px}.d26-grid[data-density="spacious"] .d26-card{padding:23px}.d26-display-form{display:grid;gap:12px}.d26-display-form label{display:grid;gap:6px}.d26-display-form .d26-display-check{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.d26-display-check input{width:auto!important;min-height:auto!important}.tc-rule-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:8px;margin:12px 0 18px}.tc-rule-tile{display:grid;gap:4px;text-align:left;justify-items:start;white-space:normal;min-width:0}.tc-rule-tile small{font-weight:400;overflow-wrap:anywhere}.tc-rule-tile[aria-pressed="true"]{outline:2px solid var(--d26-accent);outline-offset:-2px}.tc-filters label[hidden]{display:none!important}#taskRulesCard{scroll-margin-top:92px}#taskRuleForm .form-actions{flex-wrap:wrap}#taskRuleForm .form-actions button{max-width:100%;white-space:normal}.d26-heading-actions button{white-space:normal}@media(max-width:600px){.d26-heading{align-items:flex-start;flex-direction:column}.d26-heading-actions{justify-content:flex-start}.d26-heading-actions button{font-size:12px}.d26-grid[data-density="spacious"] .d26-card{padding:16px}.tc-rule-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.tc-rule-tile{font-size:12px;padding:8px}.tc-rule-tile small{font-size:11px}}
 
 #taskRuleForm{scroll-margin-top:92px}#taskRuleOverview{margin-top:12px}#taskRuleOverview summary{cursor:pointer;padding:8px 0}
+
+/* v0.30 • daily controls */
+#dashboard .daily-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}
+#dashboard .daily-actions button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px 3px;min-height:64px;min-width:0;white-space:normal;font-size:13px;line-height:1.25;font-weight:650;background:#24494f;color:#f3ffff;border:1px solid #ffffff2e;border-radius:14px;box-shadow:none}
+#dashboard .daily-actions button:first-child{background:#a2eed9;color:#103d39}
+#dashboard .daily-actions button:is(:hover,:focus-visible){border-color:#abffed;filter:brightness(1.1)}
+#dashboard .daily-actions span{display:flex}
+#dashboard .daily-actions svg{width:21px;height:21px}
+#dashboard .daily-foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:5px}
+#dashboard .daily-foot button{min-height:44px;padding:5px 0}
+.daily-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:14px;background:var(--d26-soft);border-radius:14px;margin-bottom:16px}
+.daily-summary .d26-metric:not(:first-child){padding-left:14px;border-left:1px solid var(--d26-line)}
+#dashboard :is(.d26-hero,.daily-summary,.d26-hero-data,.d26-task) :is(h3,p,strong,small,span){overflow-wrap:anywhere}
+#dashboard .d26-hero-data .d26-metric,#dashboard .daily-summary .d26-metric{min-width:0}
+#chargeForm,#quickCurrentOdo,#scNearSection,#calibrationPanel{scroll-margin-block:92px}
+@media(max-width:900px){
+ #dashboard .d26-heading{flex-direction:row;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+ #dashboard .d26-heading-actions button,#dashboard .d26-link,#dashboard .d26-task{min-height:44px}
+ #dashboard .d26-hero h3{margin:0}
+ #dashboard .d26-soc{font-size:38px;margin:6px 0}
+ #dashboard .d26-hero-data{margin-top:8px;padding-top:10px}
+ #dashboard .d26-cockpit{padding-bottom:4px}
+ #dashboard .daily-actions{gap:6px;margin-top:10px}
+ #dashboard .daily-actions button{font-size:12px}
+ #dashboard .d26-hero-data .d26-metric strong{font-size:clamp(15px,4vw,19px)}
+ #dashboard .d26-hero-data .d26-metric small{font-size:11px}
+ #dashboard .d26-hero-data .d26-metric span{font-size:11px}
+ #dashboard .d26-title{flex-wrap:wrap;gap:6px}
+ #dashboard .d26-shortcut{min-height:58px}
+ #dashboard #quickStatusForm input{font-size:16px;min-height:44px}
+}
+@media(max-width:600px){
+ .daily-summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px}
+ .daily-summary .d26-metric:first-child{grid-column:1/-1;border-bottom:1px solid var(--d26-line);padding-bottom:10px}
+ .daily-summary .d26-metric:nth-child(2){padding-left:0;border-left:0}
+ .daily-summary .d26-metric strong{font-size:17px}
+ #dashboard .d26-heading-actions button{padding:7px 9px}
+}
+@media(max-width:420px){
+ #dashboard .daily-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #dashboard .daily-actions button{flex-direction:row;min-height:46px;padding:6px;font-size:13px}
+}
