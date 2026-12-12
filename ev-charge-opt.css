@@ -30,3 +30,17 @@
  #optDynamicRows td{display:flex;justify-content:space-between;gap:8px;white-space:normal;overflow-wrap:anywhere;padding:5px 4px;text-align:right;font-size:12px}
  #optDynamicRows td::before{content:attr(data-label);font-weight:600;text-align:left;flex:0 0 40%}
 }
+
+#rcPanel{margin:14px 0;scroll-margin-top:84px;overflow-wrap:anywhere;min-width:0}
+#rcPanel summary{cursor:pointer;font-weight:700;color:var(--d26-accent);padding:10px 0}
+#rcPanel [hidden]{display:none!important}
+#rcPanel .rc-options,#rcRows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px;margin:14px 0}
+#rcPanel .rc-options label{min-width:0;align-self:center}
+#rcPanel .checkbox-label{display:flex;gap:8px;flex-direction:row;align-items:center}
+#rcPanel input[type=checkbox]{width:20px;height:20px}
+#rcRows article{padding:14px;border:1px solid var(--c-line);border-radius:14px;background:var(--c-surface-2);min-width:0}
+#rcRows .rc-best{border:2px solid var(--d26-accent)}
+#rcRows h3{margin:0 0 10px;color:var(--d26-accent)}
+#rcRows p,#rcStatus{font-size:14px;line-height:1.5}
+#rcPanel button,#rcJump{min-height:44px;white-space:normal;max-width:100%}
+#rcPenalty{width:100%;min-width:0;font-size:16px;min-height:44px}
