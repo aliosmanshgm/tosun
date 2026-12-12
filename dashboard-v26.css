@@ -67,3 +67,17 @@ html[data-theme="dark"]{--d26-accent:#77d4c7}
  #dashboard .daily-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
  #dashboard .daily-actions button{flex-direction:row;min-height:46px;padding:6px;font-size:13px}
 }
+
+/* v0.32.0 */
+#prPanel{margin-top:12px;color:#e9faf7;background:#0b242c;border:1px solid #44696d;border-radius:14px;padding:0 13px;overflow-wrap:anywhere}
+#prPanel summary{cursor:pointer;line-height:1.45;padding:13px 0;font-size:14px;font-weight:650;color:#a2eed9}
+#prPanel p{font-size:13px;line-height:1.55;color:#cee1e4;margin:9px 0}
+#prPanel .pr-filters,#prPanel .pr-grid{display:grid;gap:9px;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);margin:12px 0}
+#prPanel label,#prPanel small{color:#c2dbdf;font-size:12px;min-width:0}
+#prPanel input,#prPanel select{display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;min-height:44px;margin-top:6px;font-size:16px;color:#122e34;background:#f2fbfa;border-radius:9px;padding:8px}
+#prPanel input::placeholder{color:#526468}
+#prPanel .pr-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+#prPanel .pr-grid div{background:#20464c;border-radius:10px;padding:10px}
+#prPanel strong{display:block;margin-top:5px;color:#fff;font-size:16px;line-height:1.3}
+#prPanel details{border-top:1px solid #37575f}
+@media(max-width:540px){#prPanel .pr-filters{grid-template-columns:1fr}#prPanel .pr-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#prPanel .pr-grid div:first-child{grid-column:1/-1}}
