@@ -978,3 +978,14 @@ input[type="time"]::-webkit-datetime-edit{
 .batRow>:first-child{text-align:left}
 .batBar{height:9px;background:#4174bc;border-radius:8px;overflow:hidden}
 .batBar div{background:#079483;height:100%}
+
+#economy38{overflow-wrap:anywhere;margin:16px 0}
+#economy38 select,#economy38 input{width:100%;min-width:0;margin:6px 0 10px}
+#economy38 small,#economy38 strong{display:block;line-height:1.5}
+#economy38 .info-box strong{font-size:18px;margin-top:6px}
+#economy38 h3,#economy38 details{margin-top:18px}
+.ecoGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ecoGrid>div{padding:12px;background:#159e9414;border-radius:12px}
+.ecoGrid strong{font-size:17px}
+.ecoRow{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 0;border-bottom:1px solid #8299aa44;font-size:14px}
+.ecoRow>div:last-child{text-align:right}

@@ -22,7 +22,7 @@
   p.innerHTML=`<div class="oc-home"><div><small>Kaydedilmiş sahiplik giderleri · nominal</small><strong>${money(r.total)}</strong><span>${r.costPerKm!==null?fmt(r.costPerKm,2)+' ₺/km':'TL/km için km verisi gerekli'} · ${r.activeCount} maliyet kaydı</span></div><button type="button" class="secondary" data-goto="costs">Maliyet raporunu aç</button></div><p class="muted">Ödeme doğrulanmamış prim/fatura bedelleri bulunabilir; araç alımı ve değer kaybı dahil değildir.${r.ownerStartKnown?'':' Sahiplik başlangıç tarihini Ayarlar’dan girerek kapsamı kesinleştirin.'}</p>`;
   p.querySelector('[data-goto="costs"]').addEventListener('click',()=>document.querySelector('.tab[data-tab="costs"]')?.click());
  }
- function render(){if(!$('costLedgerRows'))return;const d=get(),r=M.report(d,period());last=r;
+ function render(){if(!$('costLedgerRows'))return;const d=get(),r=M.report(d,period());last=r;window.TosunEconomy?.render(d,r);
   $('costDateRange').hidden=period().mode==='all';const ownerNote=$('costOwnerNote');ownerNote.textContent=d.settings?.ownershipStartDate?`Sahiplik başlangıcı: ${d.settings.ownershipStartDate} · ${fmt(d.settings.ownershipStartOdo,0)} km`:'Sahiplik başlangıç tarihi Ayarlar’da boş. Eski sahipten kalan tarihli masraflar otomatik ayırt edilemeyebilir. Lütfen başlangıç tarihini girin.';
   renderPreview(d);populateLinks(d);
   const sum=$('costSummary'),cats=$('costCategoryBars'),months=$('costMonthlyBars'),years=$('costYearRows'),rows=$('costLedgerRows');
