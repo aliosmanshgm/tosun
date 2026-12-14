@@ -21,6 +21,7 @@ const tasks=[
  ['stationCenter','Yakınımdaki istasyonlar','scNearSection','yakın şarj konum'],
  ['stationCenter','Favori istasyonlar','station39','kişisel deneyimlerim'],
  ['maintenance','Bakım takvimi','maintenanceHub','garanti servis'],
+ ['stationCenter','İstasyon karşılaştır','decision47','karar sapma hızlı ekonomik dengeli'],
  ['service','Arıza bildir','serviceIssueForm','yeni şikayet ekle'],
  ['trips','Sürüş kaydet','tripForm','yolculuk tüketim'],
  ['dashboard','Sayaç kaydı ekle','consumptionForm','geçmiş tüketim'],

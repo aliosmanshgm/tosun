@@ -1038,3 +1038,16 @@ input[type="time"]::-webkit-datetime-edit{
 .plan46 small{display:block;color:#dbefef;font-size:13px;margin:5px 0}
 .line46{display:grid;grid-template-columns:1fr auto;gap:5px;padding:12px 0;border-bottom:1px solid #829ca632;overflow-wrap:anywhere}
 .line46 small{grid-column:1/-1}
+#decision47{overflow-wrap:anywhere}
+#decision47 summary{cursor:pointer;font-weight:650;padding:10px 0}
+#decision47 label{display:block;margin:9px 0}
+#decision47 input,#decision47 select{width:100%;min-width:0;margin-top:5px}
+#decision47 small,#decision47 .muted{display:block;font-size:13px;line-height:1.45;margin:6px 0}
+.fields47{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.head47,.wins47>div{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.candidate47{padding:10px 0;border-top:1px solid #869ca840}
+.list47 button{display:block;text-align:left;width:100%;margin:5px 0;white-space:normal;height:auto}
+.wins47{background:#103940;color:white;border-radius:15px;padding:8px 14px;margin:10px 0}
+.wins47>div{display:grid;grid-template-columns:1fr auto;padding:8px 0;border-bottom:1px solid #ffffff24;gap:1px}
+.wins47 small{color:#98efdf;grid-column:1/-1}
+.wins47 span{font-size:13px}
