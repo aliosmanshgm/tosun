@@ -1051,3 +1051,14 @@ input[type="time"]::-webkit-datetime-edit{
 .wins47>div{display:grid;grid-template-columns:1fr auto;padding:8px 0;border-bottom:1px solid #ffffff24;gap:1px}
 .wins47 small{color:#98efdf;grid-column:1/-1}
 .wins47 span{font-size:13px}
+#auto48{border:1px solid #71989d55;border-radius:16px;padding:15px;min-width:0;margin:14px 0;overflow-wrap:anywhere;scroll-margin-top:80px}
+#auto48 h3,#auto48 h4{margin:4px 0 8px}
+#auto48 p,#auto48 small,#auto48 label{font-size:13px;line-height:1.5;margin:7px 0}
+#auto48 .ev-actions{margin:12px 0;display:flex;flex-wrap:wrap;gap:6px}
+#auto48 button{white-space:normal;height:auto;min-height:44px}
+#cards48 .route48{padding:14px;margin:10px 0;border:1px solid #71989d66;border-radius:14px}
+#cards48 .chosen48{background:#103940;color:white}
+#cards48 .chosen48 :is(h4,small,p,b,strong){color:inherit}
+#cards48 .chosen48>small{color:#96efdc}
+#cards48 .leg48{padding:10px 0;border-top:1px solid #94b6b94a;font-size:13px;line-height:1.55}
+#cards48 button{width:100%}

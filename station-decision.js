@@ -114,6 +114,12 @@ function mount(){
  who=uid();db=g.T10XApp.getData();
  add(host,'span','TOSUN · ŞARJ KARARI','cockpit-eyebrow');add(host,'h2','İstasyon karşılaştır');
  add(host,'p','Aynı net enerji için sapma, şarj ve bekleme süresini karşılaştırın.','muted');
+ const link=add(host,'button','Rotada otomatik karşılaştır','secondary');link.type='button';
+ link.onclick=()=>{
+  document.querySelector('.appnav [data-tab=evRoute]').click();
+  if(document.getElementById('evRoute').dataset.plannerMode==='advanced')document.getElementById('guidedStandard').click();
+  requestAnimationFrame(()=>document.getElementById('auto48').scrollIntoView({block:'center'}));
+ };
  const config=add(host,'details');add(config,'summary','Hesap ayarları · varsayımları düzenle');
  const grid=add(config,'div','','fields47');
  fields=[['Net enerji (kWh)',40],['Tüketim (kWh/100 km)',20],['Ek yolda hız (km/sa)',40],['Zaman değeri (TL/sa)',120],['AC ortalama (kW)',7],['DC ortalama (kW)',80]].map(([k,v],i)=>field(grid,k,v,i===3?0:0.01));
