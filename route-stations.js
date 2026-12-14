@@ -68,10 +68,12 @@ function show(message=''){
    show('Plan seçildi. ');$('guidedResult').scrollIntoView({block:'start'});
   };
  }
+ const follow=add(host,'button','Yolculuk takibine git','secondary');follow.type='button';
+ follow.onclick=()=>$('live49')?.scrollIntoView({block:'start'});
  add(host,'p','Sapma tüm yolculuğun net yol farkıdır. Tutar yolda alınan enerjiyi kapsar. '+(items.some(r=>r.cost==null)?'Eksik fiyat nedeniyle maliyet sıralaması yapılmadı.':Number.isFinite(src.timeValue)?'Zaman değeri '+fmt(src.timeValue)+' TL/sa.':'')+' SOC değerleri tahminidir. Canlı soket müsaitliği doğrulanmaz.','muted');
 }
 read.onclick=()=>show();
-run.onclick=async()=>{
+run.onclick=async(avoid)=>{
  if(!valid()||running)return;
  const flow=guide().getWorkflowState(),o=opt().getAssistantState();
  if(flow.busy||o.busy||o.roadBusy||route().isBrowsingAlternatives())return note('Önce süren planlamayı veya güzergâh seçimini tamamlayın.');
@@ -89,7 +91,7 @@ run.onclick=async()=>{
    gps.checked=false;
   }
   note('Rota, tüketim ve uygun DC istasyonları hesaplanıyor…');
-  await guide().compareStations(ok,s=>{if(ok())note(s)});
+  await guide().compareStations(ok,s=>{if(ok())note(s)},Array.isArray(avoid)?avoid:[]);
   if(ok())show();
  }catch(e){if(ok())reset(e.message)}
  finally{if(id===seq)busy(false)}

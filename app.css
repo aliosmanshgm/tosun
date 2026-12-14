@@ -1062,3 +1062,18 @@ input[type="time"]::-webkit-datetime-edit{
 #cards48 .chosen48>small{color:#96efdc}
 #cards48 .leg48{padding:10px 0;border-top:1px solid #94b6b94a;font-size:13px;line-height:1.55}
 #cards48 button{width:100%}
+#live49{overflow-wrap:anywhere;scroll-margin-top:80px}
+#live49:empty,.msg49:empty{display:none}
+#live49 h3,#live49 h4{margin:6px 0}
+#live49 p,#live49 small,#live49 label{font-size:13px;line-height:1.5;margin:8px 0}
+#live49 small{display:block}
+#live49 input{width:100%;min-width:0;margin-top:6px}
+#live49 button{height:auto;min-height:43px;white-space:normal}
+#live49 .buttons49{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#live49 .summary49{border-radius:16px;background:#103940;color:white;padding:15px;margin:12px 0;white-space:pre-line;font-size:14px;line-height:1.65}
+#live49 .summary49 strong{display:block;color:#99f3db;font-size:24px}
+#live49 .summary49 small{color:#dbefec}
+#live49 progress{width:100%;accent-color:#52cbb0;height:10px}
+#live49 .msg49,#live49 .warn49{background:#fff3d6;color:#744100;border-radius:10px;padding:10px}
+#live49 summary{padding:12px 0;font-weight:650;cursor:pointer}
+#live49 input[type=checkbox]{width:18px;min-width:18px;vertical-align:middle;margin-right:8px}
