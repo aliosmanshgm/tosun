@@ -62,8 +62,8 @@ function pdf(r){
  function page(){
   if(y)finish();
   ctx.fillStyle='white';ctx.fillRect(0,0,1240,1754);ctx.fillStyle='#12363d';ctx.fillRect(0,0,1240,195);
-  text('TOSUN   /   '+r.year+'   •   Yıllık araç raporu',72,85,44,700,'#ffffff');
-  text(r.period+'    |    Önceki dönem '+r.previous,72,145,25,400,'#b5f2e8');
+  text('TOSUN   /   '+(r.title||r.year+'   •   Yıllık araç raporu'),72,85,44,700,'#ffffff');
+  text((r.subtitle||r.period+'    |    Önceki dönem '+r.previous),72,145,25,400,'#b5f2e8');
   y=245;
  }
  page();
@@ -98,6 +98,7 @@ function pdf(r){
  put('trailer\n<< /Size '+offsets.length+' /Root 1 0 R >>\nstartxref\n'+start+'\n%%EOF');
  return new Blob(chunks,{type:'application/pdf'});
 }
+window.TosunReportPDF=pdf;
 function save(ext){
  if(locked()||!report||!panel.classList.contains('active'))return;
  if(account!==window.TOSUNEpvysRemote?.uid?.()){render();return}

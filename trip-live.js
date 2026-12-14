@@ -74,14 +74,42 @@ const $=id=>document.getElementById(id),host=$('live49'),shell=$('appShell'),pan
 const route=()=>g.TOSUNRoutePlannerUI,opt=()=>g.TOSUNChargeOptUI;
 const uid=()=>g.TOSUNEpvysRemote?.uid?.()||'',locked=()=>shell.hidden||document.body.classList.contains('auth-locked');
 const key=()=> 'tosun-live49-'+account;
+const localKey=()=> 'tosun-active50-'+account;
+let baseline=null;
+function restore(){
+ if(!account)return;
+ let raw=null;
+ try{baseline=localStorage.getItem(localKey());raw=baseline}catch{volatile=true}
+ try{raw=raw||sessionStorage.getItem(key());const data=JSON.parse(raw);
+ if(data?.plan?.line?.length&&data.log?.length&&data.original){
+  t=data;if(t.state==='active')t.state='paused';
+  if(!baseline)save();
+ }
+ }catch{volatile=true}
+}
 let account=null,t=null,revision=0,notice,volatile=false;
 const fmt=n=>n.toLocaleString('tr-TR',{maximumFractionDigits:1});
 function add(p,tag,text='',cls=''){const n=document.createElement(tag);n.textContent=text;n.className=cls;p.append(n);return n}
 function save(){
  volatile=true;
- try{if(account){if(t)sessionStorage.setItem(key(),JSON.stringify(t));else sessionStorage.removeItem(key());volatile=false}}catch{}
+ if(!account)return;
+ try{
+  const persistent=t&&t.state!=='done'&&!t.pilot&&t.initial;
+  if(localStorage.getItem(localKey())!==baseline)throw Error('other tab');
+  if(persistent){baseline=JSON.stringify(t);localStorage.setItem(localKey(),baseline)}
+  else{localStorage.removeItem(localKey());baseline=null}
+  volatile=false;
+ }catch{try{baseline=localStorage.getItem(localKey())}catch{}}
+ try{
+  if(t&&(volatile||t.pilot||!t.initial||t.state==='done'))sessionStorage.setItem(key(),JSON.stringify(t));else sessionStorage.removeItem(key());
+ }catch{if(!baseline&&t)volatile=true}
 }
-function guard(){check(!locked()&&account===uid()&&panel.classList.contains('active'),'Oturum veya ekran değişti.')}
+function guard(){
+ if(account&&!volatile){
+  let raw;try{raw=localStorage.getItem(localKey())}catch{raw=baseline}
+  if(raw!==baseline){t=null;restore();render();notice.textContent='Diğer sekmedeki takip yüklendi. Ölçümü yeniden kontrol edin.';throw Error('Diğer sekme güncel.')}
+ }
+ check(!locked()&&account===uid()&&panel.classList.contains('active'),'Oturum veya ekran değişti.')}
 function act(p,label,fn,cls='secondary'){
  const b=add(p,'button',label,cls);b.type='button';
  b.onclick=async()=>{const rev=revision;try{guard();await fn()}catch(e){if(rev===revision&&notice)notice.textContent=e.message}};
@@ -92,12 +120,22 @@ function capture(){
  check(!flow.busy&&!a.busy&&!a.roadBusy&&flow.socConfirmed&&route().routeCurrent()&&g.TOSUNRouteEnergyUI.estimateCurrent(),'Standart modda SOC değerini teyit edin ve güncel bir plan hesaplayın.');
  const src=opt().getVerifiedChoices(),r=src?.rows.find(x=>x.index===src.selected);
  check(r,'Etkin plan için yol ve hava kontrolünü tamamlayın.');
- return build(r.plan,r.snapshot,route().getContext().route,route().getDraftPoints());
+ const base=route().getContext().route;
+ return {...build(r.plan,r.snapshot,base,route().getDraftPoints()),snapshot:r.snapshot,pilot:r.snapshot.routing?.providerId==='tomtom'||base.routing?.providerId==='tomtom'};
 }
 function start(){
  const plan=capture();
- t={plan,state:'active',original:{goal:plan.goal,total:plan.total,minutes:plan.minutes,label:plan.label},started:Date.now(),index:0,actual:plan.start,km:0,offset:0,log:[]};
+ const {snapshot:initial,pilot}=plan;delete plan.snapshot;
+ t={plan,initial,pilot,state:'active',original:{goal:plan.goal,total:plan.total,minutes:plan.minutes,label:plan.label},started:Date.now(),index:0,actual:plan.start,km:0,offset:0,log:[]};
  record(t,0,t.actual,'start');commit();
+}
+function archive(){
+ if(!t.initial||t.pilot||!g.TosunArchive||!g.T10XApp?.updateData)return 'Bu takip için yalnızca sekme raporu hazır.';
+ try{
+  const id=g.TosunArchive.archive(g.T10XApp.getData(),t);
+  g.T10XApp.updateData(db=>g.TosunArchive.archive(db,t));
+  t.recordId=id;return 'Yolculuk Defteri’ne kaydedildi. Eşitleme için bulut durumunu kontrol edin.';
+ }catch(e){return 'Arşiv kaydı tamamlanamadı. '+e.message}
 }
 function commit(msg=''){save();render();notice.textContent=msg}
 function field(p,label,max){
@@ -129,6 +167,8 @@ function render(){
  }
  const live=t.state==='active',done=t.state==='done';
  if(done){
+  if(t.recordId&&g.TosunArchive)act(host,'Arşivi aç',()=>{g.TosunArchive.select(t.recordId);document.querySelector('.appnav [data-tab=journeys]').click();$('archive50').scrollIntoView({block:'center'})});
+  else if(t.initial&&!t.pilot&&g.TosunArchive)act(host,'Arşivlemeyi yeniden dene',()=>commit(archive()));
   add(host,'div',report().join('\n'),'summary49');
   act(host,'Raporu indir',()=>{
    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([[...report(),'',...logLines()].join('\n')],{type:'text/plain;charset=utf-8'}));a.download='TOSUN-yolculuk-'+t.started+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
@@ -148,7 +188,7 @@ function render(){
  }
  const d=add(host,'details');add(d,'summary','Ölçümler · '+t.log.length);
  for(const line of logLines())add(d,'p',line);
- add(host,'small',volatile?'Yalnızca bellekte. Sayfa yenilenirse takip kaybolabilir.':'Takip bu sekmede tutulur. Bulut yedeğine dahil değildir.');
+ add(host,'small',volatile?'Yalnızca bellekte. Sayfa yenilenirse takip kaybolabilir.':done?(t.recordId?'Arşiv kaydı, bu raporu kapattığınızda korunur.':'Rapor bu sekmede. Kapatmadan indirin.'):t.pilot||!t.initial?'Bu plan yalnızca bu sekmede tutulur.':'Takip bu cihazda aynı hesapla sürdürülebilir. Buluta yalnızca tamamlanan yolculuk kaydedilir.');
  act(host,done?'Raporu kapat ve temizle':'Takibi sil',reset);
 }
 function controls(p){
@@ -171,12 +211,30 @@ function controls(p){
    notice.textContent='Konum eşleşti. Mesafeyi kontrol edip SOC girin.';
   }finally{gps.disabled=false}
  });
+ const details=add(host,'details');add(details,'summary','Şarj veya varış bilgileri · isteğe bağlı');
+ const optional=(title,max,min=0)=>{
+  const input=field(details,title,max);input.min=min;
+  return ()=>{check(input.validity.valid,title+' değerini kontrol edin.');return input.value===''?null:input.valueAsNumber};
+ };
+ let energy,minutes,price,distance,used,temp;
+ if(t.index<p.stops.length){
+  energy=optional('Bu şarj (kWh)',250,.01);minutes=optional('Şarj süresi (dk)',1440,.01);price=optional('Ödeme (TL)',1000000);
+ }else{
+  distance=optional('Yolculuğun tamamı (km)',100000,.01);used=optional('Toplam sürüş enerjisi (kWh)',100000,.01);temp=optional('Ortalama sıcaklık (°C)',65,-60);
+ }
+ add(details,'small','Bu değerler Şarj tamamlandı veya Yolculuğu tamamla ile kaydedilir. Boş alan bilinmiyor anlamına gelir.');
  function apply(kind){
   const v=km.valueAsNumber;
+  if((kind==='measure'||kind==='skip')&&[...details.querySelectorAll('input')].some(i=>i.value!==''))throw Error('Ek bilgileri şarj veya varış işlemiyle kaydedin. Ölçüm için ek alanları boş bırakın.');
   if(kind==='skip'&&!confirm('Bu durakta şarj almadan devam ettiğinizi onaylıyor musunuz?'))return;
+  const stop=p.stops[t.index];
+  const info=kind==='charge'?{stationId:stop.id,stationName:stop.name,kwh:energy(),min:minutes(),cost:price()}:null;
+  const measured=kind==='finish'?{km:distance(),energy:used(),temp:temp()}:null;
   record(t,v,battery.valueAsNumber,kind);
+  if(info)Object.assign(t.log.at(-1),info);
+  if(measured)t.measured=measured;
   t.point=gpsPoint&&Math.abs(t.km-v)<.1?gpsPoint:null;
-  delete t.pending;commit();
+  delete t.pending;commit(kind==='finish'?archive():'');
  }
  act(group,'Ölçümü kaydet',()=>apply('measure'),'');
  if(t.index<p.stops.length){
@@ -211,23 +269,23 @@ function controls(p){
  if(t.pending)act(actions,'Seçili planı takibe al',()=>{
   const fresh=capture(),draft=route().getDraftPoints();
   check(!fresh.stops.some(s=>t.omit?.includes(s.id))&&draft.length===t.pending.length&&draft.every((pt,i)=>pt.kind===t.pending[i].kind&&R.distance(pt.coordinate,t.pending[i].coordinate)<.1)&&Math.abs(fresh.start-t.actual)<.01&&fresh.reserve>=p.reserve,'Başlangıç, SOC, ara noktalar veya rezerv değişti. Yeniden hesaplayın.');
-  t.offset+=t.km;t.plan=fresh;t.km=0;t.index=0;t.point=null;delete t.pending;
+  t.pilot=!!(t.pilot||fresh.pilot);delete fresh.snapshot;t.offset+=t.km;t.plan=fresh;t.km=0;t.index=0;t.point=null;delete t.pending;
   record(t,0,t.actual,'replan');commit('Yeni rota takibe alındı. Kalan mesafe ve SOC güncellendi.');
  });
  act(actions,'Yolculuğu tamamla',()=>{
   check(t.index===p.stops.length,'Önce şarj duraklarını tamamlayın veya yeniden planlayın.');
   check(soc(battery.valueAsNumber),'Varış SOC değerini girin.');
-  if(confirm('Hedefe ulaştınız mı? Rota sonu ve girilen SOC ile rapor hazırlanacak.'))apply('finish');
+  if(confirm('Hedefe ulaştınız mı? '+(t.pilot||!t.initial?'Sekme raporu hazırlanacak.':'İlk plan, duraklar ve ölçümler Yolculuk Defteri’ne kaydedilip mevcut bulut hesabıyla eşitlenecek.')))apply('finish');
  });
 }
 function sync(){
  const user=uid();
  if(locked()||account!==user){
   if(account)try{sessionStorage.removeItem(key())}catch{}
-  account=null;t=null;volatile=false;host.replaceChildren();revision++;
+  account=null;t=null;baseline=null;volatile=false;host.replaceChildren();revision++;
   if(locked())return;
   account=user;
-  if(account)try{const data=JSON.parse(sessionStorage.getItem(key()));if(data?.plan&&data.log?.length&&data.original)t=data}catch{}
+  restore();
  }
  render();
 }

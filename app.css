@@ -1077,3 +1077,14 @@ input[type="time"]::-webkit-datetime-edit{
 #live49 .msg49,#live49 .warn49{background:#fff3d6;color:#744100;border-radius:10px;padding:10px}
 #live49 summary{padding:12px 0;font-weight:650;cursor:pointer}
 #live49 input[type=checkbox]{width:18px;min-width:18px;vertical-align:middle;margin-right:8px}
+#archive50{scroll-margin-top:85px;overflow-wrap:anywhere}
+#archive50 select{width:100%;min-height:44px}
+#archive50 .buttons50{display:flex;gap:9px;margin:12px 0}
+#archive50 :is(p,label){line-height:1.5;font-size:13px}
+#archive50 input{width:17px;height:17px;vertical-align:middle}
+#archive50 .summary49{margin:12px 0;padding:16px;background:#103940;color:white;border-radius:14px;font-size:14px;line-height:1.6}
+#archive50 .summary49 strong{display:block;color:#96efdc;font-size:17px;margin-bottom:6px}
+#archive50 summary{border-top:1px solid #829ca655;font-weight:650;padding:12px 0;cursor:pointer}
+#archive50 .oc-table-wrap{overflow:auto}
+#archive50 table{min-width:400px}
+#live49 details input{display:block}

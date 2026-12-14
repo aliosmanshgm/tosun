@@ -31,6 +31,7 @@ const tasks=[
  ['costs','Şarj ekonomisi','economy38','tasarruf fiyat maliyet'],
  ['soh','SOH ölçümü ekle','sohForm','bms batarya sağlık'],
  ['journeys','Tahmin doğruluğu','jpCard','karşılaştırma sapma'],
+ ['journeys','Yolculuk arşivi','archive50','öğrenme kalibrasyon istasyon rapor pdf excel'],
  ['reminders','Uyarı kuralları','taskRulesCard','görev bildirim'],
  ['settings','Veri kontrolü ve yedekler','dataIntegrityCard','json yedekleme kurtarma tutarlılık']
 ].map(([tab,label,anchor,tags])=>({...page(tab),group:tab==="dashboard"?"energy":page(tab).group,label,anchor,tags,task:true}));

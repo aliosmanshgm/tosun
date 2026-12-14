@@ -11,6 +11,8 @@ function history(db,id,type,at){
     String(r.stationId)!==String(id)||r.type!==type||!(C.num(r.energy)>0&&C.num(r.durationMin)>0))continue;
   energy+=+r.energy;min+=+r.durationMin;n++;
  }
+ const archive=node?require('./archive50'):g.TosunArchive;
+ for(const l of archive?.station(db,id,type,at)||[]){energy+=l.kwh;min+=l.min;n++}
  return {n,kw:n?60*energy/min:null};
 }
 function evaluate(q,p){
@@ -28,6 +30,7 @@ function rank(rows){
  return [best('cost','time'),best('time','cost'),best('score','time')];
 }
 if(node){module.exports={history,evaluate,rank};return}
+g.TosunDecisionHistory=history;
 const host=document.getElementById('decision47'),shell=document.getElementById('appShell'),panel=document.getElementById('stationCenter');
 const fmt=x=>x.toLocaleString('tr-TR',{maximumFractionDigits:2});
 const norm=x=>String(x||'').toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('ı','i');

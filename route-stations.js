@@ -44,6 +44,7 @@ function show(message=''){
  if(running)$('guidedStatus').textContent='İstasyon karşılaştırması tamamlandı. Yolculuk planını ve SOC tahminlerini inceleyin.';
  const personal=g.TOSUNPersonalUI?.driveSource();
  note(message+items.length+' uygun plan · İstasyonda en az %'+fmt(reserve)+' SOC · '+(personal?'Kişisel tüketim ('+fmt(personal.km)+' km)':'Planlayıcı tüketim profili'));
+ const archiveData=g.TosunArchive?g.T10XApp.getData():null;
  for(const r of items){
   const p=r.plan,chosen=r.index===src.selected;
   const box=add(host,'article','','route48'+(chosen?' chosen48':''));
@@ -51,11 +52,17 @@ function show(message=''){
   add(box,'h4',p.stops.length?p.stops.map(s=>s.station.name||s.station.id).join(' → '):'Şarjsız yolculuk');
   add(box,'strong',fmt(p.totalKm)+' km · '+fmt(p.totalMin)+' dk · '+(r.cost==null?'Fiyat eksik':fmt(r.cost)+' TL'));
   add(box,'p','Ana rotaya göre '+(p.detourKm>0?'+':'')+fmt(p.detourKm??0)+' km · Hedefte %'+fmt(p.arrivalSoc)+' SOC');
+  if(g.TosunArchive&&r.snapshot?.metrics){
+   const m=g.TosunArchive.forecast(archiveData,r.snapshot,g.TOSUNRouteEnergyUI.getEstimate()?.weather||[]);
+   if(m.count)add(box,'p',m.count+' benzer yolculuk'+(Number.isFinite(m.temp)?' ('+fmt(m.temp)+' °C ±5)':'')+' · Süre farkı '+fmt(m.time)+' dk · Varış farkı '+fmt(m.soc)+' puan'+(m.predicted?' · Geçmişe göre '+fmt(m.predicted)+' kWh/100 km (bilgi amaçlı)':''));
+  }
   for(const [i,s] of p.stops.entries()){
    const price=p.pricing?.stops?.[i];
    const source=price?.basis==='tariff'?'tarife':price?.basis==='manual'?'elle girilen fiyat':price?.basis==='fallback'?'yedek fiyat':'';
    const line=add(box,'div','','leg48');
+   const hist=archiveData?g.TosunDecisionHistory?.(archiveData,s.station.id,'DC',g.TOSUNJourneyReview.localDay(Date.now())):null;
    add(line,'b',(i+1)+'. '+(s.station.name||s.station.id));
+   if(hist?.n)add(line,'small','Geçmiş ortalama '+fmt(hist.kw)+' kW · '+hist.n+' oturum');
    add(line,'div','Varış %'+fmt(s.arrivalSoc)+' → çıkış %'+fmt(s.departureSoc)+' · rezerv üstü '+fmt(Math.max(0,s.arrivalSoc-reserve))+' puan');
    add(line,'small',[fmt(s.gridKwh)+' kWh',fmt(s.chargeMin)+' dk',source,price?.stale?'eski fiyat':''].filter(Boolean).join(' · '));
   }
