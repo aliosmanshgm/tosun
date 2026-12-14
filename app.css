@@ -1028,3 +1028,13 @@ input[type="time"]::-webkit-datetime-edit{
 #annual45 tr>:first-child{text-align:left}
 #annual45 th{position:sticky;top:0;background:var(--c-surface-2)}
 @media(max-width:410px){.tiles45{grid-template-columns:1fr 1fr}.tiles45 strong{font-size:15px}}
+#savings46:empty{display:none}
+#savings46 h3,#savings46 h4{margin:18px 0 10px}
+#savings46 input[type=range]{padding:0;width:100%;accent-color:#128b80}
+#savings46 summary{font-weight:700;cursor:pointer;padding:14px 0;border-bottom:1px solid #829ca644}
+#savings46 .muted,.line46 small{font-size:13px;line-height:1.5}
+.plan46{background:#103940;color:#fff;border-radius:15px;padding:16px;line-height:1.55;font-size:14px}
+.plan46 strong{display:block;font-size:23px;color:#96efdc}
+.plan46 small{display:block;color:#dbefef;font-size:13px;margin:5px 0}
+.line46{display:grid;grid-template-columns:1fr auto;gap:5px;padding:12px 0;border-bottom:1px solid #829ca632;overflow-wrap:anywhere}
+.line46 small{grid-column:1/-1}

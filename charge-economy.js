@@ -48,6 +48,7 @@ function scenario(rows,price,type=''){
 if(typeof module==='object'&&module.exports){module.exports={build,area,scenario,rates,group};return}
 const fmt=(n,d=2)=>n==null?'—':n.toLocaleString('tr-TR',{minimumFractionDigits:d,maximumFractionDigits:d});
 function render(db,report){
+ g.TosunSavings?.render(db,report);
  const host=document.getElementById('economy38');if(!host)return;
  host.replaceChildren();if(report.error)return;
  const at=T.localTime().date,x=build(db,report,at),s=x.totals;
@@ -97,5 +98,5 @@ function render(db,report){
   const d=add(host,'details');add(d,'summary',title);table(add(d,'div'),items);
  }
 }
-g.TosunEconomy={render};
+g.TosunEconomy={render,build,rates};
 })(globalThis,typeof module==='object'&&module.exports?require('./charge-tariff-model'):globalThis.TOSUNChargeTariffs);

@@ -24,6 +24,7 @@ const tasks=[
  ['service','Arıza bildir','serviceIssueForm','yeni şikayet ekle'],
  ['trips','Sürüş kaydet','tripForm','yolculuk tüketim'],
  ['dashboard','Sayaç kaydı ekle','consumptionForm','geçmiş tüketim'],
+ ['costs','Şarj stratejisi','savings46','tasarruf tahmin operatör istasyon'],
  ['costs','Şarj ekonomisi','economy38','tasarruf fiyat maliyet'],
  ['soh','SOH ölçümü ekle','sohForm','bms batarya sağlık'],
  ['journeys','Tahmin doğruluğu','jpCard','karşılaştırma sapma'],
