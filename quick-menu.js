@@ -23,6 +23,7 @@ const tasks=[
  ['maintenance','Bakım takvimi','maintenanceHub','garanti servis'],
  ['stationCenter','İstasyon karşılaştır','decision47','karar sapma hızlı ekonomik dengeli'],
  ['evRoute','Rotada istasyon seç','auto48','otomatik sapma konum rezerv karşılaştır'],
+ ['evRoute','Güzergâh deneyimi','model52','öğrenme katsayı güven kişisel tüketim mevsim'],
  ['evRoute','Yolculuk takibi','live49','canlı yolculuğu başlat kalan mesafe soc yeniden planla'],
  ['service','Arıza bildir','serviceIssueForm','yeni şikayet ekle'],
  ['trips','Sürüş kaydet','tripForm','yolculuk tüketim'],

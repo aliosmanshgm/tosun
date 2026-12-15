@@ -1092,3 +1092,12 @@ input[type="time"]::-webkit-datetime-edit{
 #audit51 .auditTitle51{font-weight:700;margin:6px 0 12px}
 #audit51 .tiles45 strong{font-size:21px;margin-bottom:4px}
 #audit51 .muted{font-size:13px;line-height:1.5}
+#model52{padding:15px;border:1px solid #71989d55;border-radius:16px;margin:14px 0;scroll-margin-top:80px;min-width:0}
+#model52 h3{margin:5px 0 10px}
+#model52 label,#result52{font-size:13px;line-height:1.55}
+#result52{margin-top:10px}
+#result52 .confidence52{background:#103940;color:#c9f8ef;padding:10px 12px;border-radius:10px;font-weight:650}
+#result52 .tiles45 strong{font-size:22px}
+#result52 small{font-size:12px}
+#result52 summary{font-weight:650;cursor:pointer;padding:10px 0}
+.leg48>small{display:block;margin-top:3px}

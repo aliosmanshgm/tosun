@@ -42,8 +42,8 @@ function show(message=''){
  if(!items.length)return note('Rezervi karşılayan doğrulanmış plan bulunamadı. Son yol kontrolünü ve istasyon filtrelerini inceleyin.');
  const token=src.token;shown={token,selected:src.selected,reserve};
  if(running)$('guidedStatus').textContent='İstasyon karşılaştırması tamamlandı. Yolculuk planını ve SOC tahminlerini inceleyin.';
- const personal=g.TOSUNPersonalUI?.driveSource();
- note(message+items.length+' uygun plan · İstasyonda en az %'+fmt(reserve)+' SOC · '+(personal?'Kişisel tüketim ('+fmt(personal.km)+' km)':'Planlayıcı tüketim profili'));
+ const personal=g.TOSUNPersonalUI?.driveSource(),learned=g.TOSUNRouteEnergyUI.getEstimate?.()?.learning52;
+ note(message+items.length+' uygun plan · İstasyonda en az %'+fmt(reserve)+' SOC · '+(learned?.factor&&learned.factor!==1?'Güzergâh katsayısı ×'+learned.factor.toLocaleString('tr-TR',{maximumFractionDigits:2}):personal?'Kişisel tüketim ('+fmt(personal.km)+' km)':'Planlayıcı tüketim profili'));
  const archiveData=g.TosunArchive?g.T10XApp.getData():null;
  const histAt=archiveData?g.TosunHistoryIndex?.(archiveData,g.TOSUNJourneyReview.localDay(Date.now())):null;
  for(const r of items){
@@ -55,7 +55,7 @@ function show(message=''){
   add(box,'p','Ana rotaya göre '+(p.detourKm>0?'+':'')+fmt(p.detourKm??0)+' km · Hedefte %'+fmt(p.arrivalSoc)+' SOC');
   if(g.TosunArchive&&r.snapshot?.metrics){
    const m=g.TosunArchive.forecast(archiveData,r.snapshot,g.TOSUNRouteEnergyUI.getEstimate()?.weather||[]);
-   if(m.count)add(box,'p',m.count+' benzer yolculuk'+(Number.isFinite(m.temp)?' ('+fmt(m.temp)+' °C ±5)':'')+' · Süre farkı '+fmt(m.time)+' dk · Varış farkı '+fmt(m.soc)+' puan'+(m.predicted?' · Geçmişe göre '+fmt(m.predicted)+' kWh/100 km (bilgi amaçlı)':''));
+   if(m.count)add(box,'p',m.count+' benzer yolculuk'+(Number.isFinite(m.temp)?' ('+fmt(m.temp)+' °C ±5)':'')+' · Süre farkı '+fmt(m.time)+' dk · Varış farkı '+fmt(m.soc)+' puan'+(m.predicted&&!r.snapshot.learning52&&!g.TosunLearning52?' · Geçmişe göre '+fmt(m.predicted)+' kWh/100 km (bilgi amaçlı)':''));
   }
   for(const [i,s] of p.stops.entries()){
    const price=p.pricing?.stops?.[i];
@@ -63,6 +63,8 @@ function show(message=''){
    const line=add(box,'div','','leg48');
    const hist=histAt?.(s.station.id,'DC');
    add(line,'b',(i+1)+'. '+(s.station.name||s.station.id));
+   const ref=r.referenceMinutes?.[i];
+   if(Number.isFinite(ref)&&Number.isFinite(s.chargeMin)&&s.chargeMin>ref+.05)add(line,'small','DC geçmişiyle '+fmt(ref)+' → '+fmt(s.chargeMin)+' dk');
    if(hist?.n)add(line,'small','Geçmiş ortalama '+fmt(hist.kw)+' kW · '+hist.n+' oturum');
    add(line,'div','Varış %'+fmt(s.arrivalSoc)+' → çıkış %'+fmt(s.departureSoc)+' · rezerv üstü '+fmt(Math.max(0,s.arrivalSoc-reserve))+' puan');
    add(line,'small',[fmt(s.gridKwh)+' kWh',fmt(s.chargeMin)+' dk',source,price?.stale?'eski fiyat':''].filter(Boolean).join(' · '));

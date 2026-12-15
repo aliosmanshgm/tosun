@@ -21,12 +21,12 @@ function memory(db,plan,temp=null){
   (!ok(temp)||ok(r.tracking50?.temp)&&Math.abs(r.tracking50.temp-temp)<=5));
  const pairs=history.filter(r=>rate(r.actual.metrics)&&rate(r.plan.metrics)&&!r.tracking50?.replans&&
   Math.abs(r.actual.metrics.distanceKm/r.plan.metrics.distanceKm-1)<=.1);
- const ratios=pairs.map(r=>rate(r.actual.metrics)/rate(r.plan.metrics)).sort((a,b)=>a-b);
+ const ratios=pairs.map(r=>rate(r.actual.metrics)*(r.plan.learning52?.energyRatio||1)/rate(r.plan.metrics)).sort((a,b)=>a-b);
  const n=pairs.length,ratio=n>=3?mean(ratios.slice(Math.floor((n-1)/2),Math.floor(n/2)+1)):null;
  const gaps=k=>history.map(r=>diff(r.actual.metrics[k],r.plan.metrics[k])).filter(ok);
  const times=gaps('totalMin'),socs=gaps('arrivalSoc');
  return {count:history.length,n,ratio,time:mean(times),soc:mean(socs),times:times.length,socs:socs.length,
-  predicted:ratio&&rate(plan.metrics)?ratio*rate(plan.metrics):null};
+  predicted:ratio&&rate(plan.metrics)?ratio*rate(plan.metrics)/(plan.learning52?.energyRatio||1):null};
 }
 function forecast(db,plan,weather=[]){
  const temp=mean(weather.map(w=>w?.temp).filter(ok));
