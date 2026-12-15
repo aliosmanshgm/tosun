@@ -25,17 +25,58 @@ function analyze(db,now=Date.now()){
   if(!soc(e.startSoc)||!soc(e.endSoc)||e.endSoc-e.startSoc<30||!(e.energy>0)||!ok(eff)||eff<75||eff>100||!e.start||seen.has(e.start))continue;
   seen.add(e.start);
   const cap=e.energy*eff/(e.endSoc-e.startSoc);
-  if(valid(cap))grid.push({cap,type:e.type,date:e.day,loss:e.energy*(1-eff/100)});
+  if(valid(cap))grid.push({start:e.start,cap,type:e.type,date:e.day,loss:e.energy*(1-eff/100)});
  }
- const candidates=[];
+ const byStart=new Map(grid.map(x=>[x.start,x.cap]));
+ const candidates=[],history=[],byCycle=new Map(),readings=new Map();
+ const snaps=(db.socSnapshots||[]).filter(Boolean);
+ const range=node?require('./range-model'):g.T10XRange;
+ const rangeCount=range?.observedSnapshotSegments(snaps,(db.charges||[]).filter(x=>x&&x.scope!=='previous_owner')).length;
+ for(const p of db.consumptionSnapshots||[]){
+  if(!p||p.scope==='previous_owner')continue;
+  const k=P.exactTime(p.date)+'/'+p.odo,v=Number(p.sinceCharge);
+  readings.set(k,readings.has(k)&&readings.get(k)!==v?null:v);
+ }
+ const observations=snaps.filter(x=>(x.kind||'observation')==='observation').map(x=>{
+  const time=P.exactTime(x.date),key=time+'/'+x.odo,rate=time===null?null:readings.get(key);
+  const owned=x.scope!=='previous_owner'&&time!==null&&time<=now&&day(time)>=dates.start&&x.odo>=(s.ownershipStartOdo||0);
+  const usable=ok(rate)&&rate>=5&&rate<=60;
+  const status=!owned?'Dönem dışında veya saat eksik':!usable?'Geçerli sayaç yok':!counter.confirmed?'Sayaç teyidi bekleniyor':'Çevrimle eşleşmedi';
+  return {time,odo:x.odo,soc:x.soc,temp:x.temp,rate,owned,usable,status};
+ }).sort((a,b)=>a.time-b.time);
+ for(const r of counter.rows){
+  if(!byCycle.has(r.unit))byCycle.set(r.unit,[]);
+  byCycle.get(r.unit).push(r);
+ }
  for(const c of cycles.values()){
-  if(c.status==='conflict'){reject('Çelişkili sayaç');continue}
+  const a=anchors.get(c.unit);
+  if(!a||!c.start)continue;
+  const nextTime=events[events.indexOf(a)+1]?.start;
+  const items=observations.filter(x=>x.owned&&x.time>=c.start&&(!nextTime||x.time<nextTime));
+  for(const x of items)if(x.usable)x.status='Uygun sayaç aralığı yok';
+  const h={charge:byStart.get(a.start),start:c.start,odo:c.startOdo,soc:a.endSoc,items,status:'Uygun sayaç yok',estimates:[]};
+  history.push(h);
+  if(c.status==='conflict'){h.status='Çelişkili sayaç';reject(h.status);continue}
   if(!c.end||!c.energy)continue;
-  const a=anchors.get(c.unit),v=points.get(c.end+'/'+c.endOdo);
-  const drop=c.status==='closed'?c.drop:soc(v)&&soc(a?.endSoc)?a.endSoc-v:null;
-  if(!ok(drop)){reject('Eşleşen SOC yok');continue}
-  if(drop<30){reject('SOC farkı 30 puandan az');continue}
-  candidates.push({kind:'Sayaç',start:c.start,end:c.end,lo:c.startOdo,hi:c.endOdo,drop,energy:c.energy,cap:100*c.energy/drop});
+  let energy=0,last=null,prev=null;
+  for(const r of byCycle.get(c.unit)||[]){
+   energy+=r.km*r.rate/100;
+   const v=points.get(r.end+'/'+r.hi),closed=c.status==='closed'&&r.end===c.end;
+   const drop=closed?c.drop:soc(v)&&soc(a.endSoc)?a.endSoc-v:null;
+   const cap=drop>0?100*energy/drop:null;
+   const obs=items.filter(x=>x.time===r.end&&x.odo===r.hi&&x.usable);
+   const reason=!ok(drop)?'Eşleşen SOC yok':drop<30?'SOC farkı 30 puandan az':!valid(cap)?'Kapasite aralık dışında':'';
+   const step=prev&&drop-prev.drop>=10&&ok(prev.drop)?100*(energy-prev.energy)/(drop-prev.drop):null;
+   for(const x of obs)Object.assign(x,{energy,drop,cap,step,status:reason||'Ara kontrol'});
+   prev={drop,energy};
+   if(reason){if(!last)h.status=reason;continue}
+   h.estimates.push(cap);
+   last={kind:'Sayaç',start:c.start,end:r.end,lo:c.startOdo,hi:r.hi,drop,energy,cap,h,obs,closed};
+  }
+  if(!last){reject(h.status);continue}
+  h.unstable=h.estimates.some(v=>Math.abs(v/last.cap-1)>.10);
+  h.status='Örtüşen aralık';
+  candidates.push(last);
  }
  const segments=[];
  for(const r of direct.rows){
@@ -70,9 +111,14 @@ function analyze(db,now=Date.now()){
    const match=segments.filter(r=>r.start>=c.start&&r.end<=c.end&&r.lo>=c.lo&&r.hi<=c.hi);
    if(match.length&&match.reduce((n,r)=>n+r.hi-r.lo,0)===c.hi-c.lo){
     const gap=Math.abs(match.reduce((n,r)=>n+r.energy,0)/c.energy-1);
-    if(gap>.1||Math.abs(match.reduce((n,r)=>n+r.drop,0)-c.drop)>3){reject('Sayaç ve sürüş uyuşmuyor');continue}
+    if(gap>.1||Math.abs(match.reduce((n,r)=>n+r.drop,0)-c.drop)>3){c.h.status='Sayaç ve sürüş uyuşmuyor';reject(c.h.status);continue}
     c.kind='Sayaç + sürüş';
    }
+  }
+  if(c.h){
+   c.h.status=c.closed?'Şarj öncesi sayaç':'Son uygun gözlem';
+   c.h.selected=c.cap;
+   for(const x of c.obs)x.status='Hesaba girdi';
   }
   rows.push({...c,date:day(c.end)});
  }
@@ -82,9 +128,10 @@ function analyze(db,now=Date.now()){
  const charges=grid.filter(x=>Date.parse(x.date+'T00:00:00+03:00')>=now-180*86400000),check=median(charges.map(x=>x.cap));
  const days=new Set(active.map(r=>r.date)).size;
  const steady=days>=5&&spread<=.06&&active.every(r=>Math.abs(r.cap/value-1)<=.15);
- const ready=steady&&days>=8&&new Set(charges.map(r=>r.date)).size>=3&&Math.abs(check/value-1)<=.08&&s.chargingLedgerComplete===true&&active.at(-1).end>=now-45*86400000;
- return {rows,grid,active,value,check,days,spread,ready,confirmed:counter.confirmed,skip,reasons:counter.reasons,
- level:ready?'Güçlü':steady?'Orta':active.length?'Sınırlı':'Yetersiz'};
+ const unstable=active.filter(r=>r.h?.unstable).length;
+ const ready=!unstable&&steady&&days>=8&&new Set(charges.map(r=>r.date)).size>=3&&Math.abs(check/value-1)<=.08&&s.chargingLedgerComplete===true&&active.at(-1).end>=now-45*86400000;
+ return {observations,rangeCount,history,unstable,rows,grid,active,value,check,days,spread,ready,confirmed:counter.confirmed,skip,reasons:counter.reasons,
+ level:ready?'Güçlü':steady&&!unstable?'Orta':active.length?'Sınırlı':'Yetersiz'};
 }
 if(node){module.exports={analyze};return}
 const $=id=>document.getElementById(id),fmt=n=>ok(n)?n.toLocaleString('tr-TR',{minimumFractionDigits:1,maximumFractionDigits:1}):'—';
@@ -99,10 +146,50 @@ function render(db){
  add(host,'h2','Kullanılabilir kapasite');
  add(host,'p','Son 180 gün · '+a.days+' ayrı gün · Kanıt düzeyi '+a.level,'muted');
  const grid=add(host,'div','','tiles45');
- for(const [title,n] of [['Sürüş ve sayaç',a.value],['Şarj kontrolü',a.check]]){
+ for(const [title,n] of [[count('Sürüş')?'Sayaç ve sürüş':'Sayaç tahmini',a.value],['Şarj kontrolü',a.check]]){
   const el=add(grid,'div','');add(el,'small',title);add(el,'strong',fmt(n));add(el,'small','kWh · medyan');
  }
- add(host,'p',count('Sayaç')+' sayaç · '+count('Sürüş')+' sürüş · '+count('Sayaç + sürüş')+' karşılaştırılmış aralık');
+ const obs=a.observations,matched=obs.filter(x=>x.usable).length;
+ const section=add(host,'div','','obs531');
+ const line=(title,n)=>{const row=add(section,'div','');add(row,'span',title);add(row,'b',String(n??'—'))};
+ add(section,'strong','Araç durumu · tüm kayıtlar');
+ line('Durum gözlemi',obs.length);
+ line('Menzile uygun km/SOC aralığı',a.rangeCount);
+ line('Tüketimle eşleşen gözlem',matched);
+ line('Tüketimle eşleşmeyen gözlem',obs.length-matched);
+ line('30 puanın altında kalan gözlem',obs.filter(x=>ok(x.drop)&&x.drop<30).length);
+ add(section,'strong','Kapasite · son 180 gün');
+ line('Sayaçtan hesaplanan çevrim',count('Sayaç')+count('Sayaç + sürüş'));
+ line('Ara kontrol yapılabilen çevrim',a.active.filter(r=>r.h?.estimates.length>1).length);
+ line('Başlangıç şarjıyla eşleşen çevrim',a.active.filter(r=>ok(r.h?.charge)).length);
+ line('Bağımsız şarj kontrolü',a.grid.filter(x=>Date.parse(x.date+'T00:00:00+03:00')>=Date.now()-180*86400000).length);
+ if(count('Sürüş'))line('Ek sürüş aralığı',count('Sürüş'));
+ if(count('Sayaç + sürüş'))line('Sürüşle de karşılaştırılan',count('Sayaç + sürüş'));
+ add(section,'small','Ayrıntılı sürüş kaydı isteğe bağlıdır. Her çevrimden tek sayaç tahmini alınır.');
+ if(a.unstable)add(host,'p',a.unstable+' çevrimde ara tahminler son değerden %10 üzerinde ayrıştı. Rota önerisi beklemede.','info-box');
+ const show=(parent,x)=>{
+  const el=add(parent,'p','');
+  add(el,'b',(ok(x.time)?day(x.time):'Saat eksik')+' · '+fmt(x.odo)+' km · %'+fmt(x.soc));
+  add(el,'br','');add(el,'small',x.status+(x.usable?' · '+fmt(x.rate)+' kWh/100 km':'')+(ok(x.temp)?' · '+fmt(x.temp)+' °C':''));
+  if(ok(x.energy)){
+   add(el,'br','');add(el,'small',fmt(x.energy)+' kWh · '+fmt(x.drop)+' puan'+(x.drop>=30?' · '+fmt(x.cap)+' kWh tahmin':''));
+   if(ok(x.step)&&x.step>0)add(el,'small',' · İki okuma arası '+fmt(x.step)+' kWh kapasite tahmini (yalnız kontrol)');
+  }
+ };
+ const hist=detail('Şarj çevrimleri ve ara okumalar');
+ add(hist,'p','Şarj bitiminden itibaren birikimli enerji izlenir. En az 30 puanlık düşüşü olan son uygun okuma seçilir. Küçük SOC değişimlerinde ara tahminler dalgalanabilir.');
+ if(!a.history.length)add(hist,'p',a.confirmed?'Eşleşen şarj çevrimi bulunamadı.':'Çevrimler için Analizler bölümünde sayaç teyidi gerekir.');
+ for(const h of [...a.history].reverse()){
+  const d=add(hist,'details','');
+  add(d,'summary',day(h.start)+' · '+h.items.length+' gözlem · '+(h.selected?fmt(h.selected)+' kWh':h.status));
+  add(d,'p','Başlangıç '+fmt(h.odo)+' km · %'+fmt(h.soc)+' SOC · '+h.status);
+  if(ok(h.charge)&&ok(h.selected))add(d,'p','Başlangıç şarjı tahmini '+fmt(h.charge)+' kWh · fark '+fmt(Math.abs(h.selected-h.charge))+' kWh');
+  if(h.estimates.length>1)add(d,'small','Aralık '+fmt(Math.min(...h.estimates))+'–'+fmt(Math.max(...h.estimates))+' kWh · '+(h.unstable?'Fark %10 üzerinde':'Son değere göre ±%10 içinde'));
+  for(const x of h.items)show(d,x);
+ }
+ const all=detail('Gözlem geçmişi ('+obs.length+')');
+ for(const x of [...obs].reverse())show(all,x);
+
  if(!a.confirmed)add(host,'p','Sayaç kapalı. Şarjlar eksiksizse ve sayaç her şarjda sıfırlandıysa Analizler bölümünde sayaç teyidini işaretleyin.','info-box');
  if(!a.value)add(host,'p','En az 30 puanlık SOC düşüşü ile başlangıç ve bitiş km bilgisi gerekir. Sürüş sonunda SOC ile sayaç ortalamasını birlikte kaydedin.');
  if(a.value&&a.check)add(host,'p','Şarj tahmini ile fark '+fmt(Math.abs(a.check-a.value))+' kWh. '+(Math.abs(a.check/a.value-1)>.08?'Verim ayarlarını ve kayıtları kontrol edin.':''));
