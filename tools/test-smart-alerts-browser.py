@@ -33,7 +33,7 @@ with sync_playwright() as w:
  assert '4.500 km' in page.locator('#d26TaskRows').inner_text()
  page.locator('#d26TaskRows').get_by_text('1. periyodik bakım',exact=True).wait_for()
  page.locator('[data-d26-anchor="taskRulesCard"]').click();assert page.locator('#reminders').is_visible()
- assert page.locator('#taskRuleSummary button').count()==12
+ assert sorted(page.locator('#taskRuleSummary button').evaluate_all("xs=>xs.map(x=>x.dataset.taskRule)"))==sorted('maintenance inspection traffic casco vehicle battery extension tax roadhelp service tires tariffs custom'.split())
  page.locator('#taskRuleCategory').select_option('maintenance');assert page.locator('#taskRuleWarnKm').input_value()=='5000'
  page.locator('#taskRuleWarnKm').fill('6000');page.locator('#taskRulePriorityKm').fill('5000');page.locator('#taskRuleForm button[type="submit"]').click()
  assert page.evaluate('T10XApp.getData().tasks.preferences.rules.maintenance.priorityKm')==5000

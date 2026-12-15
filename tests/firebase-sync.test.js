@@ -3,7 +3,7 @@
 const fs=require('node:fs');const path=require('node:path');const assert=require('node:assert/strict');
 const AsyncFunction=Object.getPrototypeOf(async function(){}).constructor;
 const S=require('../data-safety.js');
-const src=fs.readFileSync(path.join(__dirname,'../firebase-sync.js'),'utf8').replace(/import\s*(?:\{[\s\S]*?\}|[^;\n]+)\s*from\s*'[^']+';\s*/g,'')+'\nreturn {state:()=>({ready,dirty,conflict,writing}),chooseRemote,chooseLocal};';
+const src=fs.readFileSync(path.join(__dirname,'../firebase-sync.js'),'utf8').replace(/import\s*(?:\{[\s\S]*?\}|[^;\n]+)\s*from\s*'[^']+';\s*/g,'')+'\nreturn {state:()=>({ready,dirty,conflict,writing}),chooseRemote,chooseLocal,restoreRecovery,disconnect,commitGuarded,reconcile};';
 const initial=()=>({meta:{schemaVersion:22,updatedAt:'2026-11-29T08:00:00.000Z'},settings:{currentOdo:33300,ownershipStartOdo:32356},charges:[],trips:[],sohTests:[],service:{issues:[],visits:[],components:[],actions:[]}});
 const backend={tree:{users:{owner:{appData:initial(),recovery:{}}}},listeners:[]};
 const getNode=location=>location.split('/').reduce((x,k)=>x?.[k],backend.tree);
@@ -20,11 +20,13 @@ async function device(label){
   const func=new AsyncFunction('window','document','firebaseConfig','initializeApp','getAuth','onAuthStateChanged','signInWithEmailAndPassword','signOut','setPersistence','browserLocalPersistence','getDatabase','ref','get','set','runTransaction','onValue','localStorage','confirm','prompt','setTimeout','clearTimeout','console',src);
   const debug=await func(window,{getElementById:getId,body:{classList:{toggle(){}},append(){}},createElement(){return{click(){},remove(){}}}},config,()=>({}),()=>({}),(_auth,cb)=>{authCallback=cb},async()=>{},async()=>{},async()=>{},'local',()=>({}),refs.ref,refs.get,refs.set,refs.runTransaction,refs.onValue,localStorage,()=>true,()=> 'YEREL',setTimeout,clearTimeout,console);
   authCallback({uid:'owner',email:`${label}@test.local`});await delay(20);
-  return{label,logo:window.TOSUNLogoRemote,epvys:window.TOSUNEpvysRemote,get:()=>structuredClone(data),setOdo(value){data.settings.currentOdo=value;data.meta.updatedAt=new Date(Date.now()+value).toISOString();window['t10x:data-changed']({detail:{db:data}});},debug,elem};
+  return{label,addTrip(r){data.journeys={records:[r]};},logo:window.TOSUNLogoRemote,epvys:window.TOSUNEpvysRemote,get:()=>structuredClone(data),setOdo(value){data.settings.currentOdo=value;data.meta.updatedAt=new Date(Date.now()+value).toISOString();window['t10x:data-changed']({detail:{db:data}});},debug,elem};
 }
 (async()=>{
  const a=await device('A'),b=await device('B');
  assert.equal(a.debug.state().ready,true);assert.equal(b.debug.state().ready,true);
+ const trip={id:'test-trip',tracking50:{log:[{km:45,actual:64}]},actual:{metrics:{distanceKm:45}},plan:{metrics:{distanceKm:46}}};
+ a.addTrip(trip);
  a.setOdo(34001);b.setOdo(34002);
  await delay(1050);
  assert.equal(getNode('users/owner/appData').settings.currentOdo,34001,'first atomic write wins');
@@ -32,6 +34,7 @@ async function device(label){
  assert.equal(b.get().settings.currentOdo,34002,'unsynced local edit stays on device');
  await b.debug.chooseRemote();
  assert.equal(b.get().settings.currentOdo,34001,'explicit cloud selection restores remote state');
+ assert.deepEqual(b.get().journeys.records[0],trip,'completed tracking metadata survives account sync');
  b.setOdo(34003);await delay(1000);
  assert.equal(getNode('users/owner/appData').settings.currentOdo,34003,'next write succeeds');
  assert.equal(a.get().settings.currentOdo,34003,'other device observes remote changes');
@@ -54,6 +57,22 @@ async function device(label){
  assert((await b.logo.commit([{mode:'archive',brand:'Trugo',expected:rev,archive:ref}])).committed);
  const lib=M.normalize(getNode('users/owner/brandLogos'));assert.equal(M.entry(lib,'Trugo').archive.id,ref.id);assert.equal(M.entry(lib,'ZES').png,png);
  assert.equal((await a.logo.commit([{mode:'archive',brand:'Trugo',expected:'logo_rev_00000000',archive:ref}])).committed,false);
+ assert.deepEqual(getNode('users/owner/appData'),originalVehicle);
+ // In-flight operations must not apply after sign-out or overwrite intervening edits.
+ const z=await device('Z');
+ const prior=z.get();
+ const firstKey=Object.keys(getNode('users/owner/recovery'))[0];
+ z.elem.cloudRecoveryList.value=firstKey;
+ const restoring=z.debug.restoreRecovery();
+ z.setOdo(35555);
+ await restoring;
+ assert.equal(z.get().settings.currentOdo,35555);
+ const reread=z.debug.reconcile();
+ z.debug.disconnect();await reread;
+ assert.equal(z.get().settings.currentOdo,35555);
+ const q=await device('Q');
+ const saving=q.debug.commitGuarded({...prior,settings:{currentOdo:39999}},originalVehicle,{forceBackup:true});
+ q.debug.disconnect();assert.equal(await saving,null);
  assert.deepEqual(getNode('users/owner/appData'),originalVehicle);
  console.log('firebase-sync: vehicle, EPVYS and brand archive transactions passed');
 })().catch(e=>{console.error(e);process.exitCode=1;});

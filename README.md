@@ -1,3 +1,489 @@
+# TOSUN v0.53.0 — Kayıtlardan kullanılabilir kapasite
+
+Önce Veri bölümünden JSON yedeği alın. v0.52.0 üzerinde güncelleme paketini uygulama köküne çıkarın. Tüm sekmeleri kapatıp yeniden açın. Depolamayı silmeyin. Geri dönüş için v0.52.0 uygulama dosyalarını birlikte geri yükleyin.
+
+## Kayıt düzeni
+
+- Şarjın başlangıç saatini, süresini, km, başlangıç ve bitiş SOC değerlerini ve alınan kWh bilgisini kaydedin. Şarj öncesi son şarjdan beri ortalaması önceki aralığa aittir.
+- Sürüş başlangıcını ve bitişini kaydedin. Sürüş ortalaması alanına o sürüşün değerini, son şarjdan beri alanına araçtaki birikimli ortalamayı girin. Tek değer biliyorsanız yalnız doğru alana girin. Hızlı kayıtta km ve SOC ile aynı anda girdiğiniz sayaç değeri birlikte eşleştirilir.
+- Analizler → Akıllı Tüketim ve Şarj Çevrimi Analizi altında yalnız şarj kayıtlarının tam olduğu ve sayacın her şarjda sıfırlandığı tarih aralığını teyit edin. Bu teyit olmadan sayaç kullanılmaz. Sürüş ve şarj kontrolleri bağımsız çalışır.
+- Enerji → SOH Testleri → Kullanılabilir kapasite altında aralıkları ve dışlama gerekçelerini inceleyin. Araçtan otomatik veri alınmaz.
+
+## Yöntem ve sınırlar
+
+Mesafe × ortalama tüketim / 100 sürüş enerjisini verir. Enerji × 100 / SOC düşüşü ile eşdeğer kapasite tahmin edilir. Örneğin 200 km × 20 kWh/100 km ve 50 puan düşüş 80 kWh verir. En az 30 puan değişim aranır. Kısa sürüşler arada şarj yoksa, km ve SOC kesintisizse en fazla yedi günlük dizilerde birleşebilir. Bitiş SOC bilgisi bulunmayan açık sayaç aralığı kullanılamaz. Her çevrimin son geçerli birikimli okuması esas alınır. Aynı mesafeyi kapsayan sürüşlerin toplamı ile enerji farkı %10 veya SOC farkı 3 puanı aşarsa eşleşme dışlanır. Bağlı yolculuk ve sürüş çift sayılmaz.
+
+Şarj tahmini alınan enerji × ayarlı verim yüzdesi / SOC artışıdır. Verim bir varsayımdır. Zaten bataryaya aktarılan net kWh girilirse kayıp ikinci kez düşülebilir. Şarj ve sürüş medyanları ayrı hesaplanır. 20–150 kWh aralığı ve varsa referans kapasitenin %55–112 aralığı dışındaki sonuçlar elenir. Bu filtreler gerçek uç değerleri gizleyebilir.
+
+Son 180 günün medyanları ile tüm geçmişin aylık ve mevsimlik dağılımı ayrı gösterilir. Parkta tüketim, ısıtma ve soğutma, mevsim, sayaç kapsamı ve SOC yuvarlaması tahminleri etkiler. Doğrudan BMS/servis SOH kayıtları ayrı tutulur. Bu ekranla kesin kapasite kaybı veya garanti sonucu belirlenemez.
+
+## Rota
+
+Son 180 günde en az 8 ayrı ölçüm günü, son 45 günde bir ölçüm, medyana göre en fazla %6 medyan mutlak sapma ve %15 tekil sapma aranır. Ayrıca en az 3 ayrı şarj günü, iki medyan arasında en fazla %8 fark ve aracın alımından beri eksiksiz şarj defteri teyidi gerekir. Bunlar uygulama için seçilmiş filtrelerdir. Eksik kayıt varsa teyit vermeyin.
+
+Standart planlayıcıda Profil ve kişisel model tercihleri altında Bu rota için kullan seçeneğini kullanıp yeniden hesaplayın. Öneri profil kapasitesini aşmaz. Profil kapasitesine dön ile geri alın. Bu işlem rota formundaki kapasiteyi değiştirir. Yeni bir rota için form değerini kontrol edin. Araç ayarı ve rezerv korunur.
+# TOSUN v0.52.0 — Güzergâh deneyimi
+
+v0.51.0 kullanıyorsanız önce Veri bölümünden JSON yedeği alın. Güncelleme ZIP dosyasının içeriğini aynı dizin yapısıyla uygulama köküne kopyalayın. Tüm uygulama sekmelerini kapatıp yeniden açın ve sürümü kontrol edin. Verileri temizlemeyin. Geri dönmek için önceki sürümün uygulama dosyalarını birlikte geri yükleyin.
+
+Standart rota planında kişisel model açıkken “Benzer yolculuklar ve DC istasyon geçmişimi kullan” varsayılan olarak seçilidir. Hesapla ve karşılaştır ile ana rotanın normal senaryosunu inceleyin. Kutuyu kaldırıp yeniden hesapladığınızda iki yeni düzeltme de devre dışı kalır. Referans mevcut araç profili ve hava ayarlarını içerir.
+
+Aynı yönde, başlangıç ve bitişi yaklaşık 2 km içinde kalan, uzunluğu en fazla %10 değişen yolculuklar değerlendirilir. Yeniden planlanan yolculuklar dışarıda kalır. Önce ±5 °C içinde en az üç örnek, sonra aynı mevsim, ardından tüm mevsimler aranır. Önceki düzeltme referanstan ayrılır. Gerçekleşen tüketimin referansa oranının medyanı kullanılır. Medyan 0,65–1,50 dışındaysa veya medyan mutlak sapma 0,15'i aşarsa referans korunur.
+
+3–4 örnekte yalnız artış yönünde yarım ağırlık, 5 ve üzerinde %75 ağırlık uygulanır. En az 8 örnekte sapma 0,05 veya altındaysa tam ağırlık kullanılır. Baz tüketim düzeltmesi −%5 ile +%10 arasındadır. Güven etiketi örnek sayısı ve tutarlılığa dayalı bir göstergedir. Rezerv ayarı değişmez.
+
+En az üç DC oturumunun ölçülen ortalama gücü aynı istasyonda süre hesabını uzatabilir. Soket gücü ve tarife eşleştirmesi korunur. Geçmiş ölçümler anlık güç veya müsaitlik garantisi vermez. Araçtan otomatik telemetri alınmaz.
+
+# TOSUN v0.51.0 | Teknik denetim ve güncelleme notları
+
+15 Aralık 2026 · v0.50.0 üzerinden geçiş
+
+## Kurulum
+
+1. Mevcut JSON yedeğinizi indirin. Aktif takip ayrı bir cihaz kaydıdır ve genel JSON yedeğine girmez. Güncelleme öncesi açık bir takip varsa duraklatın. Yalnız sekmede tutulan pilot veya eski takiplerin raporunu kapatmadan indirin.
+2. Güncelleme paketindeki 10 dosyayı uygulamanın mevcut dizinine birlikte yayımlayın. Diğer dosyaları ve tarayıcı verilerini koruyun.
+3. Açık uygulama sekmelerini kapatıp yeniden açın. Sürümü kontrol edin. Yeniden içe aktarma gerekmez.
+4. Ayarlar → Veri Güvenliği & Tutarlılık → Kayıtları Kontrol Et yolunu izleyin. Hızlı aramada “sistem denetimi” de kullanılabilir.
+
+## Bulgular ve düzeltmeler
+
+| Alan | Bulgu | v0.51.0 davranışı |
+|---|---|---|
+| Şarj geçmişi | Tek fiş aynı gün aynı noktadaki diğer DC ziyaretlerini de ortalamadan çıkarabiliyordu. | Defterdeki her uygun fiş en fazla bir arşiv oturumuyla eşleşir. Enerji ve süre açısından en yakın oturum seçilir. |
+| İstasyon karşılaştırması | Her aday için bütün kayıtlar baştan okunuyordu. | Kayıtlar bir kez istasyona ve akım türüne göre gruplanır. Veri veya gün değiştiğinde manuel karşılaştırmadaki gruplama yenilenir. |
+| Kaydetme | Başarısız değişiklik bellekte kalabiliyordu. | T10XApp.updateData ve replaceData işlemlerinde kalıcı yazım öncesi hata olursa önceki veri korunur. Bu koruma ortak iki işlevle sınırlıdır. |
+| Yolculuk arşivi | Takip kimliği çakışması başarı sayılabiliyor veya eski bozuk kayıtlar yeniden yazımda kaybolabiliyordu. | Çakışma ve okunamayan kayıt halinde işlem durur. Diğer yolculuklar otomatik düzeltilmez. |
+| Kurtarma | Başarısız arşivlemeden sonra rapor sekmeyle birlikte kaybolabiliyordu. | Yeterli alan varsa tamamlanan takip aynı hesap ve cihazda bekletilir. Sorun giderildiğinde Arşivlemeyi yeniden dene kullanılır. |
+| Bozuk takip | Okunamayan verinin üzerine yeni takip yazılabiliyordu. | Yeni kayıt engellenir. Önce Ham takibi indir ile kopya alınabilir. Silme ayrı onay ister. |
+
+## Denetim paneli
+
+Ölçüm zamanı ve sırası, kilometre, SOC, eksik veya geçersiz tutar, takip kimliği, başlangıç ve bitiş zamanı, şarj sayısı ve son SOC tutarlılığı kontrol edilir. Ücretsiz şarj sıfır TL olarak kabul edilir. Çoklu DC günü, aynı istasyonda o gün birden çok süre ve enerji bilgili DC kaydı olduğunu gösterir. Bu sayı tek başına mükerrer kayıt kanıtı değildir. Otomatik fiş eşleştirme yaklaşık sonuç verir. Eşleşme kaynak kayıtları silmez veya birleştirmez.
+
+## Doğrulama
+
+- 228 otomatik test ve 24 tarayıcı senaryosu geçti. Depolama hatası, arşivlemeyi yeniden deneme, hesap değişimi, pilot kısıtları, rota karşılaştırması, bakım, batarya ve rapor çıktıları kapsam dahilindedir.
+- İstasyon geçmişi ölçümünde 1.500 şarj, 400 yolculuk ve 20 istasyon kullanıldı. Dokuz tekrarın ortancası aynı sonuçlar için v0.50.0'da 49,27 ms, v0.51.0'da 2,72 ms oldu. Test yalnızca istasyon güç geçmişi hesabını ölçer. Cihaz ve veri dağılımına göre değişir.
+- Ölçümü tekrarlamak için tam proje dizininden `node tools/benchmark51.cjs /path/to/unpacked-v0.50.0` çalıştırılabilir.
+- Testler yerel örnek veriler ve benzetilmiş servis yanıtlarıyla yapıldı. Canlı Firebase hesabına, gerçek araç verisine, fiziksel telefona veya üretim ortamına erişilmedi. Bu çalışma uygulama genelinde bağımsız güvenlik sertifikasyonu değildir.
+
+# TOSUN v0.50.0 • Yolculuk arşivi ve kişisel öğrenme
+
+## Kurulum
+
+v0.49.0 verilerinizi JSON olarak yedekleyin. Güncellemenin dokuz dosyasını dizin yapısını koruyarak birlikte yayımlayın. Diğer dosyaları silmeyin. Açık sekmeleri kapatıp uygulamayı yeniden açın. Yeniden içe aktarma gerekmez. Önceki sürümde sekmede başlatılmış yolculuğun raporunu güncellemeden önce indirin. Eski takibin ilk planı eksikse otomatik arşivlenemez.
+
+## Takip
+
+Standart planı doğrulayın ve Yolculuk takibi bölümünden başlatın. Takip aynı hesap ve tarayıcıda yerel olarak korunur. Kapatıp tekrar açtığınızda duraklatılmış halde gelir. Devam et ile sürdürün. Tarayıcı verilerini temizlemek yerel takibi siler. GPS, rota ve ölçüm bilgileri kullanıcıya ayrılmış tarayıcı alanında bulunur. Ortak cihazlarda takip verilerini işiniz bittiğinde temizleyin. Yerel alan doluysa uyarıyı dikkate alın.
+
+Park hâlindeyken isteğe bağlı ek alanları kullanın. Şarj tamamlandı düğmesi istasyon enerjisi, dakika ve TL tutarını ölçüme ekler. Yolculuğu tamamla düğmesi yolculuğun tamamı için gerçek km, sürüş enerjisi ve ortalama sıcaklığı kaydeder. Bilinmeyen değerleri boş bırakın. Ücretsiz şarj için 0 TL girin. Süre duraklatmalar dahil duvar saatine göre hesaplanır.
+
+## Kalıcı kayıt
+
+Tamamlama onayı ilk planı, plan noktalarını, durakları ve ölçüm günlüğünü mevcut Yolculuk Defteri'ne ekler. Ayrıntılı GPS izi aktarılmaz. Firebase eşitlemesi için bulut göstergesini kontrol edin. Eşitleme tamamlanana kadar başka cihazda görünmeyebilir. TomTom pilotu içeren takipler sekmeyle sınırlıdır. Takip şarj defterine veya giderlere ikinci bir kayıt üretmez.
+
+Aynı hareket zamanı, rota, SOC, mesafe ve istasyon dizisiyle önceden kaydedilmiş tek bir boş plan varsa tamamlanır. Çakışma veya mevcut gerçekleşme varsa üzerine yazılmaz. Arşiv kaydı başarısız olursa raporu sekmeyi kapatmadan indirin.
+
+## Arşiv ve rapor
+
+Hızlı aramada Yolculuk arşivi yazın. Tamamlanan bir kayıt seçin. PDF görüntü tabanlıdır. Excel dört sekme içerir. Fark, gerçekleşen değer eksi ilk plandır. Ücretler bildirilen DC duraklar içindir. Rota kilometresi gerçek sayaç mesafesi yerine kullanılmaz.
+
+Benzerlik aynı yöndeki başlangıç ve hedef için ayrı ayrı en çok 2 km ve toplam uzunlukta ±%10 toleransla hesaplanır. Farklı yollar da eşleşebilir. Tüketim için en az üç geçerli plan ve ölçüm çifti aranır. Yeniden planlanmış veya gerçek mesafesi %10'dan fazla farklı kayıtlar tüketim hesabına katılmaz. Gerçekleşen / planlanan tüketim oranının ortancası yeni planın tüketimiyle çarpılır. Rota hava örneklerinin ortalamasına ±5 °C yakın en az üç uygun kayıt varsa bunlar tercih edilir. Sonuç karşılaştırma kartlarında bilgi amaçlıdır. SOC, rezerv ve durak seçimi değişmez.
+
+İstasyonda aynı gün aynı DC kimliğine ait süre ve enerji bilgili bir şarj defteri kaydı varsa arşiv oturumu güç hesabına tekrar girmez. Ayrı oturumlar aynı güne denk gelirse bu kural bazılarını dışarıda tutabilir.
+
+Denemelerde örnek GPS, yol, hava ve Firebase yanıtları kullanıldı. Canlı hesapta, fiziksel telefonda veya araçta doğrulama yapılmadı.
+
+# TOSUN v0.49.0 • Yolculuk takibi
+
+## Kullanım
+
+1. Standart yolculuk planlayıcısında başlangıcı ve hedefi seçin. SOC değerini teyit edip Rotada istasyon seç → Hesapla ve karşılaştır ile son yol kontrolünü tamamlayın. Planı seçin ve Yolculuk takibine git → Takibi başlat düğmelerini kullanın.
+2. Yalnızca park hâlindeyken güncelleyin. Konumla km bul düğmesi tek seferlik GPS okumasını etkin güzergâha eşler. Kesişimde, rota dışında veya hassasiyet düşükse aktif rotanın başlangıcından itibaren kat ettiğiniz km değerini elle girin. Araç sayacının tamamını girmeyin. Güncel SOC değerini araçtan okuyup Ölçümü kaydet düğmesine dokunun.
+3. Duraklar arasında beklenen SOC mesafeye göre doğrusal hesaplanır. Güncel SOC farkı sıradaki istasyonun veya hedefin planlanan varış SOC değerine eklenir. Planın 5 puan veya daha fazla altında kalınca ya da varış tahmini rezerv altına inince uyarı çıkar. Eğim ve hava kısa kesimlerde bu tahmini etkileyebilir. Tam yol ve enerji kontrolü için yeniden hesaplayın.
+4. Planlı istasyona varınca İstasyondayım ile km değerini doldurun. Varış SOC değerini kaydedebilirsiniz. Şarjdan sonra güncel SOC değerini girip Şarj tamamlandı düğmesini kullanın. Şarj alınmadıysa Şarjı atla seçeneğini kullanın. Bu işlemler şarj defterine ödeme veya enerji eklemez.
+5. Kalan yolu yeniden planla son ölçümle, şimdiki hareket saatiyle ve ilerideki zorunlu noktalarla çalışır. GPS ölçümü kaydedilmediyse rota üzerinde kilometreye karşılık gelen yaklaşık nokta kullanılır. Mevcut planlayıcı yol ve hava servislerine sorgu gönderir. Otomatik seçilen sıradaki istasyonu dışlamak için alternatif arama kutusunu işaretleyin. Uygun seçenek bulunmayabilir. Eski takip yeni rota onaylanana kadar korunur.
+6. Yeni yolculuk planını seçip Seçili planı takibe al düğmesine dokunun. Kalan rota için kilometre sıfırdan başlar. İlk rotanın tahmini ve önceki ölçümler raporda saklanır.
+7. Hedefte varış SOC değerini girin ve Yolculuğu tamamla düğmesini kullanın. Raporu TXT biçiminde indirin. Süre molaları ve duraklatmaları içerir. Mesafe rota uzunluğundan hesaplanır. Gerçek araç sayacı ölçümü değildir.
+
+## Veri ve kapsam
+
+Takip manuel kontrol noktalarına dayanır. Sürekli konum, araç telemetrisi ve arka plan bildirimi yoktur. Duraklatma sırasında ölçüm girilemez. Uygulama takibi kullanıcıya özel sekme oturumunda, depolama kullanılamıyorsa bellekte tutar. Oturum kapatıldığında temizlenir. Sekmeyi kapatmadan önce raporu indirin. Kayıtlı yolculuklar, şarjlar ve Firebase veri yapısı değişmez.
+
+## v0.48.0 üzerinden geçiş
+
+JSON yedeği alın. Sekiz dosyayı mevcut dizin yapısıyla birlikte yayımlayın. Diğer dosyaları koruyun. Açık uygulama sekmelerini kapatıp yeniden açın. Yeniden veri aktarımı gerekmez.
+
+Denemelerde örnek kayıtlar ve benzetilmiş GPS, yol ve hava yanıtları kullanılmıştır. Canlı Firebase, araç ve fiziksel telefon denenmemiştir.
+# TOSUN v0.48.0 • Rotada istasyon seç
+
+Yolculuk ekranında standart planlayıcının Yolculuk tercihleri bölümünü açın. Hızlı aramada “Rotada istasyon seç” yazabilir veya Türkiye Şarj İstasyonları → İstasyon karşılaştır → Rotada otomatik karşılaştır yolunu kullanabilirsiniz.
+
+1. Hedefi ve varsa zorunlu ara noktaları seçin. Başlangıç için kayıtlı noktayı kullanın veya “Başlangıcı cihaz konumumla değiştir” seçeneğini işaretleyin. Bu seçenek her hesaplamadan sonra kapanır. Konum alınamazsa başlangıcı elle seçin.
+2. Hareket SOC değerini teyit edin. Rezervi, hedef SOC değerini ve sağlayıcı filtrelerini kontrol edin. Kişisel model tercihi açıksa yeterli veride tüketim önerisi kullanılır. Kullanılan profil sonuçlarda belirtilir.
+3. Hesapla ve karşılaştır düğmesi seçilen yol hizmetini, rakım ve hava hesaplarını, DC durak aramasını ve gereken son kontrolü başlatır. Konum ve rota noktaları mevcut planlayıcının kullandığı hizmetlere iletilir. Bağlantı ve sağlayıcı kotası gerekir. Mevcut sonucu göster seçeneği yeni yol sorgusu başlatmaz.
+4. Yalnızca kontrolü geçen planlar listelenir. Her şarj durağında tahmini varış SOC değeri belirlenen rezervi karşılamalıdır. İstasyon ve nihai hedef ayrı değerlendirilir. Sapma, tüm duraklı yol ile ana rota arasındaki net kilometre farkıdır.
+5. “Bu duraklarla planı seç” ilgili durakların tamamını etkin yolculuk planına alır. Harici navigasyon aktarımı ayrı bir adımdır. Konum, tarife veya plan değişince karşılaştırmayı yenileyin.
+
+Arama kapsamı mevcut koridor, filtre, strateji ve doğrulama bütçesine bağlıdır. Tek seçenek veya şarjsız rota çıkabilir. İki veya daha fazla plan varsa en kısa süre işaretlenir. Tüm planlarda maliyet biliniyorsa en düşük şarj ödemesi, ayrıca zaman değeri tanımlıysa ödeme + toplam saat × TL/saat karşılaştırılır. Tutar yalnız yol üzerindeki şarjları kapsar. Elle girilen veya yedek fiyatlar işaretlenir. SOC, süre ve enerji tahminidir. Canlı soket müsaitliği kontrol edilmez.
+
+v0.47.0 manuel karşılaştırması korunur. Manuel adaylar otomatik rotaya kendiliğinden eklenmez. Güncellemeden önce JSON yedeği alın. Dokuz dosyayı mevcut dizine birlikte yayımlayın. Diğer dosyaları koruyun. Açık sekmeleri kapatıp uygulamayı yeniden açın. Veri aktarımı gerekmez.
+
+Tarayıcı testlerinde örnek kayıtlar, benzetilmiş konum, yol ve hava yanıtları kullanıldı. Fiziksel telefon, araç, canlı Firebase ve dış yol servisleri sınanmadı.
+
+# TOSUN v0.47.0 • İstasyon karşılaştırma
+
+Yolculuk → Türkiye Şarj İstasyonları → İstasyon karşılaştır. Hızlı aramada “sapma” da kullanılabilir.
+
+1. Hesap ayarlarını açın. Başlangıçta 40 kWh net enerji, 20 kWh/100 km tüketim, 40 km/sa sapma hızı, 120 TL/sa zaman değeri ve geçmiş yoksa AC için 7, DC için 80 kW varsayılır. Bunları yolculuğunuza göre değiştirin.
+2. Yerel EPDK kayıtlarından ad, operatör, il veya kimlikle arayın. İlk 10 eşleşme gösterilir. En az iki farklı istasyon seçin. Type 2 veya CCS soketini kontrol edin.
+3. Her durak için navigasyonda duraklı ve duraksız rotalar arasındaki toplam ek kilometreyi girin. Rotanın üzerindeyse 0 yazın. Beklemeyi dakika olarak girin. Varsayılan bekleme sıfırdır.
+4. Teyitli güncel fiyatı bulunmayan soketler sıralanmaz. Mevcut tarife motorunun hesap anında uygulayabildiği kişisel haklar ve kampanyalar dahildir. İndirim ve tarife geçerliliğini yolculuk öncesinde kontrol edin.
+5. Ek enerji = toplam ek km × tüketim / 100. Ödeme = (net enerji + ek enerji) × birim fiyat. Güç, aynı istasyon ve akım türünde süre bilgisi bulunan geçmiş şarjların toplam kWh / saat değeridir. Soket gücü üst sınırdır.
+6. Süre yalnızca ek sürüş, şarj ve beklemeyi kapsar. Dengeli sıralamada ödemeye saat cinsinden sürenin parasal karşılığı eklenir. İki farklı pozitif fiyat varsa diğer istasyonun ek yolu sabit tutularak ucuz istasyonun başabaş mesafesi gösterilir.
+
+Bu ekran bağımsız bir senaryo hesabıdır. Sapma otomatik alınmaz. Canlı müsaitlik, şarj kayıpları, SOC eğrisi, batarya kapasitesine sığma ve rezerv kontrolü yoktur. Erişilebilirliği rota planında ayrıca kontrol edin. Seçimler geçicidir. Bölümden çıkınca veya veriler yenilenince sıfırlanır.
+
+## v0.46.0 üzerinden güncelleme
+
+JSON yedeğinizi alın. Beş dosyayı aynı dizin yapısıyla birlikte yayımlayın. Diğer dosyaları koruyun. Uygulamayı ve açık sekmeleri kapatıp yeniden açın. Veri aktarımı gerekmez.
+# TOSUN v0.46.0 • Şarj stratejisi ve tasarruf
+
+Aramada “Şarj stratejisi” yazın veya Sahiplik Maliyetleri ekranını açın. Dönem filtresi AC/DC karşılaştırmalarını değiştirir. Kaydırıcı, seçili dönemdeki DC enerjisinin yüzde kaçını AC ile almış olacağınızı belirler. Başlangıç değeri %25'tir. Hesap toplam istasyon enerjisini sabit tutar. Şarj kaybı, bekleme süresi ve istasyona sapma maliyeti modellenmez.
+
+Operatör bazında aynı türdeki toplam kWh, ilgili operatörde ödediğiniz ortalama TL/kWh ile çarpılır. Ücretsiz oturumlar dahildir. Türü, enerjisi veya bedeli eksik kayıtlar karşılaştırılmaz. Gider dışı ve önceki sahip kayıtları kapsam dışındadır. İndirimler kaydettiğiniz tutara yansıdığı ölçüde geçerlidir. Ayrı listelenen kayıtlı genel tarifelere kişisel indirim uygulanmaz. Fiyatlar çevrimiçi sorgulanmaz.
+
+İstasyon kimliği yoksa ad ve il kullanılır. Aynı isimli noktalar birleşebilir. Ortalama güç, süreli kayıtların toplam enerjisinin toplam saate bölünmesiyle hesaplanır. Batarya doluluğu ve sıcaklık gibi etkenler düzeltilmez.
+
+Gelecek ayın bütçesi dönem filtresinden bağımsızdır. Son üç tamamlanmış takvim ayındaki ortalama şarj ödemesini gösterir. Eksik ay, dönem içinde başlayan sahiplik veya eksik ödeme tahmini engeller. Hiç girilmemiş oturumlar saptanamaz.
+
+## Güncelleme
+
+v0.45.0 için JSON yedeği alın. Güncelleme arşivindeki dosyaları aynı dizin yapısıyla birlikte yayımlayın. Diğer dosyaları koruyun. Tüm sekmeleri ve uygulamayı kapatıp yeniden açın. Veri aktarımı gerekmez. Yeni bölüm kayıtları değiştirmez.
+
+# TOSUN v0.45.0 • Yıllık sahiplik raporu
+
+Aracım → Araç ve Servis Raporları bölümünde yılı seçin. Özetin altındaki bölümleri açabilir veya dokuz tabloyu Excel ve PDF olarak indirebilirsiniz. PDF sayfaları görüntü biçimindedir. Sayısal analiz için Excel kullanın.
+
+İçinde bulunduğunuz yıl bugüne kadar, önceki yıl aynı güne kadar hesaplanır. Geçmiş yıllar takvim yılı olarak karşılaştırılır. Sahiplik başlangıcı dönemleri kısaltabilir. Tarihleri Kapsam bölümünden kontrol edin. Fark seçili dönemden önceki dönemin çıkarılmasıyla bulunur.
+
+Sayaç farkı yalnız tutarlı okumaların kapsadığı aralığı gösterir. Sahiplik boyunca kat edilen mesafe güncel değer olarak Kapsam bölümündedir. Tüketim mesafe ağırlıklıdır. Ay veya mevsim sınırını aşan sürüşler alt dönem hesabına girmez. İstasyon enerjisi ile sürüş tüketimi farklı ölçümlerdir.
+
+Ödemesi bilinmeyen şarjlar birim bedel hesabına girmez. Ücretsiz şarjlar sıfır TL olarak girer. Gider dışında bırakılan ödemeler şarj defterinde kalır. Eksik kayıt varsa toplamlar yalnız bilinen tutarları içerir. SOH değişimi ilk ve son geçerli ölçüm arasındaki puan farkıdır. Garanti sınırları mevcut kayıtlardan gelir.
+
+## v0.44.0 üzerinden güncelleme
+
+JSON yedeğinizi alın. Güncelleme paketindeki sekiz dosyayı aynı dizin yapısıyla birlikte yayımlayın. Diğer dosyaları koruyun. Açık sekmeleri ve uygulamayı kapatıp yeniden açın. Sürümü ve önceki kayıtları kontrol edin. Veri aktarımı gerekmez.
+
+Tarayıcı denemeleri yerel örnek kayıtlarla yapıldı. Canlı Firebase ve fiziksel telefon denenmedi.
+
+# TOSUN v0.44.0 | Kişisel yolculuk stratejisi
+
+## Geçiş
+
+v0.43.0 dağıtımını saklayın. Eşitleme tamamlanınca JSON yedeğinizi indirin. Güncelleme paketindeki beş dosyayı aynı uygulama köküne birlikte yükleyin. Açık sekmeleri kapatıp uygulamayı aynı adreste yeniden açın. Alt bilgide v0.44.0 sürümünü ve önceki kayıtlarınızı kontrol edin. Normal geçişte yedek içe aktarılmaz. Geri dönüş için önceki dağıtımı aynı adrese yükleyin. Veri şeması 25 olarak kalır.
+
+## Öneriyi oluşturma
+
+1. Yolculuk bölümünde Akıllı EV Seyahat Asistanı ile rotayı oluşturun. Başlangıç SOC değerini, kapasiteyi, rezervi, varış hedefini ve toleransı kontrol edin. Şarj duraklı adayların son yol ve hava doğrulamasını tamamlayın.
+2. Kişisel planları karşılaştır düğmesini veya gelişmiş görünümde Kişisel rota karşılaştırması ve aktarım bölümünü açın. Bu panel yeni rota üretmez. Karşılaştırmak istediğiniz başka bir plan listede yoksa o planın son kontrolünü de çalıştırın.
+3. Yolculuk önceliğinizi belirleyin. Kişisel geçmişi kullan seçiliyken varsayılan profil ilk adayın toplam mesafesine göre 50 km altı veya en az 50 km sürüşleri kullanır. Koşulları kendim seçeyim ile yol türü, mesafe, ortalama hız, sıcaklık, mevsim ve dönemi bir arada seçebilirsiniz. Aynı profil tüm adaylara uygulanır. Hız ve sıcaklık filtreleri geçmiş kayıtları seçer. Rota hızını veya hava tahminini değiştirmez.
+4. Planları karşılaştır düğmesine basın. Öneri kartındaki farklar seçili plana göredir. Etaplara göre SOC kontrolünü açın. Seçimi değiştirmek için Bu planı seç düğmesini kullanın, gereken son kontrolleri tamamlayın. Aktarım seçili planı kullanır.
+
+## Karar sırası
+
+Önce rezerv ve varış alt sınırı kontrol edilir. Sınamayı geçenler arasında hedefi karşılayanlara öncelik verilir. İzin verilen alt aralıktaki adaylar daha sonra gelir. Hedefin üzerinde kalan SOC korunur.
+
+- Dengeli seçim şarj bedeli ile zaman değerini toplar. Fiyat eksikse süreye döner.
+- Hızlı seçim bekleme, şarj süresi düzeltmesi ve aksama payı dahil toplam süreyi karşılaştırır.
+- Ekonomik seçim yol üzerindeki şarj bedelini karşılaştırır. Adaylardan birinin fiyatı eksikse ekonomik öneri verilmez. Sıfır bedel geçerlidir.
+- İhtiyatlı seçim en dar SOC payı en yüksek olan planı öne alır. Uygun kişisel model varsa modelin sapma payını tüketim tahminine ekler. Yetersiz veri halinde rota değerleri kullanılır ve kişisel tüketimin uygulanmadığı belirtilir.
+
+## Sonuçları okuma
+
+Varış alt sınırı, rezerv ile hedef eksi toleranstan büyük olanıdır. Örneğin %15 rezerv ve %20 ±5 hedefte alt sınır %15 olur. Her etapta rota enerjisi ile kişisel tüketimden hesaplanan enerji karşılaştırılır. Daha yüksek olan esas alınır. Kişisel kapasite daha düşükse bu değer kullanılır. Hesap ilave enerji açığını ileri taşır, planlanan şarj miktarını sabit tutar. Hava ve eğim etkileri rota enerjisinde bulunduğu ölçüde hesaba katılır. Yeniden eklenmez.
+
+Kişisel sınama planın özgün SOC tahminini veya duraklarını değiştirmez. Eksi pay çıkan aday bu panelde önerilmez. Daha fazla şarj veya farklı bir durakla yeniden planlayın. Başlangıçtan alternatif, belirli istasyona uğramayan başka bir adaydır. Mevcut konumdan o istasyona erişim veya canlı müsaitlik garantisi vermez.
+# TOSUN v0.43.0 | Sürüş profili ve koşullara göre tüketim
+
+## v0.42.0 üzerinden geçiş
+
+Eşitleme tamamlanınca JSON yedeğinizi alın ve mevcut dağıtımı saklayın. Güncelleme paketindeki yedi dosyayı aynı uygulama köküne birlikte yükleyin. Tüm açık TOSUN sekmelerini kapatıp yeniden açın. Alt bilgide v0.43.0 sürümünü ve sürüş geçmişinizi kontrol edin. Normal geçişte eski JSON yedeğinizi içe aktarmayın. Veri şeması 25 olarak korunmuştur. Önceki sürüme dönecekseniz güncel yedeği ayrıca alın. Eski sürüm yeni alanları düzenleme sırasında korumayabilir.
+
+## İlk kullanım
+
+Enerji → Tüketim / Sürüş bölümünde Sürüş profilim kartını açın. Ayrıntılı sürüş kayıtlarına yol türü ve aracın bildirdiği ortalama hızı ekleyebilirsiniz. Emin değilseniz boş bırakın. Tarih ve mesafeden şehir içi veya şehirler arası ayrımı yapılmaz. Sürüş CSV dosyasına yol türü ve ortalama hız sütunları eklendi.
+
+Dönem kartları Türkiye'de bugün dahil son 30, 90 ve 365 günü kapsar. Bu dönemler iç içedir. Toplam enerji / toplam mesafe × 100 gösterilir. Geçerli, tamamlanmış ve çakışmasız sayaç çevrimleri de dönem hesabına girebilir. Yol türü, mesafe, mevsim, hız ve sıcaklık karşılaştırmaları yalnız sürüşlerden üretilir. Mevsimler Aralık–Şubat, Mart–Mayıs, Haziran–Ağustos ve Eylül–Kasım olarak ayrılır. Gruplar arası farklar diğer koşullardan da etkilenir.
+
+## Menzili karşılaştırma
+
+Ana ekran → Kişisel menzil bölümünde mesafe, sıcaklık (±5 °C), yol türü, ortalama hız (±10 km/sa), mevsim ve dönem birlikte seçilebilir. Koşul için bilgisi olmayan kayıtlar o filtrede hesaba girmez. Sonuç için en az 5 bağımsız kayıt, 3 farklı bitiş günü ve 300 km gerekir. Aşırı değişken gruplarda menzil gösterilmez. Veri yetersizse filtreleri tek tek kaldırın.
+
+Profildeki gözlenen ortalamadan farklı olarak tahminde her sürüşün mesafe ağırlığı 200 km ile sınırlıdır ve her 90 günde yarıya iner. Yeni kayıt geldikçe geçmiş yeniden hesaplanır. Son 30 uygun kaydın her biri için yalnız başlangıç gününden önce bitmiş seçili dönem kayıtlarıyla tahmin yapılır. En az 3 sınama varsa ortalama mutlak hata ve yönlü sapma gösterilir. Filtre veri kümesini daraltıyorsa aynı sürüşlerde yalnız dönem kısıtlı genel tahminin hatasıyla karşılaştırılır. Az gözlemle alınan sonuç kalıcı üstünlük göstermez.
+
+İhtiyatlı menzil, tüketim sapmasını ve rezervi dikkate alan örnek senaryodur. Bu kişisel karşılaştırma ana menzili ve rota planlama parametrelerini otomatik değiştirmez.
+# TOSUN v0.42.0 | Kişisel ana ekran
+
+## Geçiş
+
+v0.41.0 dağıtımını saklayın ve eşitleme tamamlandığında güncel JSON yedeği alın. Güncelleme paketinin altı dosyasını mevcut uygulama köküne birlikte yükleyin. Tüm açık sekmeleri kapatıp aynı adreste yeniden açın. Alt bilgide v0.42.0 sürümünü kontrol edin. Normal geçişte yedeği içe aktarmayın. Geri dönüş için önceki dağıtımı aynı konuma yükleyin. Veri şeması 25 olarak kaldı.
+
+## Kullanım
+
+Ana ekranda Kartları düzenle düğmesine dokunun. Beş kartın yanındaki kutular görünürlüğü, oklar sıralamayı belirler. Kaydet ile düzeni uygulayın. Vazgeç veya Esc değişiklikleri iptal eder. Varsayılan sıra ve ardından Kaydet ile başlangıç düzenine dönebilirsiniz. Önceki kısayollar ve bilgi yoğunluğu ayarları ayrı korunur. Tercihler bu tarayıcı ve hesaba özeldir. Firebase ile diğer cihazlara taşınmaz.
+
+Araç durumu üstte kalır. Takip kartını yalnız kritik görev varsa göster seçeneği açıksa kritik olmayan hatırlatmalar görev merkezinde kalır. Kritik görev oluştuğunda takip kartı geri gelir ve üst düğmede sayı görünür. Analiz dönemi seçimi, görünür ilk analiz kartının önünde yer alır. Analiz kartlarının tamamını gizlediyseniz varsayılan dönemi Görünümü düzenle ile seçebilirsiniz.
+
+Son şarj fiyatı son kişisel şarj kaydındaki ödemenin aynı kaydın kWh değerine bölümüdür. Ücretsiz şarj 0,00 TL/kWh görünür. Enerji veya ödeme eksikse çizgi gösterilir. Tüketim seçili dönem için enerji özetiyle aynı hesaptan gelir. Bakım tarihi ve kilometre eşiği birlikte gösterilir. Araç ve batarya garantisi kayıtlı sınırların durumunu gösterir. Teyit için garanti belgelerinizi esas alın.
+
+Son şarj, tüketim, sonraki bakım ve garanti kutularına dokunarak ilgili bölümü açın. Şarj ekle ve Km ve SOC düğmeleri formu açar. Veri kaydı için formu tamamlayın. Bu sürüm araçtan otomatik veri okumaz.
+# TOSUN v0.41.0 | Hızlı erişim ve menü düzeni
+
+## Geçiş
+
+v0.40.0 dağıtımını saklayın. Eşitleme tamamlandığında Veri menüsünden güncel JSON yedeğinizi indirin. Güncelleme paketindeki index.html, sw.js, quick-menu.js ve quick-menu.css dosyalarını uygulamanın kök dizinine birlikte yükleyin. Tüm açık sekmeleri kapatıp aynı adresi yeniden açın. Sürüm numarasını ve üstteki büyüteci kontrol edin. Normal güncellemede yedeği içe aktarmayın. Geri dönmek için v0.40.0 dağıtımını aynı adrese yükleyin.
+
+## Kullanım
+
+Üst çubuktaki büyüteç veya Ctrl+K (Mac’te ⌘K) ile açın. Arama ekran adları, işlem adları ve ilgili sözcüklerde çalışır. Özel kayıtların içeriğini taramaz. Türkçe karakterler isteğe bağlıdır. Örneğin “sarj kaydet”, “kilometre”, “ariza”, “tasarruf” veya “yedek” yazın. Yön tuşlarıyla ilerleyin, Enter ile seçin. Arama alanında Enter ilk sonucu açar. Esc ile kapatın.
+
+Altı sabit kısayol şarj kaydı, km ve SOC, rota, yakın istasyonlar, favoriler ve bakım takvimini açar. Bölüm filtresi veya arama yoluyla arıza bildirimi, sürüş kaydı, geçmiş sayaç girişi, şarj ekonomisi, SOH ölçümü, tahmin doğruluğu, uyarı kuralları ve veri kontrolüne de geçebilirsiniz. Tümü düğmesi aramayı ve filtreyi sıfırlar.
+
+Favori kısayolu kişisel istasyon kartlarına favori filtresini uygular. Yakın istasyonlar konum bölümünü açar. Konum isteğini kendiniz başlatırsınız. Kısayollar kayıt oluşturmaz. Son açılan üç sekme bellekte tutulur ve yenileme veya oturum kilidinde silinir. Ana ekranın kişisel kısayolları değişmez.
+
+## Kapsam
+
+Mevcut beş ana menü girişi ve 28 ekran korunmuştur. Menüye alt başlıklar eklenmiştir. Kullanıcı verisi, eşitleme, hesaplamalar ve şema 25 değiştirilmemiştir.
+# TOSUN v0.40.0 | Tutarlılık ve kararlılık
+
+## v0.39.0 üzerinden geçiş
+
+1. Bekleyen eşitlemenin tamamlandığını kontrol edin. Çakışma varsa kopyaları incelemeden birini diğerinin üzerine yazmayın.
+2. Güncel JSON yedeğinizi ve eski dağıtımı saklayın. Şarj, SOH ve yolculuk kayıt sayılarınızı not edin.
+3. Güncelleme arşivindeki sekiz dosyayı aynı uygulama köküne birlikte yükleyin. Mevcut Firebase yapılandırmanızı koruyun.
+4. Açık TOSUN sekmelerini kapatın. Aynı adreste yeniden açıp v0.40.0 alt bilgisini kontrol edin. Normal geçişte yedeği içe aktarmayın.
+5. Ayarlar bölümündeki Veri Güvenliği & Tutarlılık kartından kayıtları kontrol edin. Şarj, SOH ve yolculuk defteri ekranlarını açarak not aldığınız sayılarla karşılaştırın. Sarı işaretler inceleme içindir. Otomatik düzeltme yapılmaz.
+6. Geri dönüşte önce güncel verinin ayrı bir JSON kopyasını alın. Önceki dağıtımı aynı adrese yeniden yükleyin. Kodun geri alınması bulut kayıtlarını eski tarihe döndürmez.
+
+## Değişen hesaplamalar
+
+Ana ekran ve batarya görünümü aynı SOH değerlendirmesini kullanır. Gelecek tarihler ve aynı gün çelişen BMS değerleri elenir. Geçerli BMS yoksa referans hesabında uygun net enerji tahmini kullanılabilir. Bu değer saha kestirimi olarak etiketlenir. Aynı kayıtlar korunurken gösterilen referans ve buna bağlı menzil değişebilir.
+
+Güncel kilometre hesabında ayarlardaki güncel ve takip başlangıç sayaçları ile sahiplik döneminde bugüne kadar girilmiş kişisel şarj, tüketim, SOH, SOC ve sürüş oturumu kayıtlarındaki en yüksek geçerli değer kullanılır. Önceki sahibin şarjı dışlanır. Ayarlar'daki sayaç kendiliğinden değiştirilmez. Sahiplik maliyeti raporunun tüm dönem hesabı beyan edilen başlangıç ve güncel sayaçlara, şarj ekonomisi ise şarjlar arasındaki mesafeye dayanır.
+
+## Eşitleme ve kurtarma
+
+Geciken eşitleme yanıtlarında oturum kontrolü güçlendirildi. Kaydedilmeyi bekleyen değişiklikler varken bulut yedeğini geri yükleme başlatılmaz. Geri yükleme sırasında seçilen yedek veya yerel kayıtlar değişirse işlem durur. Günlük bulut yedeğinin tarih anahtarı Türkiye gününe göre oluşur. Manuel yedek günlük yedek işaretini değiştirmez. Veri şeması 25 olarak kaldı.
+
+## Doğrulama
+
+182 otomatik test geçti. Tarayıcıda 18 ayrı senaryo grubu içinde ana ekran, görevler, bakım, servis, SOH, şarj maliyeti, istasyonlar, tüketim, menzil, yolculuk karşılaştırması, rota alternatifleri ve navigasyon aktarımı denendi. Akıllı uyarılar testi 13 kuralı adıyla denetleyecek şekilde güncellendi. Firebase işlemleri bellekte benzetildi. Gerçek hesap, gerçek telefon, canlı rota hizmetleri ve fiziksel araç üzerinde doğrulama yapılmadı.
+# TOSUN v0.39.0 | Kişisel istasyonlarım
+
+## Kurulum
+
+v0.38.0 dağıtımını saklayıp JSON yedeğinizi indirin. Güncelleme paketindeki yedi dosyayı aynı uygulama köküne birlikte yükleyin. Açık TOSUN sekmelerini kapatıp yeniden açın. Alt bilgiden sürümü, ardından şarj kayıtlarınızı ve favorilerinizi kontrol edin. Normal güncellemede JSON içe aktarmayın. Önceki dağıtımı aynı adrese yükleyerek geri dönebilirsiniz.
+
+## Yolculuk bölümündeki istasyon merkezi
+
+Kişisel istasyonlarım kartları kayıtlı istasyon kimliklerini kullanır. Yalnızca sağlayıcı adı veya serbest metin konumuyla eşleştirme yapılmaz. İlk kayıt için rehberden bir istasyonun detayını açarak Deneyimlerim ve favoriler düğmesini kullanın. Yıldız kişisel favoriyi değiştirir. Deneyimlerim ile başarısız deneme kaydedebilir ya da mevcut şarj oturumuna not, bekleme süresi ve erişim bilgisi ekleyebilirsiniz.
+
+Sık kullandıklarım başarılı şarj sayısına göre sıralanır. Favorilerim ve Son ziyaretler son ziyaret tarihine göre sıralanır. Sorun yaşadıklarım başarısız deneme sayısını esas alır. Kartlar rehberin il ve marka filtrelerinden bağımsızdır.
+
+Başarı oranı kişisel başarılı şarj sayısının toplam geçerli denemeye bölümüdür. Üçten az denemede kartta yalnız sayılar yer alır. Bekleme ortalaması süre girilmiş deneyimleri kapsar. AC ve DC ayrı hesaplanır. Ortalama güç, geçerli enerji toplamının saat cinsinden süre toplamına bölümüdür. Birim maliyet ödeme ve enerji bilgisi birlikte bulunan şarjlardaki toplam ödemenin toplam kWh değerine bölümüdür. Ücretsiz oturumlar hesaba girer. Şarj defteri esas alınır, sahiplik raporuna özel gider hariç tutmaları uygulanmaz.
+
+Yol tarifi, rehberde tek bir halka açık ve teyitli EPDK kaydı eşleştiğinde Google Haritalar'a hedef koordinatını iletir. Bu işlem çok duraklı planı aktarmaz. Kişisel rota karşılaştırmasında geçmiş kullanım açıkken son sorun ve geçmiş DC maliyeti bilgi amaçlı görünür. Geçmiş bedel güncel tarifeyi değiştirmez. İstasyonun o anki durumunu yola çıkmadan kontrol edin.
+# TOSUN v0.38.0 | Kişisel şarj ekonomisi
+
+## Geçiş
+
+Mevcut v0.37.0 dağıtımını saklayın ve JSON yedeğinizi alın. Güncelleme paketinin beş dosyasını birlikte uygulama köküne yükleyin. Sekmeleri kapatıp uygulamayı yeniden açın. Alt bilgiden sürümü ve önceki kayıt sayılarını kontrol edin. Normal geçişte yedeği içe aktarmayın. Geri dönüş için eski dağıtımı aynı adrese yükleyin.
+
+## Araç Sahiplik Maliyetleri
+
+Dönem seçip Raporu Hesapla düğmesini kullanın. Şarj ekonomisi kartı kişisel şarj defterini kullanır. Önceki sahibin kayıtları, ileri tarihli oturumlar, sahiplik raporunda hariç tutulan ve manuel giderle değiştirilmiş şarjlar toplama girmez. Manuel giderler burada ayrıca eklenmez.
+
+Kayıtlı ödeme enerji bilgisi eksik olan ödemeleri de içerir. Birim fiyat, hem enerji hem ödeme bulunan oturumlarda ödenen toplamın toplam kWh değerine bölümüdür. Sıfır TL ücretsiz şarj, boş alan bilinmeyen tutar sayılır. Sağlayıcı, ay ve yıl satırlarında sağdaki kesir eşleşen oturum sayısını gösterir.
+
+TL/km ilk şarjdan sonra yapılan ödemelerin ilk ve son şarj arasındaki kilometre farkına bölümüdür. Kayıt atlanması veya iki şarjın farklı dolulukta bitmesi sonucu etkiler. Eksik ödeme, eksik sayaç veya gerileyen kilometre varsa hesap yapılmaz.
+
+Ev, evim, evde, ev şarjı, ev tipi, konut ve home etiketleri sağlayıcı veya konum alanında tam eşleşirse ev sayılır. Sağlayıcı seçimi o sağlayıcının tüm kayıtlarına uygulanır. Diğer DC, istasyon kimlikli, EPDK kaynaklı veya açık dış konum etiketli oturumlar dışarı sayılır. Kalanlar belirsizdir. Seçimler geçicidir.
+
+Kayıtlı genel tarife seçildiğinde yalnız aynı akım türü karşılaştırılır. Elle fiyat girildiğinde eşleşen tüm AC ve DC enerjisine aynı fiyat uygulanır. Sonuç aynı kWh için fiyat farkıdır. Canlı fiyat sorgulanmaz. Kampanya, üyelik, istasyon, saat, güç, ek ücret, yol sapması ve şarj kaybı farkları modellenmez. Geçmiş ödemeleriniz değişmez.
+# TOSUN v0.37.0 | Batarya sağlığı ve değişimi
+
+## Geçiş
+
+v0.36.0 dağıtımını ve güncel JSON yedeğinizi saklayın. Güncelleme paketindeki beş dosyayı uygulamanın kök dizinine birlikte yükleyin. Tüm açık sekmeleri kapatıp yeniden açın. Sürüm numarasını, SOH ve şarj kayıtlarını kontrol edin. Şema değişmedi. Normal geçişte yedeği içe aktarmayın. Geri dönüş için önceki dağıtımı aynı adrese yeniden yükleyin.
+
+## Enerji bölümündeki SOH ekranı
+
+BMS veya servis raporunuzdaki yüzdeyi, ölçüm tarihini ve mümkünse o günkü kilometreyi girin. TOSUN araca bağlanmaz. Yalnızca aynı bataryaya ait karşılaştırılabilir raporları birlikte değerlendirin. Batarya değişimi otomatik algılanmaz.
+
+Kart ilk ve son geçerli BMS/servis kaydını karşılaştırır. Örneğin %99’dan %97’ye düşüş −2 yüzde puanıdır. Yıllık karşılık fark × 365 / gün, kilometre karşılığı fark × 10.000 / km olarak hesaplanır. 90 gün ve 1.000 km ayrı analiz eşikleridir. Bunlar üretici şartları değildir. Sonuçlar geleceğe yönelik kapasite tahmini veya garanti kararı vermez.
+
+Aynı tarihte farklı yüzde ya da kilometre girilmişse o gün eğilimden çıkarılır. Tekrarlanan eş kayıtlar bir kez sayılır. Başlangıç veya bitiş kilometresi eksikse ya da sayaç gerilemişse kilometreye göre değişim gösterilmez. Net enerji ve referans kapasiteyle hesaplanmış son geçerli saha tahmini ayrı gösterilir. Sayaç senaryoları eğilime katılmaz.
+
+Garanti bölümü kayıtlı batarya garantisini ve uygulamadaki güncel kilometreyi kullanır. Şarj dönemi seçimi sadece şarj alışkanlıklarını etkiler. AC/DC payı oturum adedi üzerinden hesaplanır. SOC tablosu yalnızca geçerli ve artan başlangıç-bitiş çiftlerini sayar. Önceki sahibin oturumları dışarıda bırakılır.
+# TOSUN v0.36.0 | Bakım ve garanti takvimi
+
+## Kurulum
+
+v0.35.0 sürümünü ve güncel JSON yedeğinizi saklayın. Güncelleme paketindeki altı dosyayı birlikte uygulamanın kök dizinine yükleyin. Açık sekmeleri kapatıp uygulamayı yeniden açın. Alt bilgide v0.36.0 yazısını ve kayıt sayılarınızı kontrol edin. Veri şeması değişmedi. Normal geçişte JSON içe aktarmayın. Geri dönüş için önceki dağıtımı aynı konuma yeniden yükleyin.
+
+## Kullanım
+
+Aracım bölümünden periyodik bakım ekranını açın. Akıllı Bakım ve Garanti Takip Merkezi içinde Yaklaşan işlemler bölümüne gidin. Güncel kilometreyi, bakım başlangıcını ve garanti sınırlarını kendi belgelerinizle kontrol edin.
+
+30, 60, 90 gün veya tüm tarihleri seçin. Geciken, tarihsiz ya da km uyarı sınırına giren işler dönem dışında da görünür. Sıradaki bakım ve geçerli garanti kayıtlarında tahmini kilometre tarihi takvimden erkense tahmin gösterilir. Yeterli geçmiş yoksa takvim tarihi kullanılır. Kilometre sınırı dolmuşsa yapay tarih üretilmez. Tarihi geçmiş garantileri alttaki garanti tablosunda inceleyin.
+
+Servis geçmişini genişleterek ziyaretlere bağlı işlemleri görebilirsiniz. Arıza çözüldüğünde ayrıca açık kalan parça ve takip işleri belirtilir. Gerçekten tamamlanan işleri Servis ve arızalar bölümünden ayrıca kapatın. Ziyaret durumları ayrı yönetilir.
+
+Takvime indir düğmesi bugünkü ve gelecekteki tarihli satırlar için tüm günlük ICS etkinlikleri üretir. İçerik servis açıklamalarını içerebilir. Kişisel takviminizi seçin. Bu bir anlık kopyadır. Kaynak değiştiğinde eski etkinlikleri kontrol edin. Tekrar içe aktarma bazı uygulamalarda mükerrer kayıt oluşturabilir. Alarm eklenmez.
+# TOSUN v0.35.0 | Yolculuk tahminlerinin doğruluğu
+
+## Geçiş
+
+v0.34.0 dağıtımınızı saklayın ve güncel JSON yedeğini indirin. Güncelleme paketindeki beş dosyayı aynı uygulama köküne birlikte yayınlayın. Tüm açık TOSUN sekmelerini kapatıp yeniden açın. Alt bilgide v0.35.0 sürümünü ve önceki kayıt sayılarını kontrol edin. Normal geçişte yedeği içe aktarmayın. Geri dönüş için önceki dağıtımı aynı adrese yeniden yayınlayın. Veri şeması ve eşitleme ayarları değişmedi.
+
+## Yolculuk Karşılaştırması
+
+Kaydettiğiniz planı seçin. Gerçekleşen tarih aralığını ve bildiğiniz değerleri girip kaydedin. Bilinmeyen değerleri boş bırakın. Sayfanın altındaki “Tahminler ne kadar tuttu?” kartı kayıtlı yolculukları gösterir. Son 90 veya 365 gün hesabı Türkiye takvimine göre bugünü içerir. Yol kontrolü filtresi kayıt anındaki durumu kullanır.
+
+Her yolculuk eşit ağırlıktadır. Varış SOC için ±3 yüzde puanı, tüketim için ±%7, toplam süre için ±%10, DC şarj süresi için ±%15 ve yol üzerindeki DC bedeli için ±%5 analiz eşiği kullanılır. Sınırlar dahildir. Tüketim sürüş enerjisinin mesafeye bölünüp 100 ile çarpılmasıyla bulunur. Eksik çiftler ilgili ölçütten çıkarılır. Plan sıfırsa göreli sapma hesaplanmaz. Örneğin plansız 15 dakikalık şarj ortalama süre farkına girer.
+
+Ortalama farkın −2 puan olması, varış şarjının ortalama 2 puan düşük kaldığını gösterir. Farklı başlangıç şarjları, güzergâh ve hava koşulları sapmayı etkileyebilir. Az sayıda kayıtla kalıcı ayar değişikliği yapmadan önce tekil karşılaştırmaları inceleyin. Rezerv göstergesi yalnızca varış anını değerlendirir. Ara duraklardaki en düşük şarjı göstermez. CSV yalnızca filtrelenmiş özeti içerir.
+# TOSUN v0.34.0 | Kişisel rota karşılaştırması ve aktarım
+
+## Kurulum
+
+v0.33.0 üzerinden geçerken JSON yedeğini indirin ve mevcut dağıtımı saklayın. Güncelleme paketinin yedi dosyasını birlikte ana dizine yükleyin. index.html, sw.js, ev-charge-opt-ui.js, ev-charge-opt.css ve ev-navigation-export-ui.js değişir. route-choice-model.js ile route-choice-ui.js eklenir. Firebase ayarlarını, receipt klasörünü, hesap ve adresi koruyun. Sekmeleri kapatıp yeniden açın. Sürüm etiketini ve kişisel verileri kontrol edin. Şema 25 korunur. JSON içe aktarmaya gerek yoktur. Geri dönüşte değişen beş dosyanın önceki sürümünü birlikte geri yükleyin.
+
+## Kullanım
+
+1. Yolculuk ekranında başlangıcı, zorunlu durakları, hareket SOC değerini, kapasiteyi, rezervi ve varış hedefini kontrol edin. Planı oluşturup son yol ve dinamik hava kontrolünü tamamlayın.
+2. Yolculuk sonucundaki Kişisel planları karşılaştır düğmesini kullanın. Gelişmiş modda Kişisel rota karşılaştırması ve aktarım bölümünü açın. Aynı yol üzerinde doğrulanmış farklı şarj planları gösterilir. Tek aday görünürse farklı stratejiyi seçip son kontrolü çalıştırın. Aynı durak ve çıkış SOC dizisine sahip planlar tek sayılır. Birbirinden farklı yol geometrilerini karşılaştırmak için mevcut yol seçenekleri ekranını kullanın.
+3. Kişisel geçmişi kullan seçeneğini kapatıp açarak farkı görün. Zaman değeri mevcut optimizasyon ayarından gelir. Varsayılan aksama süresini ihtiyaca göre değiştirin. Planları karşılaştır düğmesi ek ağ isteği yapmaz.
+4. Öneri seçili planı otomatik değiştirmez. Bu planı seç ile tercihinizi uygulayın. Yeniden doğrulama gerektiğinde son kontrolü tamamlayın. Ek süreler yalnız karşılaştırmada kullanılır. Aktarılan durak saatleri, hava tahmini ve tarife orijinal doğrulanmış plandan gelir.
+5. Seçili planı aktar mevcut navigasyon panelini açar. Yalnız doğrudan aktarım filtresi plan koşullarını denetler. Son aşamada mevcut hesap, SOC ve düzenleme kontrolleri ayrıca geçerlidir. TomTom pilot verileri doğrudan aktarılmaz. Bağımsız aktarım köprüsünde yeni sağlayıcının hesapladığı yolu, istasyonları ve SOC değerlerini ayrıca kontrol edin. Yedek CCS listesinde kişisel istasyon özetleri görünür. Bu liste ve favoriler dışa aktarılan durakları kendiliğinden değiştirmez.
+
+## Sıralama
+
+- Yol ve dinamik hava kontrolü gerektiren ön planlar, doğrulama başarısızlıkları, eksik hava kapsamı, değişen tarife ve rezerv ihlalleri elenir. Duraksız planlarda mevcut doğrulama istisnası korunur. Varış alt sınırı rezerv ile hedef eksi toleransın büyük olanıdır. Hedefe ulaşan adaylar tolerans kullananlara göre önceliklidir.
+- Seçili yol mesafesi 50 km altında ise kısa, diğer durumlarda uzun sürüş geçmişi kullanılır. Her etapta rota modelinin tüketimi ile kişisel kWh/100 km tahmininin büyük olanı alınır. Düşük kayıtlı kullanılabilir kapasite varsa tüketim yüzdesi bu kapasiteyle sınanır. Ek tüketim farkı biriktirilir. Bu ihtiyat hesabı sabit duraklı bir duyarlılık sınamasıdır. Negatif payı olan aday önerilmez. Veri yetersizse asıl doğrulama korunur.
+- İstasyon başına en az iki süre kaydı varsa ortalama bekleme eklenir. En az üç uygun DC kaydı varsa enerji ve gerçekleşen ortalama güçten tahmin edilen süre ile planlı şarj ve ek mola arasındaki pozitif fark kullanılır. Daha hızlı şarj varsayımıyla süre kısaltılmaz.
+- En az üç deneme varsa aksama payı, başarısız girişim oranı × kullanıcı tarafından belirlenen dakika olarak puana girer. 20 dakika başlangıç varsayımıdır. Geçmişi olmayan istasyonlara düzeltme eklenmez. Bu durum iyimser tahmine yol açabilir.
+- Tüm bedeller biliniyorsa puan, şarj bedeli + (düzeltilmiş dakika + aksama payı) × zaman değeri / 60 olarak hesaplanır. Bu puan fatura tutarı değildir. Eksik fiyat varsa tüm adaylar dakika üzerinden karşılaştırılır. Favori eşitliği bozar.
+- Başlangıçtan alternatif, en az bir planlı istasyonu kullanmayan farklı bir doğrulanmış plandır. Arıza noktasından bu istasyona erişim doğrulanmış sayılmaz. Mevcut konum ve SOC ile yeniden planlayın.
+
+## Doğrulama
+
+165 otomatik test geçti. Chromium üzerinde sentetik adaylar ve benzetilmiş harita, yol ve hava servisleri kullanıldı. Canlı saha, gerçek navigasyon uygulamalarında rota takibi, kişisel veriler ve fiziksel telefon denenmedi.
+# TOSUN v0.33.0 | İstasyon deneyimlerim
+
+## v0.32.0 üzerinden kurulum
+
+JSON yedeğinizi indirin ve önceki dağıtımı saklayın. Güncelleme paketindeki sekiz dosyayı aynı dizinde birlikte yayımlayın. index.html, app.js, sw.js, data-safety.js, epdk-center-ui.js ve epdk-center.css değişir. station-memory-model.js ve station-memory-ui.js eklenir. Aynı hesap ve site adresiyle devam edin. receipt klasörünü ve Firebase yapılandırmasını koruyun. Sekmeleri kapatıp yeniden açın. Sürüm etiketini, kilometreyi ve son şarjı kontrol edin. JSON içe aktarma gerekmez.
+
+## İlk kullanım
+
+Yolculuk → Türkiye Şarj İstasyonları → İstasyon rehberi → Detay → Deneyimlerim ve favoriler.
+
+- Favori eklemek için şarj geçmişi gerekmez. İstasyon deneyimlerim bölümünde favorileri, deneyim bulunan istasyonları, başarısız denemeleri, WC veya yeme içme gözlemlerini filtreleyebilirsiniz. Diğer filtreler ve yakınlık yarıçapı geçerliliğini korur. Geçmişten aç seçimi bu filtrelerden bağımsızdır.
+- Başarılı işlem için önce normal şarj formunda EPDK istasyonunu seçerek kaydedin. Eski bir kayıtta yalnız marka varsa ilgili şarj kaydını düzenleyip doğru istasyonu bağlayın. Marka veya serbest konum metni tek başına yeterli değildir.
+- Kayıtlı şarjı değerlendir seçeneğinde oturumu seçip bekleme, erişim, imkânlar ve notu girin. Her şarj için tek değerlendirme eklenebilir. Bekleme bilinmiyorsa boş bırakın. Beklemediyseniz 0 girin.
+- Başarısız girişim için Şarj edemedim seçeneğini, Türkiye saatini ve nedeni girin. Aynı istasyon ve dakikada ikinci deneme kaydı engellenir. Deneyim geçmişinden düzenleme ve silme işlemleri asıl şarjı değiştirmez.
+- Bir şarj silinir veya başka istasyona bağlanırsa eski değerlendirme hesap dışında kalır. Ayarlardaki tutarlılık taramasında kontrol edebilirsiniz.
+
+## Hesaplama ve sınırlar
+
+Kişisel başarı oranı, bağlı başarılı şarj sayısının bu şarjlar ve kaydedilmiş başarısız denemelerin toplamına oranıdır. Şarj sayımı için pozitif enerji veya geçerli SOC artışı gerekir. Aynı kimlikli ya da aynı istasyonda aynı dakika, enerji ve tür bilgisine sahip olası tekrarlar tek sayılır. Önceki sahip ve özel sağlayıcı kayıtları kapsam dışıdır. Bir ziyarette farklı dakikalardaki ayrı denemeler ayrı sayılır.
+
+AC ve DC ortalama güçleri, geçerli kWh toplamı × 60 / dakika toplamı ile ayrı hesaplanır. 500 kW üzerindeki olağandışı oturum ortalamaları güç hesabına girmez. İstasyonun sunabileceği azami güç ve canlı müsaitlik bu hesapla belirlenemez. İmkânlar geçmişteki gözlemleri, erişim ise son bildirilen değerlendirmeyi gösterir. Kişisel filtreler EPDK verisini ve rota sıralamasını değiştirmez.
+
+Şema 25 korunur. Yeni kayıtlar araç verisindeki isteğe bağlı stationMemory alanında saklanır. JSON yedeğine ve mevcut eşitleme akışına dahildir. Eski bir JSON yedeğini geri yüklemek sonradan eklenen deneyimleri kaldırabilir. Geri dönüş öncesinde yeni JSON yedeği alın ve önceki altı uygulama dosyasını birlikte geri yükleyin.
+
+## Doğrulama
+
+157 otomatik test geçti. Chromium ile örnek istasyonlar kullanılarak 320, 390, 430, 768 ve 1440 piksel genişliklerde deneyim penceresi kontrol edildi. Ana ekran ve kişisel menzil testleri de geçti. Gerçek kişisel kayıtlar, canlı Firebase, canlı EPDK ve fiziksel telefon denenmedi.
+# TOSUN v0.32.0 | Kişisel tüketim ve menzil
+
+## Güncelleme
+
+v0.31.0 kullanıyorsanız JSON yedeğinizi indirin ve mevcut dağıtımı arşivleyin. Güncelleme paketindeki altı dosyayı aynı dizinde birlikte yayımlayın. index.html, app.js, dashboard-v26.css ve sw.js değişir. personal-range-model.js ile personal-range-ui.js eklenir. Mevcut receipt klasörünü, Firebase yapılandırmasını ve site adresini koruyun. Açık sekmeleri kapatıp yeniden açın. Sürüm etiketini, kilometreyi ve son şarjı kontrol edin. Şema 25 değişmedi. İçe aktarma gerekmez. Geri dönmek için önceki dört dosyayı birlikte yükleyin.
+
+## Kullanım
+
+Ana ekran → Araç durumu → Kişisel menzil. SOC ve güncelleme zamanını kontrol edin. Mesafe grubu ve sıcaklık isteğe bağlıdır. 0 °C seçimi −5 ile +5 °C arasındaki sıcaklığı kayıtlı sürüşlere bakar. 50 km eşiği yalnızca mesafe ayrımıdır. Kısa sürüşlerin tamamı şehir içi kabul edilmez. Filtreler yalnız bu karşılaştırmayı etkiler. Sürüş ekle bağlantısıyla tarih, km, ortalama tüketim ve biliniyorsa dış sıcaklığı kaydedin.
+
+Ana ekrandaki genel tahmin ile yeni panel farklı veri seçimi nedeniyle farklı sonuç verebilir. Rota hesabına ikinci kez sıcaklık etkisi uygulanmaması için değerler otomatik aktarılmaz. Sürüş kayıtlarıyla şarj enerjisi birbirine eklenmez. Nominal kapasite kullanıldığında menzil iyimser kalabilir.
+
+## Yöntem
+
+- Son 365 takvim günü içinde kullanıcının sürüşleri ve tamamlanmış sürüş dönemleri değerlendirilir. Mevcut veri modelinin sahiplik, tekrar ve çakışma denetimleri korunur. Filtresiz grupta teyitli sayaçlardan eksiksiz kapanan şarj çevrimleri de tek gözlem olarak sayılır. Bir çevrimin toplam mesafesi tek bir sürüş veya tek sıcaklık olarak yorumlanmaz.
+- En az beş kayıt, üç ayrı bitiş günü ve 300 km aranır. Ağırlık min(km, 200) × 0,5^(yaş / 90 gün) olarak hesaplanır. Eşikler tasarım tercihleridir.
+- Kullanılabilir enerji, kapasite ile rezerv üzerindeki SOC payının çarpımıdır. Kalan km, 100 × enerji / kişisel tüketim olarak hesaplanır ve aşağı yuvarlanır.
+- En yeni 30 gözlem için yalnız başlangıç gününden önce biten kayıtlarla yeniden tahmin yapılır. En az üç yeterli sınama varsa ortalama mutlak tüketim hatası ve tahmine göre mutlak göreli hataların 90. yüzdeliği gösterilir. Bu değerler varış SOC hatasını ölçmez.
+- İhtiyat payı mesafe ağırlıklı göreli karekök ortalama sapma, varsa sınama hatalarının 90. yüzdeliği ve %15 alt sınırının en büyüğüdür. Üçten az sınamada alt sınır %20 olur. Sapma %40'ı aşarsa menzil bastırılır. Sonuçlar istatistiksel güven aralığı değildir.
+
+## Kontrol
+
+Örnek senaryo görseli sentetik kayıtlarla hazırlanmıştır. Kayıtlı kapasite 84 kWh, SOC %80 ve rezerv %15 varsayılmıştır. 23 kWh/100 km ortalamada 237 km, %20 ek tüketimle 197 km elde edilir. Bunlar araca ait ölçüm sonuçları değildir. Canlı hesap, fiziksel telefon ve gerçek yol tüketimi henüz doğrulanmadı.
+# TOSUN v0.31.0 | Belgeden şarj girişi
+
+## Kurulum
+
+v0.30.0 üzerinde JSON yedeği alın. Eski dağıtımı saklayın. Güncelleme paketini açarak index.html, app.css, sw.js, receipt-model.js, receipt-ui.js ve receipt klasörünü birlikte sitenin ana dizinine yükleyin. Klasör adını ve dosya yollarını değiştirmeyin. Firebase yapılandırmasını ve mevcut site adresini koruyun. GitHub Pages gibi HTTPS sunucusu kullanın. PDF modülleri için .mjs dosyaları JavaScript olarak sunulmalıdır. İlk kurulumda internet gerekir. Açık sekmeleri kapatıp uygulamayı yeniden açın. Sürümü ve kayıtlarınızı kontrol edin. Şema 25 değişmedi. Önceki sürüme dönüş için önceki index.html, app.css ve sw.js dosyalarını birlikte geri yükleyin.
+
+## Kullanım
+
+1. Şarj ekle ekranında yeni kayıtta Fatura veya ekran görüntüsünden şarj ekle bölümünü açın.
+2. Tek oturumu içeren JPEG, PNG, WebP veya PDF seçin. Sınır 15 MB. PDF'de yalnız seçili sayfa işlenir. Metin katmanı bozuksa görsel okuma kutusunu işaretleyin. PDF parola korumalıysa ilgili kısmın ekran görüntüsünü kullanın.
+3. Belgeyi oku düğmesine dokunun. Alternatif olarak metni yapıştırıp Metni incele seçeneğini kullanın. Açık renkli zemin üzerinde net ve yatay yazı tercih edin.
+4. Her adayın altındaki kaynak satırını orijinal belge ile karşılaştırın. Metni düzeltirseniz tekrar inceleyin. Çelişen alanlar seçilemez. İşaretlediğiniz değerleri forma aktarın. Eski bir kaydı düzenlerken aktarım kapalıdır.
+5. Fatura kesim tarihi ile şarj başlangıcını, kW ile kWh değerini ve ücret ile birim fiyatı karıştırmayın. Başlangıç bulunamazsa formun varsayılan tarihi kalır. Kayıt dönemi, kilometre, EPDK sağlayıcısı ve istasyonu doğrulayın. Sağlayıcı değişirse istasyonu yeniden seçin. Kaydet düğmesini yalnız kontrol sonrası kullanın.
+
+## Kapsam
+
+Tarih ve saat, EPDK listesindeki eşleşen marka, AC/DC, enerji, toplam ödeme, süre, başlangıç ve bitiş SOC, maksimum güç için aday üretilebilir. Süre en yakın dakikaya yuvarlanır. Birden fazla oturum içeren toplu faturaları tek tek ayırın. Aynı başlangıç dakikası ve enerjiye sahip kişisel kayıt varsa belge aktarımı durur. Bu kontrol tüm olası tekrarları yakalamaz.
+
+Türkçe OCR ve PDF.js yerel uygulama kaynaklarıdır. Belge ve metin araç verisine eklenmez. Kaydedilen form alanları mevcut bulut eşitlemesine tabidir. Paylaşılan cihazda Belgeyi temizle düğmesini kullanın.
+
+140 Node testi geçti. Chromium'da 390 px genişlikte sentetik tek oturum PDF ve PNG ile sekiz aday doğrulandı. PNG'den forma aktarım denendi. Ana ekran ayrıca altı farklı genişlikte kontrol edildi. Canlı Firebase, gerçek operatör şablonları ve fiziksel iPhone doğrulanmadı.
+# TOSUN v0.30.0 | Bugün
+
+## v0.29.0 üzerinden kurulum
+
+Önce mevcut JSON yedeğini indirin ve önceki uygulama dosyalarını saklayın. Güncelleme paketindeki beş dosyayı aynı dizine birlikte yükleyin. index.html, sw.js, dashboard-v26-model.js, dashboard-v26-ui.js ve dashboard-v26.css dosyaları değişir. Aynı site adresini, hesabı ve Firebase ayarlarını koruyun. Açık sekmeleri kapatıp yeniden açın. Site verilerini temizlemeyin. Şema 25 korunur. JSON içe aktarma gerekmez. Geri dönüş için aynı beş dosyanın önceki sürümünü birlikte yükleyin.
+
+## Ana ekran
+
+Araç durumu kayıtlı verilere dayanır. SOC kayıt zamanı bilinmiyorsa hareket öncesi doğrulayın. Menzil mevcut hesaplama modelindeki rezerv seviyesine kadardır. Şarj ekle kayıt formunu, Rota planla seyahat ekranını, Km ve SOC hızlı giriş alanını, Yakınımda ise istasyon merkezinin yakın istasyon bölümünü açar. Konum için ayrıca Konumumu kullan düğmesine dokunun. Kalibrasyon bağlantısı ayarlardaki karşılaştırma panelini açar.
+
+Son şarj geçmişin tamamından gelir. Enerji ve gider bugünü ve önceki 29 takvim gününü kapsar. Önceki sahip ve ileri tarihli günler dışlanır. Eksik kayıtlarda toplam yalnızca bilinen değerlerden oluşur. Sıfır fiyat geçerlidir. Enerji istasyondan alınan miktardır. Dönem seçicisi aşağıdaki ayrıntılı analizlere uygulanır. Olası çift kayıtlar için ayarlardaki tutarlılık kontrolünü kullanın.
+
+## Kurulum sonrası kontrol
+
+Son kilometreyi, kayıtlı SOC değerini, görevleri ve kişisel kısayolları karşılaştırın. Telefonun dikey görünümünde dört düğmenin doğru ekranları açtığını kontrol edin. 133 otomatik test geçti. Gerçek mobil tarayıcı, canlı Firebase ve GPS saha testi yapılmadı.
+# TOSUN v0.29.0 | T10X profili ve enerji kalibrasyonu
+
+## Kurulum
+
+v0.28.0 kullanıyorsanız JSON yedeğinizi indirin, mevcut dağıtımı arşivleyin. Güncelleme paketindeki altı dosyayı aynı dizine birlikte yerleştirin. index.html, sw.js, app.js ve vehicle-identity-ui.js değişir. calibration-model.js ve calibration-ui.js eklenir. Hesap, adres ve Firebase ayarlarınızı koruyun. Tam kaynak paketinde önceki sürümün yapılandırma dosyaları da vardır. Site verilerini silmeyin. Sekmeleri kapatıp yeniden açın. Sürüm etiketini, kilometreyi ve son şarjı kontrol edin. Şema 25 aynıdır. İçe aktarma gerekmez.
+
+## Kullanım
+
+1. Dijital araç dosyasında araç kimliğini düzenleyin. T10X şablonu yalnızca boş alanları doldurur. Varyant ve donanımı kontrol ederek kaydedin. Tescil günü ve plaka otomatik girilmez.
+2. Ayarlarda Araç profili ve enerji kalibrasyonu bölümünü açın. Son 365 gün içinde SOC artışı en az 30 puan olan kendi oturumlarınız incelenir. Geçersiz tarihler, eksik enerji, kimlik veya zaman-km-enerji-SOC tekrarı ve 20–150 kWh dışındaki hesap sonuçları dışlanır. AC ve DC için ayrı ayrı en az beş uygun oturum varsa medyan ve çeyrekler gösterilir. Bu eşikler uygulama tercihidir.
+3. Tahmini batarya enerjisi istasyon kWh değeriyle kayıtlı verim oranının çarpımıdır. Bu enerjiyi SOC artışının kesir karşılığına bölerek oturum kapasitesi tahmin edilir. Örneğin 50 kWh × 0,90 ÷ 0,50 = 90 kWh. Verim varsayımı değişince sonuç da değişir. Ortadaki %50 oturum dağılımını gösterir, istatistiksel güven aralığı değildir. SOH veya garanti değerlendirmesi için kullanmayın.
+4. Mesafe ve tüketim örneklerini değiştirin. Deneme kapasitesi kaydedilmez. Karşılaştırma kayıtlı SOC ve rezervle çalışır. Aynı yolculuk için %80 başlangıç, %15 rezerv, 250 km ve 22 kWh/100 km varsayımında 88,5 kWh ile %17,85, 84 kWh ile %14,52 varış hesaplanır. 84 kWh örnek değerdir.
+5. Doğrulanmış kullanılabilir kapasiteniz varsa araç ayarlarına kaydedin. Rota girdilerinde Yalnız kapasiteyi profilden al düğmesi diğer girdileri korur ve eski hesabı geçersiz kılar. Rotayı tekrar hesaplayın. Kullanılabilir kapasite boşsa referans kullanılır.
+
+## Kontrol ve geri dönüş
+
+128 otomatik test geçti. Arayüz testi benzetilmiş DOM ile yapıldı. Canlı oturum, gerçek şarj geçmişi ve saha koşulları doğrulanmadı. Önceki sürüme dönüş için önceki dört dosyayı birlikte geri yükleyin. İki yeni modül eski sürümde kullanılmaz. Kullanıcının kaydettiği ayarlar sürüm geri alındığında da kalır.
 # TOSUN v0.28.0 | Veri bütünlüğü
 
 ## Güncelleme
