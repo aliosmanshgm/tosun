@@ -27,6 +27,7 @@ const tasks=[
  ['evRoute','Yolculuk takibi','live49','canlı yolculuğu başlat kalan mesafe soc yeniden planla'],
  ['service','Arıza bildir','serviceIssueForm','yeni şikayet ekle'],
  ['trips','Sürüş kaydet','tripForm','yolculuk tüketim'],
+ ['trips','Sürüş ve SOC kayıtlarım','driveHistory532','geçmiş km soc başlangıç bitiş düzenle'],
  ['dashboard','Sayaç kaydı ekle','consumptionForm','geçmiş tüketim'],
  ['costs','Şarj stratejisi','savings46','tasarruf tahmin operatör istasyon'],
  ['costs','Şarj ekonomisi','economy38','tasarruf fiyat maliyet'],

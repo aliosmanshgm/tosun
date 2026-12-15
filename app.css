@@ -1113,3 +1113,14 @@ input[type="time"]::-webkit-datetime-edit{
 .obs531 div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #899da533;padding-bottom:4px}
 .obs531 small{margin-top:5px}
 #cap53 details details{padding-left:10px;border-left:3px solid #088780}
+
+#driveHistory532, #tripForm{scroll-margin-top:85px}
+.history-row532{display:flex;gap:8px;align-items:center;border-top:1px solid #81959b44;padding:12px 0}
+.history-row532 div{min-width:0;flex:1;overflow-wrap:anywhere}
+.history-row532 small,.history-soc532{display:block;margin-top:4px}
+.history-soc532{font-weight:650}
+#historyMore532{margin-top:12px}
+.history-editor{width:min(92vw,640px);max-height:85dvh;overflow:auto;color:var(--text,inherit);margin:auto}
+.history-editor::backdrop{background:#0b20297a}
+#historyError532{color:var(--danger,#b33138)}
+@media(max-width:520px){.history-row532{flex-wrap:wrap}.history-row532 div{flex:1 1 100%}}
