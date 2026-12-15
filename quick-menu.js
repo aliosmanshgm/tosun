@@ -33,7 +33,7 @@ const tasks=[
  ['journeys','Tahmin doğruluğu','jpCard','karşılaştırma sapma'],
  ['journeys','Yolculuk arşivi','archive50','öğrenme kalibrasyon istasyon rapor pdf excel'],
  ['reminders','Uyarı kuralları','taskRulesCard','görev bildirim'],
- ['settings','Veri kontrolü ve yedekler','dataIntegrityCard','json yedekleme kurtarma tutarlılık']
+ ['settings','Veri kontrolü ve yedekler','dataIntegrityCard','json yedekleme kurtarma tutarlılık sistem denetimi sağlık']
 ].map(([tab,label,anchor,tags])=>({...page(tab),group:tab==="dashboard"?"energy":page(tab).group,label,anchor,tags,task:true}));
 const all=[...tasks,...pages];
 for(const p of all)p.search=fold([p.label,p.tags,groups[p.group]].join(' '));

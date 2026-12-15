@@ -1088,3 +1088,7 @@ input[type="time"]::-webkit-datetime-edit{
 #archive50 .oc-table-wrap{overflow:auto}
 #archive50 table{min-width:400px}
 #live49 details input{display:block}
+#audit51{padding:14px 0}
+#audit51 .auditTitle51{font-weight:700;margin:6px 0 12px}
+#audit51 .tiles45 strong{font-size:21px;margin-bottom:4px}
+#audit51 .muted{font-size:13px;line-height:1.5}

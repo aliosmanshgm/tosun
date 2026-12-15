@@ -56,6 +56,46 @@ function previewRestore(current,raw,migrate){
   const report=inspect(candidate);
   return {candidate,changes,report};
 }
+function audit51(d,add=()=>{}){
+ const rows=arr(d?.journeys,'records'),charges=arr(d,'charges');
+ let complete=0,tracked=0,missing=0,errors=0,warnings=0,measures=0;
+ const started=new Set(),points=new Map();
+ const issue=(code,where,msg,error=false)=>{if(error)errors++;else warnings++;add(error?'error':'warning',code,where,msg)};
+ for(const [i,r] of rows.entries()){
+  const tag='Yolculuk '+(i+1),a=r.actual,t=r.tracking50;
+  if(!record(r.plan?.metrics))issue('J_PLAN',tag,'İlk plan ölçütleri okunamıyor.',true);
+  if(a){
+   complete++;
+   if(!dateOk(a.from)||!dateOk(a.to)||a.from>a.to)issue('J_DAY',tag,'Başlangıç ve bitiş tarihlerini kontrol edin.');
+   for(const k of ['startSoc','arrivalSoc'])if(present(a.metrics?.[k])&&!(num(a.metrics[k])!==null&&num(a.metrics[k])>=0&&num(a.metrics[k])<=100))issue('J_SOC',tag,'SOC değeri 0–100 dışında.',true);
+  }
+  if(!t)continue;
+  tracked++;
+  if(!a||!Number.isFinite(t.started)||!Number.isFinite(t.finished)||t.finished<t.started)issue('J_TIME',tag,'Takip süresi veya gerçekleşen kayıt geçersiz.',true);
+  if(started.has(t.started))issue('J_DUP',tag,'Aynı başlangıç zamanına sahip ikinci takip var.');
+  started.add(t.started);
+  if(!Array.isArray(t.log)||!t.log.length){issue('J_LOG',tag,'Ölçüm listesi okunamıyor.',true);continue}
+  let km=0,time=t.started,count=0,invalid=false;
+  for(const l of t.log){
+   if(!record(l)||![l.now,l.km,l.actual].every(Number.isFinite)||l.km<km||l.now<time||l.now>t.finished||l.actual<0||l.actual>100){invalid=true;continue}
+   measures++;km=l.km;time=l.now;
+   if(l.kind==='charge')count++;
+  }
+  if(invalid)issue('J_ORDER',tag,'Ölçüm sırası, kilometre veya SOC geçersiz.',true);
+  if(a?.metrics?.chargeCount!=null&&a.metrics.chargeCount!==count)issue('J_COUNT',tag,'DC durak sayısı ile şarj bildirimleri farklı.');
+  if(a?.metrics?.arrivalSoc!=null&&t.log.at(-1)?.actual!==a.metrics.arrivalSoc)issue('J_END',tag,'Son SOC ölçümü ile defterdeki varış farklı.');
+ }
+ for(const c of charges){
+  if(c.scope==='previous_owner')continue;
+  if(!present(c.cost))missing++;
+  else if(num(c.cost)===null||num(c.cost)<0)issue('C_PAYMENT','Şarj '+(c.date||c.id||''),'Geçersiz ödeme tutarı.',true);
+  if(c.stationId&&c.type==='DC'&&c.energy>0&&c.durationMin>0){
+   const key=JSON.stringify([c.stationId,String(c.date).slice(0,10)]);
+   points.set(key,(points.get(key)||0)+1);
+  }
+ }
+ return {complete,tracked,missing,errors,warnings,measures,repeatDays:[...points.values()].filter(n=>n>1).length};
+}
 function inspect(d){
   const issues=[];let errors=0,warnings=0;
   const add=(level,code,where,detail)=>{
@@ -67,6 +107,7 @@ function inspect(d){
   };
   if(!record(d)){add('error','DATA_INVALID','Veri tabanı','Kayıt yapısı okunamadı.');return{issues,errors:1,warnings:0,checkedAt:new Date().toISOString()};}
 
+  const audit=audit51(d,add);
   function read(path){return path.split('.').reduce((a,key)=>a?.[key],d);}
   for(const [path,label] of checks){const items=read(path);if(items!==undefined&&!Array.isArray(items)){add('error','ARRAY_EXPECTED',label,'Beklenen kayıt listesi yapısı geçersiz.');continue;}const seen=new Set();for(const item of items||[]){if(!record(item)){add('error','RECORD_INVALID',label,'Geçersiz kayıt bulundu.');continue;}if(!present(item.id)){add('warning','MISSING_ID',label,'Kimliği bulunmayan kayıt var.');continue;}const id=String(item.id);if(seen.has(id))add('error','DUPLICATE_ID',label,`Mükerrer kayıt kimliği: ${id.slice(0,50)}`);seen.add(id);}}
   const c=arr(d,'charges'),sessions=new Map();
@@ -115,7 +156,7 @@ function inspect(d){
     if(r.relation==='orphan')add('warning','DOCUMENT_ORPHAN','Belge merkezi','Belgenin kaynak kaydı bulunamadı.');
     const k=F.refKey(r);if(refs.has(k))add('warning','DOCUMENT_DUPLICATE','Belge merkezi','Aynı kayıt ve bağlantı için birden fazla referans var.');refs.add(k);
   }}catch{add('warning','DOCUMENT_CHECK_UNAVAILABLE','Belge merkezi','Belge ilişkileri kontrol edilemedi; kayıt yapısını inceleyin.');}}
-  return{issues,errors,warnings,checkedAt:new Date().toISOString(),truncated:errors+warnings>MAX_ISSUES};
+  return{audit,issues,errors,warnings,checkedAt:new Date().toISOString(),truncated:errors+warnings>MAX_ISSUES};
 }
 function listLocal(){try{const v=JSON.parse(localStorage.getItem(BACKUP_KEY)||'[]');return Array.isArray(v)?v:[];}catch{return[];}}
 function captureLocal(data,{reason='Yerel değişiklik',force=false}={}){
@@ -133,5 +174,5 @@ function captureLocal(data,{reason='Yerel değişiklik',force=false}={}){
 }
 function trimLocal(keep=3){try{const list=listLocal();localStorage.setItem(BACKUP_KEY,JSON.stringify(list.slice(0,Math.max(0,keep))));return true;}catch{return false;}}
 function getLocal(id){const entry=listLocal().find(x=>x.id===id);return entry?.data||null;}
-return{previewRestore,canonical,serialize,same,fingerprint,proposeWrite,initialDecision,inspect,listLocal,captureLocal,getLocal,trimLocal};
+return{audit51,previewRestore,canonical,serialize,same,fingerprint,proposeWrite,initialDecision,inspect,listLocal,captureLocal,getLocal,trimLocal};
 });

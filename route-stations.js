@@ -45,6 +45,7 @@ function show(message=''){
  const personal=g.TOSUNPersonalUI?.driveSource();
  note(message+items.length+' uygun plan · İstasyonda en az %'+fmt(reserve)+' SOC · '+(personal?'Kişisel tüketim ('+fmt(personal.km)+' km)':'Planlayıcı tüketim profili'));
  const archiveData=g.TosunArchive?g.T10XApp.getData():null;
+ const histAt=archiveData?g.TosunHistoryIndex?.(archiveData,g.TOSUNJourneyReview.localDay(Date.now())):null;
  for(const r of items){
   const p=r.plan,chosen=r.index===src.selected;
   const box=add(host,'article','','route48'+(chosen?' chosen48':''));
@@ -60,7 +61,7 @@ function show(message=''){
    const price=p.pricing?.stops?.[i];
    const source=price?.basis==='tariff'?'tarife':price?.basis==='manual'?'elle girilen fiyat':price?.basis==='fallback'?'yedek fiyat':'';
    const line=add(box,'div','','leg48');
-   const hist=archiveData?g.TosunDecisionHistory?.(archiveData,s.station.id,'DC',g.TOSUNJourneyReview.localDay(Date.now())):null;
+   const hist=histAt?.(s.station.id,'DC');
    add(line,'b',(i+1)+'. '+(s.station.name||s.station.id));
    if(hist?.n)add(line,'small','Geçmiş ortalama '+fmt(hist.kw)+' kW · '+hist.n+' oturum');
    add(line,'div','Varış %'+fmt(s.arrivalSoc)+' → çıkış %'+fmt(s.departureSoc)+' · rezerv üstü '+fmt(Math.max(0,s.arrivalSoc-reserve))+' puan');

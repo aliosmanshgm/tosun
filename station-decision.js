@@ -2,19 +2,27 @@
 'use strict';
 const node=typeof module==='object'&&module.exports;
 const C=node?require('./ownership-cost-model'):g.TOSUNOwnershipCost;
-function history(db,id,type,at){
- let energy=0,min=0,n=0;
+function indexHistory(db,at){
+ const groups=new Map(),owner=C.date(db.settings?.ownershipStartDate),odo=C.num(db.settings?.ownershipStartOdo);
+ function put(id,type,energy,min){
+  const key=JSON.stringify([String(id),type]),x=groups.get(key)||{energy:0,min:0,n:0};
+  x.energy+=energy;x.min+=min;x.n++;groups.set(key,x);
+ }
  for(const r of db.charges||[]){
+  if(!r?.stationId)continue;
   const day=C.date(r.date);
-  if(r.scope==='previous_owner'||!day||day>at||day<C.date(db.settings?.ownershipStartDate)||
-    (C.num(r.odo)!=null&&C.num(r.odo)<C.num(db.settings?.ownershipStartOdo))||
-    String(r.stationId)!==String(id)||r.type!==type||!(C.num(r.energy)>0&&C.num(r.durationMin)>0))continue;
-  energy+=+r.energy;min+=+r.durationMin;n++;
+  if(r.scope==='previous_owner'||!day||day>at||day<owner||(C.num(r.odo)!=null&&C.num(r.odo)<odo)||
+   !(C.num(r.energy)>0&&C.num(r.durationMin)>0))continue;
+  put(r.stationId,r.type,+r.energy,+r.durationMin);
  }
  const archive=node?require('./archive50'):g.TosunArchive;
- for(const l of archive?.station(db,id,type,at)||[]){energy+=l.kwh;min+=l.min;n++}
- return {n,kw:n?60*energy/min:null};
+ for(const [id,rows] of archive?.stationIndex(db,at)||[])for(const l of rows)put(id,'DC',l.kwh,l.min);
+ return (id,type)=>{
+  const x=groups.get(JSON.stringify([String(id),type]));
+  return x?{n:x.n,kw:60*x.energy/x.min}:{n:0,kw:null};
+ };
 }
+function history(db,id,type,at){return indexHistory(db,at)(id,type)}
 function evaluate(q,p){
  const {net,consumption,speed,value}=p;
  const {price,km,wait,limit,observed,fallback}=q;
@@ -29,8 +37,8 @@ function rank(rows){
  const best=(k,t)=>rows.slice().sort((a,b)=>a[k]-b[k]||a[t]-b[t])[0];
  return [best('cost','time'),best('time','cost'),best('score','time')];
 }
-if(node){module.exports={history,evaluate,rank};return}
-g.TosunDecisionHistory=history;
+if(node){module.exports={indexHistory,history,evaluate,rank};return}
+g.TosunDecisionHistory=history;g.TosunHistoryIndex=indexHistory;
 const host=document.getElementById('decision47'),shell=document.getElementById('appShell'),panel=document.getElementById('stationCenter');
 const fmt=x=>x.toLocaleString('tr-TR',{maximumFractionDigits:2});
 const norm=x=>String(x||'').toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('ı','i');
@@ -41,10 +49,12 @@ function field(p,name,val,min=0){
 const val=i=>i.valueAsNumber;
 let db,items=[],pool=[],results,search,list,fields,choices,who;
 function clear(){
+ cacheDb=lookup=cachedDay=null;
  host.replaceChildren();items=[];pool=[];db=results=search=list=fields=choices=who=null;
 }
 function active(){return panel.classList.contains('active')&&!shell.hidden&&!document.body.classList.contains('auth-locked')}
 function uid(){return g.TOSUNEpvysRemote?.uid?.()}
+let cachedDay,cacheDb,lookup;
 function calc(){
  if(!active()||who!==uid()){clear();return}
  results.replaceChildren();
@@ -52,12 +62,13 @@ function calc(){
  if(![net,consumption,speed,ac,dc].every(x=>x>0)||!(value>=0)){add(results,'p','Ortak değerleri kontrol edin.');return}
  host.querySelector('summary').textContent='Hesap ayarları · '+fmt(net)+' kWh · '+fmt(consumption)+' kWh/100 km';
  const ctx=g.TOSUNStationPrices.context(db),rows=[];
+ if(db!==cacheDb||ctx.when.date!==cachedDay){cachedDay=ctx.when.date;cacheDb=db;lookup=indexHistory(db,cachedDay)}
  for(const item of items){
   const {s,select,km,wait,msg}=item;
   const q=ctx.station(s).rows.find(r=>r.socket===item.sockets[+select.value]);
   const socket=q?.socket;
   if(!socket||q.rate.price==null||q.rate.stale){msg.textContent='Geçerli, teyitli fiyat yok. Tarife veya soket bilgisini kontrol edin.';continue}
-  const h=history(db,s.id,socket.type,ctx.when.date);
+  const h=lookup(s.id,socket.type);
   const desc=q.rate.price.toLocaleString('tr-TR',{maximumFractionDigits:4})+' TL/kWh'+(q.discount?' · İndirimli (normal '+fmt(q.base.price)+' TL/kWh)':'');
   const r=evaluate({name:s.name||s.id,id:s.id,price:q.rate.price,km:val(km),wait:val(wait),limit:socket.powerKw,observed:h.kw,fallback:socket.type==='AC'?ac:dc},{net,consumption,speed,value});
   if(!r){msg.textContent=desc+' · Ek yolu ve beklemeyi girin.';continue}

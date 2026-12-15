@@ -236,7 +236,7 @@ function load(){
     return migrate(raw?JSON.parse(raw):{});
   }catch{return structuredClone(defaults)}
 }
-function persistLocal({emit=false}={}){
+function persistLocal({emit=false,onStored}={}){
   if(emit){try{const previous=localStorage.getItem(STORAGE_KEY);if(previous&&window.TOSUNDataSafety)window.TOSUNDataSafety.captureLocal(previous,{reason:'Değişiklik öncesi otomatik yedek'});}catch(e){console.warn('Yerel kurtarma kopyası alınamadı:',e);}}
   const payload=JSON.stringify(db);
   try{localStorage.setItem(STORAGE_KEY,payload);}
@@ -249,15 +249,22 @@ function persistLocal({emit=false}={}){
     }
     if(!saved){alert('Tarayıcı kayıt alanı dolu. Veri kaydedilemedi; sayfayı kapatmadan JSON yedeği indirip depolama alanı açın.');throw err;}
   }
+  onStored?.();
   renderAll();
   if(emit)window.dispatchEvent(new CustomEvent('t10x:data-changed',{detail:{db:structuredClone(db)}}));
 }
 function save(){db.meta={...(db.meta||{}),schemaVersion:25,updatedAt:new Date().toISOString()};persistLocal({emit:true})}
 
+function commitCandidate51(candidate,emit){
+ const previous=db;let stored=false;
+ db=candidate;
+ try{persistLocal({emit,onStored(){stored=true}})}
+ catch(e){if(!stored)db=previous;throw e}
+}
 window.T10XApp={
   getData:()=>structuredClone(db),
-  replaceData:(next,{emit=false}={})=>{db=migrate(next||{});persistLocal({emit});window.dispatchEvent(new Event('tosun-personal-data-changed'));return structuredClone(db)},
-  updateData:(modifier)=>{if(typeof modifier!=='function')throw new Error('Güncelleme işlevi eksik.');modifier(db);save();return structuredClone(db)},
+  replaceData:(next,{emit=false}={})=>{commitCandidate51(migrate(next||{}),emit);window.dispatchEvent(new Event('tosun-personal-data-changed'));return structuredClone(db)},
+  updateData:(modifier)=>{if(typeof modifier!=='function')throw new Error('Güncelleme işlevi eksik.');const draft=structuredClone(db);modifier(draft);draft.meta={...(draft.meta||{}),schemaVersion:25,updatedAt:new Date().toISOString()};commitCandidate51(draft,true);return structuredClone(db)},
   hasMeaningfulData:()=>Boolean(db.stationMemory?.visits?.length||db.stationMemory?.favorites?.length||db.charges.length||db.trips.length||db.consumptionSnapshots.length||db.sohTests.length||db.socSnapshots.length||db.driveSessions.length||!!db.activeDrive||db.maintenance?.records?.length||db.maintenance?.config?.startDate||db.coverage?.policies?.length||db.coverage?.extensions?.length||db.coverage?.warranties?.vehicle?.startDate||db.coverage?.warranties?.battery?.startDate||db.service?.visits?.length||db.service?.issues?.length||db.service?.actions?.length||db.service?.components?.length||db.service?.interactions?.length||db.service?.partOrders?.length||db.service?.followUps?.length||db.inspection?.records?.length||db.phase5?.documents?.length||db.tires?.sets?.length||db.tires?.events?.length||db.tires?.hotels?.length||db.tires?.units?.length||db.tires?.positions?.length||db.tires?.unitMeasurements?.length||db.tasks?.manual?.length||db.tasks?.decisions?.length||db.costs?.manual?.length||db.costs?.excluded?.length||db.costs?.includedAuto?.length||db.tariffs?.records?.length||db.tariffs?.aliases?.length||db.tariffs?.campaigns?.length||db.tariffs?.entitlements?.length||db.journeys?.records?.length||db.travelTemplates?.records?.length||window.TOSUNVehicleIdentity.hasData(db.vehicleIdentity)||window.TOSUNVehicleFile.hasData(db.vehicleFileExtras)||db.meta?.updatedAt),
   storageKey:STORAGE_KEY,
   schemaVersion:25
@@ -1653,6 +1660,19 @@ function renderIntegrity(){
   const safety=window.TOSUNDataSafety,badge=byId('integrityBadge'),summary=byId('integritySummary'),list=byId('integrityIssues');
   if(!safety||!badge||!summary||!list)return;
   const r=safety.inspect(db);
+  const host=byId('audit51'),a=r.audit;
+  if(host&&a){
+   host.replaceChildren();
+   const header=document.createElement('p');header.className='auditTitle51';
+   header.textContent='Yolculuk ve şarj denetimi · '+(a.errors||a.warnings?a.errors+' hata, '+a.warnings+' uyarı':a.missing?'Eksik ödeme bilgisi var':'Tutarsızlık bulunmadı');host.append(header);
+   const grid=document.createElement('div');grid.className='tiles45';host.append(grid);
+   for(const [key,label] of [['complete','Gerçekleşen yolculuk'],['measures','Geçerli takip ölçümü'],['missing','Tutarı eksik şarj'],['repeatDays','Aynı istasyonda çoklu DC günü']]){
+    const tile=document.createElement('div'),n=document.createElement('strong'),caption=document.createElement('small');
+    n.textContent=a[key].toLocaleString('tr-TR');caption.textContent=label;tile.append(n,caption);grid.append(tile);
+   }
+   const note=document.createElement('p');note.className='muted';
+   note.textContent='Önceki sahibin şarjları hariçtir. Eksik tutarlar ücretsiz sayılmaz. Aynı gün aynı istasyonda birden çok şarj yapılmış olabilir. Kontrol kayıtları değiştirmez.';host.append(note);
+  }
   renderCrossChecks();
   badge.className=`badge ${r.errors?'bad':r.warnings?'info':'good'}`;
   badge.textContent=r.errors?`${r.errors} hata`:r.warnings?`${r.warnings} uyarı`:'Kontrol edildi';

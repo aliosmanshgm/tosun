@@ -75,17 +75,28 @@ const route=()=>g.TOSUNRoutePlannerUI,opt=()=>g.TOSUNChargeOptUI;
 const uid=()=>g.TOSUNEpvysRemote?.uid?.()||'',locked=()=>shell.hidden||document.body.classList.contains('auth-locked');
 const key=()=> 'tosun-live49-'+account;
 const localKey=()=> 'tosun-active50-'+account;
-let baseline=null;
+let baseline=null,blocked=false;
+function validTracking(x){
+ const p=x?.plan;
+ return !!(p&&['active','paused','done'].includes(x.state)&&soc(x.actual)&&soc(p.start)&&soc(p.goal)&&soc(p.reserve)&&
+  p.end?.label&&p.total>0&&Number.isFinite(x.km)&&x.km>=0&&x.km<=p.total&&Array.isArray(p.stops)&&
+  Number.isInteger(x.index)&&x.index>=0&&x.index<=p.stops.length&&Array.isArray(p.via)&&
+  p.line?.length>1&&Array.isArray(p.line)&&p.line.every(c=>Array.isArray(c)&&c.length>=2&&c.slice(0,2).every(Number.isFinite))&&
+  Array.isArray(p.dist)&&p.dist.length===p.line.length&&p.dist.every(Number.isFinite)&&
+  Array.isArray(x.log)&&x.log.length&&x.log.every(l=>l&&[l.now,l.km,l.actual,l.expected].every(Number.isFinite))&&x.original);
+}
 function restore(){
  if(!account)return;
- let raw=null;
+ let raw=null;blocked=false;
  try{baseline=localStorage.getItem(localKey());raw=baseline}catch{volatile=true}
- try{raw=raw||sessionStorage.getItem(key());const data=JSON.parse(raw);
- if(data?.plan?.line?.length&&data.log?.length&&data.original){
+ if(raw===null)try{raw=sessionStorage.getItem(key())}catch{}
+ if(raw==null)return;
+ try{
+  const data=JSON.parse(raw);
+  if(!validTracking(data)){blocked=true;return}
   t=data;if(t.state==='active')t.state='paused';
   if(!baseline)save();
- }
- }catch{volatile=true}
+ }catch{blocked=true}
 }
 let account=null,t=null,revision=0,notice,volatile=false;
 const fmt=n=>n.toLocaleString('tr-TR',{maximumFractionDigits:1});
@@ -94,18 +105,18 @@ function save(){
  volatile=true;
  if(!account)return;
  try{
-  const persistent=t&&t.state!=='done'&&!t.pilot&&t.initial;
+  const persistent=t&&(t.state!=='done'||!t.recordId)&&!t.pilot&&t.initial;
   if(localStorage.getItem(localKey())!==baseline)throw Error('other tab');
-  if(persistent){baseline=JSON.stringify(t);localStorage.setItem(localKey(),baseline)}
+  if(persistent){const payload=JSON.stringify(t);localStorage.setItem(localKey(),payload);baseline=payload}
   else{localStorage.removeItem(localKey());baseline=null}
   volatile=false;
- }catch{try{baseline=localStorage.getItem(localKey())}catch{}}
+ }catch{}
  try{
   if(t&&(volatile||t.pilot||!t.initial||t.state==='done'))sessionStorage.setItem(key(),JSON.stringify(t));else sessionStorage.removeItem(key());
  }catch{if(!baseline&&t)volatile=true}
 }
 function guard(){
- if(account&&!volatile){
+ if(account){
   let raw;try{raw=localStorage.getItem(localKey())}catch{raw=baseline}
   if(raw!==baseline){t=null;restore();render();notice.textContent='Diğer sekmedeki takip yüklendi. Ölçümü yeniden kontrol edin.';throw Error('Diğer sekme güncel.')}
  }
@@ -132,8 +143,8 @@ function start(){
 function archive(){
  if(!t.initial||t.pilot||!g.TosunArchive||!g.T10XApp?.updateData)return 'Bu takip için yalnızca sekme raporu hazır.';
  try{
-  const id=g.TosunArchive.archive(g.T10XApp.getData(),t);
-  g.T10XApp.updateData(db=>g.TosunArchive.archive(db,t));
+  let id;
+  g.T10XApp.updateData(db=>{id=g.TosunArchive.archive(db,t)});
   t.recordId=id;return 'Yolculuk Defteri’ne kaydedildi. Eşitleme için bulut durumunu kontrol edin.';
  }catch(e){return 'Arşiv kaydı tamamlanamadı. '+e.message}
 }
@@ -161,6 +172,18 @@ function render(){
  add(host,'span','TOSUN · YOLCULUK','cockpit-eyebrow');
  add(host,'h3',t?.state==='done'?'Yolculuk raporu':'Yolculuk takibi');
  notice=add(host,'p','','msg49');notice.role='status';
+ if(blocked){
+  add(host,'p','Etkin takip okunamadı. Üzerine yazılmadı. Kurtarma kopyası alabilirsiniz.','warn49');
+  act(host,'Ham takibi indir',()=>{
+   const blob=new Blob([baseline??sessionStorage.getItem(key())],{type:'application/json'});
+   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='TOSUN-Takip-Kurtarma.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+  });
+  act(host,'Bozuk takibi temizle',()=>{
+   if(!confirm('Okunamayan yerel takip silinsin mi? Bu işlem geri alınamaz.'))return;
+   localStorage.removeItem(localKey());sessionStorage.removeItem(key());baseline=null;blocked=false;t=null;render();
+  });
+  return;
+ }
  if(!t){
   add(host,'p','Planı doğruladıktan sonra takibi başlatın. SOC ve konumu yalnızca park hâlindeyken güncelleyin.','muted');
   act(host,'Takibi başlat',start,'');return;
@@ -188,7 +211,7 @@ function render(){
  }
  const d=add(host,'details');add(d,'summary','Ölçümler · '+t.log.length);
  for(const line of logLines())add(d,'p',line);
- add(host,'small',volatile?'Yalnızca bellekte. Sayfa yenilenirse takip kaybolabilir.':done?(t.recordId?'Arşiv kaydı, bu raporu kapattığınızda korunur.':'Rapor bu sekmede. Kapatmadan indirin.'):t.pilot||!t.initial?'Bu plan yalnızca bu sekmede tutulur.':'Takip bu cihazda aynı hesapla sürdürülebilir. Buluta yalnızca tamamlanan yolculuk kaydedilir.');
+ add(host,'small',volatile?'Yalnızca bellekte. Sayfa yenilenirse takip kaybolabilir.':done?(t.recordId?'Arşiv kaydı, bu raporu kapattığınızda korunur.':(t.initial&&!t.pilot?'Arşivleme bekliyor. Bu cihazda yeniden deneyebilirsiniz.':'Rapor bu sekmede. Kapatmadan indirin.')):t.pilot||!t.initial?'Bu plan yalnızca bu sekmede tutulur.':'Takip bu cihazda aynı hesapla sürdürülebilir. Buluta yalnızca tamamlanan yolculuk kaydedilir.');
  act(host,done?'Raporu kapat ve temizle':'Takibi sil',reset);
 }
 function controls(p){
@@ -282,7 +305,7 @@ function sync(){
  const user=uid();
  if(locked()||account!==user){
   if(account)try{sessionStorage.removeItem(key())}catch{}
-  account=null;t=null;baseline=null;volatile=false;host.replaceChildren();revision++;
+  account=null;t=null;baseline=null;blocked=false;volatile=false;host.replaceChildren();revision++;
   if(locked())return;
   account=user;
   restore();

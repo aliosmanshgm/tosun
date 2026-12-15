@@ -36,29 +36,64 @@ function forecast(db,plan,weather=[]){
  }
  return memory(db,plan);
 }
-function station(db,id,type,at){
- const sessions=[],seen=new Set();
- if(!id||type!=='DC')return sessions;
- for(const r of records(db)){
-  for(const l of r.tracking50?.log||[]){
-   if(l.kind!=='charge'||l.stationId!==String(id)||!(l.kwh>0&&l.min>0)||day(l.now)>at)continue;
-   const k=l.stationId+'|'+l.now;
-   if(seen.has(k)||(db.charges||[]).some(c=>String(c.stationId)===l.stationId&&c.type===type&&String(c.date).slice(0,10)===day(l.now)&&c.energy>0&&c.durationMin>0))continue;
-   seen.add(k);sessions.push(l);
+function stationIndex(db,at){
+ const eligible=new Map(),seen=new Set(),days=new Map(),charged=new Map();
+ const start=db.settings?.ownershipStartDate||'',odo=db.settings?.ownershipStartOdo;
+ for(const c of db.charges||[]){
+  const date=String(c?.date||'').slice(0,10);
+  if(c?.type!=='DC'||!c.stationId||c.scope==='previous_owner'||!date||date<start||date>at||
+    (c.odo!=null&&c.odo!==''&&+c.odo<+odo)||!(+c.energy>0&&+c.durationMin>0))continue;
+  const key=JSON.stringify([String(c.stationId),date]);
+  if(!charged.has(key))charged.set(key,[]);
+  charged.get(key).push(c);
+ }
+ for(const r of db.journeys?.records||[]){
+  if(!r?.actual||!Array.isArray(r.tracking50?.log))continue;
+  for(const l of r.tracking50.log){
+   if(l?.kind!=='charge'||!l.stationId||!ok(l.now)||!(l.kwh>0&&l.min>0)||!ok(l.kwh)||!ok(l.min))continue;
+   const date=day(l.now),id=String(l.stationId);
+   if(!date||date<start||date>at)continue;
+   const stamp=JSON.stringify([id,l.now]),key=JSON.stringify([id,date]);
+   if(seen.has(stamp))continue;
+   seen.add(stamp);
+   if(!days.has(key))days.set(key,[]);
+   days.get(key).push(l);
   }
  }
- return sessions;
+ for(const [key,sessions] of days){
+  // One ledger row can cover only one visit. Prefer the closest energy and duration.
+  for(const c of charged.get(key)||[]){
+   if(!sessions.length)break;
+   const error=l=>Math.abs(l.kwh-c.energy)/c.energy+Math.abs(l.min-c.durationMin)/c.durationMin;
+   let i=0;for(let j=1;j<sessions.length;j++)if(error(sessions[j])<error(sessions[i]))i=j;
+   sessions.splice(i,1);
+  }
+  for(const l of sessions){
+   const id=String(l.stationId);
+   if(!eligible.has(id))eligible.set(id,[]);
+   eligible.get(id).push(l);
+  }
+ }
+ return eligible;
+}
+function station(db,id,type,at){
+ return id&&type==='DC'?stationIndex(db,at).get(String(id))||[]:[];
 }
 function archive(db,t,now=Date.now()){
  const p=t.initial;
  if(!p?.metrics||!p.points?.length||t.state!=='done'||p.routing?.providerId==='tomtom'||t.pilot)throw Error('Bu takip için arşivlenebilir ilk plan bulunamadı.');
  const list=records(db),id='track-'+t.started;
+ if(list.length!==(db.journeys?.records?.length||0))throw Error('Okunamayan eski yolculuk var. Veri kontrolünü çalıştırın.');
  const existing=list.find(r=>r.id===id||r.tracking50?.started===t.started);
- if(existing)return existing.id;
+ if(existing){
+  if(existing.tracking50?.started!==t.started||existing.tracking50.finished!==t.finished||existing.actual?.metrics?.arrivalSoc!==t.actual)
+   throw Error('Takip kimliği çakışıyor. Defterdeki kayıt korunuyor.');
+  return existing.id;
+ }
  const match=list.filter(r=>r.plan.departure===p.departure&&sameRoute(p,r.plan)&&
   r.plan.metrics.startSoc===p.metrics.startSoc&&r.plan.metrics.distanceKm===p.metrics.distanceKm&&
   r.plan.metrics.arrivalSoc===p.metrics.arrivalSoc&&JSON.stringify((r.plan.stops||[]).map(s=>s.id))===JSON.stringify((p.stops||[]).map(s=>s.id)));
- if(match.length>1||match[0]?.actual)throw Error('Bu planın birden çok kopyası veya gerçekleşen kaydı var. Defterde kontrol edin. Mevcut kayıt korunuyor.');
+ if(match.length>1||match[0]?.actual||match.length&&list.filter(x=>x.id===match[0].id).length>1)throw Error('Bu planın birden çok kopyası veya gerçekleşen kaydı var. Defterde kontrol edin. Mevcut kayıt korunuyor.');
  const charges=t.log.filter(l=>l.kind==='charge'),total=k=>charges.every(l=>ok(l[k]))?charges.reduce((a,l)=>a+l[k],0):null;
  const metrics={startSoc:p.metrics.startSoc,arrivalSoc:t.actual,totalMin:(t.finished-t.started)/60000,
   chargeCount:charges.length,gridKwh:total('kwh'),cost:total('cost'),chargeMin:total('min'),
@@ -69,7 +104,7 @@ function archive(db,t,now=Date.now()){
  const r=match[0]||{id,plan:p};
  if(!match.length)list.push(r);
  r.actual=actual;r.tracking50=tracking50;
- db.journeys={...db.journeys,records:list};return r.id;
+ db.journeys={...db.journeys,records:match.length?db.journeys.records.map(x=>x.id===r.id?{...x,actual,tracking50}:x):[...(db.journeys?.records||[]),r]};return r.id;
 }
 const labels=[['distanceKm','Mesafe (km)'],['driveKwh','Sürüş enerjisi (kWh)'],['rate','Tüketim (kWh/100 km)'],['totalMin','Toplam süre (dk)'],['arrivalSoc','Varış SOC (%)'],['startSoc','Başlangıç SOC (%)'],['chargeCount','DC durak sayısı'],['gridKwh','DC enerji (kWh)'],['chargeMin','DC şarj süresi (dk)'],['cost','DC ödeme (TL)']];
 function summary(r){
@@ -82,7 +117,7 @@ function summary(r){
 const names={start:'Başlangıç',measure:'Ölçüm',charge:'Şarj',skip:'Atlandı',replan:'Yeni plan',finish:'Varış'};
 const date=n=>new Date(n).toLocaleString('tr-TR',{timeZone:'Europe/Istanbul'});
 function sheets(r){
- const t=r.tracking50,log=t?.log||[];
+ const t=r.tracking50,log=Array.isArray(t?.log)?t.log.filter(Boolean):[];
  return [
  ['Yolculuk',[['Alan','Değer'],['Rota',r.plan.label],['Hareket',date(t?.started||r.plan.departure)],['Varış',t?date(t.finished):r.actual?.to],['Sıcaklık (°C)',t?.temp],['Rota hesabı (km)',round(t?.routeKm)],['Yeni plan sayısı',t?.replans],['Fark','Gerçekleşen − ilk plan. Boş hücre ölçüm yok.']]],
  ['Karşılaştırma',[['Ölçüt','Plan','Gerçek','Fark'],...summary(r)]],
@@ -90,7 +125,7 @@ function sheets(r){
  ['İstasyonlar',[['İstasyon','kWh','dk','TL','kW'],...log.filter(l=>l.kind==='charge').map(l=>[l.stationName||l.stationId,l.kwh,l.min,l.cost,l.min&&l.kwh?round(60*l.kwh/l.min):null])]]
  ].map(([name,rows])=>[name,rows.map(row=>row.map(v=>v??null))]);
 }
-const api={memory,forecast,archive,station,summary,sheets,sameRoute};
+const api={memory,forecast,archive,stationIndex,station,summary,sheets,sameRoute};
 if(node){module.exports=api;return}
 g.TosunArchive=api;
 const $=id=>document.getElementById(id),host=$('archive50'),panel=$('journeys');
