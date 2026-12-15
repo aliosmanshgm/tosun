@@ -25,9 +25,10 @@ function analyze(db,now=Date.now()){
   if(!soc(e.startSoc)||!soc(e.endSoc)||e.endSoc-e.startSoc<30||!(e.energy>0)||!ok(eff)||eff<75||eff>100||!e.start||seen.has(e.start))continue;
   seen.add(e.start);
   const cap=e.energy*eff/(e.endSoc-e.startSoc);
-  if(valid(cap))grid.push({start:e.start,cap,type:e.type,date:e.day,loss:e.energy*(1-eff/100)});
+  if(valid(cap))grid.push({start:e.start,cap,type:e.type,date:e.day,energy:e.energy,
+   rise:e.endSoc-e.startSoc,cost:e.cost,loss:e.energy*(1-eff/100)});
  }
- const byStart=new Map(grid.map(x=>[x.start,x.cap]));
+ const byStart=new Map(grid.map(x=>[x.start,x]));
  const candidates=[],history=[],byCycle=new Map(),readings=new Map();
  const snaps=(db.socSnapshots||[]).filter(Boolean);
  const range=node?require('./range-model'):g.T10XRange;
@@ -51,10 +52,22 @@ function analyze(db,now=Date.now()){
  for(const c of cycles.values()){
   const a=anchors.get(c.unit);
   if(!a||!c.start)continue;
-  const nextTime=events[events.indexOf(a)+1]?.start;
-  const items=observations.filter(x=>x.owned&&x.time>=c.start&&(!nextTime||x.time<nextTime));
+  const next=events[events.indexOf(a)+1];
+  const boundary=next?.start ?? (next?.day ? Date.parse(next.day+'T00:00:00+03:00') : null);
+  const items=a.end===null?[]:observations.filter(x=>x.owned&&x.time>=a.end&&(boundary===null||x.time<boundary));
   for(const x of items)if(x.usable)x.status='Uygun sayaç aralığı yok';
-  const h={charge:byStart.get(a.start),start:c.start,odo:c.startOdo,soc:a.endSoc,items,status:'Uygun sayaç yok',estimates:[]};
+  const h={
+   charge:byStart.get(a.start)?.cap,chargeSample:byStart.get(a.start),
+   start:c.start,chargeStart:a.start,chargeEnd:a.end,type:a.type,odo:c.startOdo,soc:a.endSoc,
+   next:next&&next.day<=dates.end&&(next.start===null||next.start<=now)?next:null,
+   items,status:a.end===null?'Şarj bitiş saati doğrulanamadı':'Uygun sayaç yok',estimates:[],steps:[],issues:[]
+  };
+  for(let i=1;i<items.length;i++){
+   const previous=items[i-1],current=items[i];
+   if(ok(previous.odo)&&previous.odo===current.odo&&soc(previous.soc)&&soc(current.soc)&&Math.abs(current.soc-previous.soc)>=3){
+    h.issues.push({kind:'park',label:'Aynı kilometrede SOC değişimi',time:current.time,value:current.soc-previous.soc});
+   }
+  }
   history.push(h);
   if(c.status==='conflict'){h.status='Çelişkili sayaç';reject(h.status);continue}
   if(!c.end||!c.energy)continue;
@@ -68,13 +81,22 @@ function analyze(db,now=Date.now()){
    const reason=!ok(drop)?'Eşleşen SOC yok':drop<30?'SOC farkı 30 puandan az':!valid(cap)?'Kapasite aralık dışında':'';
    const step=prev&&drop-prev.drop>=10&&ok(prev.drop)?100*(energy-prev.energy)/(drop-prev.drop):null;
    for(const x of obs)Object.assign(x,{energy,drop,cap,step,status:reason||'Ara kontrol'});
-   prev={drop,energy};
+   if(ok(step))h.steps.push({value:step,start:prev.end,end:r.end,lo:prev.odo,hi:r.hi,drop:drop-prev.drop});
+   prev={drop,energy,end:r.end,odo:r.hi};
+   if(drop>=10&&drop<30&&valid(cap))h.partial={cap,drop,end:r.end};
    if(reason){if(!last)h.status=reason;continue}
    h.estimates.push(cap);
    last={kind:'Sayaç',start:c.start,end:r.end,lo:c.startOdo,hi:r.hi,drop,energy,cap,h,obs,closed};
   }
   if(!last){reject(h.status);continue}
+  for(const step of h.steps.filter(step=>step.end<=last.end)){
+   if(Math.abs(step.value/last.cap-1)>.25)h.issues.push({kind:'step',label:'Ara aralıkta kapasite farkı %25 üzerinde',time:step.end,value:step.value,step});
+  }
+  if(ok(h.charge)&&Math.abs(h.charge/last.cap-1)>.10){
+   h.issues.push({kind:'charge',label:'Başlangıç şarjı ile sayaç farkı %10 üzerinde'});
+  }
   h.unstable=h.estimates.some(v=>Math.abs(v/last.cap-1)>.10);
+  h.candidate=true;
   h.status='Örtüşen aralık';
   candidates.push(last);
  }
@@ -118,6 +140,7 @@ function analyze(db,now=Date.now()){
   if(c.h){
    c.h.status=c.closed?'Şarj öncesi sayaç':'Son uygun gözlem';
    c.h.selected=c.cap;
+   c.h.selectedEnd={time:c.end,odo:c.hi,drop:c.drop,energy:c.energy};
    for(const x of c.obs)x.status='Hesaba girdi';
   }
   rows.push({...c,date:day(c.end)});
@@ -129,12 +152,71 @@ function analyze(db,now=Date.now()){
  const days=new Set(active.map(r=>r.date)).size;
  const steady=days>=5&&spread<=.06&&active.every(r=>Math.abs(r.cap/value-1)<=.15);
  const unstable=active.filter(r=>r.h?.unstable).length;
- const ready=!unstable&&steady&&days>=8&&new Set(charges.map(r=>r.date)).size>=3&&Math.abs(check/value-1)<=.08&&s.chargingLedgerComplete===true&&active.at(-1).end>=now-45*86400000;
- return {observations,rangeCount,history,unstable,rows,grid,active,value,check,days,spread,ready,confirmed:counter.confirmed,skip,reasons:counter.reasons,
- level:ready?'Güçlü':steady&&!unstable?'Orta':active.length?'Sınırlı':'Yetersiz'};
+ const review=reviewCapacity(active,history,s,now);
+ const blocking=active.filter(r=>r.h?.issues.some(issue=>(issue.kind==='step'||issue.kind==='park')&&issue.time<=r.end)).length;
+ const ready=!blocking&&!unstable&&steady&&days>=8&&new Set(charges.map(r=>r.date)).size>=3&&Math.abs(check/value-1)<=.08&&s.chargingLedgerComplete===true&&active.at(-1).end>=now-45*86400000;
+ return {review,blocking,observations,rangeCount,history,unstable,rows,grid,active,value,check,days,spread,ready,confirmed:counter.confirmed,skip,reasons:counter.reasons,
+ level:ready?'Güçlü':steady&&!unstable&&!blocking?'Orta':active.length?'Sınırlı':'Yetersiz'};
+}
+function reviewCapacity(active,history,settings,now){
+ const center=median(active.map(r=>r.cap));
+ const outliers=active.filter(r=>Math.abs(r.cap/center-1)>.10);
+ const weighted=active.map(r=>{
+  const caution=r.h?.unstable||r.h?.issues.length||outliers.includes(r);
+  return {cap:r.cap,weight:(r.drop>=50?2:1)*(caution ? 0.5 : 1)};
+ });
+ const weightedMean=values=>{
+  const total=values.reduce((sum,r)=>sum+r.weight,0);
+  return total?values.reduce((sum,r)=>sum+r.cap*r.weight,0)/total:null;
+ };
+ const recent=h=>h.partial&&now-h.partial.end<=180*86400000;
+ const partial=history.filter(h=>recent(h)&&!h.selected&&!h.candidate&&!h.issues.length&&h.status==='SOC farkı 30 puandan az')
+  .map(h=>({...h.partial,weight:h.partial.drop>=20 ? 0.5 : 0.25}));
+ const quantile=(values,p)=>{
+  if(!values.length)return null;
+  const sorted=values.slice().sort((a,b)=>a-b),i=(sorted.length-1)*p,k=Math.floor(i);
+  return sorted[k]+(sorted[Math.ceil(i)]-sorted[k])*(i-k);
+ };
+ const efficiency=['AC','DC'].map(type=>{
+  const pairs=active.filter(r=>r.h?.chargeSample?.type===type).map(r=>{
+   const sample=r.h.chargeSample;
+   const implied=r.cap*sample.rise/sample.energy;
+   const eligible=!r.h.unstable&&!r.h.issues.some(x=>x.kind==='park'||x.kind==='step')&&!outliers.includes(r)&&implied>=75&&implied<=100;
+   return {day:sample.date,odo:r.lo,implied,eligible};
+  });
+  const valid=pairs.filter(p=>p.eligible),value=median(valid.map(p=>p.implied));
+  const days=new Set(valid.map(p=>p.day)).size;
+  const proposal=days>=3&&valid.every(p=>Math.abs(p.implied-value)<=3)?value:null;
+  return {type,pairs,value,proposal,days};
+ });
+ const ref=settings.factoryUsableCapacity54;
+ return {center,outliers,weighted:weightedMean(weighted),withPartial:weightedMean([...weighted,...partial]),partial,
+  quartiles:active.length>=5?[.25,.75].map(p=>quantile(active.map(r=>r.cap),p)):[],
+  efficiency,retention:ok(ref)&&ref>=20&&ref<=150&&center?100*center/ref:null};
+}
+function kmTrend(rows){
+ const groups=new Map();
+ for(const row of rows){
+  if(!ok(row.hi)||row.h?.unstable||row.h?.issues.length)continue;
+  const month=+row.date.slice(5,7),season=Math.floor(month%12/3),year=+row.date.slice(0,4)+(month===12?1:0);
+  const key=year+':'+season;
+  if(!groups.has(key))groups.set(key,[]);
+  groups.get(key).push(row);
+ }
+ const periods=[...groups].filter(([,r])=>new Set(r.map(x=>x.date)).size>=3).map(([key,r])=>({
+  year:+key.split(':')[0],season:key.split(':')[1],odo:median(r.map(x=>x.hi)),cap:median(r.map(x=>x.cap))
+ })).sort((a,b)=>b.year-a.year||b.odo-a.odo);
+ for(const current of periods){
+  const older=periods.find(p=>p.season===current.season&&p.year<current.year&&current.odo-p.odo>=10000);
+  if(older)return {old:older.odo,new:current.odo,change:10000*(current.cap-older.cap)/(current.odo-older.odo)};
+ }
+ return null;
 }
 if(node){module.exports={analyze};return}
 const $=id=>document.getElementById(id),fmt=n=>ok(n)?n.toLocaleString('tr-TR',{minimumFractionDigits:1,maximumFractionDigits:1}):'—';
+const dateTime=new Intl.DateTimeFormat('tr-TR',{timeZone:'Europe/Istanbul',dateStyle:'short',timeStyle:'short'});
+const when=t=>ok(t)?dateTime.format(t):'Saat bilinmiyor';
+const km=n=>ok(n)?n.toLocaleString('tr-TR',{maximumFractionDigits:1})+' km':'Km bilinmiyor';
 const locked=()=>document.body.classList.contains('auth-locked')||$('appShell')?.hidden;
 function render(db){
  const host=$('cap53'),route=$('route53');if(!host||!route)return;
@@ -149,6 +231,18 @@ function render(db){
  for(const [title,n] of [[count('Sürüş')?'Sayaç ve sürüş':'Sayaç tahmini',a.value],['Şarj kontrolü',a.check]]){
   const el=add(grid,'div','');add(el,'small',title);add(el,'strong',fmt(n));add(el,'small','kWh · medyan');
  }
+ const review=detail('Ağırlıklı kapasite ve veri kalitesi');
+ if(ok(a.review.weighted))add(review,'p','Ağırlıklı tahmin · '+fmt(a.review.weighted)+' kWh');
+ if(a.review.quartiles.length)add(review,'p','Ortadaki %50 ölçüm · '+a.review.quartiles.map(fmt).join('–')+' kWh');
+ if(a.review.partial.length)add(review,'p',a.review.partial.length+' kısmi çevrim dahil yardımcı tahmin · '+fmt(a.review.withPartial)+' kWh');
+ add(review,'p','Medyandan %10 üzerinde ayrışan aralık · '+a.review.outliers.length);
+ for(const row of a.review.outliers)add(review,'small',when(row.end)+' · '+km(row.hi)+' · '+fmt(row.cap)+' kWh','row54');
+ add(review,'small','50 SOC puanı ve üzeri aralıklar iki ağırlık alır. İnceleme işaretli aralıkların ağırlığı yarıya iner. Ana hesapta yer almayan 10–19 ve 20–29 SOC puanlık çevrimler yardımcı hesapta sırasıyla 0,25 ve 0,5 ağırlık alır. Her çevrim en çok bir kez sayılır.');
+ add(review,'p','Kayıt kapsamı · '+a.days+' ölçüm günü');
+ add(review,'p','Tutarlılık · Medyan mutlak sapma %'+fmt(a.spread===null?null:100*a.spread));
+ add(review,'p','Şarj karşılaştırması · '+a.active.filter(r=>ok(r.h?.charge)).length+' eşleşen çevrim');
+ const statement=ok(a.value)?'Son 180 günde '+a.days+' ölçüm gününde medyan '+fmt(a.value)+' kWh.':'Kapasite tahmini için uygun kayıt bekleniyor.';
+ add(host,'p',statement+(a.review.outliers.length?' '+a.review.outliers.length+' aralık medyandan %10 üzerinde ayrışıyor.':''),'muted');
  const obs=a.observations,matched=obs.filter(x=>x.usable).length;
  const section=add(host,'div','','obs531');
  const line=(title,n)=>{const row=add(section,'div','');add(row,'span',title);add(row,'b',String(n??'—'))};
@@ -166,10 +260,11 @@ function render(db){
  if(count('Sürüş'))line('Ek sürüş aralığı',count('Sürüş'));
  if(count('Sayaç + sürüş'))line('Sürüşle de karşılaştırılan',count('Sayaç + sürüş'));
  add(section,'small','Ayrıntılı sürüş kaydı isteğe bağlıdır. Her çevrimden tek sayaç tahmini alınır.');
+ if(a.blocking)add(host,'p',a.blocking+' çevrimde kısa aralık veya sabit kilometre kontrolü inceleme gerektiriyor. Rota önerisi beklemede.','info-box');
  if(a.unstable)add(host,'p',a.unstable+' çevrimde ara tahminler son değerden %10 üzerinde ayrıştı. Rota önerisi beklemede.','info-box');
  const show=(parent,x)=>{
   const el=add(parent,'p','');
-  add(el,'b',(ok(x.time)?day(x.time):'Saat eksik')+' · '+fmt(x.odo)+' km · %'+fmt(x.soc));
+  add(el,'b',when(x.time)+' · '+km(x.odo)+' · %'+fmt(x.soc));
   add(el,'br','');add(el,'small',x.status+(x.usable?' · '+fmt(x.rate)+' kWh/100 km':'')+(ok(x.temp)?' · '+fmt(x.temp)+' °C':''));
   if(ok(x.energy)){
    add(el,'br','');add(el,'small',fmt(x.energy)+' kWh · '+fmt(x.drop)+' puan'+(x.drop>=30?' · '+fmt(x.cap)+' kWh tahmin':''));
@@ -177,12 +272,37 @@ function render(db){
   }
  };
  const hist=detail('Şarj çevrimleri ve ara okumalar');
- add(hist,'p','Şarj bitiminden itibaren birikimli enerji izlenir. En az 30 puanlık düşüşü olan son uygun okuma seçilir. Küçük SOC değişimlerinde ara tahminler dalgalanabilir.');
+ add(hist,'p','Çevrim şarj bitince başlar. Sonraki şarj öncesi okuma önceki çevrimi kapatır. Saatler Türkiye saatidir.');
  if(!a.history.length)add(hist,'p',a.confirmed?'Eşleşen şarj çevrimi bulunamadı.':'Çevrimler için Analizler bölümünde sayaç teyidi gerekir.');
  for(const h of [...a.history].reverse()){
   const d=add(hist,'details','');
-  add(d,'summary',day(h.start)+' · '+h.items.length+' gözlem · '+(h.selected?fmt(h.selected)+' kWh':h.status));
-  add(d,'p','Başlangıç '+fmt(h.odo)+' km · %'+fmt(h.soc)+' SOC · '+h.status);
+  const marked=h.issues.length||h.unstable||a.review.outliers.some(r=>r.h===h);
+  const title=add(d,'summary',(ok(h.chargeEnd)?when(h.chargeEnd):day(h.start))+' · '+km(h.odo)
+   +' · '+(h.selected?fmt(h.selected)+' kWh':h.status)+(marked?' · İncele':''));
+  if(h.next){
+   const closeTime=ok(h.next.start)?when(h.next.start):h.next.day+' · Saat bilinmiyor';
+   add(title,'small','Sonraki şarj · '+closeTime+' · '+km(h.next.odo),'cycle-end54');
+  }
+  const facts=add(d,'div','','cycle54');
+  add(facts,'p','Başlangıç şarjı · '+h.type+' · '+when(h.chargeStart)+' → '+when(h.chargeEnd)+' · '+km(h.odo)+' · %'+fmt(h.soc)+' SOC');
+  if(h.next)add(facts,'p','Sonraki şarj başlangıcı · '+(ok(h.next.start)?when(h.next.start):h.next.day+' · Saat bilinmiyor')
+   +' · '+km(h.next.odo)+' · %'+fmt(h.next.startSoc)+' SOC');
+  else add(facts,'p','Sonraki şarj kaydı bekleniyor');
+  if(h.selectedEnd){
+   const selected=h.selectedEnd;
+   add(facts,'p',h.status+' · '+when(selected.time)+' · '+km(selected.odo)+' · '
+    +fmt(selected.energy)+' kWh / '+fmt(selected.drop)+' SOC puanı');
+  }
+  add(d,'small',h.items.length+' araç durumu gözlemi');
+  for(const issue of h.issues){
+   let text=issue.label;
+   if(issue.kind==='step')text+=' · '+when(issue.step.start)+' → '+when(issue.step.end)+' · '+km(issue.step.lo)+' → '+km(issue.step.hi)+' · '+fmt(issue.value)+' kWh';
+   if(issue.kind==='park')text+=' · '+when(issue.time)+' · '+fmt(issue.value)+' puan';
+   add(d,'p',text,'flag54');
+  }
+  if(a.review.outliers.some(r=>r.h===h))add(d,'p','Son 180 gündeki medyandan fark %10 üzerinde.','flag54');
+  if(!h.selected&&h.partial)add(d,'p','Yardımcı okuma · '+fmt(h.partial.drop)+' SOC puanı · '+fmt(h.partial.cap)+' kWh');
+
   if(ok(h.charge)&&ok(h.selected))add(d,'p','Başlangıç şarjı tahmini '+fmt(h.charge)+' kWh · fark '+fmt(Math.abs(h.selected-h.charge))+' kWh');
   if(h.estimates.length>1)add(d,'small','Aralık '+fmt(Math.min(...h.estimates))+'–'+fmt(Math.max(...h.estimates))+' kWh · '+(h.unstable?'Fark %10 üzerinde':'Son değere göre ±%10 içinde'));
   for(const x of h.items)show(d,x);
@@ -210,13 +330,53 @@ function render(db){
   seasons.forEach((v,i)=>add(d,'p',['Kış','İlkbahar','Yaz','Sonbahar'][i]+' · '+fmt(median(v))+' kWh · '+v.length+' aralık'));
   add(d,'small','Tüm yıllar, bitiş ayına göre. Batarya sıcaklığı ölçülmediği için sıcaklık düzeltmesi uygulanmaz.');
  }
+ const health=detail('Batarya sağlığı ve net kapasite referansı');
+ const form=add(health,'form','');
+ const label=add(form,'label','Fabrika çıkışı net kullanılabilir kapasite (kWh)');
+ const input=add(label,'input','');
+ input.type='number';input.min='20';input.max='150';input.step='0.1';input.value=s.factoryUsableCapacity54??'';
+ const submit=add(form,'button','Net referansı kaydet','secondary');submit.type='submit';
+ form.onsubmit=event=>{
+  event.preventDefault();if(locked())return;
+  g.T10XApp.updateData(d=>{d.settings.factoryUsableCapacity54=input.value===''?null:Number(input.value)});
+ };
+ add(health,'small','Belgenizde belirtilen net değeri girin. Alanı boş bırakarak referansı kaldırabilirsiniz.');
+ if(ok(a.review.retention))add(health,'p','Net referansa göre kapasite korunma tahmini · %'+fmt(a.review.retention));
+ const reports=(db.sohTests||[]).filter(r=>r?.method==='bms'&&ok(r.measuredSoh)&&r.date<=day(Date.now())).sort((a,b)=>b.date.localeCompare(a.date));
+ if(reports.length){
+  add(health,'h4','BMS / servis geçmişi');
+  for(const r of reports.slice(0,12))add(health,'p',r.date+' · %'+fmt(r.measuredSoh)+' SOH'+(ok(r.odo)?' · '+km(r.odo):''));
+ }
+ const trend=kmTrend(a.rows);
+ add(health,'p',trend?'Aynı mevsim karşılaştırması · '+km(trend.old)+' → '+km(trend.new)+' · '
+   +fmt(trend.change)+' kWh / 10.000 km':'10.000 km eğilimi için aynı mevsimde en az üçer ölçümlü, aralarında 10.000 km bulunan iki dönem gerekli.');
  const loss=detail('AC ve DC şarj kayıpları');
  for(const t of ['AC','DC']){
   const v=a.grid.filter(x=>x.type===t);
   add(loss,'p',t+' · '+v.length+' şarj · %'+fmt(t==='AC'?s.acChargeEfficiency:s.dcChargeEfficiency)+' verim');
-  if(v.length)add(loss,'small','Medyan '+fmt(median(v.map(x=>x.cap)))+' kWh · Tahmini toplam kayıp '+fmt(v.reduce((n,x)=>n+x.loss,0))+' kWh');
+  if(v.length){
+   add(loss,'small','Medyan '+fmt(median(v.map(x=>x.cap)))+' kWh · Tahmini toplam kayıp '+fmt(v.reduce((n,x)=>n+x.loss,0))+' kWh');
+   const billed=v.filter(x=>ok(x.cost)&&x.cost>=0);
+   if(billed.length)add(loss,'small',billed.length+' bedeli kayıtlı oturumda enerji oranına düşen tahmini kayıp bedeli '+fmt(billed.reduce((n,x)=>n+x.cost*x.loss/x.energy,0))+' TL','row54');
+  }
+  const estimates=a.review.efficiency.find(x=>x.type===t);
+  add(loss,'p','Aynı çevrimden '+estimates.pairs.length+' şarj eşleşmesi · '+estimates.days+' uygun gün'
+    +(ok(estimates.value)?' · Uyumlu verim medyanı %'+fmt(estimates.value):''));
+  for(const pair of estimates.pairs)add(loss,'small',pair.day+' · '+km(pair.odo)+' · %'+fmt(pair.implied)+(pair.eligible?'':' · İncele'),'row54');
+  if(ok(estimates.proposal)){
+   const next=Math.round(estimates.proposal);
+   const current=t==='AC'?s.acChargeEfficiency:s.dcChargeEfficiency;
+   if(next!==current){
+    const use=add(loss,'button',t+' verim ayarını %'+next+' yap','secondary');use.type='button';
+    use.onclick=()=>{
+     if(locked()||!g.confirm(t+' şarj verim ayarı %'+next+' olarak kaydedilsin mi?'))return;
+     g.T10XApp.updateData(d=>{d.settings[t==='AC'?'acChargeEfficiency':'dcChargeEfficiency']=next});
+    };
+   }
+  }
+
  }
- add(loss,'p','Tüm geçerli oturumlar. Kayıp, kayıtlı enerjinin şebekeden alındığı varsayımıyla hesaplanır.');
+ add(loss,'p','Kayıp hesabı şarj kaydındaki enerjinin şebekeden alındığını varsayar. Uyumlu verim, aynı çevrimin sayaç kapasitesi ile şarj kWh ve SOC artışından türetilir. En az üç ayrı günde, medyandan en fazla 3 puan ayrışan sonuçlar öneri oluşturur.');
  const log=detail('Hesaba giren aralıklar ('+a.rows.length+')');
  for(const r of [...a.rows].reverse()){
   const line=add(log,'p','');add(line,'b',r.date+' · '+r.kind+(r.count>1?' × '+r.count:'')+' · '+fmt(r.cap)+' kWh');add(line,'br','');add(line,'small',r.lo+'–'+r.hi+' km · '+fmt(r.energy)+' kWh / '+fmt(r.drop)+' SOC puanı × 100');

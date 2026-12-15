@@ -1124,3 +1124,10 @@ input[type="time"]::-webkit-datetime-edit{
 .history-editor::backdrop{background:#0b20297a}
 #historyError532{color:var(--danger,#b33138)}
 @media(max-width:520px){.history-row532{flex-wrap:wrap}.history-row532 div{flex:1 1 100%}}
+
+.cycle54{padding:1px 10px;background:rgba(27,130,127,.08);margin:6px 0;border-radius:8px}
+#cap53 .flag54{padding:7px 9px;border-inline-start:3px solid #b77a1b;background:rgba(183,122,27,.12)}
+#cap53 .row54{display:block;margin:.4em 0}
+#cap53 form label{display:block;max-width:330px}
+#cap53 form button{margin:.5rem 0}
+#cap53 .cycle-end54{display:block;margin:3px 0 0 15px;font-weight:500}
