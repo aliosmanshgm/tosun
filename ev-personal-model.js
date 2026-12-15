@@ -122,4 +122,4 @@ function charging(db,{asOf=Date.now(),capacity=88.5,maxPower=180,condition='all'
  if(rows.length<3||kwh<60)return {...info,reason:'En az 3 uygun DC oturumu ve toplam 60 kWh gerekli. SOC, istasyon enerjisi, süre ve gözlenen tepe güç şarttır.'};
  if(ratio<.30)return {...info,reason:'Gözlenen gerçekleşme oranı %30 altında; bu model aralığına otomatik uygulanamaz.'};
  return {...info,ready:true,factor:clamp(Math.floor(ratio*100),30,100),reason:'Muhafazakâr %25 alt çeyrek oturum oranı. Gerçek istasyon limiti ve SOC dilimlerine ait ölçümler bilinmiyor; şarj eğrisi varsayımsal kalır.'};}
-return {temperatureFactor,band,driveRows,counterRows,evidence,periodEvidence,driving,charging,theoreticalMean,CURVE};});
+return {chargeEvents,exactTime,temperatureFactor,band,driveRows,counterRows,evidence,periodEvidence,driving,charging,theoreticalMean,CURVE};});

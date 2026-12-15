@@ -935,6 +935,7 @@ function sohRecordView(x){
 }
 function renderSoh(){
   window.TosunBatteryReview?.render(db,latestOdo());
+  window.Capacity53?.render(db);
   const rows=[...db.sohTests].sort((a,b)=>String(b.date).localeCompare(String(a.date)));
   byId('sohTable').innerHTML=rows.length?rows.map(x=>{const v=sohRecordView(x);return`<tr><td>${fmtDate(x.date)}</td><td>${escapeHtml(v.type)}<div class="muted">${escapeHtml(v.status)}</div></td><td>${x.method==='bms'?'—':socLabel(x)}</td><td>${escapeHtml(v.energy)}</td><td>${escapeHtml(v.capacity)}</td><td>${escapeHtml(v.soh)}</td><td>${x.odo?fmt(x.odo,0):'-'}</td><td><button class="link-btn" onclick="deleteSoh('${x.id}')">Sil</button></td></tr>`}).join(''):'<tr><td colspan="8" class="empty">Henüz SOH kaydı yok.</td></tr>';
 }

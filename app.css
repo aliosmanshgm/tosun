@@ -1101,3 +1101,10 @@ input[type="time"]::-webkit-datetime-edit{
 #result52 small{font-size:12px}
 #result52 summary{font-weight:650;cursor:pointer;padding:10px 0}
 .leg48>small{display:block;margin-top:3px}
+#cap53{line-height:1.5;overflow-wrap:anywhere}
+#cap53 .tiles45 strong{font-size:24px}
+#cap53 details{border-top:1px solid #899da544;margin-top:10px;padding-top:10px}
+#cap53 summary{font-weight:650;cursor:pointer;padding:6px 0}
+.month53{display:grid;grid-template-columns:62px 1fr auto;align-items:center;gap:10px;margin:9px 0;font-size:13px}
+.month53 div{background:#849ba42b;border-radius:6px}
+.month53 i{display:block;height:10px;border-radius:6px;background:#088780}
