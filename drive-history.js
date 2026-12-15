@@ -1,6 +1,6 @@
 (function (root) {
 'use strict';
-const named = {observation:'Araç durumu', session:'Sürüş / park', trip:'Elle girilen sürüş'};
+const named = {observation:'Araç durumu', session:'Sürüş / park', trip:'Elle girilen sürüş', charge:'Şarj'};
 const tz = 3 * 3600000;
 const stamp = value => {
   if (typeof value !== 'string') return NaN;
@@ -108,12 +108,12 @@ let items = [], limit = 20, selected = null;
 function draw() {
   const query = search.value.trim().toLocaleLowerCase('tr-TR');
   const filtered = items.filter(item => (!types.value || item.kind === types.value) &&
-    (!query || item.query.toLocaleLowerCase('tr-TR').includes(query)));
+    (!query || (item.query.toLocaleLowerCase('tr-TR').includes(query)||(/^\d{4,}$/.test(query)&&String(item.record.odo??'').includes(query)))));
   tbody.replaceChildren();
   $('historyResult532').textContent = filtered.length ? 'Gösterilen '+Math.min(limit,filtered.length)+' / '+filtered.length : 'Bu filtreye uygun kayıt yok.';
   showMore.hidden = filtered.length <= limit;
   for (const entry of filtered.slice(0,limit)) {
-    const row = add(tbody,'article','','history-row532');
+    const row = add(tbody,'article','','history-row532'+(entry.kind==='charge'?' history-charge55':''));
     const main = add(row,'div','');
     add(main,'b',entry.title);
     add(main,'small',entry.info);
@@ -122,7 +122,7 @@ function draw() {
     button.type = 'button';
     button.setAttribute('aria-label',entry.title+' · düzenle');
     button.onclick = () => open(entry);
-    if (entry.kind !== 'observation' || entry.record.kind !== 'drive_start') {
+    if (entry.kind !== 'charge' && (entry.kind !== 'observation' || entry.record.kind !== 'drive_start')) {
       const remove = add(row,'button','Sil','link-btn');
       remove.type = 'button';
       remove.onclick = () => root[entry.kind === 'session'?'deleteDriveSession':entry.kind === 'trip'?'deleteTrip':'deleteSocSnapshot'](entry.record.id);
@@ -136,6 +136,23 @@ function render(data) {
   const entry = (record,kind,date,info,soc,km) => ({record,kind,date,info,soc, title:named[kind]+' · '+(dateText(date)||'Tarih eksik'),
     query:[date,dateText(date),info,km].join(' ')});
   items = [
+    ...(data.charges||[]).filter(Boolean).map(row => {
+      const type = ['AC','DC'].includes(row.type) ? row.type : '';
+      const minutes = Number(row.durationMin);
+      const startsAt = stamp(row.date);
+      const exact = String(row.date||'').includes('T') && Number.isFinite(startsAt);
+      const endsAt = exact && Number.isFinite(minutes) && minutes > 0 && minutes <= 10080
+        ? dateText(new Date(startsAt+minutes*60000).toISOString()) : '';
+      const validSoc = value => value !== null && value !== '' && value !== undefined && Number.isFinite(Number(value)) && Number(value)>=0 && Number(value)<=100;
+      const delta = validSoc(row.startSoc)&&validSoc(row.endSoc) ? Number(row.endSoc)-Number(row.startSoc) : null;
+      const info = [asText(row.odo,' km',1),row.energy==null?'':asText(row.energy,' kWh',2),
+        row.provider||row.location,endsAt?'Bitiş '+endsAt:'',row.scope==='previous_owner'?'Önceki sahip':''].filter(Boolean).join(' · ');
+      const charge = entry(row,'charge',row.date,info,startEnd(row.startSoc,row.endSoc)+
+        (delta===null?'':' · '+(delta>0?'+':'')+asText(delta,' puan',2)),row.odo);
+      charge.title = (type?type+' şarj':'Şarj')+' · '+(dateText(row.date)||'Tarih eksik');
+      charge.query += ' '+charge.title+' '+charge.soc;
+      return charge;
+    }),
     ...data.socSnapshots.filter(row => !ids.has(String(row.sessionId))).map(row => {
       const counter = counterRows(data,row.date,row.odo);
       const counterInfo = counter.length === 1 ? ' · Son şarjdan beri '+asText(counter[0].sinceCharge,' kWh/100 km',2) : '';
@@ -167,6 +184,10 @@ const typesByField = {
 const locked = () => $('appShell').hidden || document.body.classList.contains('auth-locked');
 function open(entry) {
   if (locked()) return;
+  if (entry.kind === 'charge') {
+    root.editCharge(entry.record.id);
+    return;
+  }
   if (entry.kind === 'trip') {
     root.editTrip(entry.record.id);
     return;

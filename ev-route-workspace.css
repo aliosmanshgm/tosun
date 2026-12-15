@@ -116,3 +116,31 @@
 
 #evRoute .workspace-summary-note{display:block;font-size:11px;color:var(--muted);margin-top:6px;overflow-wrap:anywhere;}
 #evRoute .workspace-summary-note[hidden]{display:none;}
+
+#evRoute .route-head55 h2{font-size:19px;margin:0 0 8px}
+#evRoute .route-tools55{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+#evRoute .route-tools55 a{font-size:13px;padding:4px 0;color:var(--c-accent)}
+#evRoute[data-planner-mode="advanced"] .route-tools55 a{display:none}
+#evRoute .route-points55{position:relative;display:grid;gap:7px;margin-top:9px}
+#evRoute .route-point55{background:var(--c-surface-2,var(--card));border:1px solid var(--line);border-radius:10px;padding:9px}
+#evRoute .route-point55 .workspace-endpoint-label{margin:0 0 5px;font-weight:700}
+#evRoute .route-search55{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center}
+#evRoute .route-search55 input{width:100%;margin:0}
+#evRoute #evGps{padding:4px 0;min-height:30px}
+#evRoute .route-selection55{margin:5px 0 0}
+#evRoute #routeVia55{border:0;margin:0;padding:0 0 0 12px;border-inline-start:2px solid var(--line);border-radius:0;margin-inline-start:7px}
+#evRoute .route-via-head55{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#evRoute .route-via-head55 small{font-size:11px;color:var(--muted)}
+#evRoute .route-stop55 summary{font-size:13px;cursor:pointer;overflow-wrap:anywhere}
+#evRoute .route-stop55 label{margin-top:8px}
+#evRoute .route-stop55[open] summary{padding-bottom:3px}
+#evRoute #evViaList .ev-via{margin:5px 0}
+#evRoute #evViaList .ev-via-head .ev-actions{margin:0}
+#evRoute #evViaList .ev-via-head button{min-width:32px;min-height:35px}
+#evRoute #guidedInputs{scroll-margin-top:85px}
+@media(min-width:960px){
+ #evRoute.active #travelRouteCard.route-workspace{grid-template-columns:minmax(350px,420px) minmax(0,1fr)}
+}
+@media(max-width:959px){
+ #evRoute .route-tools55 button,#evRoute .route-search55 button,#evRoute .route-via-head55 button{min-height:42px}
+}

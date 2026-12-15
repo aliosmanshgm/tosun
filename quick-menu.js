@@ -28,13 +28,16 @@ const tasks=[
  ['service','Arıza bildir','serviceIssueForm','yeni şikayet ekle'],
  ['trips','Sürüş kaydet','tripForm','yolculuk tüketim'],
  ['trips','Sürüş ve SOC kayıtlarım','driveHistory532','geçmiş km soc başlangıç bitiş düzenle'],
- ['dashboard','Sayaç kaydı ekle','consumptionForm','geçmiş tüketim'],
+ ['trips','Sayaç kaydı ekle','consumptionForm','geçmiş tüketim'],
  ['costs','Şarj stratejisi','savings46','tasarruf tahmin operatör istasyon'],
  ['costs','Şarj ekonomisi','economy38','tasarruf fiyat maliyet'],
  ['soh','SOH ölçümü ekle','sohForm','bms batarya sağlık'],
  ['journeys','Tahmin doğruluğu','jpCard','karşılaştırma sapma'],
  ['journeys','Yolculuk arşivi','archive50','öğrenme kalibrasyon istasyon rapor pdf excel'],
  ['reminders','Uyarı kuralları','taskRulesCard','görev bildirim'],
+ ['evRoute','Mesafeye göre şarj hesabı','planner','elle tüketim mesafe süre hedef soc'],
+ ['settings','API ve servis bağlantıları','settingsServices55','heigit tomtom anahtar bağlantı'],
+ ['settings','Bulut ve yedekler','settingsCloud55','firebase senkronizasyon'],
  ['settings','Veri kontrolü ve yedekler','dataIntegrityCard','json yedekleme kurtarma tutarlılık sistem denetimi sağlık']
 ].map(([tab,label,anchor,tags])=>({...page(tab),group:tab==="dashboard"?"energy":page(tab).group,label,anchor,tags,task:true}));
 const all=[...tasks,...pages];

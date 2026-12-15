@@ -840,9 +840,10 @@ function renderDashboard(){
   const obsPoints=db.socSnapshots.filter(x=>(x.kind||'observation')==='observation').length;
   const obsSegments=window.T10XRange.observedSnapshotSegments(db.socSnapshots,ownerCharges());
   byId('driveStatusInfo').innerHTML=ad
-    ?`<strong>Eski yöntemden açık sürüş kaydı var.</strong> ${fmtDate(ad.startAt)} tarihinde başlamış. İsterseniz “Ayrıntılı sürüş” bölümünden tamamlayın; günlük kayıt için gerekli değil.`
+    ?`<strong>Eski yöntemden açık sürüş kaydı var.</strong> ${fmtDate(ad.startAt)} tarihinde başlamış. Bitiş kilometresi ve SOC ile açık kaydı tamamlayabilirsiniz.`
     :`<strong>${obsPoints} durum gözlemi · ${obsSegments.length} uygun km/SOC aralığı.</strong> ${obsSegments.length?'Tahmini menzil bu gözlemlerle güncellenebilir.':'Yeterli SOC düşüşü ve mesafe biriktikçe menzil hesabına katılacak.'} İki gözlem arasındaki sürüş/park saatleri bilinmiyor.`;
-  D.quickDriveStartBtn.disabled=!!ad;
+  byId('activeDriveFinish55').hidden=!ad;
+  D.quickDriveStartBtn.disabled=true;
   D.quickDriveEndBtn.textContent=ad?'Sürüşü Bitirdim':'Sürüşü Bitirdim (başlangıç yok)';
 
   const rec=recommendation();byId('smartRecommendation').innerHTML=`<p>${rec.html}</p><p class="muted">Karar motoru: C-rate + SOC penceresi + SOC×zaman + termal bağlam. AC/DC etiketi tek başına sağlık kararı üretmez.</p>`;byId('recommendationBadge').textContent=rec.title;byId('recommendationBadge').className=`badge ${rec.level}`;
@@ -1378,7 +1379,7 @@ D.consumptionForm.addEventListener('submit',e=>{
   save();resetConsumption();
 });
 function resetConsumption(){D.consumptionForm.reset();D.consumptionId.value='';setDefaultDateTimes();D.consumptionOdo.value=db.settings.currentOdo||latestOdo()||''}D.consumptionReset.onclick=resetConsumption;
-window.editConsumption=id=>{const x=db.consumptionSnapshots.find(v=>v.id===id);if(!x)return;showTab('dashboard');if(byId('d26Legacy'))byId('d26Legacy').open=true;byId('consumptionEditor').open=true;for(const [el,val] of [[D.consumptionId,x.id],[D.consumptionDate,String(x.date||'').slice(0,16)],[D.consumptionOdo,x.odo],[D.consumptionSinceCharge,x.sinceCharge],[D.consumptionNotes,x.notes]])el.value=val??'';D.consumptionDate.scrollIntoView({block:'center',behavior:'smooth'})};
+window.editConsumption=id=>{const x=db.consumptionSnapshots.find(v=>v.id===id);if(!x)return;showTab('trips');byId('consumptionEditor').open=true;for(const [el,val] of [[D.consumptionId,x.id],[D.consumptionDate,String(x.date||'').slice(0,16)],[D.consumptionOdo,x.odo],[D.consumptionSinceCharge,x.sinceCharge],[D.consumptionNotes,x.notes]])el.value=val??'';D.consumptionDate.scrollIntoView({block:'center',behavior:'smooth'})};
 window.deleteConsumption=id=>{if(confirm('Bu tüketim sayaç kaydı silinsin mi?')){db.consumptionSnapshots=db.consumptionSnapshots.filter(x=>x.id!==id);save()}};
 
 D.tripForm.addEventListener('submit',e=>{e.preventDefault();const id=D.tripId.value||uid();const item={id,date:D.tripDate.value,distance:+D.tripDistance.value,consumption:+D.tripConsumption.value,startSoc:D.tripStartSoc.value===''?'':+D.tripStartSoc.value,endSoc:D.tripEndSoc.value===''?'':+D.tripEndSoc.value,temp:D.tripTemp.value===''?null:+D.tripTemp.value,roadClass:byId('tripRoad43').value,averageSpeedKmh:byId('tripSpeed43').value===''?null:Number(byId('tripSpeed43').value),route:D.tripRoute.value.trim(),notes:D.tripNotes.value.trim()};const i=db.trips.findIndex(x=>x.id===id);i>=0?db.trips[i]={...db.trips[i],...item}:db.trips.push(item);save();resetTrip()});
@@ -1610,7 +1611,7 @@ D.clearAllBtn.onclick=()=>{
   db=structuredClone(defaults);save();
 };
 
-function showTab(id){const wasDocuments=byId('documents')?.classList.contains('active');document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===id));if(id==='crate')renderCrate();if(id==='planner')renderPlanner();if(wasDocuments||id==='documents')window.T10XPhase5UI?.refreshDocuments?.()}
+function showTab(id){if(id==='planner'){showTab('evRoute');const calculator=byId('planner');calculator.open=true;calculator.scrollIntoView({block:'start'});return;}const wasDocuments=byId('documents')?.classList.contains('active');document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===id));if(id==='crate')renderCrate();if(wasDocuments||id==='documents')window.T10XPhase5UI?.refreshDocuments?.()}
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
 // Event delegation survives every Dashboard re-render. The view is temporary, no data is overwritten.
 byId('rangeDashboard').addEventListener('click',e=>{
