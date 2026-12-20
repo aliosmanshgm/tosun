@@ -1,6 +1,6 @@
 (function (root) {
 'use strict';
-const named = {observation:'Araç durumu', session:'Sürüş / park', trip:'Elle girilen sürüş', charge:'Şarj'};
+const named = {observation:'Araç durumu', session:'Sürüş / park', trip:'Elle girilen sürüş', charge:'Şarj', park:'Parkta SOC düşüşü'};
 const tz = 3 * 3600000;
 const stamp = value => {
   if (typeof value !== 'string') return NaN;
@@ -113,11 +113,32 @@ function draw() {
   $('historyResult532').textContent = filtered.length ? 'Gösterilen '+Math.min(limit,filtered.length)+' / '+filtered.length : 'Bu filtreye uygun kayıt yok.';
   showMore.hidden = filtered.length <= limit;
   for (const entry of filtered.slice(0,limit)) {
-    const row = add(tbody,'article','','history-row532'+(entry.kind==='charge'?' history-charge55':''));
+    const row = add(tbody,'article','','history-row532'+(entry.kind==='charge'?' history-charge55':entry.kind==='park'?' history-park552':''));
     const main = add(row,'div','');
     add(main,'b',entry.title);
     add(main,'small',entry.info);
     add(main,'span',entry.soc,'history-soc532');
+    if(entry.kind==='park'){
+      if(entry.park.editable){
+        const label=add(row,'label','Neden · isteğe bağlı','park-cause552');
+        const reason=document.createElement('select');
+        reason.add(new Option('Nedeni bilinmiyor',''));
+        for(const [value,text] of Object.entries(root.TOSUNParkSoc.labels))reason.add(new Option(text,value));
+        reason.value=entry.park.reason;
+        label.append(reason);
+        reason.onchange=()=>{
+          if(locked())return;
+          try{
+            root.T10XApp.updateData(data=>root.TOSUNParkSoc.annotate(data,entry.park,reason.value));
+            $('historyResult532').textContent+=' · Park nedeni kaydedildi.';
+          }catch(error){
+            reason.value=entry.park.reason;
+            $('historyResult532').textContent=error.message;
+          }
+        };
+      }
+      continue;
+    }
     const button = add(row,'button','Düzenle','secondary');
     button.type = 'button';
     button.setAttribute('aria-label',entry.title+' · düzenle');
@@ -136,6 +157,13 @@ function render(data) {
   const entry = (record,kind,date,info,soc,km) => ({record,kind,date,info,soc, title:named[kind]+' · '+(dateText(date)||'Tarih eksik'),
     query:[date,dateText(date),info,km].join(' ')});
   items = [
+    ...(root.TOSUNParkSoc?.observations(data)||[]).map(park=>{
+      const minutes=Math.round((park.to-park.from)/60000);
+      const duration=minutes>=60?`${Math.floor(minutes/60)} sa ${minutes%60} dk`:minutes>=1?`${minutes} dk`:'1 dakikadan kısa';
+      const info=asText(park.odo,' km',1)+' · '+dateText(new Date(park.from).toISOString())+' → '+dateText(park.endDate)+' · '+duration;
+      return {...entry({odo:park.odo},'park',park.endDate,info,
+        startEnd(park.startSoc,park.endSoc)+' · −'+asText(park.drop,' puan',2),park.odo),park};
+    }),
     ...(data.charges||[]).filter(Boolean).map(row => {
       const type = ['AC','DC'].includes(row.type) ? row.type : '';
       const minutes = Number(row.durationMin);
@@ -250,6 +278,10 @@ for (const control of [types,search]) control.addEventListener('input',() => { l
 document.querySelectorAll('[data-drive-history]').forEach(button => {
   button.onclick = () => {
     document.querySelector('.appnav [data-tab="trips"]').click();
+    types.value=button.dataset.driveHistory==='park'?'park':'';
+    search.value='';
+    limit=20;
+    draw();
     $('driveHistory532').scrollIntoView({block:'start'});
     search.focus({preventScroll:true});
   };

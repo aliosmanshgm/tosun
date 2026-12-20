@@ -1,10 +1,12 @@
 (function(g){
 'use strict';
 const node=typeof module==='object'&&module.exports,P=node?require('./ev-personal-model'):g.TOSUNPersonalModel;
+const Park=node?require('./park-soc-model'):g.TOSUNParkSoc;
 const ok=Number.isFinite,soc=x=>ok(x)&&x>=0&&x<=100,day=t=>new Date(t+10800000).toISOString().slice(0,10);
 function median(xs){const a=xs.filter(ok).sort((a,b)=>a-b);return a.length?(a[(a.length-1)>>1]+a[a.length>>1])/2:null}
 function analyze(db,now=Date.now()){
  const s=db.settings||{},dates={start:s.ownershipStartDate||'0001-01-01',end:day(now)};
+ const parking=Park?.observations(db,now)||[];
  const events=P.chargeEvents(db),confirmed=s.consumptionCounterConfirmed===true;
  const counter=P.counterRows(db,now,[],{dates,confirmed}),cycles=new Map(counter.cycleDetails.map(x=>[x.unit,x]));
  const direct=P.driveRows(db,now,{dates}),drives=new Map((db.driveSessions||[]).filter(x=>x?.complete&&x.scope!=='previous_owner').map(x=>[String(x.id),x]));
@@ -60,13 +62,16 @@ function analyze(db,now=Date.now()){
    charge:byStart.get(a.start)?.cap,chargeSample:byStart.get(a.start),
    start:c.start,chargeStart:a.start,chargeEnd:a.end,type:a.type,odo:c.startOdo,soc:a.endSoc,
    next:next&&next.day<=dates.end&&(next.start===null||next.start<=now)?next:null,
-   items,status:a.end===null?'Şarj bitiş saati doğrulanamadı':'Uygun sayaç yok',estimates:[],steps:[],issues:[]
+   items,parking:parking.filter(p=>a.end!==null&&p.from>=a.end&&(boundary===null||p.to<boundary)),status:a.end===null?'Şarj bitiş saati doğrulanamadı':'Uygun sayaç yok',estimates:[],steps:[],issues:[]
   };
   for(let i=1;i<items.length;i++){
    const previous=items[i-1],current=items[i];
-   if(ok(previous.odo)&&previous.odo===current.odo&&soc(previous.soc)&&soc(current.soc)&&Math.abs(current.soc-previous.soc)>=3){
-    h.issues.push({kind:'park',label:'Aynı kilometrede SOC değişimi',time:current.time,value:current.soc-previous.soc});
+   if(ok(previous.odo)&&previous.odo===current.odo&&soc(previous.soc)&&soc(current.soc)&&current.soc-previous.soc>=3){
+    h.issues.push({kind:'park',label:'Aynı kilometrede SOC artışı',time:current.time,value:current.soc-previous.soc});
    }
+  }
+  for(const parked of h.parking.filter(p=>p.review)){
+   h.issues.push({kind:'park',label:'Parkta gözlenen SOC düşüşü',time:parked.to,value:-parked.drop,parked});
   }
   history.push(h);
   if(c.status==='conflict'){h.status='Çelişkili sayaç';reject(h.status);continue}
@@ -155,7 +160,7 @@ function analyze(db,now=Date.now()){
  const review=reviewCapacity(active,history,s,now);
  const blocking=active.filter(r=>r.h?.issues.some(issue=>(issue.kind==='step'||issue.kind==='park')&&issue.time<=r.end)).length;
  const ready=!blocking&&!unstable&&steady&&days>=8&&new Set(charges.map(r=>r.date)).size>=3&&Math.abs(check/value-1)<=.08&&s.chargingLedgerComplete===true&&active.at(-1).end>=now-45*86400000;
- return {review,blocking,observations,rangeCount,history,unstable,rows,grid,active,value,check,days,spread,ready,confirmed:counter.confirmed,skip,reasons:counter.reasons,
+ return {review,blocking,parking,observations,rangeCount,history,unstable,rows,grid,active,value,check,days,spread,ready,confirmed:counter.confirmed,skip,reasons:counter.reasons,
  level:ready?'Güçlü':steady&&!unstable&&!blocking?'Orta':active.length?'Sınırlı':'Yetersiz'};
 }
 function reviewCapacity(active,history,settings,now){
@@ -256,6 +261,7 @@ function render(db){
  line('Sayaçtan hesaplanan çevrim',count('Sayaç')+count('Sayaç + sürüş'));
  line('Ara kontrol yapılabilen çevrim',a.active.filter(r=>r.h?.estimates.length>1).length);
  line('Başlangıç şarjıyla eşleşen çevrim',a.active.filter(r=>ok(r.h?.charge)).length);
+ line('Parkta SOC düşüşü gözlenen aralık',a.parking.filter(p=>Date.now()-p.to<=180*86400000).length);
  line('Bağımsız şarj kontrolü',a.grid.filter(x=>Date.parse(x.date+'T00:00:00+03:00')>=Date.now()-180*86400000).length);
  if(count('Sürüş'))line('Ek sürüş aralığı',count('Sürüş'));
  if(count('Sayaç + sürüş'))line('Sürüşle de karşılaştırılan',count('Sayaç + sürüş'));
@@ -294,7 +300,14 @@ function render(db){
     +fmt(selected.energy)+' kWh / '+fmt(selected.drop)+' SOC puanı');
   }
   add(d,'small',h.items.length+' araç durumu gözlemi');
+  for(const parked of h.parking){
+   const within=!h.selectedEnd||parked.to<=h.selectedEnd.time;
+   add(d,'p','Parkta SOC · '+when(parked.from)+' → '+when(parked.to)+' · '+km(parked.odo)
+    +' · −'+fmt(parked.drop)+' puan · '+parked.label+(within?'':' · Seçilen okumadan sonra'),
+    parked.review&&within?'flag54':'');
+  }
   for(const issue of h.issues){
+   if(issue.parked)continue;
    let text=issue.label;
    if(issue.kind==='step')text+=' · '+when(issue.step.start)+' → '+when(issue.step.end)+' · '+km(issue.step.lo)+' → '+km(issue.step.hi)+' · '+fmt(issue.value)+' kWh';
    if(issue.kind==='park')text+=' · '+when(issue.time)+' · '+fmt(issue.value)+' puan';
@@ -385,6 +398,7 @@ function render(db){
  for(const [k,v] of Object.entries(a.skip))add(why,'p',k+' · '+v);
  const labels={invalid:'Eksik veya geçersiz',outside:'Dönem dışı',anchor:'Şarj sınırı belirsiz',duplicate:'Tekrar',conflict:'Çelişki',short:'Kısa aralık',unconfirmed:'Teyitsiz'};
  for(const [k,v] of Object.entries(a.reasons))if(v)add(why,'p','Sayaç · '+labels[k]+' · '+v);
+ add(why,'p','Park farkı SOC puanı olarak gösterilir. 3 puan ve üzeri düşüş veya kullanıcı tarafından neden girilen düşüş, ölçüm aralığına denk gelirse inceleme işareti alır. Bu süre için sayaç kWh değeri düzeltilmez.');
  add(why,'p','Kümülatif tüketim aynı çevrimde bir kez sayılır. Sürüşlerin tamamı aynı mesafeyi kapsarsa %10 üzeri enerji farkı veya 3 puanı aşan SOC farkında aralık elenir.');
  add(why,'p','Şarj kontrolü için alınan kWh × verim (%) / SOC artışı kullanılır. İki yöntem ayrı tutulur. Kanıt düzeyi istatistiksel güven aralığı değildir.');
  const help='Rota için son 180 günde en az 8 ayrı gün, son 45 günde bir ölçüm, tutarlı sonuçlar, 3 ayrı günde şarj kontrolü, en fazla %8 fark ve eksiksiz şarj defteri teyidi gerekir.';

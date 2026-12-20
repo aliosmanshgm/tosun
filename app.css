@@ -1150,3 +1150,10 @@ input[type="time"]::-webkit-datetime-edit{
  #d26Files .d26-file-head{margin:0}
  .settings-group55 fieldset .form-grid{grid-template-columns:1fr}
 }
+
+.history-park552{border-inline-start:3px solid #b77a1b;padding-inline-start:10px;background:rgba(183,122,27,.10)}
+.park-cause552{width:min(100%,215px)}
+.park-route552{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.park-route552 small:empty{display:none}
+.park-route552 .link-btn{padding-inline:0}
+@media(max-width:520px){.park-cause552{width:100%}}

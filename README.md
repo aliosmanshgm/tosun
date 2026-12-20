@@ -1,3 +1,80 @@
+# TOSUN v0.55.2 — Parkta SOC düşüşleri
+
+Ana ekranda **Araç Durumunu Güncelle** ile kilometre ve SOC kaydetmeye devam edin. Belirli bir olayı izlemek için önce ve sonra aynı kilometrede SOC kaydı almak yeterli. **Parkta SOC düşüşleri** kısayolu ilgili filtreyi açar. Enerji → Sürüş ve SOC Kayıtları ekranında da aynı filtre bulunur.
+
+Aynı kilometredeki ardışık iki geçerli gözlem arasında şarj veya kayıtlı sürüş bulunmuyorsa düşüş, başlangıç ve bitiş saatiyle SOC puanı olarak gösterilir. Kayıtlı şarjın saati veya süresi eksikse çakışan zaman dilimi ihtiyatla dışarıda kalır. Kayıt kapsamı gözlenen park aralıklarını belirler. Gözlemin nedeni bilinmiyorsa seçim alanını boş bırakabilirsiniz. Neden seçimi o iki okumaya bağlı saklanır.
+
+Kapasite analizinde 3 puan ve üzeri düşüş veya nedeni girilmiş düşüş, seçilen ölçüm aralığına giriyorsa inceleme gerektirir. Bu durumda kayıt geçmişinden alınan kapasite önerisi bekletilir. Sayaç kWh değeri aynı kalır. TOSUN park için ölçülmemiş kWh üretmez.
+
+Seyahat Asistanında son kayıtlı SOC ve saati görünür. **Son kayıtlı SOC’yi al** düğmesi yalnız hareket alanına aktarır ve hareket SOC’sini yeniden teyit etmenizi ister.
+
+v0.55.1 üzerinde güncelleme paketindeki yedi dosyayı uygulama köküne birlikte kopyalayın ve uygulamayı yeniden açın.
+
+# TOSUN v0.55.1 — Şarj durağı koordinatları
+
+Akıllı EV Seyahat Asistanı → Ortak navigasyon merkezi → TomTom planındaki DC durak koordinatları bölümünden sıralı durakları açın. Enlem ve boylam, istasyonun güncel EPDK kaydından alınır. İstasyon kimliği ve zorunlu veya otomatik seçildiği bilgisi gösterilir. Koordinatlar tek tek seçilebilir. Kopyalama düğmesi uygun istasyonların listesini panoya alır.
+
+Bağımsız aktarım köprüsü, taslaktaki zorunlu EPDK duraklarını devralır. Diğer DC duraklarını yeni HeiGIT veya OSRM yolu ve enerji hesabına göre seçer. Belirli bir istasyonu korumak için köprüde EPDK kimliğini arayın, sırasını seçin ve zorunlu şarj olarak ekleyin. Sonuçta iki planın farklı istasyonları veya değişen sırası gösterilir. TomTom yol geometrisi, teknik geçiş noktaları ve trafik verisi için pilot aktarım kısıtı sürer.
+
+v0.55.0 üzerinde güncelleme paketindeki dosyaları uygulama köküne birlikte yükleyin ve uygulamayı yeniden açın.
+
+# TOSUN v0.55.0 — Menü ve günlük kullanım
+
+- **Diğer → Ayarlar** sayfasında araç tercihleri, servis bağlantıları, bulut ve veri yönetimi için dört açılır bölüm bulunur. Araç ayarları konuya göre gruplanır.
+- **Enerji → Sürüş ve SOC Kayıtları** ekranı; sürüş, araç durumu ve AC/DC şarj kayıtlarını yeniden eskiye gösterir. Şarj satırında başlangıç ve bitiş saati, SOC, kilometre ve kayıtlı enerji görünür. Düzenle, mevcut şarj formunu açar. **Son şarjdan beri tüketim geçmişi** de bu ekrandadır.
+- **Ana ekran → Dijital araç dosyam** bakım, muayene ve trafik sigortası durumlarını özetler. Ayrıntılı dosya Aracım menüsünden açılır.
+- Ana ekran **Hızlı araç durumu** ile günlük km ve SOC kaydı alır. Açık bir eski sürüş varsa bitiş alanları gösterilir. Geçmiş sürüşler Sürüş ve SOC Kayıtları ekranında görünür.
+- **Analizler → Menzil ve enerji dengesi** kişisel menzil, mevsim karşılaştırması ve enerji dengesi ayrıntılarını içerir.
+- **Yolculuk → Akıllı EV Seyahat Asistanı** ekranında güzergâh girişleri, ara durak sırası ve harita kontrolleri aynı sütundadır. Adres arama servisi kendi açılır alanındadır. Ara duraklar daraltılabilir. Sayfanın sonundaki **Mesafeye göre şarj hesabı** kilometre ve tüketim elle girildiğinde hareket öncesi hedefi hesaplar.
+
+v0.54.0 kullanıyorsanız JSON yedeği alın, güncelleme paketindeki dosyaları uygulama köküne birlikte kopyalayın ve uygulamayı yeniden açın.
+
+# TOSUN v0.54.0 — Batarya kapasitesi ve şarj çevrimleri
+
+v0.53.2 üzerinde Veri bölümünden JSON yedeği alın. Güncelleme paketindeki beş dosyayı uygulama köküne kopyalayın. Sekmeleri kapatıp uygulamayı yeniden açın.
+
+## Çevrimler
+
+Enerji → SOH Testleri → Kullanılabilir kapasite → Şarj çevrimleri ve ara okumalar bölümünden başlangıç şarjını, sonraki şarjı ve kullanılan sayaç okumasını inceleyin. Tarih ve saat Türkiye saatindedir. Kayıtlı süre yoksa şarj bitiş saati bilinmiyor olarak gösterilir. Sonraki şarjda saat eksikse, o günün gözlemleri belirsiz çevrime eklenmez. Şarj öncesi sayaç önceki çevrime, şarj bitiminden sonraki okumalar yeni çevrime aittir.
+
+Kapasite hesaplamasında en az 30 puan SOC düşüşü aranır. Çevrim içinde 10 puan ve üzeri ara SOC farkları ayrıca denetlenir. Ara tahmin son çevrim değerinden %25 üzerinde ayrışırsa veya aynı kilometrede en az 3 SOC puanı değişimi görünürse çevrim inceleme için işaretlenir. Uygun kapasite aralığında ilgili işaret görüldüğünde geçmişten rota kapasitesi önerisi bekletilir. Başlangıç şarjı ile çevrim tahmini arasında %10 üzeri fark da gösterilir.
+
+## Kapasite ve sağlık
+
+Medyan ve ağırlıklı tahmin birlikte gösterilir. 50 SOC puanı ve üzeri aralıklar iki kat ağırlık alır. Medyandan %10 üzerinde ayrışan veya inceleme işaretli aralıklar yarım ağırlık alır. Aynı çevrimin 10–29 puanlık gözlemleri yalnızca yardımcı hesapta ve en çok bir kez kullanılır. Ortadaki %50 ölçüm, en az beş örnek varsa gözlenen dağılımı gösterir.
+
+Batarya sağlığı alanına, belgenizde yer alıyorsa fabrika çıkışı **net kullanılabilir** kapasiteyi girin. Korunma tahmini, son 180 günün medyanını bu değerle karşılaştırır. Mevsim ve kilometre karşılaştırmasında aynı mevsime ait en az üçer ölçüm günü ve dönemlerin medyan kilometreleri arasında en az 10.000 km fark aranır. BMS/servis geçmişi kendi ölçümleriyle gösterilir.
+
+## AC/DC karşılaştırması
+
+Uyumlu verim yüzdesi, aynı çevrimin sayaç kapasitesi × şarj SOC artışı (puan) / şarj kWh hesabından elde edilir. En az üç uygun ayrı gün ve medyandan en fazla üç puan sapma varsa kullanıcı onaylı verim ayarı önerilir. Bu değer, şebeke ölçümü ve bağımsız batarya kapasitesi ile doğrulanabilir. Varsayılan kayıp hesabı, kayıtlı oturum enerjisine ayarlı verimi uygular. Ücret bilgisi varsa şarj bedelinin enerji oranına düşen kısmı yaklaşık kayıp bedeli olarak gösterilir.
+
+# TOSUN v0.53.2 — Sürüş ve SOC kayıtları
+
+Ana ekranda Araç Durumunu Güncelle bölümündeki **Sürüş ve SOC kayıtlarım** düğmesi geçmişi açar. Kayıt türüne göre filtreleyebilir, tarih veya kilometreyle arayabilirsiniz.
+
+- Araç durumu kaydında tarih, saat, km, SOC ve dış sıcaklık düzenlenebilir.
+- Sürüş / park kayıtlarında başlangıç ve bitiş değerleri, sürüş tüketimi ve dış sıcaklık düzenlenebilir. Başlangıcı bilinmeyen kayıtta bitiş bilgileri düzenlenebilir.
+- Elle girilmiş sürüşlerde Düzenle, başlangıç ve bitiş SOC dahil kayıt formunu açar.
+- Tam sürüşte mesafe km farkından hesaplanır. Bağlı SOC noktaları ve sürüş özeti aynı kayıtta güncellenir. Saat veya km değiştiğinde aynı kayda bağlı hızlı tüketim sayacı eşleşmesi de taşınır. En güncel durum kaydı düzeltilirse araç durum bilgileri de güncellenir.
+
+v0.53.1 kullanıyorsanız JSON yedeği aldıktan sonra güncelleme ZIP dosyasındaki altı dosyayı uygulama köküne kopyalayın. Uygulama sekmelerini kapatıp tekrar açın.
+
+# TOSUN v0.53.1 — Hızlı gözlemlerle kapasite takibi
+
+v0.53.0 için önce Veri bölümünden JSON yedeği alın. Güncellemedeki dört dosyayı proje köküne birlikte yükleyin. Tüm sekmeleri kapatıp uygulamayı tekrar açın. Kayıtları silmeyin. Eski sürüme dönüş için v0.53.0 uygulama dosyalarını birlikte geri yükleyin.
+
+## Günlük kullanım
+
+Araç Durumunu Güncelle ekranında km, SOC ve varsa son şarjdan beri ortalamayı birlikte kaydedin. Sıcaklık isteğe bağlıdır. Sürüş başlatmak gerekmez. Şarj kayıtlarına tarih, saat, süre, km, SOC ve alınan kWh değerlerini ekleyin. Analizler bölümünde yalnızca kayıtların eksiksiz olduğu ve sayacın her şarjda sıfırlandığı dönemi teyit edin.
+
+## Enerji → SOH Testleri
+
+Tüm gözlemler ve menzil aralıkları ana ekrandaki yöntemle sayılır. Tüketimle eşleşme aynı zaman ve kilometredeki geçerli okumayı ifade eder. Kapasite özeti son 180 günü, ayrıntılar tüm geçmişi kapsar.
+
+Şarj çevrimleri ve ara okumalar bölümünde başlangıç şarjı, gözlemler, birikimli enerji ve seçilen tahmini inceleyin. Bağımsız şarj kontrolü uygun tüm şarjları sayar. Başlangıç şarjıyla eşleşen çevrimlerde iki yöntem aynı çevrimde incelenebilir. Eşleşme tek başına doğruluk garantisi vermez.
+
+Birikimli kWh = şarjdan sonraki km farkı × araç ortalaması / 100. Kapasite = birikimli kWh × 100 / SOC düşüşü. En az 30 puan düşüş sağlayan son geçerli sayaç ve SOC çifti seçilir. İki ardışık geçerli sayaç okuması arasında en az 10 puanlık düşüşte enerji farkından ek kontrol gösterilir. Bu kontrol medyana eklenmez. 30 puan eşiğini geçen geçerli ara tahmin son seçilen değerden %10 fazla ayrışırsa rota önerisi bekletilir. Bunlar uygulama için seçilen eşiklerdir. Park tüketimi ve sıcaklık sonuçları etkileyebilir. BMS sağlık kayıtları ayrı kalır.
 # TOSUN v0.53.0 — Kayıtlardan kullanılabilir kapasite
 
 Önce Veri bölümünden JSON yedeği alın. v0.52.0 üzerinde güncelleme paketini uygulama köküne çıkarın. Tüm sekmeleri kapatıp yeniden açın. Depolamayı silmeyin. Geri dönüş için v0.52.0 uygulama dosyalarını birlikte geri yükleyin.

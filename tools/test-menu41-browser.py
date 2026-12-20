@@ -31,7 +31,7 @@ with sync_playwright() as w:
   assert page.locator('#find41').bounding_box()['width']>=43
   assert page.evaluate("document.querySelector('.brand-text strong').getBoundingClientRect().right<=find41.getBoundingClientRect().left"),width
   page.click('#find41')
-  assert page.locator('#results41 .list41 button').count()==28
+  assert page.locator('#results41 .list41 button').count()==27
   assert page.evaluate('menu41.scrollWidth<=menu41.clientWidth'),width
   page.keyboard.press('Escape')
  page.set_viewport_size({'width':390,'height':890})
