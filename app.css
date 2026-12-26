@@ -1157,3 +1157,52 @@ input[type="time"]::-webkit-datetime-edit{
 .park-route552 small:empty{display:none}
 .park-route552 .link-btn{padding-inline:0}
 @media(max-width:520px){.park-cause552{width:100%}}
+
+/* Charging tariffs workspace */
+.tariff-tabs {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:6px;
+  margin-bottom:14px;
+}
+.tariff-tabs button {
+  min-width:0;
+  border:1px solid var(--line);
+  padding:9px 8px;
+  white-space:normal;
+}
+.tariff-tabs button[aria-selected="true"] {
+  background:#136675;
+  border-color:#136675;
+  color:#fff;
+}
+.tariff-tabs button:focus-visible { outline:2px solid currentColor; outline-offset:2px; }
+.tariff-view { display:grid; gap:12px; min-width:0; }
+.tariff-view > .card { margin:0; min-width:0; }
+.tariff-disclosure > summary { cursor:pointer; font-weight:700; }
+.tariff-disclosure[open] > summary { margin-bottom:12px; }
+.tariff-deadlines {
+  border:1px solid var(--line);
+  border-inline-start:3px solid #b77822;
+  border-radius:8px;
+  margin:8px 0 14px;
+  padding:10px 12px;
+}
+.tariff-deadlines h3 { margin:0; font-size:.95rem; }
+.tariff-deadlines ul { margin:5px 0 0; padding-inline-start:20px; }
+.tariff-source-links { display:flex; flex-wrap:wrap; gap:8px 24px; padding-inline-start:20px; }
+.tariff-benefit-table td { overflow-wrap:anywhere; }
+@media(max-width:700px) {
+  .tariff-tabs { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .tariff-panel .tariff-benefit-table { display:block; min-width:0!important; width:100%; }
+  .tariff-benefit-table thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  .tariff-benefit-table tbody { display:grid; gap:10px; }
+  .tariff-benefit-table tr { display:grid; border:1px solid var(--line); border-radius:8px; padding:7px 9px; }
+  .tariff-benefit-table td { display:block; min-width:0; padding:4px 2px; border:0; }
+  .tariff-benefit-table td:not(:first-child):not(:last-child)::before {
+    content:attr(data-label);
+    display:block;
+    font-size:.75rem;
+    font-weight:650;
+  }
+}

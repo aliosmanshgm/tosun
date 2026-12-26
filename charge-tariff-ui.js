@@ -9,7 +9,38 @@ function update(mut){if(locked())throw Error('Önce giriş yapın.');return app.
 function rowOf(r){return [r.stationId&&'İstasyon '+r.stationId,r.socketId&&'Soket '+r.socketId,r.minPower!==null||r.maxPower!==null?`${r.minPower??0} ≤ kW < ${r.maxPower??'∞'}`:'',r.membership&&'Üyelik: '+r.membership,r.timeFrom&&`${r.timeFrom}–${r.timeUntil}`].filter(Boolean).join(' · ')||'Marka geneli';}
 function reset(values={}){$('tariffForm').reset();for(const [k,field] of Object.entries(map))$(field).value=values[k]??(k==='type'?'DC':k==='checkedOn'?today():'');sourceChargeId=values.sourceChargeId||'';$('tariffConfirm').checked=false;$('tariffZeroConfirm').checked=false;zero();}
 function zero(){const z=$('tariffPrice').value!==''&&Number($('tariffPrice').value)===0;$('tariffZeroWrap').hidden=!z;$('tariffZeroConfirm').required=z;if(!z)$('tariffZeroConfirm').checked=false;}
-function openForm(values){reset(values);if(['stationId','socketId','minPower','maxPower','membership','timeFrom'].some(k=>values[k]!=null&&values[k]!==''))$('tariffForm').querySelector('details').open=true;message('tariffFeedback','Yeni sürüm için başlangıç tarihini, fiyatı ve kaynağı kontrol edip onaylayın.');$('tariffEditor').scrollIntoView({behavior:'smooth',block:'start'});}
+const tariffTabs = [...$('tariffs').querySelectorAll('[role="tab"]')];
+function showView(view) {
+  const target = $('tariff-tab-' + view);
+  if (!tariffTabs.includes(target)) return;
+  for (const tab of tariffTabs) {
+    const selected = tab === target;
+    tab.setAttribute('aria-selected', String(selected));
+    tab.tabIndex = selected ? 0 : -1;
+    $(tab.getAttribute('aria-controls')).hidden = !selected;
+  }
+}
+for (const [index, tab] of tariffTabs.entries()) {
+  tab.onclick = () => showView(tab.id.slice('tariff-tab-'.length));
+  tab.onkeydown = event => {
+    const last = tariffTabs.length - 1;
+    const next = {ArrowLeft: index === 0 ? last : index - 1, ArrowRight: index === last ? 0 : index + 1, Home: 0, End: last}[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    tariffTabs[next].click();
+    tariffTabs[next].focus();
+  };
+}
+function revealEditor(view, editorId, input) {
+  showView(view);
+  const editor = $(editorId);
+  editor.open = true;
+  input.focus({preventScroll:true});
+  editor.scrollIntoView({block:'start'});
+}
+window.TOSUNTariffWorkspace = {showView,revealEditor};
+$('tariffOpenEditor').onclick = () => { if (!locked()) openForm({}); };
+function openForm(values){reset(values);if(['stationId','socketId','minPower','maxPower','membership','timeFrom'].some(k=>values[k]!=null&&values[k]!==''))$('tariffForm').querySelector('details').open=true;message('tariffFeedback','Yeni sürüm için başlangıç tarihini, fiyatı ve kaynağı kontrol edip onaylayın.');revealEditor('prices','tariffEditor',$('tariffProvider'));}
 function render(){if(locked()||!$('tariffForm'))return;data=app.getData();const d=T.normalize(data.tariffs),asOf=$('tariffAsOf').value||today(),filter=T.key($('tariffFilter').value),show=$('tariffShow').value;let registry=null;try{registry=window.TOSUNEpdkRegistryUI?.snapshot();}catch{}const names=R.brands(registry),active=T.activeVersions(d.records,asOf),map=new Map();for(const r of active){const k=T.key(r.provider);if(!map.has(k))map.set(k,[]);map.get(k).push(r);}
  $('tariffNames').replaceChildren(...names.map(x=>{const n=document.createElement('option');n.value=x.name;n.label='EPDK marka';return n;}));
  const rows=names.map(x=>{const applicable=map.get(T.key(x.name))||[],general=type=>applicable.filter(r=>r.type===type&&!r.stationId&&!r.socketId&&!r.membership);return {...x,ac:general('AC'),dc:general('DC'),applicable};});

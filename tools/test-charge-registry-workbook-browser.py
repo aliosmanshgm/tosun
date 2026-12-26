@@ -28,6 +28,8 @@ with sync_playwright() as w, TemporaryDirectory() as td:
  assert page.locator('#tariffProviderRows tr').count()==2
  assert 'Trugo Şarj' not in page.locator('#tariffProviderRows').inner_text()
  assert 'Trugo' in page.locator('#tariffProviderRows').inner_text()
+ page.locator('#tariff-tab-tools').click()
+ page.locator('#chargeMappingPanel > summary').click()
  page.locator('#chargeMappingOld').select_option(label='Trugo Şarj (2 kayıt)')
  page.locator('#chargeMappingTarget').select_option('Trugo')
  assert page.locator('#chargeMappingRows tr').count()==2
@@ -54,6 +56,7 @@ with sync_playwright() as w, TemporaryDirectory() as td:
  assert page.locator('#chargePrivateWrap').is_visible() and page.locator('#chargeStationPicker').is_hidden()
  page.locator('#chargeReset').click()
  page.evaluate("TOSUNDashboard26UI.open('tariffs');window._chargesBeforeExcel=JSON.stringify(T10XApp.getData().charges)")
+ page.locator('#tariff-tab-tools').click()
  # Native XLSX download: read with openpyxl, edit with native spreadsheet-compatible writer.
  out=Path(td)/'template.xlsx'
  with page.expect_download() as dl: page.locator('#tariffExcelExport').click()
@@ -76,9 +79,57 @@ with sync_playwright() as w, TemporaryDirectory() as td:
  page.locator('#tariffExcelFile').set_input_files(str(formula));page.locator('#tariffExcelPreview').click();page.wait_for_function("document.getElementById('tariffExcelFeedback').textContent.includes('Formül')")
  assert page.locator('#tariffExcelApply').is_disabled()
  assert page.evaluate('T10XApp.getData().tariffs.records.length===1')
+ # The campaign row opens a prefilled right and does not create it without confirmation.
+ page.evaluate("""()=>{
+   const T=TOSUNChargeTariffs, now=T.localTime().date;
+   const offset=n=>new Date(Date.parse(now+'T00:00:00Z')+86400000*n).toISOString().slice(0,10);
+   const base={provider:'Trugo',type:'DC',method:'percent',value:10,checkedOn:now,source:'Synthetic operator page',url:'https://example.com/campaign',confirmed:true};
+   T10XApp.updateData(d=>{
+     d.tariffs=T.normalize(d.tariffs);
+     for(const row of [
+       {name:'Kodlu indirim',right:'Test kişisel hakkı',from:now,until:offset(4)},
+       {name:'Yaklaşan indirim',from:offset(2),until:offset(4)},
+       {name:'Geçmiş indirim',from:offset(-4),until:offset(-1)}
+     ]) (d.tariffs.campaigns ??= []).push(T.createBenefit({...base,...row},'campaign',d.tariffs.campaigns));
+   });
+ }""")
+ page.locator('#tariff-tab-prices').focus()
+ page.keyboard.press('ArrowRight')
+ assert page.locator('#tariff-tab-campaigns').get_attribute('aria-selected')=='true'
+ rows=page.locator('#campaignRows')
+ assert 'Yaklaşan indirim' in rows.inner_text() and 'Geçmiş indirim' not in rows.inner_text()
+ assert 'Yaklaşan indirim' in page.locator('#campaignWarnings').inner_text()
+ page.locator('#campaignStatus').select_option('expired')
+ assert 'Geçmiş indirim' in rows.inner_text() and 'Kodlu indirim' not in rows.inner_text()
+ page.locator('#campaignStatus').select_option('current')
+ campaign=rows.get_by_role('row').filter(has_text='Kodlu indirim')
+ assert campaign.get_by_role('link').get_attribute('href')=='https://example.com/campaign'
+ campaign.get_by_role('button',name='Hak tanımla',exact=True).click()
+ form=page.locator('#rightForm')
+ assert page.locator('#tariff-tab-rights').get_attribute('aria-selected')=='true'
+ assert form.locator('[name=provider]').input_value()=='Trugo'
+ assert form.locator('[name=name]').input_value()=='Test kişisel hakkı'
+ assert form.locator('[name=from]').input_value()==today
+ assert form.locator('[name=until]').input_value()>today
+ assert not form.locator('[name=confirmed]').is_checked()
+ assert page.evaluate('!(T10XApp.getData().tariffs.entitlements || []).length')
+ form.locator('[name=source]').fill('Synthetic activation checked')
+ form.locator('[name=confirmed]').check()
+ form.get_by_role('button',name='Kişisel hakkı kaydet').click()
+ assert 'Test kişisel hakkı' in page.locator('#rightRows').inner_text()
+ assert page.evaluate("T10XApp.getData().tariffs.entitlements.length===1 && JSON.stringify(T10XApp.getData().charges)===_chargesBeforeExcel")
+ page.locator('#tariff-tab-campaigns').click()
+ assert 'Hak kayıtlı' in campaign.inner_text()
+ assert campaign.get_by_role('button',name='Hak tanımla',exact=True).count()==0
+ page.get_by_text('Uygulanabilir fiyatı kontrol et',exact=True).click()
+ page.locator('#benefitQuoteForm [name=provider]').fill('Trugo')
+ page.locator('#benefitQuote').click()
+ assert '11,25 TL/kWh' in page.locator('#benefitQuoteResult').inner_text()
  for width in [390,768,1440]:
   page.set_viewport_size({'width':width,'height':900});page.wait_for_timeout(50)
-  assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),width
+  for tab in ['prices','campaigns','rights','tools']:
+   page.locator('#tariff-tab-'+tab).click()
+   assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),(width,tab)
  assert not errors,errors
  print('PASS v0.27.3: EPDK-only list, bulk migration, exact station picker and metadata-only save, private choice, real XLSX export/openpyxl edit/import, idempotency, formula rejection, responsive layout.')
  b.close()
