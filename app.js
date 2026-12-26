@@ -1483,9 +1483,13 @@ D.settingsForm.addEventListener('submit',e=>{
   if(!((next.ownershipStartSoc===null||next.ownershipStartSoc>=0&&next.ownershipStartSoc<=100)&&next.currentSoc>=0&&next.currentSoc<=100))return alert('SOC değerleri %0–100 arasında olmalı.');
   db.settings={...db.settings,...next};D.crateCapacity.value=next.referenceCapacity;if(D.plannerReserveSoc)D.plannerReserveSoc.value=next.plannerReserveSoc;if(D.plannerMargin)D.plannerMargin.value=next.plannerMarginPct;save();alert('Ayarlar kaydedildi.');
 });
-function quickReading(){
-  const odo=Number(D.quickCurrentOdo.value),soc=Number(D.quickCurrentSoc.value);
-  if(D.quickCurrentOdo.value===''||D.quickCurrentSoc.value===''||!(odo>0&&soc>=0&&soc<=100)){
+function quickReading({reuseOdo=false}={}){
+  const inputOdo=D.quickCurrentOdo.value;
+  const recordedOdo=Number(db.settings.currentOdo);
+  const hasRecordedOdo=!!db.settings.currentSocUpdatedAt||db.socSnapshots.some(row=>row?.scope!=='previous_owner'&&Number(row?.odo)===recordedOdo);
+  const odo=inputOdo===''&&reuseOdo&&hasRecordedOdo?recordedOdo:Number(inputOdo);
+  const soc=Number(D.quickCurrentSoc.value);
+  if(D.quickCurrentSoc.value===''||!Number.isFinite(odo)||!(odo>0&&soc>=0&&soc<=100)){
     alert('Lütfen geçerli kilometre ve SOC girin.');return null;
   }
   if(Number(db.settings.currentOdo)>0&&odo<Number(db.settings.currentOdo)){
@@ -1518,7 +1522,7 @@ function captureQuickSinceCharge(odo,at){
 }
 D.chargeLedgerComplete?.addEventListener('change',()=>{db.settings.chargingLedgerComplete=D.chargeLedgerComplete.checked;save()});
 D.quickStatusForm.addEventListener('submit',e=>{
-  e.preventDefault();const v=quickReading();if(!v)return;
+  e.preventDefault();const v=quickReading({reuseOdo:true});if(!v)return;
   if(db.activeDrive&&!confirm('Devam eden sürüş sırasında manuel durum kaydı, sürüş süresini parçalara ayırır. Devam edilsin mi?'))return;
   const temp=D.quickDriveTemp.value===''?null:Number(D.quickDriveTemp.value);
   if(temp!==null&&(!Number.isFinite(temp)||temp< -50||temp>60))return alert('Dış hava sıcaklığını kontrol edin.');
@@ -1534,7 +1538,9 @@ D.quickStatusForm.addEventListener('submit',e=>{
   D.quickDriveTemp.value='';D.quickDriveTemp.dataset.source='manual';D.quickDriveTemp.dataset.observedAt='';
   D.quickDriveWeatherStatus.textContent='Dış hava sıcaklığı isteğe bağlı; kayıt anındaki değer ve kaynağı saklanır.';
   save();
-  byId('quickSaveFeedback').textContent=`Kaydedildi: ${fmt(v.odo,0)} km · %${fmt(v.soc,0)} SOC · ${fmtDate(at)}. Menzil ve analizler güncellendi.`;
+  const park=window.TOSUNParkSoc?.observations(db).findLast(row=>row.endDate===at&&row.odo===v.odo);
+  const status=`Kaydedildi · ${fmt(v.odo,0)} km · %${fmt(v.soc,0)} SOC · ${fmtDate(at)}`;
+  byId('quickSaveFeedback').textContent=park?status+` · Parkta SOC düşüşü ${fmt(park.drop,1)} puan.`:status;
 });
 D.quickDriveStartBtn.addEventListener('click',()=>{
   if(db.activeDrive)return alert('Devam eden sürüşü önce bitirin.');
