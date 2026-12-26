@@ -1,5 +1,6 @@
 """Browser acceptance: real app shell, synthetic EPDK records, actual XLSX round trip."""
 from pathlib import Path
+from datetime import date, timedelta
 from playwright.sync_api import sync_playwright
 from tempfile import TemporaryDirectory
 from openpyxl import load_workbook
@@ -125,6 +126,54 @@ with sync_playwright() as w, TemporaryDirectory() as td:
  page.locator('#benefitQuoteForm [name=provider]').fill('Trugo')
  page.locator('#benefitQuote').click()
  assert '11,25 TL/kWh' in page.locator('#benefitQuoteResult').inner_text()
+ # A public report is review-only. Local JSON and generated XLSX use the normal import path.
+ day=date.fromisoformat(today)
+ stamp=f"{today}T09:23:00+03:00"
+ source='https://www.trugo.com.tr/individual/news/test'
+ candidate={'id':'1'*24,'operator':'Trugo','title':'Haftalık tarama önerisi','status':'changed',
+            'url':source,'evidence':'AC %8 indirim', 'priorEvidence':'AC %5 indirim',
+            'start':today,'end':str(day+timedelta(days=3)), 'priorStart':today,'priorEnd':str(day+timedelta(days=2)),
+            'lastSeen':stamp,'changedAt':stamp}
+ ended={**candidate,'id':'2'*24,'title':'Süresi biten duyuru','status':'new','start':str(day-timedelta(days=3)),
+        'end':str(day-timedelta(days=1))}
+ report={'version':1,'scannedAt':stamp,'sources':[{'operator':'Trugo','status':'ok','url':'https://www.trugo.com.tr/','count':2}],
+         'items':[candidate,ended]}
+ page.locator('#campaignWatch > details > summary').click()
+ file=page.locator('#campaignWatchFile')
+ file.set_input_files({'name':'report.json','mimeType':'application/json','buffer':json.dumps(report).encode()})
+ page.locator('#campaignWatchFilter').select_option('ended')
+ assert 'Süresi biten duyuru' in page.locator('#campaignWatchItems').inner_text()
+ assert page.locator('#campaignWatchItems button').count()==0
+ page.locator('#campaignWatchFilter').select_option('changed')
+ assert 'Haftalık tarama önerisi' in page.locator('#campaignWatchItems').inner_text()
+ page.get_by_role('button',name='Aktarım taslağı aç').click()
+ campaign_form=page.locator('#campaignForm')
+ assert campaign_form.locator('[name=url]').input_value()==source
+ assert campaign_form.locator('[name=until]').input_value()==str(day+timedelta(days=4))
+ assert campaign_form.locator('[name=type]').input_value()==''
+ assert not campaign_form.locator('[name=confirmed]').is_checked()
+ assert page.evaluate('T10XApp.getData().tariffs.campaigns.length===3')
+ campaign_form.locator('[name=type]').select_option('AC')
+ campaign_form.locator('[name=method]').select_option('percent')
+ campaign_form.locator('[name=value]').fill('8')
+ campaign_form.locator('[name=confirmed]').check()
+ invalid = campaign_form.evaluate("f=>[...f.elements].filter(x=>x.validity && !x.validity.valid).map(x=>[x.name,x.value,x.validationMessage])")
+ assert not invalid,invalid
+ try:
+  with page.expect_download(timeout=5000) as draft:
+   page.locator('#campaignReviewExcel').click()
+ except Exception as exc:
+  raise AssertionError(page.locator('#campaignFeedback').inner_text()) from exc
+ campaign_file=Path(td)/'campaign.xlsx'
+ draft.value.save_as(str(campaign_file))
+ assert page.evaluate('T10XApp.getData().tariffs.campaigns.length===3')
+ page.locator('#tariff-tab-tools').click()
+ page.locator('#tariffExcelFile').set_input_files(str(campaign_file))
+ page.locator('#tariffExcelConfirm').check()
+ page.locator('#tariffExcelPreview').click()
+ page.wait_for_function("!document.getElementById('tariffExcelApply').disabled")
+ page.locator('#tariffExcelApply').click()
+ assert page.evaluate("T10XApp.getData().tariffs.campaigns.length===4 && JSON.stringify(T10XApp.getData().charges)===_chargesBeforeExcel")
  for width in [390,768,1440]:
   page.set_viewport_size({'width':width,'height':900});page.wait_for_timeout(50)
   for tab in ['prices','campaigns','rights','tools']:

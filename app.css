@@ -1206,3 +1206,16 @@ input[type="time"]::-webkit-datetime-edit{
     font-weight:650;
   }
 }
+
+.campaign-watch-list { display:grid; gap:10px; margin:12px 0; }
+.campaign-watch-item {
+  min-width:0;
+  overflow-wrap:anywhere;
+  border:1px solid var(--line);
+  border-radius:9px;
+  padding:12px;
+}
+.campaign-watch-item h3,.campaign-watch-item h4,.campaign-watch-item p { margin:0 0 7px; }
+.campaign-watch-item details { margin:8px 0; }
+.campaign-watch-item summary { cursor:pointer; font-weight:650; }
+.campaign-watch-item .ev-actions { align-items:center; gap:12px; flex-wrap:wrap; }

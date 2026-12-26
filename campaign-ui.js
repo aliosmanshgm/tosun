@@ -4,18 +4,55 @@ const lock=()=>document.body.classList.contains('auth-locked')||$('appShell').hi
 const formFields={campaign:['provider','name','type','method','value','from','until','minPower','maxPower','stationId','socketId','right','vehicleBrand','vehicleModel','timeFrom','timeUntil','checkedOn','source','url','note','confirmed','zeroConfirmed'],right:['provider','name','from','until','checkedOn','source','confirmed']};
 function msg(k,s,err=false){const n=$(k+'Feedback');n.textContent=s;n.className=s?'oc-alert '+(err?'oc-danger':'oc-success'):'';}
 function read(k){const form=$(k+'Form');return Object.fromEntries(formFields[k].map(f=>{const n=form.elements.namedItem(f);return [f,n.type==='checkbox'?n.checked:n.value.trim()];}));}
-function fill(k,r={}){const form=$(k+'Form');form.reset();for(const f of formFields[k]){const n=form.elements.namedItem(f);if(n.type==='checkbox')n.checked=false;else if(r[f]!=null)n.value=r[f];}form.elements.checkedOn.value=today();if(k==='campaign'){$('campaignQuotePower').value='';live();}}
+function fill(k,r={}){const form=$(k+'Form');form.reset();for(const f of formFields[k]){const n=form.elements.namedItem(f);if(n.type==='checkbox')n.checked=false;else if(r[f]!=null)n.value=r[f];}form.elements.checkedOn.value=today();if(k==='campaign'){$('campaignQuotePower').value='';$('campaignReviewExcel').hidden=true;live();}}
 function save(k){if(lock())return;try{const raw=read(k),snap=registry();raw.provider=R.canonical(snap,raw.provider);if(!raw.provider)throw Error('EPDK listesinden geçerli marka seçin.');if(k==='campaign')W.validateScope(raw,snap);const field=k==='campaign'?'campaigns':'entitlements';const data=T.normalize(app.getData().tariffs);const r=T.createBenefit(raw,k,data[field]||[],today());app.updateData(d=>{d.tariffs=T.normalize(d.tariffs);d.tariffs[field]=[...(d.tariffs[field]||[]),r];});fill(k);msg(k,'Kaydedildi. Genel tarife ve gerçekleşen şarj tutarları korunuyor.');render();}catch(e){msg(k,e.message,true);}}
 function showEditor(kind) {
   const input = $(kind+'Form').elements.provider;
   window.TOSUNTariffWorkspace.revealEditor(kind === 'right' ? 'rights' : 'campaigns',kind+'Editor',input);
 }
+function openReview(item) {
+  if (lock()) return;
+  const end = item.end ? new Date(Date.parse(item.end+'T00:00:00Z')+86400000).toISOString().slice(0,10) : '';
+  const provider = R.canonical(registry(),item.operator) || item.operator;
+  fill('campaign',{
+    provider,name:item.title,from:item.start,until:end,url:item.url,
+    source:provider+' resmî duyurusu',
+  });
+  const form = $('campaignForm');
+  form.elements.type.selectedIndex = -1;
+  form.elements.method.selectedIndex = -1;
+  $('campaignReviewExcel').hidden = false;
+  live();
+  showEditor('campaign');
+  msg('campaign','Türü, fiyatı, geçerli saatleri, kapsamı ve kişisel koşulları resmî duyurudan doğrula. Tarihleri kontrol edip teyit kutusunu işaretle.');
+}
+$('campaignReviewExcel').onclick = () => {
+  const form = $('campaignForm');
+  if (lock() || !form.reportValidity()) return;
+  try {
+    const raw = read('campaign');
+    const sheet = [W.CAMP_HEAD,W.CAMP_FIELDS.map(field=>raw[field]??'')];
+    const options = {today:today(),confirmed:raw.confirmed,zeroConfirmed:raw.zeroConfirmed};
+    const preview = W.preview([[W.HEAD],sheet],app.getData().tariffs,registry(),options);
+    if (preview.issues.length) throw Error(preview.issues[0].message);
+    if (!preview.additions.length) throw Error('Bu kampanya zaten kayıtlı.');
+    const blob = new Blob([W.exportSheets([['01 Genel Tarifeler',[W.HEAD]],['02 Kampanyalar',sheet],['03 Kişisel Haklar',[W.RIGHT_HEAD]]])],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+    const url = URL.createObjectURL(blob);
+    try {
+      const a = document.createElement('a');
+      a.href=url;
+      a.download='TOSUN-Kampanya-Taslagi-'+today()+'.xlsx';
+      a.click();
+    } finally { setTimeout(()=>URL.revokeObjectURL(url),1000); }
+    msg('campaign','Excel taslağı indirildi. Kaydetmek için Excel ve Araçlar bölümünden önizle.');
+  } catch (error) { msg('campaign',error.message,true); }
+};
 for (const kind of ['campaign','right']) {
   $(kind+'OpenEditor').onclick = () => { if (!lock()) showEditor(kind); };
 }
 for(const k of ['campaign','right']){$(k+'Form').onsubmit=e=>{e.preventDefault();save(k);};$(k+'Reset').onclick=()=>{fill(k);msg(k,'');};}
 const kindLabel={percent:'%',amount:'TL/kWh indirim',fixed:'TL/kWh sabit fiyat'};
-function live(){const form=$('campaignForm'),method=form.elements.method.value,n=form.elements.value; $('campaignValueLabel').textContent={percent:'İndirim oranı (%)',amount:'İndirim tutarı (TL/kWh)',fixed:'Kampanyalı fiyat (TL/kWh)'}[method];n.max=method==='percent'?100:1000;n.placeholder=method==='percent'?'20':'2,00';if(lock()){ $('campaignLivePrice').textContent='';return;}const raw=read('campaign');raw.power=$('campaignQuotePower').value;const snap=registry(),brand=R.canonical(snap,raw.provider);if(!brand){$('campaignLivePrice').textContent='EPDK markasını seçin.';return;}raw.provider=brand;if(raw.stationId){const station=R.stationMatches(snap,brand,raw.stationId);if(!station){$('campaignLivePrice').textContent='İstasyon EPDK markasıyla eşleşmiyor.';return;}if(raw.socketId){const socket=(station.sockets||[]).find(x=>String(x.id)===raw.socketId&&x.type===raw.type&&!x.qualityIssues?.length);if(!socket){$('campaignLivePrice').textContent='Soket seçimi doğrulanamadı.';return;}raw.power=socket.powerKw;}}if(raw.power!==''&&((raw.minPower!==''&&Number(raw.power)<Number(raw.minPower))||(raw.maxPower!==''&&Number(raw.power)>=Number(raw.maxPower)))){$('campaignLivePrice').textContent='Seçilen nominal güç kampanya aralığı dışında.';return;}const P=window.TOSUNStationPrices,d=P.draft(P.context(app.getData()),raw);$('campaignLivePrice').textContent=d.base==null?d.message:`Genel: ${P.fmt(d.base)} · İndirim: ${P.fmt(d.saving)} · Kampanya fiyatı: ${P.fmt(d.price)} TL/kWh${d.stale?' · eski fiyat teyidi':''}. ${d.price>d.base?'Kampanya genel fiyattan yüksek; uygulanmaz. ':''}${d.message}`;}
+function live(){const form=$('campaignForm'),method=form.elements.method.value,n=form.elements.value; $('campaignValueLabel').textContent={percent:'İndirim oranı (%)',amount:'İndirim tutarı (TL/kWh)',fixed:'Kampanyalı fiyat (TL/kWh)'}[method]||'Kampanya değeri';n.max=method==='percent'?100:1000;n.placeholder=method==='percent'?'20':'2,00';if(lock()){ $('campaignLivePrice').textContent='';return;}if(!method||!form.elements.type.value){$('campaignLivePrice').textContent='Şarj türünü ve indirim yöntemini seç.';return;}const raw=read('campaign');raw.power=$('campaignQuotePower').value;const snap=registry(),brand=R.canonical(snap,raw.provider);if(!brand){$('campaignLivePrice').textContent='EPDK markasını seçin.';return;}raw.provider=brand;if(raw.stationId){const station=R.stationMatches(snap,brand,raw.stationId);if(!station){$('campaignLivePrice').textContent='İstasyon EPDK markasıyla eşleşmiyor.';return;}if(raw.socketId){const socket=(station.sockets||[]).find(x=>String(x.id)===raw.socketId&&x.type===raw.type&&!x.qualityIssues?.length);if(!socket){$('campaignLivePrice').textContent='Soket seçimi doğrulanamadı.';return;}raw.power=socket.powerKw;}}if(raw.power!==''&&((raw.minPower!==''&&Number(raw.power)<Number(raw.minPower))||(raw.maxPower!==''&&Number(raw.power)>=Number(raw.maxPower)))){$('campaignLivePrice').textContent='Seçilen nominal güç kampanya aralığı dışında.';return;}const P=window.TOSUNStationPrices,d=P.draft(P.context(app.getData()),raw);$('campaignLivePrice').textContent=d.base==null?d.message:`Genel: ${P.fmt(d.base)} · İndirim: ${P.fmt(d.saving)} · Kampanya fiyatı: ${P.fmt(d.price)} TL/kWh${d.stale?' · eski fiyat teyidi':''}. ${d.price>d.base?'Kampanya genel fiyattan yüksek; uygulanmaz. ':''}${d.message}`;}
 $('campaignForm').addEventListener('input',live);$('campaignForm').addEventListener('change',live);$('campaignQuotePower').addEventListener('input',live);
 function state(r,d){return r.voidedAt?'İptal':r.from>d?'Gelecek':r.until&&r.until<=d?'Süresi doldu':'Yürürlükte';}
 function renderDeadlines(data, date) {
@@ -143,4 +180,4 @@ $('campaignStatus').onchange = render;
 // Price simulator uses exactly the same resolver as the EV engine, for a single nominal socket.
 $('benefitQuote').onclick=()=>{if(lock())return;const f=$('benefitQuoteForm'),d=app.getData(),raw=T.normalize(d.tariffs),p=d.vehicleIdentity?.profile||{},q=Object.fromEntries([...new FormData(f)].map(([k,v])=>[k,String(v).trim()]));q.vehicleBrand=p.brand;q.vehicleModel=p.model;const base=T.resolve(raw.records,{...q,membership:''}),rate=T.effective(raw.records,q,null,T.benefits(raw));$('benefitQuoteResult').textContent=rate.price===null?rate.reason:`Genel: ${base.price===null?'Bilinmiyor':base.price.toLocaleString('tr-TR')} · Uygulanabilir: ${rate.price.toLocaleString('tr-TR',{maximumFractionDigits:4})} TL/kWh · ${rate.reason}${rate.stale?' · yeniden teyit önerilir':''}`;};
 function gate(){const l=lock();if(wasLocked===l)return;wasLocked=l;if(l){for(const k of ['campaign','right']){fill(k);$(k+'Rows').replaceChildren();msg(k,'');}$('campaignWarnings').replaceChildren();$('campaignWarnings').hidden=true;$('benefitSearch').value='';$('rightSearch').value='';$('campaignStatus').value='current';$('campaignEditor').open=false;$('rightEditor').open=false;$('campaignVehicle').textContent='';$('benefitQuoteResult').textContent='';$('benefitQuoteForm').reset();}else{for(const k of ['campaign','right'])fill(k);$('benefitQuoteForm').elements.date.value=today();render();}}
-window.TOSUNCampaignUI={render};window.addEventListener('tosun-personal-data-changed',render);window.addEventListener('t10x:data-changed',render);window.addEventListener('tosun-epvys-changed',render);new MutationObserver(gate).observe(document.body,{attributes:true,attributeFilter:['class']});new MutationObserver(gate).observe($('appShell'),{attributes:true,attributeFilter:['hidden']});gate();})();
+window.TOSUNCampaignUI={render,openReview};window.addEventListener('tosun-personal-data-changed',render);window.addEventListener('t10x:data-changed',render);window.addEventListener('tosun-epvys-changed',render);new MutationObserver(gate).observe(document.body,{attributes:true,attributeFilter:['class']});new MutationObserver(gate).observe($('appShell'),{attributes:true,attributeFilter:['hidden']});gate();})();
