@@ -12,8 +12,8 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 MAX_IMAGE = 8_000_000
 MAX_SLIDES = 8
-MAX_ROWS = 12
-FORMAT_VERSION = 1
+MAX_ROWS = 32
+FORMAT_VERSION = 2
 NUMBER = r'\d{1,3}(?:[.,]\d{1,4})?'
 PERCENT = re.compile(rf'%\s*({NUMBER})(?![\d.,])|(?<![\d.,])({NUMBER})\s*%', re.I)
 PRICE = re.compile(rf'(?<![\d.,])(?:₺\s*({NUMBER})|({NUMBER})\s*(?:tl|₺))\s*/\s*kw\s*h\b', re.I)
@@ -23,6 +23,10 @@ NOT_PRICE = re.compile(r'\b(?:iade|puan|kazan|kazanım|nakit|cashback|hediye|bon
 BASE_RATE = re.compile(r'\b(?:normal|önceki|liste fiyatı|eski fiyat|yerine|başlayan)\b', re.I)
 UPPER_BOUND = re.compile(r'\b(?:varan|en fazla|azami)\b', re.I)
 VOLUME = re.compile(r'\w')
+CAMPAIGN = re.compile(r'indiri|kampanya|fırsat|özel|şarjlı|avantaj|geçerli|kart|firmalar', re.I)
+NON_OFFER = re.compile(r'\b(?:soc|şarj süresi|sarj suresi|batarya yüzdesi|menzil|tüketim)\b|kwh\s*/\s*100\s*km', re.I)
+INDEXED = re.compile(r'^\d{1,2}\s+(?=[^\d])')
+MONTHS = 'ocak şubat mart nisan mayıs haziran temmuz ağustos eylül ekim kasım aralık'.split()
 CONDITION = re.compile(
     r'özel|geçerli|istasyon|soket|ödeme|uygulama|kupon|kod|üyeli|müşteri|kart|'
     r'saat|katılım|hariç|dahil|ile sınırlı|otomatik|autocharge|en az|en fazla|\bkWh\b',
@@ -46,33 +50,62 @@ def fold(value):
     return ''.join(character for character in normalized if not unicodedata.combining(character))
 
 
+MONTH_PATTERN = re.compile(r'\b(?:' + '|'.join(fold(month) for month in MONTHS) + r')\b', re.I)
+MONTH_BY_FOLD = {fold(month): month for month in MONTHS}
+DATE_TOKEN = re.compile(r'\b(?:\d{1,2}[./]\d{1,2}[./]20\d{2}|\d{1,2}\s+(?:'
+                        + '|'.join(fold(month) for month in MONTHS) + r')\s+20\d{2})\b')
+LAST_DAY = re.compile(r'\b(?:son gunu?|son tarihi|bitis|kadar)\b')
+
+
+def row_period(text, dates):
+    # Correct OCR's unaccented month names without rewriting the evidence shown to the user.
+    lowered = fold(text)
+    normalized = MONTH_PATTERN.sub(lambda match: MONTH_BY_FOLD[match[0]], lowered)
+    normalized = normalized.replace('tarihine kadar', 'kadar')
+    period = dates(normalized)
+    if any(period):
+        return period
+    explicit = DATE_TOKEN.findall(lowered)
+    if len(explicit) == 1 and LAST_DAY.search(lowered):
+        end = MONTH_PATTERN.sub(lambda match: MONTH_BY_FOLD[match[0]], explicit[0])
+        return dates(end + ' kadar')
+    return '', ''
+
+
 def media_rows(text, operator, slide, dates):
     lines = [' '.join(line.split())[:320] for line in text.splitlines() if VOLUME.search(line)]
-    page_text = ' '.join(lines)[:4000]
-    page_dates = dates(page_text)
+    offer_lines = [i for i, line in enumerate(lines) if PERCENT.search(line) or PRICE.search(line)]
+    earlier = lines[:offer_lines[0]] if offer_lines else []
+    headings = {period for line in earlier if not INDEXED.search(line)
+                and any(period := row_period(line, dates))}
+    shared_period = next(iter(headings)) if len(headings) == 1 else ('', '')
+    if len(offer_lines) == 1 and not any(shared_period):
+        shared_period = row_period(' '.join(lines)[:4000], dates)
     rows = []
-    active_operator = operator
-    for index, line in enumerate(lines):
+    for index in offer_lines:
+        line = lines[index]
+        if NON_OFFER.search(line):
+            continue
         brands = set(BRAND_OPERATORS[m[0]] for m in BRAND.finditer(fold(line)))
-        if len(brands) == 1:
-            active_operator = next(iter(brands))
-        elif brands:
-            active_operator = ''
+        row_operator = next(iter(brands)) if len(brands) == 1 else operator if not brands else ''
         matches = sorted((*PERCENT.finditer(line), *PRICE.finditer(line)), key=lambda m: m.start())
-        if not matches:
+        row_dates = row_period(line, dates)
+        if not PRICE.search(line) and not (CAMPAIGN.search(line) or brands or DATE_TOKEN.search(fold(line))):
             continue
         if len(brands) > 1:
             # Keep the text visible, without pairing brand and value across columns.
             rows.append(dict(operator='', kind='', method='', unit='', value=None, slide=slide,
                              start='', end='', evidence=line, conditions=''))
             continue
-        row_dates = dates(line)
-        start, end = row_dates if any(row_dates) else page_dates
+        start, end = row_dates if any(row_dates) else shared_period
+        if not any(row_dates) and DATE_TOKEN.search(fold(line)):
+            start, end = '', ''
         previous = lines[index - 1] if index else ''
         following = lines[index + 1] if index + 1 < len(lines) else ''
         # Only associate adjacent conditions without a second offer or operator.
-        conditions = [neighbor for neighbor in (previous, following)
-                      if CONDITION.search(neighbor) and not BRAND.search(fold(neighbor))
+        conditions = [neighbor for neighbor in (previous, following) if not INDEXED.search(line)
+                      and not INDEXED.search(neighbor)
+                      and CONDITION.search(neighbor) and not BRAND.search(fold(neighbor))
                       and not (PERCENT.search(neighbor) or PRICE.search(neighbor))]
         types = list(TYPE.finditer(line))
         for match in matches:
@@ -88,16 +121,17 @@ def media_rows(text, operator, slide, dates):
             if not 0 <= value <= (100 if unit == '%' else 1000):
                 value, unit, method = None, '', ''
             if (NOT_PRICE.search(line) or UPPER_BOUND.search(line) or unit == '%' and value == 0
+                    or len(matches) > 1 and len(types) != len(matches)
                     or unit == 'TL/kWh' and BASE_RATE.search(line)
                     or method == 'amount' and len(matches) > 1 and PERCENT.search(line)
                     or match.re is PRICE and len(matches) > 1 and not kind):
                 method = ''
-            row = dict(operator=active_operator, kind=kind, method=method, unit=unit, value=value,
+            row = dict(operator=row_operator, kind=kind, method=method, unit=unit, value=value,
                        start=start, end=end, slide=slide, evidence=line,
                        conditions=' · '.join(dict.fromkeys(conditions))[:320])
             if row not in rows:
                 rows.append(row)
-    return rows[:MAX_ROWS]
+    return rows
 
 
 class NoMediaRedirect(HTTPRedirectHandler):
@@ -171,5 +205,5 @@ def analyze_post(post, operator, dates, previous=None, ocr=recognize, download=d
             continue
         checked += 1
         rows.extend(media_rows(extracted, operator, slide, dates))
-    status = 'ok' if complete else 'partial' if checked else 'unavailable'
+    status = 'ok' if complete and len(rows) <= MAX_ROWS else 'partial' if checked else 'unavailable'
     return dict(key=key, status=status, rows=list(rows[:MAX_ROWS]))

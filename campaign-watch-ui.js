@@ -45,7 +45,7 @@
   function validVisual(visual) {
     return visual && /^[0-9a-f]{64}$/.test(visual.key)
       && ['ok','partial','unavailable'].includes(visual.status)
-      && Array.isArray(visual.rows) && visual.rows.length<=12 && visual.rows.every(row=>row
+      && Array.isArray(visual.rows) && visual.rows.length<=32 && visual.rows.every(row=>row
         && (row.operator==='' || sourceHost.has(row.operator)) && ['', 'AC','DC'].includes(row.kind)
         && ['', 'percent','amount','fixed'].includes(row.method) && ['', '%','TL/kWh'].includes(row.unit)
         && (row.value===null ? row.unit==='' && row.method==='' : Number.isFinite(row.value)

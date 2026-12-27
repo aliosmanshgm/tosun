@@ -27,6 +27,21 @@ class InstagramOcrTest(TestCase):
             with self.subTest(line=line):
                 self.assertTrue(all(not row['method'] for row in media_rows(line, '', 1, dates)))
 
+    def test_live_compilation_rows_do_not_borrow_brand_or_period(self):
+        rows = media_rows('''1 Trugo Togg Kullanıcılarına Özel %20 1-31 Aralik 2026
+        4 Otopriz Ayın Son Günü Tüm DC'lerde %30 31 Aralik 2026
+        5 ChargeMate ilk 3 Şarj indirimli %20 - %25 - %30 1-31 Aralik 2026
+        6 ChargeSquare Her Pazar %25 31 Ocak 2027
+        Şarj süresi (%10-%80/DC)
+        ew 35 %%10 431''', '', 1, dates)
+        self.assertEqual((rows[0]['operator'], rows[0]['start'], rows[0]['end']),
+                         ('Trugo', '2026-12-01', '2026-12-31'))
+        self.assertEqual((rows[1]['operator'], rows[1]['start'], rows[1]['end']),
+                         ('Otopriz', '', '2026-12-31'))
+        self.assertTrue(all(row['operator'] == '' and row['method'] == '' for row in rows[2:5]))
+        self.assertEqual((rows[5]['operator'], rows[5]['end']), ('', ''))
+        self.assertEqual(len(rows), 6)
+
     def test_carousel_cache_and_cdn_boundary(self):
         post = {'id': '10', 'media_type': 'CAROUSEL_ALBUM', 'children': {'data': [
             {'id': '11', 'media_type': 'VIDEO'},
