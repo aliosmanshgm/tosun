@@ -13,12 +13,12 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 MAX_IMAGE = 8_000_000
 MAX_SLIDES = 8
 MAX_ROWS = 32
-FORMAT_VERSION = 2
+FORMAT_VERSION = 3
 NUMBER = r'\d{1,3}(?:[.,]\d{1,4})?'
 PERCENT = re.compile(rf'%\s*({NUMBER})(?![\d.,])|(?<![\d.,])({NUMBER})\s*%', re.I)
 PRICE = re.compile(rf'(?<![\d.,])(?:₺\s*({NUMBER})|({NUMBER})\s*(?:tl|₺))\s*/\s*kw\s*h\b', re.I)
 TYPE = re.compile(r'\b(AC|DC)\b', re.I)
-MONEY_OFF = re.compile(r'\bindirim\b', re.I)
+MONEY_OFF = re.compile(r'(?:kw\s*h\s*(?:tutarında\s+)?indirim\b|\bindirim\s+tutarı\b)', re.I)
 NOT_PRICE = re.compile(r'\b(?:iade|puan|kazan|kazanım|nakit|cashback|hediye|bonus|tavan|maksimum|limit)\w*\b', re.I)
 BASE_RATE = re.compile(r'\b(?:normal|önceki|liste fiyatı|eski fiyat|yerine|başlayan)\b', re.I)
 UPPER_BOUND = re.compile(r'\b(?:varan|en fazla|azami)\b', re.I)
@@ -155,9 +155,9 @@ def download_image(url):
     return data
 
 
-def recognize(data):
+def recognize(data, layout=6):
     result = subprocess.run(
-        ['tesseract', 'stdin', 'stdout', '-l', 'tur+eng', '--psm', '6',
+        ['tesseract', 'stdin', 'stdout', '-l', 'tur+eng', '--psm', str(layout),
          '-c', 'preserve_interword_spaces=1'],
         input=data, capture_output=True, timeout=12, check=True,
         env={**os.environ, 'OMP_THREAD_LIMIT': '1'},
@@ -194,16 +194,33 @@ def analyze_post(post, operator, dates, previous=None, ocr=recognize, download=d
     complete = complete and len(photos) <= MAX_SLIDES and not (isinstance(paging, dict) and paging.get('next'))
     checked = 0
     rows = []
+    pages = []
     for slide, item in photos[:MAX_SLIDES]:
         try:
             url = item.get('media_url')
             if not isinstance(url, str) or not url:
                 raise ValueError('Görsel adresi bulunamadı')
-            extracted = ocr(download(url))
+            data = download(url)
+            extracted = ocr(data)
         except (OSError, ValueError, HTTPException, subprocess.SubprocessError):
             complete = False
             continue
         checked += 1
-        rows.extend(media_rows(extracted, operator, slide, dates))
+        readings = media_rows(extracted, operator, slide, dates)
+        if ocr is recognize and not any(row['method'] and row['operator'] for row in readings):
+            try:
+                alternate = recognize(data, layout=4)
+                other_rows = media_rows(alternate, operator, slide, dates)
+                def score(items):
+                    return sum(1 + 3 * bool(row['method']) + 3 * bool(row['operator'])
+                               + bool(row['kind']) + bool(row['start'] or row['end']) for row in items)
+                if score(other_rows) > score(readings) or not extracted.strip():
+                    extracted, readings = alternate, other_rows
+            except (OSError, subprocess.SubprocessError):
+                pass
+        rows.extend(readings)
+        lines = [' '.join(line.split()) for line in extracted.splitlines() if VOLUME.search(line)]
+        if lines:
+            pages.append(dict(slide=slide, text='\n'.join(lines)[:850]))
     status = 'ok' if complete and len(rows) <= MAX_ROWS else 'partial' if checked else 'unavailable'
-    return dict(key=key, status=status, rows=list(rows[:MAX_ROWS]))
+    return dict(key=key, status=status, rows=rows[:MAX_ROWS], pages=pages)

@@ -45,6 +45,8 @@
   function validVisual(visual) {
     return visual && /^[0-9a-f]{64}$/.test(visual.key)
       && ['ok','partial','unavailable'].includes(visual.status)
+      && (visual.pages===undefined || Array.isArray(visual.pages) && visual.pages.length<=8
+        && visual.pages.every(p=>p && Number.isInteger(p.slide) && p.slide>=1 && p.slide<=20 && string(p.text,850)))
       && Array.isArray(visual.rows) && visual.rows.length<=32 && visual.rows.every(row=>row
         && (row.operator==='' || sourceHost.has(row.operator)) && ['', 'AC','DC'].includes(row.kind)
         && ['', 'percent','amount','fixed'].includes(row.method) && ['', '%','TL/kWh'].includes(row.unit)
@@ -138,6 +140,170 @@
     dateStyle:'medium',timeStyle:'short',timeZone:'Europe/Istanbul'
   }).format(new Date(value));
 
+  const periodLabel = (start,end) => start && end ? `${dateLabel(start)} – ${dateLabel(end)}`
+    : end ? `${dateLabel(end)} son gün` : start ? `${dateLabel(start)} başlangıç` : 'Tarih belirsiz';
+  const prettyValue = (value,unit) => {
+    if (!Number.isFinite(value)) return '';
+    const formatted = value.toLocaleString('tr-TR',{maximumFractionDigits:4});
+    return unit==='%' ? '%'+formatted : formatted+' '+unit;
+  };
+
+  function instagramCandidates(item) {
+    const caption = item.evidence || '';
+    const pages = item.visual?.pages || [];
+    const texts = [caption,...pages.map(p=>p.text)];
+    const normalized = text=>TOSUNChargeTariffs.key(text).normalize('NFKD').replace(/\p{M}/gu,'');
+    const operators = [...sourceHost.keys()].filter(name=>{
+      const brand = normalized(name).replace(/\s+/g,'\\s*');
+      return new RegExp(`(?:^|[^a-z0-9])${brand}(?:tan|ten|dan|den)?(?:[^a-z0-9]|$)`).test(normalized(caption));
+    });
+    const operator = item.operator || (operators.length===1 ? operators[0] : '');
+    const terms = {slide:0,operator,kind:'',method:'',value:null,unit:'',start:item.start,end:item.end,
+      evidence:caption,conditions:''};
+    // A package's total price is intentionally kept outside the per-kWh tariff model.
+    const packagePattern = /\ben\s*win\b|enerji\s+paket|toplu\s+enerji/i;
+    const packageText = texts.find(text=>packagePattern.test(text));
+    if (packageText) {
+      const packageEvidence = texts.filter(text=>text && /enwin|paket|\d\s*kwh?\b/i.test(text)).join(' ');
+      const quantity = /\b(\d[\d.,]*\s*kwh?)\b/i.exec(packageEvidence)?.[1];
+      const price = /\b(\d[\d.,]*\s*TL)\b(?!\s*\/)/i.exec(packageEvidence)?.[1];
+      const energy = quantity && (/kwh\b/i.test(quantity) ? quantity : `${quantity} · birim teyidi gerekli`);
+      const enwin = /\ben\s*win\b/i.test(packageEvidence);
+      const slide = pages.find(p=>packagePattern.test(p.text))?.slide || 0;
+      return [{...terms,slide,operator:operator || (enwin && operators.length===0?'En Yakıt':''),
+        mode:'package',title:enwin?'EnWin enerji paketi':'Enerji paketi',
+        benefit:[price && `${price} paket bedeli`,energy].filter(Boolean).join(' · '),
+        conditions:'Paket satın alma koşulu',evidence:caption || packageText}];
+    }
+    const visual = (item.visual?.rows || []).filter(row=>row.value!==null || row.operator || row.kind)
+      .map(row=>({...row,mode:/cekilis|cashback|iade|puan kazan|mil kazan|kwh hediye/.test(normalized(row.evidence))?'reward':'visual',
+        title:row.method==='percent'?'Şarj indirimi':row.method==='fixed'?'Kampanyalı şarj fiyatı':
+          row.method==='amount'?'Birim fiyat indirimi':'Görseldeki kampanya',benefit:prettyValue(row.value,row.unit)}));
+    if (visual.length) return visual;
+    if (item.signal!=='text' || !caption) return [];
+    const searchable = normalized(caption);
+    const types = [...new Set((caption.match(/\b(?:AC|DC)\b/gi)||[]).map(kind=>kind.toUpperCase()))];
+    const rate = [...caption.matchAll(/\b(\d{1,3}(?:[.,]\d{1,4})?)\s*TL\s*\/\s*kWh\b/gi)];
+    const percents = [...caption.matchAll(/%\s*(\d{1,3}(?:[.,]\d{1,4})?)\b|\b(\d{1,3}(?:[.,]\d{1,4})?)\s*%/g)];
+    const reward = /cekilis|cashback|iade|puan kazan|mil kazan|kwh hediye/.test(searchable);
+    const discount = percents.length===1 ? Number((percents[0][1]||percents[0][2]).replace(',','.')) : null;
+    const fixed = rate.length===1 ? Number(rate[0][1].replace(',','.')) : null;
+    const validDiscount = discount>0 && discount<=100;
+    const validFixed = fixed>0 && fixed<=1000;
+    const uncertain = reward || /\b(?:varan|azami|baslayan|yerine|liste fiyati|eski fiyat)\b/.test(searchable)
+      || (percents.length && rate.length);
+    const method = uncertain ? '' : validDiscount && /indirim/.test(searchable) ? 'percent'
+      : validFixed ? (/kwh\s*(?:tutarinda\s+)?indirim\b|\bindirim\s+tutari\b/.test(searchable)?'amount':'fixed') : '';
+    const value = validDiscount ? discount : validFixed ? fixed : null;
+    const unit = validDiscount?'%':validFixed?'TL/kWh':'';
+    return [{...terms,mode:reward?'reward':'caption',title:item.title,kind:types.length===1?types[0]:'',
+      method,value,unit,benefit:prettyValue(value,unit),conditions:/\bozel\b|kosul|kod|uygulama|secili|istasyon|kart/.test(searchable)
+        ? 'Katılım veya kapsam koşulu var' : ''}];
+  }
+
+  function candidateState(row) {
+    if (row.mode==='package') return 'Enerji paketi';
+    if (row.mode==='reward') return 'Ödül / iade';
+    return row.operator && row.method && row.kind && row.start && row.end ? 'Teyit bekliyor' : 'Eksik bilgi';
+  }
+
+  function conditionLabel(row) {
+    if (row.mode==='package') return row.conditions;
+    const evidence = `${row.evidence} ${row.conditions}`;
+    const parts = [
+      [/\bTogg\b/i,'Togg'],[/seçili\s+(?:istasyon|soket)|kampanyaya dahil/i,'Seçili noktalar'],
+      [/üy[eı]|müşteriler/i,'Üyelik'],[/\b(?:uygulama|mobil|autocharge)\b/i,'Uygulama'],
+      [/\bkart|ödeme|harcama/i,'Ödeme koşulu'],[/kupon|kampanya kodu/i,'Kod'],
+      [/\bsaat\b|\b\d{1,2}:\d{2}\b/i,'Saat koşulu'],[/\b(?:kW)\b/i,'Güç koşulu'],
+    ].filter(([pattern])=>pattern.test(evidence)).map(([,label])=>label);
+    return parts.join(' · ') || (row.conditions?'Koşulları incele':'Koşul belirsiz');
+  }
+
+  function openInstagramDetail(item,row) {
+    const dialog = $('campaignWatchDetail');
+    $('campaignWatchDetailTitle').textContent = row.title;
+    const body = $('campaignWatchDetailBody');
+    body.replaceChildren();
+    const summary = add(body,'dl','', 'campaign-candidate-summary');
+    for (const [field,value] of [
+      ['İşletmeci',row.operator || 'Belirlenemedi'],['Avantaj',row.benefit || 'Belirlenemedi'],
+      ['Şarj türü',row.kind || 'Belirtilmemiş'],['Geçerlilik',periodLabel(row.start,row.end)],
+      ['Durum',candidateState(row)],
+    ]) { add(summary,'dt',field); add(summary,'dd',value); }
+    if (row.conditions) add(body,'p',row.conditions);
+    const missing = [!row.operator && 'işletmeci',!row.kind && 'AC/DC',!row.method && 'indirim türü veya birim fiyat',
+      !row.start && 'başlangıç',!row.end && 'bitiş'].filter(Boolean);
+    if (row.mode==='package' || row.mode==='reward') {
+      add(body,'p',row.mode==='package'?'Paket bedeli peşin alıma ait. Kullanım ve geçerlilik koşullarını operatörün duyurusundan incele.'
+        :'Ödül ve iade koşullarını resmî duyurudan incele.','muted');
+    } else if (missing.length) add(body,'p','Doğrulanacak alanlar · '+missing.join(', '),'muted');
+    if (row.evidence) {
+      add(body,'h3',row.slide ? `Görsel ${row.slide} · okunan satır` : 'Gönderi açıklaması');
+      add(body,'p',row.evidence);
+    }
+    if (row.slide && item.evidence && item.evidence!==row.evidence) {
+      const detail=add(body,'details','');
+      add(detail,'summary','Gönderi açıklaması');
+      add(detail,'p',item.evidence);
+    }
+    for (const photo of item.visual?.pages || []) {
+      if (row.slide && photo.slide!==row.slide) continue;
+      const detail=add(body,'details','');
+      add(detail,'summary',`Görsel ${photo.slide} · OCR metni`);
+      add(detail,'p',photo.text,'campaign-ocr-text');
+    }
+    const actions = add(body,'div','','ev-actions');
+    sourceLink(actions,'Instagram gönderisini aç',item.url);
+    if (row.mode!=='package' && row.mode!=='reward') {
+      const draft=add(actions,'button','Kampanya taslağı aç','secondary');
+      draft.type='button';
+      draft.onclick=()=>{dialog.close();window.TOSUNCampaignUI.openReview(item,row);};
+    }
+    if (!dialog.open) dialog.showModal();
+  }
+
+  function paginate(length) {
+    const pages = Math.max(1,Math.ceil(length/pageSize));
+    page = Math.min(page,pages-1);
+    $('campaignWatchPagination').hidden = pages<=1;
+    $('campaignWatchPrevious').disabled = page===0;
+    $('campaignWatchNext').disabled = page===pages-1;
+    $('campaignWatchPage').textContent = `${page+1} / ${pages}`;
+  }
+
+  function renderInstagramTable(box,items,channel,filter,query,today) {
+    const candidates=items.flatMap(item=>instagramCandidates(item)
+      .filter(row=>channel!=='image'||row.slide>0)
+      .map(row=>({item,row,status:row.end && row.end<today?'ended':item.status})));
+    const matches=candidates.filter(({item,row,status})=>(filter==='all'||filter===status)
+      && TOSUNChargeTariffs.key([row.operator,row.title,row.evidence,item.handle].join(' ')).includes(query));
+    paginate(matches.length);
+    if (!matches.length) { add(box,'p','Bu seçime uygun Instagram kampanya adayı yok.','muted');return; }
+    add(box,'p',`${matches.length} aday · Ayrıntı için kampanya satırına tıkla.`,'muted');
+    const wrapper=add(box,'div','','oc-table-wrap campaign-instagram-scroll');
+    wrapper.tabIndex=0;
+    wrapper.setAttribute('role','region');
+    wrapper.setAttribute('aria-label','Instagram kampanya tablosu');
+    const table=add(wrapper,'table','','tariff-benefit-table campaign-instagram-table');
+    const header=add(add(table,'thead',''),'tr','');
+    for (const label of ['İşletmeci / kampanya','Avantaj','Geçerlilik','Koşul','Kaynak / durum']) add(header,'th',label).scope='col';
+    const tbody=add(table,'tbody','');
+    for (const {item,row,status} of matches.slice(page*pageSize,(page+1)*pageSize)) {
+      const line=add(tbody,'tr','');
+      line.onclick=()=>openInstagramDetail(item,row);
+      const campaign=add(line,'td','');
+      add(campaign,'strong',row.operator || 'İşletmeci belirsiz');
+      const button=add(campaign,'button',row.title,'campaign-table-title');
+      button.type='button';
+      const advantage=add(line,'td',row.benefit || 'Belirlenemedi');
+      if (row.kind) add(advantage,'small',row.kind);
+      add(line,'td',periodLabel(row.start,row.end));
+      add(line,'td',conditionLabel(row));
+      const source=add(line,'td',`@${item.handle}${row.slide ? ` · Görsel ${row.slide}` : ''}`);
+      add(source,'small',`${labels[status]} · ${candidateState(row)}`);
+    }
+  }
+
   function renderVisual(card,item) {
     if (!item.visual) return;
     const {rows,status} = item.visual;
@@ -155,7 +321,7 @@
       if (row.conditions) add(line,'p',row.conditions);
       const button = add(line,'button','Adayı incele','secondary');
       button.type='button';
-      button.onclick=()=>window.TOSUNCampaignUI.openReview(item,row);
+      button.onclick=()=>openInstagramDetail(item,{...row,mode:'visual',title:row.evidence,benefit:display});
     }
   }
 
@@ -180,6 +346,11 @@
     const channel = $('campaignWatchChannel').value;
     const query = TOSUNChargeTariffs.key($('campaignWatchSearch').value);
     const today = TOSUNChargeTariffs.localTime().date;
+    if (['instagram','operator','community','image'].includes(channel)) {
+      const instagram=(report.instagram?.items||[]).filter(item=>!['operator','community'].includes(channel)||item.category===channel);
+      renderInstagramTable(box,instagram,channel,filter,query,today);
+      return;
+    }
     const web = channel==='all'||channel==='web' ? report.items : [];
     const instagram = (report.instagram?.items||[]).filter(item=>channel==='all'||channel===item.category
       || channel==='image' && item.visual?.rows.length);
@@ -190,12 +361,7 @@
       && TOSUNChargeTariffs.key([item.operator,item.title,item.handle,
         ...(item.visual?.rows||[]).map(row=>row.operator+' '+row.evidence)].filter(Boolean).join(' ')).includes(query));
     if (!matches.length) add(box,'p','Bu seçime uygun duyuru yok.','muted');
-    const pages = Math.max(1,Math.ceil(matches.length/pageSize));
-    page = Math.min(page,pages-1);
-    $('campaignWatchPagination').hidden = pages<=1;
-    $('campaignWatchPrevious').disabled = page===0;
-    $('campaignWatchNext').disabled = page===pages-1;
-    $('campaignWatchPage').textContent = `${page+1} / ${pages}`;
+    paginate(matches.length);
     for (const item of matches.slice(page*pageSize,(page+1)*pageSize)) {
       const card = add(box,'article','','campaign-watch-item');
       const heading = add(card,'h3',item.title);
@@ -228,9 +394,11 @@
       const actions = add(card,'div','','ev-actions');
       sourceLink(actions,item.postedAt?'Instagram gönderisini aç':'Resmî kaynağı aç',item.url);
       if (['new','changed'].includes(item.status)) {
-        const button = add(actions,'button','Aktarım taslağı aç','secondary');
+        const row = item.postedAt && instagramCandidates(item)[0];
+        if (item.postedAt && !row) continue;
+        const button = add(actions,'button',row?'Ayrıntıyı aç':'Aktarım taslağı aç','secondary');
         button.type='button';
-        button.onclick=()=>window.TOSUNCampaignUI.openReview(item);
+        button.onclick=()=>row?openInstagramDetail(item,row):window.TOSUNCampaignUI.openReview(item);
       }
     }
   }

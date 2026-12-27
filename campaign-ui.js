@@ -28,9 +28,9 @@ function openReview(item, visual) {
   const provider = operator ? (R.canonical(registry(),operator)||operator) : '';
   const community = item.category==='community' || Boolean(visual?.operator && visual.operator!==item.operator);
   const note = [community ? 'Derleme duyurusu: '+item.url : '',
-    visual ? 'Görsel '+visual.slide+' · '+visual.evidence : '',visual?.conditions || ''].filter(Boolean).join('\n');
+    visual ? (visual.slide?'Görsel '+visual.slide:'Gönderi açıklaması')+' · '+visual.evidence : '',visual?.conditions || ''].filter(Boolean).join('\n').slice(0,1200);
   fill('campaign',{
-    provider,name:(visual?.evidence || item.title).slice(0,155),from:visual?visual.start:item.start,until:end,url:community?'':item.url,
+    provider,name:(visual?.title || visual?.evidence || item.title).slice(0,155),from:visual?visual.start:item.start,until:end,url:community?'':item.url,
     source:community?'':item.handle?'Instagram @'+item.handle:provider+' resmî duyurusu',
     note,type:visual?.kind,method:visual?.method,value:visual?.method?visual.value:null,
   });
@@ -44,7 +44,7 @@ function openReview(item, visual) {
   $('campaignReviewExcel').hidden = false;
   live();
   showEditor('campaign');
-  msg('campaign',(visual?'Görsel okuması taslağa işlendi. Okunan alanları ve varsa üyelik, araç, istasyon veya saat koşullarını kontrol et. ':'')+(community
+  msg('campaign',(visual?'Aday bilgileri taslağa işlendi. Okunan alanları ve varsa üyelik, araç, istasyon veya saat koşullarını kontrol et. ':'')+(community
     ? 'İşletmeciyi seç, resmî duyuru bağlantısını ekle ve koşulları doğrula.'
     : 'Türü, fiyatı, geçerli saatleri, kapsamı ve kişisel koşulları resmî duyurudan doğrula. Tarihleri kontrol edip teyit kutusunu işaretle.'));
 }

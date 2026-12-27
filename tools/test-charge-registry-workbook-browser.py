@@ -220,7 +220,7 @@ with sync_playwright() as w, TemporaryDirectory() as td:
  # Instagram channel candidates do not activate a tariff; a community row starts without a provider.
  social={**candidate,'id':'3'*24,'title':'Derlemedeki şarj fırsatı','operator':'','status':'new',
          'url':'https://www.instagram.com/p/example123/','category':'community','handle':'sarj.kampanyasi',
-         'postedAt':stamp,'signal':'review'}
+         'postedAt':stamp,'signal':'text','evidence':'Bu kampanya şarjda %8 fırsatı duyurur.'}
  report['instagram']={'sources':[
      {'label':'Şarj Kampanyası','handle':'sarj.kampanyasi','status':'ok','count':1},
      {'label':'Eksik izin','handle':'sample','status':'auth','count':0}],
@@ -232,7 +232,8 @@ with sync_playwright() as w, TemporaryDirectory() as td:
  page.wait_for_function("document.getElementById('campaignWatchItems').textContent.includes('Derlemedeki')")
  assert 'Haftalık tarama önerisi' not in page.locator('#campaignWatchItems').inner_text()
  assert 'Meta yetkisini yenileyin' in page.locator('#campaignWatchInstagramSources').text_content()
- page.locator('#campaignWatchItems').get_by_role('button',name='Aktarım taslağı aç').click()
+ page.locator('#campaignWatchItems').get_by_role('button',name='Derlemedeki şarj fırsatı').click()
+ page.locator('#campaignWatchDetail').get_by_role('button',name='Kampanya taslağı aç').click()
  assert campaign_form.locator('[name=provider]').input_value()==''
  assert campaign_form.locator('[name=url]').input_value()==''
  assert campaign_form.locator('[name=url]').get_attribute('required') is not None
@@ -251,26 +252,43 @@ with sync_playwright() as w, TemporaryDirectory() as td:
  assert campaign_form.locator('[name=url]').get_attribute('required') is None
  def next_day(day):
   return (date.fromisoformat(day)+timedelta(days=1)).isoformat()
- social['visual']={'key':'4'*64,'status':'ok','rows':[
+ social['visual']={'key':'4'*64,'status':'ok','pages':[{'slide':2,'text':'Trugo DC 9,90 TL/kWh'}],'rows':[
      {'operator':'Trugo','kind':'DC','method':'fixed','unit':'TL/kWh','value':9.9,'slide':2,
       'start':today,'end':next_day(today),'evidence':'Trugo DC 9,90 TL/kWh','conditions':'Yalnız üyelere özel'},
      {'operator':'Zes','kind':'AC','method':'percent','unit':'%','value':20,'slide':2,
       'start':'','end':'','evidence':'Zes AC %20 indirim','conditions':''}]}
  file.set_input_files({'name':'visual.json','mimeType':'application/json','buffer':json.dumps(report).encode()})
  page.locator('#campaignWatchChannel').select_option('image')
- buttons=page.locator('#campaignWatchItems').get_by_role('button',name='Adayı incele')
- buttons.first.wait_for()
- assert buttons.count()==2
+ rows=page.locator('.campaign-instagram-table tbody tr')
+ rows.first.wait_for()
+ assert rows.count()==2
  page.locator('#campaignWatchSearch').fill('Zes')
- assert buttons.count()==2
+ assert rows.count()==1
  page.locator('#campaignWatchSearch').fill('')
- buttons.first.click()
+ rows.first.get_by_role('button').click()
+ detail=page.locator('#campaignWatchDetail')
+ assert detail.get_by_text('Görsel 2 · OCR metni').count()==1
+ detail.get_by_role('button',name='Kampanya taslağı aç').click()
  for name,value in {'provider':'Trugo','type':'DC','method':'fixed','value':'9.9','from':today,
                     'until':next_day(next_day(today)),'url':''}.items():
   assert campaign_form.locator(f'[name={name}]').input_value()==value,(name,value)
  assert 'Yalnız üyelere özel' in campaign_form.locator('[name=note]').input_value()
  assert not campaign_form.locator('[name=confirmed]').is_checked()
  assert page.evaluate('T10XApp.getData().tariffs.campaigns.length===4')
+ package={**social,'id':'5'*24,'title':'En Yakıt EnWin','url':'https://www.instagram.com/p/DhXp64QDU6T/',
+          'evidence':'En yakıttan toplu enerji paketi. EnWin Yeni Yıl Enerjisi: 850 kW enerjiyi 9.990 TL’ye alın.',
+          'visual':{'key':'6'*64,'status':'ok','rows':[]}}
+ report['instagram']['items'].append(package)
+ file.set_input_files({'name':'package.json','mimeType':'application/json','buffer':json.dumps(report).encode()})
+ page.locator('#campaignWatchChannel').select_option('instagram')
+ package_button=page.get_by_role('button',name='EnWin enerji paketi')
+ package_button.wait_for()
+ assert '9.990 TL paket bedeli' in package_button.locator('../..').inner_text()
+ package_button.click()
+ assert detail.get_by_text('En Yakıt',exact=True).count()==1
+ assert '850 kW · birim teyidi gerekli' in detail.inner_text()
+ assert detail.get_by_role('button',name='Kampanya taslağı aç').count()==0
+ detail.get_by_role('button',name='Kapat').click()
  for width in [390,768,1440]:
   page.set_viewport_size({'width':width,'height':900});page.wait_for_timeout(50)
   for tab in ['prices','campaigns','rights','tools']:
