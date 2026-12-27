@@ -289,6 +289,17 @@ with sync_playwright() as w, TemporaryDirectory() as td:
  assert '850 kW · birim teyidi gerekli' in detail.inner_text()
  assert detail.get_by_role('button',name='Kampanya taslağı aç').count()==0
  detail.get_by_role('button',name='Kapat').click()
+ package['visual']['pages']=[{'slide':2,'text':'Yeni Yıl Enerjisi - 9.990TL\n850 kWh enerji\n'
+     '25.12.2026-15.01.2027 tarihleri arasında\nEnWin Kullanım Koşulları\n'
+     'Paketlerinin kullanım süresi sınırsızdır. Satın alınan paketler iade edilemez.'}]
+ file.set_input_files({'name':'package-ocr.json','mimeType':'application/json','buffer':json.dumps(report).encode()})
+ page.locator('.campaign-instagram-table').get_by_text('9.990 TL paket bedeli · 850 kWh',exact=True).wait_for()
+ package_button.click()
+ assert '25.12.2026 – 15.01.2027' in detail.inner_text()
+ assert 'Paket enerjisinin kullanım süresi sınırsız' in detail.inner_text()
+ assert 'İade yok' in detail.inner_text()
+ assert detail.get_by_role('button',name='Kampanya taslağı aç').count()==0
+ detail.get_by_role('button',name='Kapat').click()
  for width in [390,768,1440]:
   page.set_viewport_size({'width':width,'height':900});page.wait_for_timeout(50)
   for tab in ['prices','campaigns','rights','tools']:

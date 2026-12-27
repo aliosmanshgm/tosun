@@ -148,6 +148,23 @@
     return unit==='%' ? '%'+formatted : formatted+' '+unit;
   };
 
+  function writtenPeriod(text) {
+    const match = /\b(\d{1,2})[./](\d{1,2})[./](20\d{2})\s*[-–—]\s*(\d{1,2})[./](\d{1,2})[./](20\d{2})\b/.exec(text);
+    if (!match) return null;
+    const iso = (d,m,y)=>y+'-'+m.padStart(2,'0')+'-'+d.padStart(2,'0');
+    const start = iso(match[1],match[2],match[3]), end = iso(match[4],match[5],match[6]);
+    return validDate(start) && validDate(end) && start<=end ? {start,end} : null;
+  }
+
+  function packageConditions(text) {
+    return [
+      [/\ben\s*win\b/i,'EnWin üzerinden satın alma'],
+      [/kullanım süresi\s+sınırsız/i,'Paket enerjisinin kullanım süresi sınırsız'],
+      [/iade edilemez/i,'İade yok'],[/nakde\s+çevrilemez/i,'Nakde çevrilemez'],
+      [/tüm En Yakıt elektrikli şarj\s+noktalarında/i,'En Yakıt şarj noktalarında geçerli'],
+    ].filter(([pattern])=>pattern.test(text)).map(([,label])=>label).join(' · ') || 'Paket satın alma koşulu';
+  }
+
   function instagramCandidates(item) {
     const caption = item.evidence || '';
     const pages = item.visual?.pages || [];
@@ -164,16 +181,21 @@
     const packagePattern = /\ben\s*win\b|enerji\s+paket|toplu\s+enerji/i;
     const packageText = texts.find(text=>packagePattern.test(text));
     if (packageText) {
-      const packageEvidence = texts.filter(text=>text && /enwin|paket|\d\s*kwh?\b/i.test(text)).join(' ');
-      const quantity = /\b(\d[\d.,]*\s*kwh?)\b/i.exec(packageEvidence)?.[1];
-      const price = /\b(\d[\d.,]*\s*TL)\b(?!\s*\/)/i.exec(packageEvidence)?.[1];
+      const pricePattern = /\b(\d[\d.,]*\s*TL)\b(?!\s*\/)/i;
+      const energyPattern = /\b(\d[\d.,]*\s*kwh)\b/i;
+      const pageDetails = pages.find(p=>energyPattern.test(p.text) && pricePattern.test(p.text) && writtenPeriod(p.text))
+        || pages.find(p=>energyPattern.test(p.text) && pricePattern.test(p.text))
+        || pages.find(p=>packagePattern.test(p.text));
+      const packageEvidence = [pageDetails?.text,caption || packageText].filter(Boolean).join(' ');
+      const quantity = energyPattern.exec(packageEvidence)?.[1] || /\b(\d[\d.,]*\s*kw)\b/i.exec(packageEvidence)?.[1];
+      const price = pricePattern.exec(packageEvidence)?.[1]?.replace(/\s*TL$/i,' TL');
       const energy = quantity && (/kwh\b/i.test(quantity) ? quantity : `${quantity} · birim teyidi gerekli`);
       const enwin = /\ben\s*win\b/i.test(packageEvidence);
-      const slide = pages.find(p=>packagePattern.test(p.text))?.slide || 0;
-      return [{...terms,slide,operator:operator || (enwin && operators.length===0?'En Yakıt':''),
+      const purchase = writtenPeriod(pageDetails?.text || '') || writtenPeriod(caption);
+      return [{...terms,...purchase,slide:pageDetails?.slide || 0,operator:operator || (enwin && operators.length===0?'En Yakıt':''),
         mode:'package',title:enwin?'EnWin enerji paketi':'Enerji paketi',
         benefit:[price && `${price} paket bedeli`,energy].filter(Boolean).join(' · '),
-        conditions:'Paket satın alma koşulu',evidence:caption || packageText}];
+        conditions:packageConditions(packageEvidence),evidence:pageDetails?.text || caption || packageText}];
     }
     const visual = (item.visual?.rows || []).filter(row=>row.value!==null || row.operator || row.kind)
       .map(row=>({...row,mode:/cekilis|cashback|iade|puan kazan|mil kazan|kwh hediye/.test(normalized(row.evidence))?'reward':'visual',
@@ -208,7 +230,7 @@
   }
 
   function conditionLabel(row) {
-    if (row.mode==='package') return row.conditions;
+    if (row.mode==='package') return row.conditions.split(' · ').slice(0,2).join(' · ');
     const evidence = `${row.evidence} ${row.conditions}`;
     const parts = [
       [/\bTogg\b/i,'Togg'],[/seçili\s+(?:istasyon|soket)|kampanyaya dahil/i,'Seçili noktalar'],
@@ -227,7 +249,7 @@
     const summary = add(body,'dl','', 'campaign-candidate-summary');
     for (const [field,value] of [
       ['İşletmeci',row.operator || 'Belirlenemedi'],['Avantaj',row.benefit || 'Belirlenemedi'],
-      ['Şarj türü',row.kind || 'Belirtilmemiş'],['Geçerlilik',periodLabel(row.start,row.end)],
+      ['Şarj türü',row.kind || 'Belirtilmemiş'],[row.mode==='package'?'Satın alma dönemi':'Geçerlilik',periodLabel(row.start,row.end)],
       ['Durum',candidateState(row)],
     ]) { add(summary,'dt',field); add(summary,'dd',value); }
     if (row.conditions) add(body,'p',row.conditions);
@@ -237,9 +259,9 @@
       add(body,'p',row.mode==='package'?'Paket bedeli peşin alıma ait. Kullanım ve geçerlilik koşullarını operatörün duyurusundan incele.'
         :'Ödül ve iade koşullarını resmî duyurudan incele.','muted');
     } else if (missing.length) add(body,'p','Doğrulanacak alanlar · '+missing.join(', '),'muted');
-    if (row.evidence) {
+    if (row.evidence && (row.mode!=='package' || !row.slide)) {
       add(body,'h3',row.slide ? `Görsel ${row.slide} · okunan satır` : 'Gönderi açıklaması');
-      add(body,'p',row.evidence);
+      add(body,'p',row.evidence,'campaign-ocr-text');
     }
     if (row.slide && item.evidence && item.evidence!==row.evidence) {
       const detail=add(body,'details','');
