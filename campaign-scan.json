@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "scannedAt": "2026-12-27T22:57:31+03:00",
+  "scannedAt": "2026-12-27T23:03:31+03:00",
   "sources": [
     {
       "operator": "Trugo",
@@ -91,7 +91,7 @@
       "fingerprint": "3073e95e2f0dd1bd547a3411caf4822e1382dd28fe9ebf66e19c15d0c02f4d12",
       "status": "new",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2026-12-27T22:57:31+03:00",
+      "lastSeen": "2026-12-27T23:03:31+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -112,7 +112,7 @@
       "fingerprint": "49935c5de6cb3e9ec43569982bcba1cf63fffe892e7e5b163ab36efbb4292968",
       "status": "new",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2026-12-27T22:57:31+03:00",
+      "lastSeen": "2026-12-27T23:03:31+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -134,7 +134,7 @@
       "fingerprint": "c7547e5c06e873493afc7b38a64fcec4a6e54571b3c47284ca13b6738891648c",
       "status": "new",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2026-12-27T22:57:31+03:00",
+      "lastSeen": "2026-12-27T23:03:31+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -156,7 +156,7 @@
       "fingerprint": "43f8985d289c33d736dd39afe72093c1c5ab5d37bb9d89c8de3b46e9deb1dfbc",
       "status": "new",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2026-12-27T22:57:31+03:00",
+      "lastSeen": "2026-12-27T23:03:31+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -178,7 +178,7 @@
       "fingerprint": "aaaca93a10f35d09ed7b8cd57622e5a736f9c087d6adfb7947ea51fe00c2eba6",
       "status": "new",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2026-12-27T22:57:31+03:00",
+      "lastSeen": "2026-12-27T23:03:31+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -199,7 +199,7 @@
       "fingerprint": "ddde3b6db3755c97ae08a8d7e6bd8d52dae2e137230bb2ab5d48123e864032f4",
       "status": "new",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2026-12-27T22:57:31+03:00",
+      "lastSeen": "2026-12-27T23:03:31+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -220,7 +220,7 @@
       "fingerprint": "df212c3681cb1030db13a4009db67d51fea594538f8aa13e87fac634482e0046",
       "status": "new",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2026-12-27T22:57:31+03:00",
+      "lastSeen": "2026-12-27T23:03:31+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -240,7 +240,7 @@
       "fingerprint": "0540244bd37375571c45a7fc7549f8349d2a3772db98027e9b6fa187980adfb4",
       "status": "new",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2026-12-27T22:57:31+03:00",
+      "lastSeen": "2026-12-27T23:03:31+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -263,7 +263,7 @@
       "fingerprint": "72749ef7b2ebcd03aa557a8f61b5d11c3615248647b3ee7991c66503203a6a6b",
       "status": "new",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2026-12-27T22:57:31+03:00",
+      "lastSeen": "2026-12-27T23:03:31+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -283,7 +283,7 @@
       "fingerprint": "bfaaf4ff25a1a8e6db798902dc03175340eb1553d08e9d20dd6f793a82117a16",
       "status": "ended",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2026-12-27T22:57:31+03:00",
+      "lastSeen": "2026-12-27T23:03:31+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -314,7 +314,7 @@
       "fingerprint": "53086d7918a730eb6cd0d3d86207f9bd1dc2fa6ab51ccd95dbdeead800a57d2f",
       "status": "new",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2026-12-27T22:57:31+03:00",
+      "lastSeen": "2026-12-27T23:03:31+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -334,7 +334,7 @@
       "fingerprint": "c8a681a1db4ce7de89360bb3fb04d599958a969e7bd62603200adfd5151d78d5",
       "status": "new",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2026-12-27T22:57:31+03:00",
+      "lastSeen": "2026-12-27T23:03:31+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -354,7 +354,7 @@
       "fingerprint": "4a5c1f62777eea1fab7012aa999e99c9588cb096e50c25fdd89a7da7740e7784",
       "status": "ended",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2026-12-27T22:57:31+03:00",
+      "lastSeen": "2026-12-27T23:03:31+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -376,7 +376,7 @@
       "fingerprint": "10595490ad597caa0f77e61a5c4d526b5ed78073b457254591b0816f2e6cb745",
       "status": "new",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2026-12-27T22:57:31+03:00",
+      "lastSeen": "2026-12-27T23:03:31+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -396,7 +396,7 @@
       "fingerprint": "a73b4970c307c5392e29a17b5cefaff4f616f6400d6974260c61e6191181efbe",
       "status": "ended",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2026-12-27T22:57:31+03:00",
+      "lastSeen": "2026-12-27T23:03:31+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -419,7 +419,7 @@
       "fingerprint": "5dab4af4481500402e7e9edf3d8f996af1f76c783d2205d71decfdb63008e8e4",
       "status": "new",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2026-12-27T22:57:31+03:00",
+      "lastSeen": "2026-12-27T23:03:31+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -440,7 +440,7 @@
       "fingerprint": "e083747f76681ae19f8c8f21c4bb64e81346beb7817e929496f26c1c7617760a",
       "status": "new",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2026-12-27T22:57:31+03:00",
+      "lastSeen": "2026-12-27T23:03:31+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -460,7 +460,7 @@
       "fingerprint": "b7fccc9f9d8e1c88f20b04d9806649c038b86ebd0f382d24a7a7f8c3d91df552",
       "status": "new",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2026-12-27T22:57:31+03:00",
+      "lastSeen": "2026-12-27T23:03:31+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -480,7 +480,7 @@
       "fingerprint": "2fa068895127629eafaf224c0bfe49a14bc1ff60b28b257b19f127c86af59b23",
       "status": "ended",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2026-12-27T22:57:31+03:00",
+      "lastSeen": "2026-12-27T23:03:31+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -500,7 +500,7 @@
       "fingerprint": "6a04161281e4911e8e6bcaef4c14f7187adebfbffb3c5fec0d89890f61a5cc9a",
       "status": "new",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2026-12-27T22:57:31+03:00",
+      "lastSeen": "2026-12-27T23:03:31+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -521,7 +521,7 @@
       "fingerprint": "708e49bae3252d35cabe02ce9a69eb556a6ff563d4bad5e199b8ee3be2542f35",
       "status": "new",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2026-12-27T22:57:31+03:00",
+      "lastSeen": "2026-12-27T23:03:31+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -542,7 +542,7 @@
       "fingerprint": "c5599fd02ac35d8dcd1b7565c6a43ddcfecbfb3c88baee6acaf8240921a57904",
       "status": "new",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2026-12-27T22:57:31+03:00",
+      "lastSeen": "2026-12-27T23:03:31+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -562,7 +562,7 @@
       "fingerprint": "e4316c0a3c5224452b85aa485d830c7d047bc7fb73c45d7dca68719b0fb746ee",
       "status": "new",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2026-12-27T22:57:31+03:00",
+      "lastSeen": "2026-12-27T23:03:31+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -673,7 +673,7 @@
     },
     {
       "operator": "Lumicle",
-      "status": "unknown",
+      "status": "error",
       "observed": [],
       "rates": {
         "AC": {
@@ -941,21 +941,9 @@
         "postedAt": "2026-12-27T18:56:59+00:00",
         "signal": "text",
         "visual": {
-          "key": "21acaeba6a2a821792ce3f5f7d877454c526f36183043ce050166c57c987f46d",
+          "key": "a41404fc6f83bcecbab7b3cab5f103723541d5bcb1b8d8c534cf4de4878df1b4",
           "status": "ok",
           "rows": [
-            {
-              "operator": "",
-              "kind": "",
-              "method": "",
-              "unit": "",
-              "value": null,
-              "start": "",
-              "end": "",
-              "slide": 1,
-              "evidence": "KSARIİ 815%",
-              "conditions": "kWh başına"
-            },
             {
               "operator": "",
               "kind": "DC",
@@ -971,8 +959,8 @@
           ]
         },
         "status": "changed",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
-        "changedAt": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
+        "changedAt": "2026-12-27T23:03:31+03:00",
         "priorEvidence": "K-Şarj geleneksel pazar günü indirimini yıl başına kadar uzatmış 🙌 K-Şarj'da Yilbaşına Kadar indirim❗ 28-31 Aralik tarihleri arasında, AC 8,15 TL/kWh, DC 9,90 TL/kWh.",
         "priorTerms": [
           "8,15 TL/kWh",
@@ -996,7 +984,7 @@
         "postedAt": "2026-12-27T18:33:43+00:00",
         "signal": "text",
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -1018,12 +1006,12 @@
         "postedAt": "2026-12-27T16:00:06+00:00",
         "signal": "review",
         "visual": {
-          "key": "dc98a51dc4c40a057f35abd177e3d51485041d388a334c03f026ff7323dddc52",
+          "key": "25ab3426e4f61e409ad4943db17f0bdb8db5b2499846e806fe37b5232a31034e",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -1045,12 +1033,12 @@
         "postedAt": "2026-12-27T11:03:48+00:00",
         "signal": "review",
         "visual": {
-          "key": "a60a354399309b83cb1b1a2f1f8febf19deab36a7d72e9a809c447137f4a5f2e",
+          "key": "d695e78b9a8f848901ad51e64370f12a22e2384aaa10c52aac0c2e8f84cdfd09",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -1066,39 +1054,15 @@
         "start": "",
         "end": "",
         "terms": [],
-        "fingerprint": "dadfa5f84e1e9595f6357ada5fec78155dadbd2bfe67d5ec52d514414434320b",
+        "fingerprint": "2d32474148ddfca275c88cff438d4f5d18221cf5ac74c8ee039786225712d239",
         "handle": "sarj.kampanyasi",
         "category": "community",
         "postedAt": "2026-12-26T17:27:09+00:00",
         "signal": "text",
         "visual": {
-          "key": "bcfd5564825392b40bd19286530bd2f66fb12644d625112f516bcdcfb6653064",
+          "key": "72fbaa416296a560d2200a4329d4bda75f59d6c9a4eb2386a0e2e04519bd5a8b",
           "status": "ok",
           "rows": [
-            {
-              "operator": "",
-              "kind": "",
-              "method": "percent",
-              "unit": "%",
-              "value": 20.0,
-              "start": "",
-              "end": "",
-              "slide": 1,
-              "evidence": "rent aym 42053 | Yek _[%20 | eee 109901) + (e cem) 8788 |",
-              "conditions": ""
-            },
-            {
-              "operator": "",
-              "kind": "",
-              "method": "percent",
-              "unit": "%",
-              "value": 17.0,
-              "start": "",
-              "end": "",
-              "slide": 1,
-              "evidence": "(wot, |inöğöer) Yok | Yek |%17 || +25. ||| 11,998] |",
-              "conditions": ""
-            },
             {
               "operator": "",
               "kind": "",
@@ -1138,8 +1102,8 @@
           ]
         },
         "status": "changed",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
-        "changedAt": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
+        "changedAt": "2026-12-27T23:03:31+03:00",
         "priorEvidence": "Aralık 2026 güncel devam eden şarj firmaları ve banka kampanyalarının tamamı ! Tüm kampanyaların ayrı ayrı detayları post olarak ARALIK ayı sabitlenmiş hikayelerimde mevcut. Sonraki…",
         "priorTerms": [],
         "priorStart": "",
@@ -1160,7 +1124,7 @@
         "postedAt": "2026-12-26T16:59:27+00:00",
         "signal": "text",
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -1182,7 +1146,7 @@
         "postedAt": "2026-12-26T11:39:43+00:00",
         "signal": "review",
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -1204,26 +1168,13 @@
         "postedAt": "2026-12-25T19:49:34+00:00",
         "signal": "text",
         "visual": {
-          "key": "240c2158c9aa33bc0b7d5834025fe0ee7c590eb34910c1193f49df0cc1e4b9c5",
+          "key": "272cc4091f0400a68e748933e7e704df2ed6178a26b8a85d65fdfbfc2b2f73ff",
           "status": "ok",
-          "rows": [
-            {
-              "operator": "",
-              "kind": "",
-              "method": "percent",
-              "unit": "%",
-              "value": 10.0,
-              "start": "2026-12-26",
-              "end": "2027-01-03",
-              "slide": 1,
-              "evidence": "x5 “10 %20 425",
-              "conditions": ""
-            }
-          ]
+          "rows": []
         },
         "status": "changed",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
-        "changedAt": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
+        "changedAt": "2026-12-27T23:03:31+03:00",
         "priorEvidence": "Otowatt 25 Aralık'ta biten indirimini 3 Ocak 2027 tarihine kadar uzatmış. #Otowatt #sarjkampanyaları #YeniYılKampanyası otowattcharging 👉Güncel tarifeler için şirketin sayfasına ve uygulamasına mutlaka bakınız 👀…",
         "priorTerms": [],
         "priorStart": "",
@@ -1257,7 +1208,7 @@
         "postedAt": "2026-12-25T18:39:32+00:00",
         "signal": "text",
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -1281,7 +1232,7 @@
         "postedAt": "2026-12-25T18:28:59+00:00",
         "signal": "text",
         "visual": {
-          "key": "99e3d79693b84055424829438578e574112557939e49e5040ab63067d6e4edcc",
+          "key": "bfbf7afdf104c866c48b309575ae38755f66db2f69f404e309cbc3aadeda87d4",
           "status": "ok",
           "rows": [
             {
@@ -1299,7 +1250,7 @@
           ]
         },
         "status": "changed",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:57:31+03:00",
         "priorEvidence": "Otowatt yılbaşına özel şarj kampanyası 26 Aralık 2026-3 Ocak 2027 tarihleri arasında tüm Otowatt DC istasyonlarında tek fiyat 10.99TL İstasyon haritasını görmek için sola kaydırın.…",
         "priorTerms": [
@@ -1327,12 +1278,12 @@
         "postedAt": "2026-12-25T11:19:32+00:00",
         "signal": "text",
         "visual": {
-          "key": "17cace4dc4991198ac0ff235d1aaa1e404fbcaf611eb23f23843d5413adb9a9c",
+          "key": "a8ad4a42b532ae7ad00f7ba511e5dff8cdce7cb652effaf89ebea284134165a6",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -1354,12 +1305,12 @@
         "postedAt": "2026-12-25T10:53:52+00:00",
         "signal": "review",
         "visual": {
-          "key": "e360b40a2e00dad34558e6e45469d882054016896dc3a5b341866d716b319e30",
+          "key": "e688b1e8fd074f7fcb9a474ebdd912d04e32aea60ba740b4cd0c303321dbb8b3",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -1385,7 +1336,7 @@
         "postedAt": "2026-12-25T10:34:08+00:00",
         "signal": "text",
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -1411,11 +1362,11 @@
         "postedAt": "2026-12-24T19:08:57+00:00",
         "signal": "text",
         "visual": {
-          "key": "49602e6a36d1cd064d42713dc4ad4a149525ee140f0b82c9341cdc81b5e6db5d",
-          "status": "ok",
+          "key": "023f5d6b80c6f61630ffdb22a30772083b4b06c67d8d5c800d29877a86e277cf",
+          "status": "partial",
           "rows": [
             {
-              "operator": "Eşarj",
+              "operator": "",
               "kind": "",
               "method": "fixed",
               "unit": "TL/kWh",
@@ -1427,7 +1378,7 @@
               "conditions": ""
             },
             {
-              "operator": "Eşarj",
+              "operator": "",
               "kind": "",
               "method": "fixed",
               "unit": "TL/kWh",
@@ -1439,7 +1390,7 @@
               "conditions": ""
             },
             {
-              "operator": "Eşarj",
+              "operator": "",
               "kind": "",
               "method": "fixed",
               "unit": "TL/kWh",
@@ -1451,7 +1402,7 @@
               "conditions": ""
             },
             {
-              "operator": "Eşarj",
+              "operator": "",
               "kind": "",
               "method": "fixed",
               "unit": "TL/kWh",
@@ -1463,7 +1414,7 @@
               "conditions": ""
             },
             {
-              "operator": "Eşarj",
+              "operator": "",
               "kind": "",
               "method": "fixed",
               "unit": "TL/kWh",
@@ -1475,7 +1426,7 @@
               "conditions": ""
             },
             {
-              "operator": "Eşarj",
+              "operator": "",
               "kind": "",
               "method": "fixed",
               "unit": "TL/kWh",
@@ -1487,7 +1438,7 @@
               "conditions": ""
             },
             {
-              "operator": "Eşarj",
+              "operator": "",
               "kind": "",
               "method": "fixed",
               "unit": "TL/kWh",
@@ -1499,7 +1450,7 @@
               "conditions": ""
             },
             {
-              "operator": "Eşarj",
+              "operator": "",
               "kind": "",
               "method": "fixed",
               "unit": "TL/kWh",
@@ -1511,7 +1462,7 @@
               "conditions": ""
             },
             {
-              "operator": "Eşarj",
+              "operator": "",
               "kind": "",
               "method": "fixed",
               "unit": "TL/kWh",
@@ -1523,7 +1474,7 @@
               "conditions": ""
             },
             {
-              "operator": "Eşarj",
+              "operator": "",
               "kind": "",
               "method": "fixed",
               "unit": "TL/kWh",
@@ -1535,7 +1486,7 @@
               "conditions": ""
             },
             {
-              "operator": "Eşarj",
+              "operator": "",
               "kind": "",
               "method": "fixed",
               "unit": "TL/kWh",
@@ -1547,7 +1498,7 @@
               "conditions": ""
             },
             {
-              "operator": "Eşarj",
+              "operator": "",
               "kind": "",
               "method": "fixed",
               "unit": "TL/kWh",
@@ -1557,12 +1508,252 @@
               "slide": 2,
               "evidence": "13 Antalya Kemer Özkaymak Marina Otel, Antalya 9,90 TL/ kWh",
               "conditions": ""
+            },
+            {
+              "operator": "",
+              "kind": "",
+              "method": "fixed",
+              "unit": "TL/kWh",
+              "value": 9.9,
+              "start": "",
+              "end": "",
+              "slide": 2,
+              "evidence": "14 Antalya Serik Gloria Golf Resort Antalya 9,90 TL/ kWh",
+              "conditions": ""
+            },
+            {
+              "operator": "",
+              "kind": "",
+              "method": "fixed",
+              "unit": "TL/kWh",
+              "value": 9.9,
+              "start": "",
+              "end": "",
+              "slide": 2,
+              "evidence": "15 Ardahan Ardahan Kuzey Yıldızı Otel, Ardahan 9,90 TL / kWh",
+              "conditions": ""
+            },
+            {
+              "operator": "",
+              "kind": "",
+              "method": "fixed",
+              "unit": "TL/kWh",
+              "value": 9.9,
+              "start": "",
+              "end": "",
+              "slide": 2,
+              "evidence": "16 Artvin Hopa Petrol Ofisi, Hera Pet., Artvin 9,90 TL/ kWh",
+              "conditions": ""
+            },
+            {
+              "operator": "",
+              "kind": "",
+              "method": "fixed",
+              "unit": "TL/kWh",
+              "value": 9.9,
+              "start": "",
+              "end": "",
+              "slide": 2,
+              "evidence": "77. Aydin Kuşadası Carrefoursa, Garaj, Kuşadası, Aydın 9,90 TL/ kWh",
+              "conditions": ""
+            },
+            {
+              "operator": "",
+              "kind": "",
+              "method": "fixed",
+              "unit": "TL/kWh",
+              "value": 10.9,
+              "start": "",
+              "end": "",
+              "slide": 2,
+              "evidence": "18 Balıkesir Ayvalık Athena OIA, Balıkesir 10,90 TL/ kWh",
+              "conditions": ""
+            },
+            {
+              "operator": "",
+              "kind": "",
+              "method": "fixed",
+              "unit": "TL/kWh",
+              "value": 10.9,
+              "start": "",
+              "end": "",
+              "slide": 2,
+              "evidence": "19. Balıkesir Karesi Civil, Karesi, Balıkesir 10,90 TL/ kWh",
+              "conditions": ""
+            },
+            {
+              "operator": "",
+              "kind": "",
+              "method": "fixed",
+              "unit": "TL/kWh",
+              "value": 9.9,
+              "start": "",
+              "end": "",
+              "slide": 2,
+              "evidence": "20 Batman Batman Otopratik (Eren Tic.), Batman 9,90 TL/ kWh",
+              "conditions": ""
+            },
+            {
+              "operator": "",
+              "kind": "",
+              "method": "fixed",
+              "unit": "TL/kWh",
+              "value": 10.9,
+              "start": "",
+              "end": "",
+              "slide": 2,
+              "evidence": "21 Bayburt Bayburt Aytemiz, Özbekoğlu Petrol, Bayburt 10,90 TL/ kWh",
+              "conditions": ""
+            },
+            {
+              "operator": "",
+              "kind": "",
+              "method": "fixed",
+              "unit": "TL/kWh",
+              "value": 9.9,
+              "start": "",
+              "end": "",
+              "slide": 2,
+              "evidence": "22 Bayburt Bayburt Bayburt Otel Konaklama 9,90 TL/ kWh",
+              "conditions": ""
+            },
+            {
+              "operator": "",
+              "kind": "",
+              "method": "fixed",
+              "unit": "TL/kWh",
+              "value": 9.9,
+              "start": "",
+              "end": "",
+              "slide": 2,
+              "evidence": "23 Bingöl Genç Kadoil (Öz Genç), Bingöl 9,90 TL/ kWh",
+              "conditions": ""
+            },
+            {
+              "operator": "",
+              "kind": "",
+              "method": "fixed",
+              "unit": "TL/kWh",
+              "value": 9.9,
+              "start": "",
+              "end": "",
+              "slide": 2,
+              "evidence": "2 Bitlis Bitlis Öz Çavuşoğlu Otel, Bitlis 9,90 TL/ kWh",
+              "conditions": ""
+            },
+            {
+              "operator": "",
+              "kind": "",
+              "method": "fixed",
+              "unit": "TL/kWh",
+              "value": 9.9,
+              "start": "",
+              "end": "",
+              "slide": 2,
+              "evidence": "25 Bolu Mengen Akman Orman Çiftliği, Bolu 9,90 TL/ kWh",
+              "conditions": ""
+            },
+            {
+              "operator": "",
+              "kind": "",
+              "method": "fixed",
+              "unit": "TL/kWh",
+              "value": 10.9,
+              "start": "",
+              "end": "",
+              "slide": 2,
+              "evidence": "26 Bursa Nilüfer Civil, Nilüfer, Bursa 10,90 TL/ kWh",
+              "conditions": ""
+            },
+            {
+              "operator": "",
+              "kind": "",
+              "method": "fixed",
+              "unit": "TL/kWh",
+              "value": 10.9,
+              "start": "",
+              "end": "",
+              "slide": 2,
+              "evidence": "27 Bursa Nilüfer Propratik (Günmarlas Oto), Bursa 10,90 TL/ kWh",
+              "conditions": ""
+            },
+            {
+              "operator": "",
+              "kind": "",
+              "method": "fixed",
+              "unit": "TL/kWh",
+              "value": 9.9,
+              "start": "",
+              "end": "",
+              "slide": 2,
+              "evidence": "28 Bursa Nilüfer Şançelik Peugeot, Bursa 9,90 TL / kWh",
+              "conditions": ""
+            },
+            {
+              "operator": "",
+              "kind": "",
+              "method": "fixed",
+              "unit": "TL/kWh",
+              "value": 9.9,
+              "start": "",
+              "end": "",
+              "slide": 2,
+              "evidence": "29 Bursa Osmangazi Öznur Otomotiv, Bursa 9,90 TL/ kWh",
+              "conditions": ""
+            },
+            {
+              "operator": "",
+              "kind": "",
+              "method": "fixed",
+              "unit": "TL/kWh",
+              "value": 10.9,
+              "start": "",
+              "end": "",
+              "slide": 2,
+              "evidence": "30 Çanakkale Ayvacık Cetmihan Hotel, Çanakkale 10,90 TL/ kWh",
+              "conditions": ""
+            },
+            {
+              "operator": "",
+              "kind": "",
+              "method": "fixed",
+              "unit": "TL/kWh",
+              "value": 10.9,
+              "start": "",
+              "end": "",
+              "slide": 2,
+              "evidence": "31 Çanakkale Ayvacik Kazdağları Karye Müze Otel, Çanakkale 10,90 TL/ kWh",
+              "conditions": ""
+            },
+            {
+              "operator": "",
+              "kind": "",
+              "method": "fixed",
+              "unit": "TL/kWh",
+              "value": 9.9,
+              "start": "",
+              "end": "",
+              "slide": 2,
+              "evidence": "32. Çanakkale Çanakkale Aydoğan Otomotiv, Çanakkale 9,90 TL/ kWh",
+              "conditions": ""
+            },
+            {
+              "operator": "",
+              "kind": "",
+              "method": "fixed",
+              "unit": "TL/kWh",
+              "value": 9.9,
+              "start": "",
+              "end": "",
+              "slide": 2,
+              "evidence": "33 Çanakkale Kepez Başaran Otomotiv, Çanakkale 9,90 TL/ kWh",
+              "conditions": ""
             }
           ]
         },
         "status": "changed",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
-        "changedAt": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
+        "changedAt": "2026-12-27T23:03:31+03:00",
         "priorEvidence": "Eşarj aralık ayı güncel indirimli, kampanyalı DC tarifeleri ! Toplam 45 Şehir 111 farklı DC istasyonda 9,90 TL ve 10,90 TL'den DC şarj imkanı sunuyor.…",
         "priorTerms": [
           "9,90 TL",
@@ -1591,12 +1782,12 @@
         "postedAt": "2026-12-24T18:47:21+00:00",
         "signal": "text",
         "visual": {
-          "key": "82e4b70184581ae0b450fac591073a6010e069bcb49601f41805719461c8eeec",
+          "key": "1f52659974e4bd45085a0df3e3330dcaca0ddc1f47099f9e8971018f8cb389e3",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -1618,12 +1809,12 @@
         "postedAt": "2026-12-24T17:00:13+00:00",
         "signal": "review",
         "visual": {
-          "key": "090e10e2cadfb2780aa19bff9bf6301cae1c76c03c8da518ea10f7bb5537fc9f",
+          "key": "6c5aaa6a5fd904996e0358a51d56e471e69845ea00d100e83b27e4ace6f3e849",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -1645,12 +1836,12 @@
         "postedAt": "2026-12-24T15:25:32+00:00",
         "signal": "review",
         "visual": {
-          "key": "840b39ba7b52c168511c45edb716a63f7f65f2f87144aa28957059793468b01d",
+          "key": "e6537eef38f85d5d19326fce4113ef54cdf291f8c4be226c5cefe4e49a2c5a86",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -1682,12 +1873,12 @@
         "postedAt": "2026-12-24T15:24:53+00:00",
         "signal": "text",
         "visual": {
-          "key": "115d9a69c8e07a6878a4bf52749ab7f6c1668ba347c3cd3df3a02e76448fdb0f",
+          "key": "6986d3b1d8f2c63c1089fca778432349c0ce7cd57054514b4a8864d5e6427206",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -1711,12 +1902,12 @@
         "postedAt": "2026-12-24T15:24:19+00:00",
         "signal": "text",
         "visual": {
-          "key": "ef576d0ea33a8dc1ee3c18980b0d98b82f961b796d3dcb7892e79304edd87be8",
+          "key": "c153ea7cfd0f2fbfebcce59ba7c246b0fcf56bbc04b7fa2d207d438fd666a35f",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -1738,7 +1929,7 @@
         "postedAt": "2026-12-24T15:22:22+00:00",
         "signal": "review",
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -1762,12 +1953,12 @@
         "postedAt": "2026-12-24T13:40:14+00:00",
         "signal": "text",
         "visual": {
-          "key": "d862102a522675ed6144654854eece7da954d007a41249bb6d14764afc89dcd2",
+          "key": "260794dc53b2a8d3577754ec0ee8637504409b23bdbf691afd57d08fde409859",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -1789,12 +1980,12 @@
         "postedAt": "2026-12-24T13:17:46+00:00",
         "signal": "review",
         "visual": {
-          "key": "ea5163282010bab42359297d57f84d05e7539ee884cdbca791c816bf8f6a8d23",
+          "key": "24c635094f7c70c055c8f40055276774c0be6e39d3d8599410343d5093805166",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -1816,7 +2007,7 @@
         "postedAt": "2026-12-24T10:57:31+00:00",
         "signal": "text",
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:57:31+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -1838,7 +2029,7 @@
         "postedAt": "2026-12-24T08:47:51+00:00",
         "signal": "review",
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -1864,12 +2055,12 @@
         "postedAt": "2026-12-24T08:25:12+00:00",
         "signal": "text",
         "visual": {
-          "key": "c3985fbcd6b611d5ae28d758f7f0f1cc5b9c9bc4719b78bd9afd27ec74654636",
+          "key": "479d47fccdef2f5e81090350bc05c3e972b29d37bb5a22d02b3ed57169cccdce",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -1891,12 +2082,12 @@
         "postedAt": "2026-12-24T08:22:34+00:00",
         "signal": "review",
         "visual": {
-          "key": "d9ab34d8b520f1be675eef7d8b3fac6342bfbab4cb76e9291c14b15119748627",
+          "key": "3593df5f182148ff38edaa25e71a49a2776bf5c9f609354683b0d7486c973c6a",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -1920,12 +2111,12 @@
         "postedAt": "2026-12-24T06:35:48+00:00",
         "signal": "text",
         "visual": {
-          "key": "a06ae7c55fc07f35ab0a3fdbe9f3845be4325aed3b79416c132821eb92160268",
+          "key": "38e44560eb764b2bc972db4ef05567062bf8822dedb4d9a1555662b7bb2da3f3",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -1949,12 +2140,12 @@
         "postedAt": "2026-12-24T06:12:59+00:00",
         "signal": "text",
         "visual": {
-          "key": "d4c4209f3d3ed4217fdb66b12fb07dd0c4576f4005fcf64272233038d7406651",
+          "key": "9d83eb1a1b34c0a30ceb2686f560fcbe1a5344f3565c60e4adafa7495c7cf85b",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -1976,12 +2167,12 @@
         "postedAt": "2026-12-23T17:00:13+00:00",
         "signal": "review",
         "visual": {
-          "key": "79bea85be3faf38f8f5bf3510f82101cf611281d99706943753bd8816ec1d5f2",
+          "key": "75ef7fa728543181f49ed62720b398951a004bf36d753ed50b149b671eb4ddf3",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -2003,7 +2194,7 @@
         "postedAt": "2026-12-23T11:24:44+00:00",
         "signal": "review",
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -2025,7 +2216,7 @@
         "postedAt": "2026-12-23T11:18:15+00:00",
         "signal": "text",
         "visual": {
-          "key": "8391495b1c1c1c667bf3aed8f0707271c8e687585d7c4e1847a36d4f46fc33a3",
+          "key": "f37ec788c18943b7d78f8dcc7d29f053cde4f458931629b75b310b7a168a02a4",
           "status": "ok",
           "rows": [
             {
@@ -2034,92 +2225,92 @@
               "method": "percent",
               "unit": "%",
               "value": 20.0,
-              "start": "2026-12-15",
+              "start": "2026-12-01",
               "end": "2026-12-31",
               "slide": 1,
               "evidence": "1 Trugo Togg Kullanıcılarına Özel % 20 1-31 Aralik 2026",
-              "conditions": "2 Astor Yeni Uygulamaya Ozel het A) 1-31 Aralik 2026"
+              "conditions": ""
             },
             {
-              "operator": "Trugo",
+              "operator": "",
               "kind": "",
               "method": "percent",
               "unit": "%",
               "value": 30.0,
-              "start": "2026-12-15",
-              "end": "2026-12-31",
+              "start": "",
+              "end": "",
               "slide": 1,
               "evidence": "3 Seçili istasyonlarda % 30 31 Aralik 2026",
-              "conditions": "2 Astor Yeni Uygulamaya Ozel het A) 1-31 Aralik 2026"
+              "conditions": ""
             },
             {
-              "operator": "Otopriz",
+              "operator": "",
               "kind": "DC",
               "method": "percent",
               "unit": "%",
               "value": 30.0,
-              "start": "2026-12-15",
+              "start": "",
               "end": "2026-12-31",
               "slide": 1,
               "evidence": "4 Ayın Son Günü Tüm DC'lerde % 30 31 Aralik 2026",
               "conditions": ""
             },
             {
-              "operator": "Otopriz",
+              "operator": "",
               "kind": "",
-              "method": "percent",
+              "method": "",
               "unit": "%",
               "value": 20.0,
-              "start": "2026-12-15",
+              "start": "2026-12-01",
               "end": "2026-12-31",
               "slide": 1,
               "evidence": "5 ChargeMate ilk 3 Sarj indirimli %20 - %25 - %30 1-31 Aralik 2026",
               "conditions": ""
             },
             {
-              "operator": "Otopriz",
+              "operator": "",
               "kind": "",
-              "method": "percent",
+              "method": "",
               "unit": "%",
               "value": 25.0,
-              "start": "2026-12-15",
+              "start": "2026-12-01",
               "end": "2026-12-31",
               "slide": 1,
               "evidence": "5 ChargeMate ilk 3 Sarj indirimli %20 - %25 - %30 1-31 Aralik 2026",
               "conditions": ""
             },
             {
-              "operator": "Otopriz",
+              "operator": "",
               "kind": "",
-              "method": "percent",
+              "method": "",
               "unit": "%",
               "value": 30.0,
-              "start": "2026-12-15",
+              "start": "2026-12-01",
               "end": "2026-12-31",
               "slide": 1,
               "evidence": "5 ChargeMate ilk 3 Sarj indirimli %20 - %25 - %30 1-31 Aralik 2026",
               "conditions": ""
             },
             {
-              "operator": "Otopriz",
+              "operator": "",
               "kind": "",
               "method": "percent",
               "unit": "%",
               "value": 25.0,
-              "start": "2026-12-15",
-              "end": "2026-12-31",
+              "start": "",
+              "end": "",
               "slide": 1,
               "evidence": "6 ChargeSquare Her Pazar Zeplin'de % 25 31 Ocak 2027",
               "conditions": ""
             },
             {
-              "operator": "Otopriz",
+              "operator": "",
               "kind": "",
               "method": "percent",
               "unit": "%",
               "value": 20.0,
-              "start": "2026-12-15",
-              "end": "2026-12-31",
+              "start": "",
+              "end": "",
               "slide": 1,
               "evidence": "7 Rotawatt Şarjlı Salı % 20 | 31 Aralik 2026",
               "conditions": ""
@@ -2130,20 +2321,20 @@
               "method": "percent",
               "unit": "%",
               "value": 10.0,
-              "start": "2026-12-15",
-              "end": "2026-12-31",
+              "start": "",
+              "end": "",
               "slide": 1,
               "evidence": "8 Wat Mobilite Şarjlı Salı % 10 31 Aralik 2026",
               "conditions": ""
             },
             {
-              "operator": "Zes",
+              "operator": "",
               "kind": "",
               "method": "percent",
               "unit": "%",
               "value": 15.0,
-              "start": "2026-12-15",
-              "end": "2026-12-31",
+              "start": "",
+              "end": "",
               "slide": 1,
               "evidence": "17 | | Vodafone Red % 15 31 Aralık 2026",
               "conditions": ""
@@ -2154,8 +2345,8 @@
               "method": "percent",
               "unit": "%",
               "value": 10.0,
-              "start": "2026-12-15",
-              "end": "2026-12-31",
+              "start": "",
+              "end": "",
               "slide": 1,
               "evidence": "20 Lumicle Tak-Başlat % 10 31 Aralık 2026",
               "conditions": ""
@@ -2170,13 +2361,85 @@
               "end": "",
               "slide": 2,
               "evidence": "3 Seçili İstasyonlarda % 30 31 Aralik 2026",
-              "conditions": "2 Astor Yeni Uygulamaya Ozel DC 10,90 TL 2026"
+              "conditions": ""
+            },
+            {
+              "operator": "",
+              "kind": "DC",
+              "method": "percent",
+              "unit": "%",
+              "value": 30.0,
+              "start": "",
+              "end": "",
+              "slide": 2,
+              "evidence": "4 DC'lerde % 30 31 Aralik 2026",
+              "conditions": ""
+            },
+            {
+              "operator": "",
+              "kind": "",
+              "method": "percent",
+              "unit": "%",
+              "value": 25.0,
+              "start": "",
+              "end": "",
+              "slide": 2,
+              "evidence": "6 | ChargeSguare Her Pazar Zeplin'de % 25 31 Ocak 2027",
+              "conditions": ""
+            },
+            {
+              "operator": "",
+              "kind": "",
+              "method": "percent",
+              "unit": "%",
+              "value": 20.0,
+              "start": "",
+              "end": "",
+              "slide": 2,
+              "evidence": "7 Rotawatt Şarjlı Salı % 20 31 Aralik 2026",
+              "conditions": ""
+            },
+            {
+              "operator": "wat mobilite",
+              "kind": "",
+              "method": "percent",
+              "unit": "%",
+              "value": 10.0,
+              "start": "",
+              "end": "",
+              "slide": 2,
+              "evidence": "8 Wat Mobilite Şarjlı Salı % 10 31 Aralık 2026",
+              "conditions": ""
+            },
+            {
+              "operator": "",
+              "kind": "",
+              "method": "percent",
+              "unit": "%",
+              "value": 15.0,
+              "start": "",
+              "end": "",
+              "slide": 3,
+              "evidence": "17 Vodafone Red %15 31 Aralık 2026",
+              "conditions": ""
+            },
+            {
+              "operator": "Lumicle",
+              "kind": "",
+              "method": "percent",
+              "unit": "%",
+              "value": 10.0,
+              "start": "",
+              "end": "",
+              "slide": 3,
+              "evidence": "20 Lumicle Tak-Başlat % 10 31 Aralık 2026",
+              "conditions": ""
             }
           ]
         },
         "status": "changed",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
-        "changedAt": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
+        "changedAt": "2026-12-27T23:03:31+03:00",
         "priorEvidence": "📣2026 Aralık Yıl Sonu İndirim ve Kampanyaları tek sayfada. Kampanya ve indirimlerin güncel durumu için ilgili şirketin uygulaması, web sitesi ve instagram hesaplarına mutlaka bakınız!…",
         "priorTerms": [],
         "priorStart": "",
@@ -2197,12 +2460,12 @@
         "postedAt": "2026-12-23T08:50:34+00:00",
         "signal": "review",
         "visual": {
-          "key": "cf6afebeca277f85aefd33b63b74b7fa4eba4590908e3ec16303318496adef82",
+          "key": "651e7e09a13eb9b0e2611a30cb52f0a143d29e6faef83b428a93b1bad47380c3",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -2224,12 +2487,12 @@
         "postedAt": "2026-12-23T08:41:29+00:00",
         "signal": "review",
         "visual": {
-          "key": "29b4d4ce98a5dc90c30a52792166bb24e3f7ab52d6776c7fccf3fda9af5b2ed7",
+          "key": "d54bf32293cfe04ff6fae904f65ded31f95b5703fd3ece5ed3c2245f4feb0ef9",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -2251,7 +2514,7 @@
         "postedAt": "2026-12-23T08:20:17+00:00",
         "signal": "review",
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:57:31+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -2273,12 +2536,12 @@
         "postedAt": "2026-12-23T07:00:22+00:00",
         "signal": "review",
         "visual": {
-          "key": "17e114e83552e2ebba7aa3906673830d6b7e210adc64123efa27fb83ff53bc38",
+          "key": "048c2d5d9a559c65d429f3ebae228c2633a253349e3d18e31570687956f14caa",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -2303,12 +2566,12 @@
         "postedAt": "2026-12-22T14:46:05+00:00",
         "signal": "text",
         "visual": {
-          "key": "c255d3951dee36c6303ec4cbf3436f17cf2f229ea7e5745655ad7a03c97ccb50",
+          "key": "e952982c669616303405dfefc7fcf739ebf5356971282a86518bf34f39cba462",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -2334,12 +2597,12 @@
         "postedAt": "2026-12-22T14:39:34+00:00",
         "signal": "text",
         "visual": {
-          "key": "29b41dbb1a0206625a7c08505b2886d743287913b331e03143c36829bb2a3348",
+          "key": "cf4defd61e8df9c49741b1babae988c18615c2ec0e627590c1d5bbf606991cec",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -2361,12 +2624,12 @@
         "postedAt": "2026-12-22T14:17:56+00:00",
         "signal": "review",
         "visual": {
-          "key": "86126169f03f609ff5cbbdc16634e7ab384b08e5f4bbb277c0a2778905ae5dd8",
+          "key": "5e5da4ce2caf229b18e1f9b04981ed7beaa653dc9286ab33daf2f790368639f4",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -2388,7 +2651,7 @@
         "postedAt": "2026-12-22T14:16:39+00:00",
         "signal": "review",
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:57:31+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -2410,12 +2673,12 @@
         "postedAt": "2026-12-22T07:41:08+00:00",
         "signal": "text",
         "visual": {
-          "key": "acaf401868babad7325f6401aef97e99a4da6bab97e6be926aa9801a995b9cdd",
+          "key": "f126f0c347b56af16ddec1149f7e4a3b8efdddced41dd3f2c326d4167a1d68f4",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -2444,12 +2707,12 @@
         "postedAt": "2026-12-22T06:52:27+00:00",
         "signal": "text",
         "visual": {
-          "key": "c002788360cb48abd31f8f21516327eb05851853aa24bf187b3de7c5859000f8",
+          "key": "e986afdda69252d204d5aa4c59216754425c5c97f5955fb19c0637375683df4a",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -2471,12 +2734,12 @@
         "postedAt": "2026-12-21T17:00:09+00:00",
         "signal": "review",
         "visual": {
-          "key": "d245cbcc597299d7f579bc6ba4188286dcfc4f8a4d2e4fb1efb3e47d66e5c172",
+          "key": "94b5580ea011d6ed8dc6f021ebb5d957876c075567e2672ca9429e8f3158c263",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -2498,12 +2761,12 @@
         "postedAt": "2026-12-21T16:02:20+00:00",
         "signal": "review",
         "visual": {
-          "key": "0ea2f365b4f660a11253eb7a7ba1c521137d83b901080b309735c03be83a2cc7",
+          "key": "8830ae50f8cb5d3ac8f484ead5b194787b1ee9811de47a8790df7540d82eae60",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -2527,7 +2790,7 @@
         "postedAt": "2026-12-21T15:38:06+00:00",
         "signal": "text",
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -2549,12 +2812,12 @@
         "postedAt": "2026-12-21T14:16:13+00:00",
         "signal": "text",
         "visual": {
-          "key": "477fd6a5f2d58c342ac3cd615c782889cb55f815dab90fa53f6f214b3eb819ef",
+          "key": "34af60e8a6a8c10807314bb66772721a8b078972eb86135e94a86bda00afca17",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -2578,12 +2841,12 @@
         "postedAt": "2026-12-21T10:54:23+00:00",
         "signal": "text",
         "visual": {
-          "key": "6237ce1a8b2419abf4200aed61139829e6ebac0174d4dff4c0471e5377412e85",
+          "key": "f58d46ea07d00febe260d6dd36e5a41ab321dbbdfc6ea5a0c47523322b061e15",
           "status": "partial",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -2607,7 +2870,7 @@
         "postedAt": "2026-12-21T08:45:28+00:00",
         "signal": "text",
         "visual": {
-          "key": "6519a7f258634e671bca611c95a9d16aad226aa0b2323186eebae6d8558b1f08",
+          "key": "cdf9f00ff3c2433c36122cbf33dc34728abc53189bcc38ff73571912b16bddc0",
           "status": "ok",
           "rows": [
             {
@@ -2625,7 +2888,7 @@
           ]
         },
         "status": "changed",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:57:31+03:00",
         "priorEvidence": "Zes'ten en uzun gecede seçili istasyonlarda %21 indirim ❗ Kampanya, 21 Aralık 2026 21:00 – 22 Aralık 2026 08:00 tarihleri arasında Zes’in kampanyaya dahil lokasyonlarında…",
         "priorTerms": [
@@ -2649,7 +2912,7 @@
         "postedAt": "2026-12-21T08:41:10+00:00",
         "signal": "review",
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:57:31+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -2671,7 +2934,7 @@
         "postedAt": "2026-12-21T08:21:42+00:00",
         "signal": "review",
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -2695,7 +2958,7 @@
         "postedAt": "2026-12-21T07:57:15+00:00",
         "signal": "text",
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -2717,12 +2980,12 @@
         "postedAt": "2026-12-21T07:06:42+00:00",
         "signal": "text",
         "visual": {
-          "key": "0b3c60eb83562440b831a21bc30c739974891aed8d0d5e631957f4dbe16eaa2a",
+          "key": "1050c4449fb12c18e5ecd150c98dce98a94284dfec6be96cec59df3179279a8e",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -2744,12 +3007,12 @@
         "postedAt": "2026-12-21T06:50:46+00:00",
         "signal": "review",
         "visual": {
-          "key": "722d59cc491528aca2e249edc0adfbd969008f0b49ef29fa871805e737c5285f",
+          "key": "31ce303b554bc79dc2f990165e36e3f3d204183cf27c231208fa7ae46cae82e7",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -2774,12 +3037,12 @@
         "postedAt": "2026-12-20T12:17:33+00:00",
         "signal": "text",
         "visual": {
-          "key": "afcb1685875f20a8964fd273c15baa696d2f04a8c5f69223a5bee6a240c047f5",
+          "key": "50f2f9a19071772ec35544a1147d8e4ef369a5ffc91bdabf96ef7acf49b9cabb",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -2804,26 +3067,13 @@
         "postedAt": "2026-12-19T16:54:27+00:00",
         "signal": "text",
         "visual": {
-          "key": "a2945914fb0f83df12e5df137cfc9942ad8b3d64b952e6b4e32f7f2c415c7e38",
+          "key": "26163d1f29966345ce4d90448a0304dfc13e063c0c4114bc2092a74cb3719abf",
           "status": "ok",
-          "rows": [
-            {
-              "operator": "",
-              "kind": "",
-              "method": "percent",
-              "unit": "%",
-              "value": 15.0,
-              "start": "",
-              "end": "",
-              "slide": 1,
-              "evidence": "26010 %15",
-              "conditions": ""
-            }
-          ]
+          "rows": []
         },
         "status": "changed",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
-        "changedAt": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
+        "changedAt": "2026-12-27T23:03:31+03:00",
         "priorEvidence": "K-Şarj bu pazar günü de indirimli ! 20 Aralık pazar günü Tüm K-Şarj AC-DC istasyonlarında: AC: 8,15 TL DC:9,90 TL Firma yalnızca Kayseri ilinde hizmet…",
         "priorTerms": [
           "8,15 TL",
@@ -2847,7 +3097,7 @@
         "postedAt": "2026-12-19T13:34:07+00:00",
         "signal": "review",
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -2869,12 +3119,12 @@
         "postedAt": "2026-12-19T10:53:26+00:00",
         "signal": "text",
         "visual": {
-          "key": "ed2d4d3df561fc7f38a279d4cfd472e1930a7711b5607227b5f5ef1cf7cc9a0b",
+          "key": "93df039efc026de560cea9483ef0fd19acf0303eb871460af24c78b65f25d0c4",
           "status": "partial",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -2896,12 +3146,12 @@
         "postedAt": "2026-12-18T17:00:12+00:00",
         "signal": "text",
         "visual": {
-          "key": "ac0163f9d27355bc256b85e817a4fdae72acbf54d3e3d5b43c09de53cfb3dca7",
+          "key": "a7986ae1fe7bf5ee8abd564a1ff6c8a48b21bf926c282e4ab0056d16544f4372",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -2925,7 +3175,7 @@
         "postedAt": "2026-12-18T15:11:57+00:00",
         "signal": "text",
         "visual": {
-          "key": "b8e7a9a9d54a018df0a578fb4d3fb0ad492f1e4a790c0c927170d9033a8323b6",
+          "key": "a0607002f469b0fc35c983737b635b398677fcf979806e8e7ff41eed2f0f706a",
           "status": "ok",
           "rows": [
             {
@@ -2934,8 +3184,8 @@
               "method": "percent",
               "unit": "%",
               "value": 25.0,
-              "start": "2026-12-16",
-              "end": "2027-01-31",
+              "start": "",
+              "end": "",
               "slide": 2,
               "evidence": "%25 indiri",
               "conditions": ""
@@ -2946,8 +3196,8 @@
               "method": "percent",
               "unit": "%",
               "value": 25.0,
-              "start": "2026-12-16",
-              "end": "2027-01-31",
+              "start": "",
+              "end": "",
               "slide": 2,
               "evidence": "ç Her Pazar Sarjda %25 indirim",
               "conditions": ""
@@ -2958,11 +3208,11 @@
               "method": "percent",
               "unit": "%",
               "value": 25.0,
-              "start": "2026-12-16",
-              "end": "2027-01-31",
+              "start": "",
+              "end": "",
               "slide": 2,
               "evidence": "Zeplin'de Her Pazar Şarjda %25 İndirim",
-              "conditions": "31 Ocak 2027 tarihine kadar geçerli"
+              "conditions": ""
             },
             {
               "operator": "",
@@ -2970,8 +3220,8 @@
               "method": "percent",
               "unit": "%",
               "value": 25.0,
-              "start": "2026-12-16",
-              "end": "2027-01-31",
+              "start": "",
+              "end": "",
               "slide": 2,
               "evidence": "Zeplin istasyonlarında %25 indirim uygulanır.",
               "conditions": ""
@@ -2979,8 +3229,8 @@
           ]
         },
         "status": "changed",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
-        "changedAt": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
+        "changedAt": "2026-12-27T23:03:31+03:00",
         "priorEvidence": "ChargeSquare , Zeplin Pazar günleri için şarj kampanyası ! Her pazar Zeplin’de şarjınıza %25 indirim ⚡ 16 Aralık 2026–31 Ocak 2027 arasında, ChargeSquare üzerinden şarj…",
         "priorTerms": [
           "%25"
@@ -3003,12 +3253,12 @@
         "postedAt": "2026-12-18T13:08:51+00:00",
         "signal": "review",
         "visual": {
-          "key": "4df9d5ef52c18f0ff0bae43642e639e3ae4a42d774903531e109bf0adbfa50c7",
+          "key": "f7217e9908b3baae38867d0323c8c0566439f7e04be5a16e34bd2dacc1d6720e",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -3032,7 +3282,7 @@
         "postedAt": "2026-12-18T12:05:25+00:00",
         "signal": "text",
         "visual": {
-          "key": "fec2e7a9f944651f30ce606d102a17a4deadf2a19387ad22b87c83a8a36bbd82",
+          "key": "51f7f1a30f3ee47d2b0df6814cc5b0c19e16185d3e126b8d4666e9c30b86651c",
           "status": "ok",
           "rows": [
             {
@@ -3050,7 +3300,7 @@
           ]
         },
         "status": "changed",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:57:31+03:00",
         "priorEvidence": "chargesquare uygulamasında Her pazar Zeplin'de yapacağınız AC ve DC şarjınıza %25 indirim⚡ 🗓️16 Aralık 2026-31 Ocak 2027 arasında, ChargeSquare üzerinden şarj edilebilen tüm Zeplin istasyonlarında…",
         "priorTerms": [
@@ -3074,7 +3324,7 @@
         "postedAt": "2026-12-18T11:17:28+00:00",
         "signal": "review",
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:57:31+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -3096,12 +3346,12 @@
         "postedAt": "2026-12-18T07:48:53+00:00",
         "signal": "review",
         "visual": {
-          "key": "9b9fe387fdf7fa1f917c3fd7a7c604b6ac16a64a7c58aba9009fb03472794945",
+          "key": "3a17425e0ea5416fec492562e425e4440e1d00c1b98a1de677bebe8f44933efc",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -3123,12 +3373,12 @@
         "postedAt": "2026-12-18T07:45:36+00:00",
         "signal": "review",
         "visual": {
-          "key": "4625bc96f340aa694e34f1abdc33f0ddcf53ff090852893ca623a3f69e4b65ca",
+          "key": "1515ab3cc499689ba65920538d28cfd355ba2c9f90e0aab06ad321b78d2f65c2",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -3150,12 +3400,12 @@
         "postedAt": "2026-12-17T14:41:10+00:00",
         "signal": "review",
         "visual": {
-          "key": "492d3aef11ad671762d1666c6f51b1e4e893129d9af8d0c8f8ba4caae5a86595",
+          "key": "07fdbe9ef811848bba46f48725fa1d4a56e7a10a0c4caa722bf6a3bdfc495f95",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -3179,12 +3429,12 @@
         "postedAt": "2026-12-17T14:08:44+00:00",
         "signal": "text",
         "visual": {
-          "key": "31a0117d91ffe65dde88668b9f5a1bf74cb1c6fca4fc258c3113c68d25187527",
+          "key": "eb9930ac4526d25fe923e2bfecef078419bdd9ffb6d7b7764c3593b983888628",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -3206,12 +3456,12 @@
         "postedAt": "2026-12-17T12:01:20+00:00",
         "signal": "review",
         "visual": {
-          "key": "e4c4ae7d4c8c33e5fdf1638f283450f7db6955094c059087c097722a6df2ee09",
+          "key": "47c19ebb70dddf08435ec47aaf79330532b0f8681333d1c8c1e7e18a1e8f1c4a",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -3233,7 +3483,7 @@
         "postedAt": "2026-12-17T11:02:00+00:00",
         "signal": "review",
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -3255,7 +3505,7 @@
         "postedAt": "2026-12-17T07:39:00+00:00",
         "signal": "review",
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -3277,7 +3527,7 @@
         "postedAt": "2026-12-17T07:21:14+00:00",
         "signal": "review",
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -3299,7 +3549,7 @@
         "postedAt": "2026-12-17T07:20:41+00:00",
         "signal": "review",
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -3321,7 +3571,7 @@
         "postedAt": "2026-12-17T07:20:09+00:00",
         "signal": "review",
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -3343,7 +3593,7 @@
         "postedAt": "2026-12-17T05:20:26+00:00",
         "signal": "text",
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -3365,12 +3615,12 @@
         "postedAt": "2026-12-16T14:19:04+00:00",
         "signal": "review",
         "visual": {
-          "key": "28bab0e6989dc50bc412b6835ce4a6f08011605b6f77e5cf508705270316151f",
+          "key": "bd0ba1ec2a59ff97e61db50ba7479e8fcf2440d5511911aae676df824952a72e",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -3392,7 +3642,7 @@
         "postedAt": "2026-12-16T14:08:33+00:00",
         "signal": "review",
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -3414,7 +3664,7 @@
         "postedAt": "2026-12-16T13:00:47+00:00",
         "signal": "review",
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -3436,12 +3686,12 @@
         "postedAt": "2026-12-16T12:49:44+00:00",
         "signal": "review",
         "visual": {
-          "key": "a7da6a19c237b3464778471d5ea074fa6d1eb3243cb3e05a0f682658cf0c35e5",
+          "key": "29f35a932d1ad7f112e236369b3e325bcd56e6ca0152f09ad0662f8e013311f0",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -3463,12 +3713,12 @@
         "postedAt": "2026-12-16T10:49:13+00:00",
         "signal": "review",
         "visual": {
-          "key": "f60f17bd93ea5ea0624ca9cb9df36ff49e528d08bf7c13a6d1b0060b95e1a1f5",
+          "key": "b95b4dfb86ed02fddf1ace3be3410b0bdc35cd88665ebea3ce2e1936bd3282a1",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -3490,7 +3740,7 @@
         "postedAt": "2026-12-16T10:33:15+00:00",
         "signal": "review",
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:57:31+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -3515,7 +3765,7 @@
         "postedAt": "2026-12-15T14:03:39+00:00",
         "signal": "text",
         "visual": {
-          "key": "07d8d7b61c05d6a04fec33af0afbcebc433db1cd8e40191fc71fd0b1b915699a",
+          "key": "e67dc5cc07f55f1e0c42e1da985783330e72b2cf3df104214040c79da5ac2958",
           "status": "ok",
           "rows": [
             {
@@ -3545,7 +3795,7 @@
           ]
         },
         "status": "changed",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:57:31+03:00",
         "priorEvidence": "Varr yeni uygulamasına özel şarj kampanyası ! 16-20 Aralık 2026 tarihlerinde tüm Varr AC-DC istasyonlarında: AC: 8.90 TL DC: 9,90 TL olarak uygulanacaktır. İndirim için…",
         "priorTerms": [
@@ -3573,7 +3823,7 @@
         "postedAt": "2026-12-15T13:10:03+00:00",
         "signal": "text",
         "visual": {
-          "key": "e03c4bfba5fffcbbfad8e454a5731a224e85aa90acb914fbed46c16a708216ee",
+          "key": "68537ebf7f804572ca09950f242d123434259610e437fc73db20edd1840459c7",
           "status": "ok",
           "rows": [
             {
@@ -3603,7 +3853,7 @@
           ]
         },
         "status": "changed",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:57:31+03:00",
         "priorEvidence": "Yeni yazılıma özel süper yıl sonu kampanyasına Varr mısın? 🗓️16-20 Aralık tarihleri arasında tüm DC istasyonlar 9,90 TL/kWh, AC istasyonlar 8,90 TL/kWh!",
         "priorTerms": [
@@ -3628,12 +3878,12 @@
         "postedAt": "2026-12-15T12:00:11+00:00",
         "signal": "text",
         "visual": {
-          "key": "c0dd8e00fdcd315701e03f4c97dbfdec8d2788fc7352b9ba9c7305b5814a8abf",
+          "key": "50564a55ad622220b941cbf3efd4808d2b4b8f941a0bb80a76dc08f451a4bc2c",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -3655,12 +3905,12 @@
         "postedAt": "2026-12-15T08:28:14+00:00",
         "signal": "review",
         "visual": {
-          "key": "0b216f08f9421e3b79ec4d96078fc3848eb06a957a6c55bfda94d672d2048d98",
+          "key": "ee379eed526f737d04ea6644c1544b4168560944ee86cc68d15d0a71f51dd288",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -3682,12 +3932,12 @@
         "postedAt": "2026-12-15T06:55:55+00:00",
         "signal": "review",
         "visual": {
-          "key": "ba92d6ca060a01988c05b5e79b02d7e1a0bf8cf9a6b936a7d412c9f82f3adbf0",
+          "key": "c83f65069aeb474312c2dd0c814d6dc3267adc59022363370853a6a11960fa50",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -3714,11 +3964,11 @@
         "postedAt": "2026-12-14T18:41:15+00:00",
         "signal": "text",
         "visual": {
-          "key": "bec9346be730c52bcc4dc01974b7bb75505622fe13fa1e3d4d2332eb1966ca97",
+          "key": "554caeb59ca8f36369115067ef57eb5bb8dfdf0afa38bd9173c678e21e7ee5e3",
           "status": "ok",
           "rows": [
             {
-              "operator": "Oncharge",
+              "operator": "",
               "kind": "",
               "method": "fixed",
               "unit": "TL/kWh",
@@ -3732,8 +3982,8 @@
           ]
         },
         "status": "changed",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
-        "changedAt": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
+        "changedAt": "2026-12-27T23:03:31+03:00",
         "priorEvidence": "Yeni yılın ışıkları, şarjınıza da avantaj katıyor! ✨⚡ 📍 Florentia Village | İstanbul ​Florentia Village İstanbul'da yeni yıla özel şarj indiriminden yararlanın! ​15 Aralık 2026…",
         "priorTerms": [
           "11 TL/kWh",
@@ -3762,12 +4012,12 @@
         "postedAt": "2026-12-14T18:19:12+00:00",
         "signal": "text",
         "visual": {
-          "key": "b83edd081b950a1becc65082f41d823555c71cdf1b710bcb6e0630410dbff8b1",
+          "key": "329d15dc40783f5fd1dddac0b03412cc29190b71d3110cff7002876d4bf4ba40",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -3792,12 +4042,12 @@
         "postedAt": "2026-12-14T17:47:14+00:00",
         "signal": "text",
         "visual": {
-          "key": "2527dbb07ed3eab87c31ab62ac1b3ee5f838d2693cd65154b79d7afad6040165",
+          "key": "1388b641223a248e4ae447a3bfba79d9ae6f5368dfe6d275f5d64f9ad1db2acd",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -3824,7 +4074,7 @@
         "postedAt": "2026-12-14T17:01:31+00:00",
         "signal": "text",
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -3846,12 +4096,12 @@
         "postedAt": "2026-12-14T13:16:00+00:00",
         "signal": "review",
         "visual": {
-          "key": "c24d90d5974f11349acfa12f054fcb048eeaf89a77648d98ee165969aef05e89",
+          "key": "6333300865f365bd250fd505e112ef7ef12b63fdc2e3ceace5de0f3c8effbdb8",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -3873,50 +4123,13 @@
         "postedAt": "2026-12-14T12:50:46+00:00",
         "signal": "review",
         "visual": {
-          "key": "a9fd796fd37a4605612c737e0f78947549e547236633f26fb42e285e2051dbaa",
+          "key": "4da6e92f1f0ef81638ddfebda7f7995fb108e6bd34e1fd94aacb0c9280f3aeef",
           "status": "ok",
-          "rows": [
-            {
-              "operator": "Lumicle",
-              "kind": "",
-              "method": "percent",
-              "unit": "%",
-              "value": 20.0,
-              "start": "",
-              "end": "",
-              "slide": 1,
-              "evidence": "ES Gm > ~=%20-%60 | 7",
-              "conditions": ""
-            },
-            {
-              "operator": "Lumicle",
-              "kind": "",
-              "method": "percent",
-              "unit": "%",
-              "value": 60.0,
-              "start": "",
-              "end": "",
-              "slide": 1,
-              "evidence": "ES Gm > ~=%20-%60 | 7",
-              "conditions": ""
-            },
-            {
-              "operator": "Lumicle",
-              "kind": "",
-              "method": "percent",
-              "unit": "%",
-              "value": 80.0,
-              "start": "",
-              "end": "",
-              "slide": 1,
-              "evidence": "-@- em > ~«20-%80",
-              "conditions": ""
-            }
-          ]
+          "rows": []
         },
         "status": "changed",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
-        "changedAt": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
+        "changedAt": "2026-12-27T23:03:31+03:00",
         "priorEvidence": "",
         "priorTerms": [],
         "priorStart": "",
@@ -3940,12 +4153,12 @@
         "postedAt": "2026-12-13T13:53:41+00:00",
         "signal": "text",
         "visual": {
-          "key": "c2a0b4eb815282e31a45d7e5d66c4b8bffdc2a64f010dd08faa5cd4284e78fa0",
+          "key": "5f5f517fd31ac33266f27ea3ca366673500078ecf3c982bb0a60d03c773a85d5",
           "status": "partial",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -3967,12 +4180,12 @@
         "postedAt": "2026-12-12T16:00:42+00:00",
         "signal": "review",
         "visual": {
-          "key": "1bb303008fad1d19965c8fe8089a645ea33ae48e5616fc99fd6250a541468f1c",
+          "key": "48aa265490487e021984cd695680ee487e797b8cea9fbad0a6365a1741eaba6a",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -3994,12 +4207,12 @@
         "postedAt": "2026-12-12T15:32:31+00:00",
         "signal": "review",
         "visual": {
-          "key": "07a7dbb81ced4785942e735a6fa9357714086d2a823b7574c05874e1aa384f15",
+          "key": "ea0317283f4a5d7241f89a1a4c01fc0a98d8f0f9c5f344b5f8d95525d2b00748",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -4026,12 +4239,12 @@
         "postedAt": "2026-12-12T12:43:19+00:00",
         "signal": "text",
         "visual": {
-          "key": "8db4bcddf9070ac75256cc7259ecdc9e15b67848f70f4e68cec2c3fc837c599d",
+          "key": "d5fd6c14c685ec0e71e35b4b32ab875033991434f7f6a795840ce66cf800042e",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -4053,12 +4266,12 @@
         "postedAt": "2026-12-11T17:00:12+00:00",
         "signal": "review",
         "visual": {
-          "key": "6d86f8d1c3b5c1a4b95d63b043600c191fd9b743f767bc80419fdf16ae7db6c5",
+          "key": "9154db9978b781fe0c6c752f4566f323b108f5a8c28e75089faee04f0abacaa1",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -4080,12 +4293,12 @@
         "postedAt": "2026-12-11T13:02:07+00:00",
         "signal": "review",
         "visual": {
-          "key": "a8bf11853e1cc8244b2293af677317e66a620fd6a065c7507b1b9a9992d14a39",
+          "key": "1291303470eb4c1bcf011cfbe5bf2bae6379be95a822ece5b19d6531032a989e",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -4107,7 +4320,7 @@
         "postedAt": "2026-12-11T12:27:55+00:00",
         "signal": "review",
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -4131,12 +4344,12 @@
         "postedAt": "2026-12-11T10:45:57+00:00",
         "signal": "text",
         "visual": {
-          "key": "ec13631088dc6eabd7db38becb523f0a0a5aa93493eb6d446f5fdd659ae526aa",
+          "key": "aa17e6a2ff31eae0ba8f1bb708cf592ada7d05534dbfe514deebdce79045eb4a",
           "status": "partial",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -4158,7 +4371,7 @@
         "postedAt": "2026-12-11T10:06:31+00:00",
         "signal": "review",
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -4193,12 +4406,12 @@
         "postedAt": "2026-12-11T07:55:24+00:00",
         "signal": "text",
         "visual": {
-          "key": "d28e7cac62e5ecb4ae074b0c0f8eaee6912697743f308bee6fd2dbdee97d792c",
+          "key": "bb4952c2edceaf296f77523cca39f6c5856dd9b0a934dc9225f4ccd82b0ec0b3",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -4231,7 +4444,7 @@
         "postedAt": "2026-12-10T17:24:35+00:00",
         "signal": "text",
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -4253,12 +4466,12 @@
         "postedAt": "2026-12-10T15:31:45+00:00",
         "signal": "review",
         "visual": {
-          "key": "8b811f082fe99ecb799693e1b12dc36c55adb2242a17f7e245958eff500cb05b",
+          "key": "669691f18794391f12f5800810035380c64a1e61ebea072426b255a7f8720b91",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -4280,7 +4493,7 @@
         "postedAt": "2026-12-10T11:48:30+00:00",
         "signal": "review",
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -4302,7 +4515,7 @@
         "postedAt": "2026-12-10T08:04:17+00:00",
         "signal": "review",
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -4324,7 +4537,7 @@
         "postedAt": "2026-12-10T06:57:18+00:00",
         "signal": "text",
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -4346,12 +4559,12 @@
         "postedAt": "2026-12-09T17:00:10+00:00",
         "signal": "review",
         "visual": {
-          "key": "dbded0216a910fc8c0cc2fbddd543b1d3f62d7e070ff10171e038c180c534440",
+          "key": "2bfb7ee05a150b8603838fee43d703a7897e948c529fe9c304141c8ca5a83da3",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -4376,12 +4589,12 @@
         "postedAt": "2026-12-09T15:53:56+00:00",
         "signal": "text",
         "visual": {
-          "key": "da8e8550acba28fd115afa78a1c149947c725095666c0991fd0811468006a3d4",
+          "key": "251865dba1d1ff59e4d4e624b60f9b2ebf47f2993b2770970222cb474e6158b2",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -4406,7 +4619,7 @@
         "postedAt": "2026-12-09T14:37:28+00:00",
         "signal": "text",
         "visual": {
-          "key": "8f73982c5230e79ceb671b334c397fe23f58a135cb6120260f731b54f035ef2a",
+          "key": "845734f0bd6813b9d5a299b8e04cac740ce57205724045714380e91d71c51637",
           "status": "ok",
           "rows": [
             {
@@ -4436,7 +4649,7 @@
           ]
         },
         "status": "changed",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:57:31+03:00",
         "priorEvidence": "Yıl Sonu Şarj Fırsatı Powerşarj’da! ⚡🚗 10 Aralık 2026 saat 00.00’dan 2 Ocak 2027 saat 00.00’a kadar tüm Powerşarj lokasyonlarında avantajlı şarj fiyatları sizi bekliyor!…",
         "priorTerms": [
@@ -4465,7 +4678,7 @@
         "postedAt": "2026-12-09T13:22:59+00:00",
         "signal": "text",
         "visual": {
-          "key": "b089e44ced7c61f8c0ce2bc26553e60a0ff655ec087d45fdbb72c919469d0d8e",
+          "key": "834418358f4db0dc218b6c9888d4e0647101c4c40b2c98a6ca87c41bda4d05ad",
           "status": "ok",
           "rows": [
             {
@@ -4483,7 +4696,7 @@
           ]
         },
         "status": "changed",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:57:31+03:00",
         "priorEvidence": "Trugo güncel indirimli şarj tarifesi ! Seçili DC istasyonlarda 14,98 TL yerine 12,00 TL. Trugo 14,98 TL olan DC şarj tarifesini seçili istasyonlarda %20 indirimle…",
         "priorTerms": [
@@ -4509,38 +4722,13 @@
         "postedAt": "2026-12-09T13:22:36+00:00",
         "signal": "review",
         "visual": {
-          "key": "24143a2a00cd44bc9728f0f01f9b1b529dd760415d06ceb9f4a5eef95d2cf0d2",
+          "key": "a3089934c48279a969a7d11ddc57189af0246a718bf26ef31b915c2484303e15",
           "status": "ok",
-          "rows": [
-            {
-              "operator": "Zes",
-              "kind": "",
-              "method": "percent",
-              "unit": "%",
-              "value": 10.0,
-              "start": "",
-              "end": "",
-              "slide": 1,
-              "evidence": "\\ Şarj SUresi(%10-%80/DC)",
-              "conditions": ""
-            },
-            {
-              "operator": "Zes",
-              "kind": "",
-              "method": "percent",
-              "unit": "%",
-              "value": 80.0,
-              "start": "",
-              "end": "",
-              "slide": 1,
-              "evidence": "\\ Şarj SUresi(%10-%80/DC)",
-              "conditions": ""
-            }
-          ]
+          "rows": []
         },
         "status": "changed",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
-        "changedAt": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
+        "changedAt": "2026-12-27T23:03:31+03:00",
         "priorEvidence": "",
         "priorTerms": [],
         "priorStart": "",
@@ -4561,12 +4749,12 @@
         "postedAt": "2026-12-09T12:44:16+00:00",
         "signal": "review",
         "visual": {
-          "key": "0c69924308c002875aa4006b3efa4edff7802d7ed6e62585a3bb35bfd8a394d4",
+          "key": "27215d5d42378aae9502f191ebe147abb6c74306714672171acf81529115e68a",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:57:31+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -4588,7 +4776,7 @@
         "postedAt": "2026-12-09T10:59:16+00:00",
         "signal": "review",
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -4616,7 +4804,7 @@
         "postedAt": "2026-12-08T17:37:43+00:00",
         "signal": "text",
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -4638,12 +4826,12 @@
         "postedAt": "2026-12-08T16:00:12+00:00",
         "signal": "review",
         "visual": {
-          "key": "ed7698843f769373b7eb7bd10f7e771cfeb81b168d578655075736196e66a7a0",
+          "key": "70b6d26591abcc5721870821fb16598a171b5335f13d1399e88444847ae0fae6",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -4665,12 +4853,12 @@
         "postedAt": "2026-12-08T14:16:21+00:00",
         "signal": "review",
         "visual": {
-          "key": "5afad546317b48de136c3e551ad188f7b55dc366ad2b3a334034134ccd261d27",
+          "key": "b1258805c10462e1cba5190a559132d564d8e2be72a32654b8aded88d283d16d",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -4692,26 +4880,13 @@
         "postedAt": "2026-12-08T13:42:35+00:00",
         "signal": "review",
         "visual": {
-          "key": "66156895c0fe03cd8037ef734d1d779bf1e06673dfb4d8ef125cee4021db6fcf",
+          "key": "db4de893849c96c84c82a0cd24f83bde108e559b7e27af2bfa1c511c2b861b25",
           "status": "ok",
-          "rows": [
-            {
-              "operator": "Otopriz",
-              "kind": "",
-              "method": "percent",
-              "unit": "%",
-              "value": 3.0,
-              "start": "",
-              "end": "",
-              "slide": 1,
-              "evidence": "AŞ ee eS lv %3;7 di vg et” \"ee } UU > | Gk",
-              "conditions": ""
-            }
-          ]
+          "rows": []
         },
         "status": "changed",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
-        "changedAt": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
+        "changedAt": "2026-12-27T23:03:31+03:00",
         "priorEvidence": "",
         "priorTerms": [],
         "priorStart": "",
@@ -4732,7 +4907,7 @@
         "postedAt": "2026-12-08T10:13:30+00:00",
         "signal": "text",
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -4754,7 +4929,7 @@
         "postedAt": "2026-12-07T14:49:26+00:00",
         "signal": "review",
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:57:31+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -4778,7 +4953,7 @@
         "postedAt": "2026-12-07T14:31:17+00:00",
         "signal": "text",
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -4800,12 +4975,12 @@
         "postedAt": "2026-12-07T13:00:11+00:00",
         "signal": "review",
         "visual": {
-          "key": "e9949f1ae030736b3f6621d2d40b3956f770ab324b5e30634293ff51b31c6ea8",
+          "key": "28109581daa2a381aa6e3402f9bbfeefce11e45aa575dc47a22a9052f31d1514",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -4827,12 +5002,12 @@
         "postedAt": "2026-12-07T11:05:09+00:00",
         "signal": "text",
         "visual": {
-          "key": "7c98f889e4687702871a2d5c048522f704ddabe4fa01202b49f04f73e827b72b",
+          "key": "668137c39093b4b53f7c830d6c5ed30dcada336dace8c935bdffe1a864000821",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -4854,12 +5029,12 @@
         "postedAt": "2026-12-07T09:34:47+00:00",
         "signal": "review",
         "visual": {
-          "key": "f6028c4f31a5e26d4c9e4ab71ecfda6e7b483f10cfdd7d47247f6f9f16f3612f",
+          "key": "4d0ffe2e15abf86dd3cac1ebe852a833fec9a8452a0e272e13b95908e1e7a9ba",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -4881,12 +5056,12 @@
         "postedAt": "2026-12-07T09:27:38+00:00",
         "signal": "review",
         "visual": {
-          "key": "e7ec5218ff5e233595fe3e44df869b596fb46a0ba12ab0fa9c7effcda2734b43",
+          "key": "dff3307215b6f10f3274717e6daf7f680fc1503c8e8096b042d6378909fab431",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -4908,7 +5083,7 @@
         "postedAt": "2026-12-07T06:56:58+00:00",
         "signal": "review",
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -4933,12 +5108,12 @@
         "postedAt": "2026-12-06T09:59:43+00:00",
         "signal": "text",
         "visual": {
-          "key": "9ba080a4c7b873d97fadee1a402e41c5b45596e18196404fd06302a33a5fecfe",
+          "key": "33fff9e956a35202d5e47516cb9a96a64a07d30e13e44a1a9a3332ba77065d75",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -4960,12 +5135,12 @@
         "postedAt": "2026-12-05T12:53:50+00:00",
         "signal": "review",
         "visual": {
-          "key": "fe451e1a6629759a42754a72f6bcdb85b4e18f714b51b7c80823f6b498a975de",
+          "key": "a6213d4d548a2ecbdcae95ab42c5c3d6c8d9f9336e7e7d12b39d4f92fedaa911",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -4987,7 +5162,7 @@
         "postedAt": "2026-12-05T11:44:48+00:00",
         "signal": "review",
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -5009,12 +5184,12 @@
         "postedAt": "2026-12-05T11:15:08+00:00",
         "signal": "review",
         "visual": {
-          "key": "506668c5cc2351fc0eb6d0bf7f81b8d54413b95189c171f289e63effb28213ed",
+          "key": "42ab55991c5181c4354a51c4572fbb36743192627c50abb6076fa983babdec1a",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -5039,7 +5214,7 @@
         "postedAt": "2026-12-05T09:29:05+00:00",
         "signal": "text",
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -5061,7 +5236,7 @@
         "postedAt": "2026-12-05T06:01:41+00:00",
         "signal": "review",
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -5083,12 +5258,12 @@
         "postedAt": "2026-12-04T17:36:05+00:00",
         "signal": "review",
         "visual": {
-          "key": "c5beadbe7988730f35084e1d51e895399c7fe9c7b8c2885f437a58dbf33a63a4",
+          "key": "656951c5d027ebe438e5b7dcfe2c043fdc3b0748c5e7269c902f35cab18fad31",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:57:31+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -5113,12 +5288,12 @@
         "postedAt": "2026-12-04T16:30:00+00:00",
         "signal": "text",
         "visual": {
-          "key": "756b5744c574bca5baf49e079158b84251aa0118c2b801862efdf7542527a591",
+          "key": "46a47179fd757fe1873735397dffe4a6b47c82fb7435beb898c8bb2b1702af04",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -5143,12 +5318,12 @@
         "postedAt": "2026-12-04T16:00:01+00:00",
         "signal": "text",
         "visual": {
-          "key": "cae227565ae4cd63e5c931c9b9a3456da0fc09842558ac79fafc0f20d8f23b08",
+          "key": "9adbdb5845947b15459c6556872166ef18bd2f92c1d3a034aef539b9dfa86eea",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -5175,7 +5350,7 @@
         "postedAt": "2026-12-04T15:30:02+00:00",
         "signal": "text",
         "visual": {
-          "key": "e31a30539ede3f5307422117d09425534bda3c6cc6702b5014e1f2722150cad1",
+          "key": "1c89188751d03f85997f67dfbceed399779795080b9d186f37f168d2e740f636",
           "status": "ok",
           "rows": [
             {
@@ -5205,7 +5380,7 @@
           ]
         },
         "status": "changed",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:57:31+03:00",
         "priorEvidence": "Halk Bankası, Paraf Aralık 2026 Şarj Kampanyası! Paraf Kredi Kartları: -Kampanya 1-31 Aralık 2026 tarihleri arasında geçerlidir. -Kampanya kapsamında yurt içi elektrikli araç şarj istasyonlarında…",
         "priorTerms": [
@@ -5237,12 +5412,12 @@
         "postedAt": "2026-12-04T15:00:05+00:00",
         "signal": "text",
         "visual": {
-          "key": "0a532fb688fed08964d83ddfd0fa1d93a2e9419fc7aacb8d47471c3c2fe73390",
+          "key": "429bccf0e76f5b97e0a898e6b27143554c9efc421353045e8a9c98bb5535b3b3",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -5264,7 +5439,7 @@
         "postedAt": "2026-12-04T14:30:25+00:00",
         "signal": "text",
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -5292,26 +5467,13 @@
         "postedAt": "2026-12-04T14:30:00+00:00",
         "signal": "text",
         "visual": {
-          "key": "df823e09ca216a6755ea3e7891fd9ba15760770b8a5b0e6567fb8f193e2689ef",
+          "key": "062fc4e8ce0a67deaf0733226db291e97290a4d408d1193d44036e790b15391c",
           "status": "ok",
-          "rows": [
-            {
-              "operator": "",
-              "kind": "",
-              "method": "",
-              "unit": "%",
-              "value": 20.0,
-              "start": "",
-              "end": "",
-              "slide": 2,
-              "evidence": "yapılacak her 400 TL ve üzeri ödeme tutarının % 20'si kadar, toplamda ise azami 500 TL",
-              "conditions": "» Kampanya katılımlı olup, sadece kampanyaya dahil elektrikli araç şarj istasyonlarından"
-            }
-          ]
+          "rows": []
         },
         "status": "changed",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
-        "changedAt": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
+        "changedAt": "2026-12-27T23:03:31+03:00",
         "priorEvidence": "İş Bankası Maximum Aralık ayı şarj kampanyası ! Katılmak için: -Maximum Mobil ve İşCep’te “Kampanyalar” bölümünden ilgili kampanyadaki “KATIL” butonuna tıklamanız yeterlidir. Katılımınızı kampanya dönemi…",
         "priorTerms": [
           "3.000 TL",
@@ -5338,12 +5500,12 @@
         "postedAt": "2026-12-04T12:53:22+00:00",
         "signal": "review",
         "visual": {
-          "key": "d69ba362e3d5a6684df00d1a211e0b6cecf50dd0c379a4f40f8284cf1f1b8631",
+          "key": "4c7bc72a9fcb5c5dfde1a5db4d06d51da409919c7b209575945cdc0a4bfb6be4",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -5365,7 +5527,7 @@
         "postedAt": "2026-12-04T08:10:05+00:00",
         "signal": "review",
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -5387,12 +5549,12 @@
         "postedAt": "2026-12-03T13:24:09+00:00",
         "signal": "review",
         "visual": {
-          "key": "6d4d8b79b73f0a1dc1e8e513f2976d49fb6d0e0fa23bf57ec5399fadecfaaefc",
+          "key": "79bd9bfe2709511e2181cd084e475d3fee662084e2667a6d25022c8aa78434f1",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -5414,12 +5576,12 @@
         "postedAt": "2026-12-03T12:26:10+00:00",
         "signal": "review",
         "visual": {
-          "key": "cd1163976aaf0d1207a4c0325be0c448277b39348f1bece8f0a10d494dcd6212",
+          "key": "31c08d8318a94cd9d75ef70d553cc8f56a0c9220ae12986c1aa62e1556aac0d5",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -5441,12 +5603,12 @@
         "postedAt": "2026-12-03T11:40:00+00:00",
         "signal": "review",
         "visual": {
-          "key": "5c3cd064acc4e107d1fad9104769ef51ebb3cc61cb35bbcd7dd27f08084d1f25",
+          "key": "44ea1b6529054170674256c59dd9ddd09bf4456d9c3b2ca48d2b4595baaf5a81",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -5468,7 +5630,7 @@
         "postedAt": "2026-12-03T10:16:00+00:00",
         "signal": "review",
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -5490,12 +5652,12 @@
         "postedAt": "2026-12-03T08:19:13+00:00",
         "signal": "review",
         "visual": {
-          "key": "a0843a1d9c88601fbf6f3703fe5ca8ea95c86a73b792cbb9ba8fdb0fddf5218a",
+          "key": "d59a80450dc00d1fab83cbcb9f90925ed1a601babe7c8d13731a52db1f90977e",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -5517,7 +5679,7 @@
         "postedAt": "2026-12-03T07:39:16+00:00",
         "signal": "review",
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -5539,12 +5701,12 @@
         "postedAt": "2026-12-03T07:05:12+00:00",
         "signal": "text",
         "visual": {
-          "key": "d9d89fbb9e3a8291343cef19af380559a07136d5d224f17e6fdc533acc7dbc1c",
+          "key": "063efd63e3262501988c1aa3b0a10a7cbe3facbd52d61c9ef2786f70ee1a8e5f",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -5568,26 +5730,13 @@
         "postedAt": "2026-12-03T06:40:11+00:00",
         "signal": "text",
         "visual": {
-          "key": "bc1e7ceda79d7cd8ebb94cd43e1db2fe6671f28520e145db2767028fd9355b6f",
+          "key": "b7f9c1b096ab742cc8d23364dd4cf01ea9d1d6ab0c57100b9f8e98ffcf2b077b",
           "status": "ok",
-          "rows": [
-            {
-              "operator": "Trugo",
-              "kind": "",
-              "method": "",
-              "unit": "%",
-              "value": 0.0,
-              "start": "2026-12-01",
-              "end": "2026-12-31",
-              "slide": 1,
-              "evidence": "- 44 0 00%,",
-              "conditions": ""
-            }
-          ]
+          "rows": []
         },
         "status": "changed",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
-        "changedAt": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
+        "changedAt": "2026-12-27T23:03:31+03:00",
         "priorEvidence": "Togg kullanıcılarına özel %20 indirim, Trugo autocharge özelliğinin aktif olduğu DC şarj cihazlarında aralık ayı boyunca devam ediyor. ​🔋🩵 ​​ ​ Kampanya hakkında bilmeniz gerekenler:…",
         "priorTerms": [
           "%20"
@@ -5610,12 +5759,12 @@
         "postedAt": "2026-12-02T15:46:06+00:00",
         "signal": "review",
         "visual": {
-          "key": "d78a22c412685aedf762ff877cfb028abf0181d9149932ee35815399d262a331",
+          "key": "d8caad4b1f084414c867d79eea4251e4528ee28bbddcf243f0011fdaa2849324",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -5637,26 +5786,13 @@
         "postedAt": "2026-12-02T14:48:43+00:00",
         "signal": "review",
         "visual": {
-          "key": "0ae09f4c70615cbdad5261fe9b25cfb1a99000326bd37f7fd4519ec9bb444ac7",
+          "key": "95ad971c8bd9a2118b172d9ae5bbe9bdc166506b700ede66a67f3668ec4a42c6",
           "status": "ok",
-          "rows": [
-            {
-              "operator": "POWERŞARJ",
-              "kind": "",
-              "method": "percent",
-              "unit": "%",
-              "value": 78.0,
-              "start": "",
-              "end": "",
-              "slide": 1,
-              "evidence": "7 / 78% 16,4 kwn/100 km Pe",
-              "conditions": ""
-            }
-          ]
+          "rows": []
         },
         "status": "changed",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
-        "changedAt": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
+        "changedAt": "2026-12-27T23:03:31+03:00",
         "priorEvidence": "",
         "priorTerms": [],
         "priorStart": "",
@@ -5677,12 +5813,12 @@
         "postedAt": "2026-12-02T14:37:16+00:00",
         "signal": "review",
         "visual": {
-          "key": "90728affe49ddebde81327cea2cf1134fbd8b33653f860bfeadf1c4686a573e3",
+          "key": "8f86e8fdf08946a1bb2129e609ba15a9351fa4984063b3f3cd7802639c3a0e2c",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:57:31+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -5704,12 +5840,12 @@
         "postedAt": "2026-12-02T12:46:27+00:00",
         "signal": "review",
         "visual": {
-          "key": "f9abcf13f2bc55b11d2d42c95ae5f7853b5645052d71d88855a3b1066e351762",
+          "key": "88e55159992d5246af1d71a89aaf09b48a3372b3424c657dbb2963859f0bb630",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -5733,7 +5869,7 @@
         "postedAt": "2026-12-02T08:20:18+00:00",
         "signal": "text",
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -5755,12 +5891,12 @@
         "postedAt": "2026-12-02T06:53:47+00:00",
         "signal": "text",
         "visual": {
-          "key": "85c730dffa1e63807420d1399a4bd835ca581f7b63668d7f7e00fd5a0f097d98",
+          "key": "22ecd0b3e104c3db21c9e1e80be3c6e1bbd32e27a3f5abe155c106371c412712",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -5782,7 +5918,7 @@
         "postedAt": "2026-12-01T13:22:37+00:00",
         "signal": "review",
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -5804,12 +5940,12 @@
         "postedAt": "2026-12-01T13:05:15+00:00",
         "signal": "review",
         "visual": {
-          "key": "39137a4ae41e9c23fa13dde22a4fdd8c6d2b6252987a84931be04717871ec4b9",
+          "key": "f6c04d6092cd9aadcb208223bb6e46970d059357e583b78f5441e32391459a93",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -5831,12 +5967,12 @@
         "postedAt": "2026-12-01T12:09:04+00:00",
         "signal": "review",
         "visual": {
-          "key": "62d960def1ece2d8703d2215cc0fa7ec5052a93d66fdcf6633d3350f6f691890",
+          "key": "322468b51219bd3f70d7ad66c036a9269d4cce17d8ceb501aac506b9228cb4f1",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -5858,7 +5994,7 @@
         "postedAt": "2026-12-01T08:42:14+00:00",
         "signal": "review",
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -5880,7 +6016,7 @@
         "postedAt": "2026-11-30T13:51:39+00:00",
         "signal": "review",
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -5902,7 +6038,7 @@
         "postedAt": "2026-11-30T12:46:20+00:00",
         "signal": "review",
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -5924,7 +6060,7 @@
         "postedAt": "2026-11-30T07:02:37+00:00",
         "signal": "review",
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -5946,7 +6082,7 @@
         "postedAt": "2026-11-30T06:57:45+00:00",
         "signal": "review",
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -5970,12 +6106,12 @@
         "postedAt": "2026-11-29T16:57:50+00:00",
         "signal": "text",
         "visual": {
-          "key": "bab108db677d807cbfdebf970b0260f114c9fbef239eaae386052a61ea8b84d3",
+          "key": "7f0a91e4c2abd6ddcf3b6602b81db814322af17061a471fed245e850f4f6f03a",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -5997,12 +6133,12 @@
         "postedAt": "2026-11-29T06:50:39+00:00",
         "signal": "review",
         "visual": {
-          "key": "a5b908259a1c11f4c0d8346e6161d177968fab4cd24d2c97631095f43dbe8ea4",
+          "key": "c3f6edc8f6b3559f76a34a924c6dcb33cf187458f01f8a18042971d5a3f4b0b0",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -6024,7 +6160,7 @@
         "postedAt": "2026-11-28T16:01:24+00:00",
         "signal": "review",
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -6046,12 +6182,12 @@
         "postedAt": "2026-11-28T12:31:06+00:00",
         "signal": "review",
         "visual": {
-          "key": "735415eaa85051757fecf9b431141d20d834a606b1391d4f09e5191a21ab5fd5",
+          "key": "338353bbd6793498506365e99ae36ac45284be32e4c7e595292a28f80bf629a6",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -6079,12 +6215,12 @@
         "postedAt": "2026-11-27T14:29:45+00:00",
         "signal": "text",
         "visual": {
-          "key": "a30684120e2af5e0f113de41769d0f7c1d2d3037e7557cd57b85f653b050b356",
+          "key": "a09537e442927ea08f4650d8044d07522a8a351256e416ac25c91f11e946e047",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -6106,12 +6242,12 @@
         "postedAt": "2026-11-27T14:04:25+00:00",
         "signal": "review",
         "visual": {
-          "key": "ee7ed343915e76ba306f3f9191e0e5ed2b03bd2545bb93647d3c1d1f3a157cd5",
+          "key": "f679daf17c8ada7fa0a5e1c56cd00a222ce7d9d50803278f4e8331218796fe29",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -6133,7 +6269,7 @@
         "postedAt": "2026-11-27T09:12:17+00:00",
         "signal": "review",
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:57:31+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -6155,12 +6291,12 @@
         "postedAt": "2026-11-27T06:00:08+00:00",
         "signal": "review",
         "visual": {
-          "key": "fc122a8b78926163cb2de05839020d66dbfc2f2674184f1cd4919fd831f64b08",
+          "key": "210b36348591ce475414ba2162e78ddd6344df2d1457ffcbfeebf903ae0f9cb7",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -6182,12 +6318,12 @@
         "postedAt": "2026-11-26T14:04:52+00:00",
         "signal": "review",
         "visual": {
-          "key": "171b81f831d4ff28042b72ea8590a7a0cda55cd4b0cf9762c27b268557897d54",
+          "key": "0eb2ae94f6b98c69e37b75544c7ffad9acfb6a6346043fe178e49ea2925f328f",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -6209,12 +6345,12 @@
         "postedAt": "2026-11-26T12:58:38+00:00",
         "signal": "review",
         "visual": {
-          "key": "c3d014c0628eb2fdb94588b95b03d1eb0e60269bd10d7191da63c0680c056091",
+          "key": "c5a997ec751c50b5075baf2d97898ecdb840884376e18997da1824bdf3dbc86b",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -6236,7 +6372,7 @@
         "postedAt": "2026-11-26T12:58:02+00:00",
         "signal": "review",
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -6258,12 +6394,12 @@
         "postedAt": "2026-11-26T10:58:25+00:00",
         "signal": "review",
         "visual": {
-          "key": "26479a1f6332b6db606f8f143c1df7be0d8f58516b46f197dd9c4e18ca455577",
+          "key": "241fff7c71475180279e5be1d53f6ea1f64fb3abfda46f8429e539bcad599a58",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -6285,26 +6421,13 @@
         "postedAt": "2026-11-26T10:00:28+00:00",
         "signal": "review",
         "visual": {
-          "key": "82e55474d1abac561d2a7bfda9ea9205fe116fe37062f4747787701f711b4d89",
+          "key": "466fd06e2d6e58a70341c7b887d5aa62839684776e0c90b686e2e4e3dac316e3",
           "status": "ok",
-          "rows": [
-            {
-              "operator": "wat mobilite",
-              "kind": "",
-              "method": "percent",
-              "unit": "%",
-              "value": 7.0,
-              "start": "",
-              "end": "",
-              "slide": 1,
-              "evidence": "7% ek a (Gİ",
-              "conditions": ""
-            }
-          ]
+          "rows": []
         },
         "status": "changed",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
-        "changedAt": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
+        "changedAt": "2026-12-27T23:03:31+03:00",
         "priorEvidence": "",
         "priorTerms": [],
         "priorStart": "",
@@ -6327,7 +6450,7 @@
         "postedAt": "2026-11-26T09:03:26+00:00",
         "signal": "text",
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:57:31+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -6349,12 +6472,12 @@
         "postedAt": "2026-11-26T08:32:17+00:00",
         "signal": "review",
         "visual": {
-          "key": "5ed8bd251348a6e1bf207fcac2d4fc693fe514690627ca1a5a6853180dfa379b",
+          "key": "6b1c0f3bf9f56a9922eeb9710575b79e2c353c80b320ded0aa1b3712d4cc0e6b",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -6376,12 +6499,12 @@
         "postedAt": "2026-11-25T14:04:46+00:00",
         "signal": "review",
         "visual": {
-          "key": "caa76d71d0eeb1c324963c15f9f1610cb782319285109bdd94b7232edff9c3b2",
+          "key": "a8931e8ec20ccc0b56817b656d220793b3e2f22a86abbea297142dd3bd2746b4",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -6403,12 +6526,12 @@
         "postedAt": "2026-11-25T07:24:44+00:00",
         "signal": "text",
         "visual": {
-          "key": "829a709dacd63a2c7f107e0a6968cf546f18ca9e1c922f15a052b82b319e23c7",
+          "key": "313acd0882a7ced2ca154966f692735a321edf1a147cb5508f5ab946051296c8",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -6430,12 +6553,12 @@
         "postedAt": "2026-11-24T15:08:55+00:00",
         "signal": "review",
         "visual": {
-          "key": "cfffe9c72360a2f53fae2502dfeedaef5226e9b025a78433225b63e7455411b6",
+          "key": "1ce22db0ac7a2ac4b5aaa22be9bb84197552e3828940bbc33ad8a52a47d6fe73",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -6457,7 +6580,7 @@
         "postedAt": "2026-11-24T07:35:17+00:00",
         "signal": "review",
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:57:31+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -6479,12 +6602,12 @@
         "postedAt": "2026-11-24T07:03:07+00:00",
         "signal": "review",
         "visual": {
-          "key": "4d4610f68e5f6fee654e0f88d8be585a7cfe8e1c329880553d26e8321e374b02",
+          "key": "c7669dda591e2b51972d51cd859c83f31bf68a638a4d7e705a9540f3ab274bef",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -6506,12 +6629,12 @@
         "postedAt": "2026-11-24T06:08:35+00:00",
         "signal": "review",
         "visual": {
-          "key": "9ce3d85fd379afc56a4869eb4b22118908b591be0dcd07ee2bc208bb8dca4342",
+          "key": "146e4b3c1b69b6789c336b26e215cc0b4d1834410a06f5b65b818a4aaa705eed",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -6533,12 +6656,12 @@
         "postedAt": "2026-11-24T05:48:31+00:00",
         "signal": "review",
         "visual": {
-          "key": "36bfac151a73ba16fd3657ac099d10fe278d44f38d9043f2cb0513f04d30fc4e",
+          "key": "b4bbbc459b2ae9423c2d158af1515396d309c3278b9834ba9c824c5e1199560e",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -6560,12 +6683,12 @@
         "postedAt": "2026-11-23T16:00:13+00:00",
         "signal": "review",
         "visual": {
-          "key": "6d3560f0d9ff612f66f7a9657ecf8c3fac7af57eafd6f5ab76db75e6dc92f3e4",
+          "key": "4280d7e1a46a339e5616d629da759ed4e50f3f326e92b6fdc27c48615820d9cb",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -6587,12 +6710,12 @@
         "postedAt": "2026-11-23T14:35:00+00:00",
         "signal": "review",
         "visual": {
-          "key": "cb4086fdd253d22fb9328642fde6bc6fd3e603a67c0a8fffe4023ee074796822",
+          "key": "05e0dc5ef7746e5fef716c8a855665bee6de64faef0ad6a113b36b0a4d43264f",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -6617,7 +6740,7 @@
         "postedAt": "2026-11-23T14:34:40+00:00",
         "signal": "text",
         "visual": {
-          "key": "681753c88710295d531944030e078367876c931808b84084297c0554b680b846",
+          "key": "b28d2f36f8b131a2cb395f6113792b55af1b66735a8ae0dd25324197b7882b9a",
           "status": "ok",
           "rows": [
             {
@@ -6635,7 +6758,7 @@
           ]
         },
         "status": "changed",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:57:31+03:00",
         "priorEvidence": "Voltrun kullanıcılarına Memolax’ta %15 indirim! 🎁 Tüm Memolax araç bakım ürünlerinde %15 indirim fırsatı Voltrun kullanıcılarını bekliyor! Üstelik 1.000 TL üzerindeki alışverişlerde ücretsiz kargo avantajı…",
         "priorTerms": [
@@ -6660,12 +6783,12 @@
         "postedAt": "2026-11-23T13:06:20+00:00",
         "signal": "review",
         "visual": {
-          "key": "f63ce7daa2c668da9d6a759ad84989832a28e86b979078bda26674db22b4a2bf",
+          "key": "39b903dabf6723c2cbeea3a21d20f7c40f30249b5465c42f631c978155aa2511",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -6690,12 +6813,12 @@
         "postedAt": "2026-11-23T13:02:56+00:00",
         "signal": "text",
         "visual": {
-          "key": "32dbea7cb3d2afb5a3bf62e6d7c41ef37dbc3e08aa850a1f1158251e207294de",
+          "key": "405848ca84d78c42e9fa458d634cbf01d562e84e420de7701eca977156e3f5e7",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
@@ -6717,12 +6840,12 @@
         "postedAt": "2026-11-23T10:54:07+00:00",
         "signal": "text",
         "visual": {
-          "key": "786594ab6d7ca67e6e6d7f51330447b7039666bb765a822df24e280f67b0dfae",
+          "key": "be81124b0111f28d8d5952ccc3604385c86c336b06172449f117d055aefb8eef",
           "status": "ok",
           "rows": []
         },
         "status": "new",
-        "lastSeen": "2026-12-27T22:57:31+03:00",
+        "lastSeen": "2026-12-27T23:03:31+03:00",
         "changedAt": "2026-12-27T22:26:19+03:00",
         "priorEvidence": "",
         "priorTerms": [],
