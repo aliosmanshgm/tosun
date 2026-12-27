@@ -1,0 +1,798 @@
+{
+  "version": 1,
+  "scannedAt": "2026-12-27T22:19:32+03:00",
+  "sources": [
+    {
+      "operator": "Trugo",
+      "url": "https://www.trugo.com.tr/",
+      "status": "ok",
+      "count": 1
+    },
+    {
+      "operator": "wat mobilite",
+      "url": "https://www.watmobilite.com/kampanyalar.html",
+      "status": "ok",
+      "count": 11
+    },
+    {
+      "operator": "Otopriz",
+      "url": "https://otopriz.com.tr/kampanyalar",
+      "status": "ok",
+      "count": 4
+    },
+    {
+      "operator": "Zes",
+      "url": "https://zes.net/tr/kampanyalar",
+      "status": "error",
+      "count": 0
+    },
+    {
+      "operator": "Aksa Şarj",
+      "url": "https://www.aksasarj.com.tr/tr/kampanyalar",
+      "status": "ok",
+      "count": 10
+    },
+    {
+      "operator": "Lumicle",
+      "url": "https://lumicle.com.tr/kampanyalar/",
+      "status": "error",
+      "count": 0
+    },
+    {
+      "operator": "Oncharge",
+      "url": "https://oncharge.com.tr/fiyatlar",
+      "status": "ok",
+      "count": 1
+    },
+    {
+      "operator": "GIOEV",
+      "url": "https://gioev.com/fiyatlandirma",
+      "status": "ok",
+      "count": 1
+    },
+    {
+      "operator": "POWERŞARJ",
+      "url": "https://tr.linkedin.com/company/powersarj",
+      "status": "ok",
+      "count": 1
+    },
+    {
+      "operator": "Eşarj",
+      "url": "https://esarj.com/",
+      "status": "error",
+      "count": 0
+    },
+    {
+      "operator": "En Yakıt",
+      "url": "https://www.enyakit.com.tr/",
+      "status": "partial",
+      "count": 2
+    },
+    {
+      "operator": "Voltrun",
+      "url": "https://www.voltrun.com/tr/kampanyalar",
+      "status": "error",
+      "count": 0
+    }
+  ],
+  "items": [
+    {
+      "id": "283dd44db2d9e36ab802b750",
+      "operator": "GIOEV",
+      "title": "Yılbaşında tüm DC şarjlar 10,99 TL/kWh.",
+      "url": "https://gioev.com/fiyatlandirma",
+      "evidence": "Yılbaşında tüm DC şarjlar 10,99 TL/kWh. Kampanya 24–31 Aralık 2026 tarihleri arasında tüm GIO EV istasyonlarındaki DC soketlerde geçerlidir. Yılbaşı Kampanyası Standarttan 2,74 TL/kWh uygun…",
+      "start": "2026-12-24",
+      "end": "2026-12-31",
+      "terms": [
+        "10,99 TL/kWh",
+        "2,74 TL/kWh"
+      ],
+      "fingerprint": "3073e95e2f0dd1bd547a3411caf4822e1382dd28fe9ebf66e19c15d0c02f4d12",
+      "status": "new",
+      "changedAt": "2026-12-27T22:19:32+03:00",
+      "lastSeen": "2026-12-27T22:19:32+03:00",
+      "priorEvidence": "",
+      "priorTerms": [],
+      "priorStart": "",
+      "priorEnd": ""
+    },
+    {
+      "id": "58a634fb9ca8dd154c07d99b",
+      "operator": "POWERŞARJ",
+      "title": "Yıl Sonu Şarj Fırsatı Powerşarj’da!",
+      "url": "https://tr.linkedin.com/company/powersarj",
+      "evidence": "Yıl Sonu Şarj Fırsatı Powerşarj’da! ⚡🚗 10 Aralık 2026 saat 00.00’dan 2 Ocak 2027 saat 00.00’a kadar tüm Powerşarj lokasyonlarında avantajlı şarj fiyatları sizi bekliyor!…",
+      "start": "2026-12-10",
+      "end": "2027-01-01",
+      "terms": [
+        "9,90 TL/kWh",
+        "10,90 TL/kWh"
+      ],
+      "fingerprint": "49935c5de6cb3e9ec43569982bcba1cf63fffe892e7e5b163ab36efbb4292968",
+      "status": "new",
+      "changedAt": "2026-12-27T22:19:32+03:00",
+      "lastSeen": "2026-12-27T22:19:32+03:00",
+      "priorEvidence": "",
+      "priorTerms": [],
+      "priorStart": "",
+      "priorEnd": ""
+    },
+    {
+      "id": "3ffbf0fc107f465e8ac40983",
+      "operator": "wat mobilite",
+      "title": "WAT’la Avantajı KATLA! Salı Mode ON!",
+      "url": "https://www.watmobilite.com/kampanyalar/watla-avantaji-katla-sali-mode-on",
+      "evidence": "WAT’la Avantajı KATLA! Ana Sayfa Kampanyalar Ana Sayfa Kampanyalar 15 11.2026 15 11.2026 Salı Mode ON! %10 İndirim Her Salı Seni Bekliyor! Kampanya Koşulları Kampanya,…",
+      "start": "2026-11-17",
+      "end": "2026-12-29",
+      "terms": [
+        "%10",
+        "400 TL",
+        "435 TL"
+      ],
+      "fingerprint": "c7547e5c06e873493afc7b38a64fcec4a6e54571b3c47284ca13b6738891648c",
+      "status": "new",
+      "changedAt": "2026-12-27T22:19:32+03:00",
+      "lastSeen": "2026-12-27T22:19:32+03:00",
+      "priorEvidence": "",
+      "priorTerms": [],
+      "priorStart": "",
+      "priorEnd": ""
+    },
+    {
+      "id": "2f68abf1149ba78c84672fcc",
+      "operator": "wat mobilite",
+      "title": "WAT Şarj HUB’ta Uçuran Fırsat",
+      "url": "https://www.watmobilite.com/kampanyalar/wat-sarj-hubta-ucuran-firsat",
+      "evidence": "WAT Şarj HUB’ta Uçuran Fırsat Ana Sayfa Kampanyalar Ana Sayfa Kampanyalar 24 10.2025 24 10.2025 29 Ekim Kampanyası WAT Mobilite Pegasus İş Birliği ile WAT…",
+      "start": "",
+      "end": "",
+      "terms": [
+        "29 kWh",
+        "400 TL",
+        "435 TL"
+      ],
+      "fingerprint": "43f8985d289c33d736dd39afe72093c1c5ab5d37bb9d89c8de3b46e9deb1dfbc",
+      "status": "new",
+      "changedAt": "2026-12-27T22:19:32+03:00",
+      "lastSeen": "2026-12-27T22:19:32+03:00",
+      "priorEvidence": "",
+      "priorTerms": [],
+      "priorStart": "",
+      "priorEnd": ""
+    },
+    {
+      "id": "f096ceed69d01e5ef53680bb",
+      "operator": "wat mobilite",
+      "title": "TokenFlex Kullanıcılarına Özel İndirim!",
+      "url": "https://www.watmobilite.com/kampanyalar/tokenflex-kullanicilarina-ozel-indirim",
+      "evidence": "TokenFlex Kullanıcılarına Özel İndirim! Ana Sayfa Kampanyalar Ana Sayfa Kampanyalar 15 12.2026 15 12.2026 WAT Mobilite × TokenFlex Kampanya Şartları Kampanya, 15.12.2026–31.01.2027 tarihleri arasında geçerlidir.…",
+      "start": "2026-12-15",
+      "end": "2027-01-31",
+      "terms": [
+        "%5",
+        "400 TL",
+        "435 TL"
+      ],
+      "fingerprint": "aaaca93a10f35d09ed7b8cd57622e5a736f9c087d6adfb7947ea51fe00c2eba6",
+      "status": "new",
+      "changedAt": "2026-12-27T22:19:32+03:00",
+      "lastSeen": "2026-12-27T22:19:32+03:00",
+      "priorEvidence": "",
+      "priorTerms": [],
+      "priorStart": "",
+      "priorEnd": ""
+    },
+    {
+      "id": "aa00d8faf53571b14804ca0e",
+      "operator": "Trugo",
+      "title": "Togg Sahiplerine Özel: Trugo DC Şarj İstasyonları'nda %20 İndirim",
+      "url": "https://www.trugo.com.tr/individual/news/togg-sahiplerine-ozel-trugo-dc-sarj-istasyonlarinda-percent20-indirim",
+      "evidence": "Bireysel corporate Kurumsal logo corporate TR language language language logo corporate language language Ana Sayfa Şarj Ağı Mobil Uygulama Sürdürülebilirlik SSS İletişim logo corporate language…",
+      "start": "",
+      "end": "",
+      "terms": [
+        "%20",
+        "%100"
+      ],
+      "fingerprint": "ddde3b6db3755c97ae08a8d7e6bd8d52dae2e137230bb2ab5d48123e864032f4",
+      "status": "new",
+      "changedAt": "2026-12-27T22:19:32+03:00",
+      "lastSeen": "2026-12-27T22:19:32+03:00",
+      "priorEvidence": "",
+      "priorTerms": [],
+      "priorStart": "",
+      "priorEnd": ""
+    },
+    {
+      "id": "60fe5762d98486d08ba6a900",
+      "operator": "En Yakıt",
+      "title": "Starbucks",
+      "url": "https://www.enyakit.com.tr/starbucks",
+      "evidence": "Avantajlar Ücretlendirme Filo Yönetimi GES TKPAY Miles&Smiles Shop&Miles Şarj Hizmeti En-ix Teknolojisi Nedir? Avantajlar Ücretlendirme Filo Yönetimi GES TKPAY Miles&Smiles Starbucks Shop&Miles En Yakıt X…",
+      "start": "",
+      "end": "",
+      "terms": [
+        "200 kWh",
+        "2.000 kWh"
+      ],
+      "fingerprint": "df212c3681cb1030db13a4009db67d51fea594538f8aa13e87fac634482e0046",
+      "status": "new",
+      "changedAt": "2026-12-27T22:19:32+03:00",
+      "lastSeen": "2026-12-27T22:19:32+03:00",
+      "priorEvidence": "",
+      "priorTerms": [],
+      "priorStart": "",
+      "priorEnd": ""
+    },
+    {
+      "id": "1681fb3303759d8a24b8bf8b",
+      "operator": "Otopriz",
+      "title": "Seçili İstasyonlarda %30 İndirim Aralık'ta da Devam Ediyor!",
+      "url": "https://otopriz.com.tr/kampanyalar/indirimli-istasyonlar/kampanya-detaylari",
+      "evidence": "Mobil Şarj Aracı HAKKIMIZDA ÜYELİK VE TARİFELER ÇÖZÜMLER Sürücüler İşletmeler Filolar Sürücüler İşletmeler Filolar ÇÖZÜMLER Sürücüler İşletmeler Filolar İŞ ORTAĞIM KAMPANYALAR İLETİŞİM HAKKIMIZDA ÜYELİK VE…",
+      "start": "",
+      "end": "",
+      "terms": [
+        "%30"
+      ],
+      "fingerprint": "0540244bd37375571c45a7fc7549f8349d2a3772db98027e9b6fa187980adfb4",
+      "status": "new",
+      "changedAt": "2026-12-27T22:19:32+03:00",
+      "lastSeen": "2026-12-27T22:19:32+03:00",
+      "priorEvidence": "",
+      "priorTerms": [],
+      "priorStart": "",
+      "priorEnd": ""
+    },
+    {
+      "id": "6fa0c621e36e6f550a9580b9",
+      "operator": "wat mobilite",
+      "title": "Pegasus & WAT BolPuan Kampanyası",
+      "url": "https://www.watmobilite.com/kampanyalar/pegasus-wat-bolpuan-kampanyasi",
+      "evidence": "Pegasus & WAT BolPuan Kampanyası Ana Sayfa Kampanyalar Ana Sayfa Kampanyalar 05 03.2026 05 03.2026 WAT Mobilite ve Pegasus iş birliği ile elektrikli araç kullanıcıları…",
+      "start": "",
+      "end": "",
+      "terms": [
+        "100 kWh",
+        "200 kWh",
+        "400 TL",
+        "435 TL"
+      ],
+      "fingerprint": "72749ef7b2ebcd03aa557a8f61b5d11c3615248647b3ee7991c66503203a6a6b",
+      "status": "new",
+      "changedAt": "2026-12-27T22:19:32+03:00",
+      "lastSeen": "2026-12-27T22:19:32+03:00",
+      "priorEvidence": "",
+      "priorTerms": [],
+      "priorStart": "",
+      "priorEnd": ""
+    },
+    {
+      "id": "360bf2d98398ad4cca088943",
+      "operator": "Aksa Şarj",
+      "title": "Pazar Belediyesi Sosyal Tesisleri’nde Hızlı Şarj Dönemi Başladı!",
+      "url": "https://www.aksasarj.com.tr/tr/kampanyalar",
+      "evidence": "Üstelik açılışa özel ilk ay boyunca %15 indirim fırsatı sizleri bekliyor! Kampanya Koşulları Geçerli İstasyonlar Kampanya, 10.09.2026 – 10.10.2026 tarihleri arasında Aksa Şarj Pazar Belediyesi…",
+      "start": "2026-09-10",
+      "end": "2026-10-10",
+      "terms": [
+        "%15"
+      ],
+      "fingerprint": "bfaaf4ff25a1a8e6db798902dc03175340eb1553d08e9d20dd6f793a82117a16",
+      "status": "ended",
+      "changedAt": "2026-12-27T22:19:32+03:00",
+      "lastSeen": "2026-12-27T22:19:32+03:00",
+      "priorEvidence": "",
+      "priorTerms": [],
+      "priorStart": "",
+      "priorEnd": ""
+    },
+    {
+      "id": "aecc4debbce41d17796eb00e",
+      "operator": "Otopriz",
+      "title": "OtoPriz'de Şarjını Yap, Obilet'te Seyahat Avantajını Yakala!",
+      "url": "https://otopriz.com.tr/kampanyalar/otopriz-obilet-kampanyasi/kampanya-detaylari",
+      "evidence": "Mobil Şarj Aracı HAKKIMIZDA ÜYELİK VE TARİFELER ÇÖZÜMLER Sürücüler İşletmeler Filolar Sürücüler İşletmeler Filolar ÇÖZÜMLER Sürücüler İşletmeler Filolar İŞ ORTAĞIM KAMPANYALAR İLETİŞİM HAKKIMIZDA ÜYELİK VE…",
+      "start": "2026-09-18",
+      "end": "2026-12-31",
+      "terms": [
+        "500 TL",
+        "100 TL",
+        "1.500 TL",
+        "5.000 TL",
+        "300 TL",
+        "15.000 TL",
+        "750 TL",
+        "30.000 TL",
+        "50.000 TL",
+        "3.000 TL",
+        "4.500 TL",
+        "1.000 TL"
+      ],
+      "fingerprint": "53086d7918a730eb6cd0d3d86207f9bd1dc2fa6ab51ccd95dbdeead800a57d2f",
+      "status": "new",
+      "changedAt": "2026-12-27T22:19:32+03:00",
+      "lastSeen": "2026-12-27T22:19:32+03:00",
+      "priorEvidence": "",
+      "priorTerms": [],
+      "priorStart": "",
+      "priorEnd": ""
+    },
+    {
+      "id": "a23c0c203a3cc219ffa5fbc5",
+      "operator": "En Yakıt",
+      "title": "Miles&Smiles",
+      "url": "https://www.enyakit.com.tr/milesandsmiles",
+      "evidence": "Avantajlar Ücretlendirme Filo Yönetimi GES TKPAY Starbucks Shop&Miles Şarj Hizmeti En-ix Teknolojisi Nedir? Avantajlar Ücretlendirme Filo Yönetimi GES TKPAY Miles&Smiles Starbucks Shop&Miles En Yakıt, akaryakıt…",
+      "start": "",
+      "end": "",
+      "terms": [
+        "1 kWh"
+      ],
+      "fingerprint": "c8a681a1db4ce7de89360bb3fb04d599958a969e7bd62603200adfd5151d78d5",
+      "status": "new",
+      "changedAt": "2026-12-27T22:19:32+03:00",
+      "lastSeen": "2026-12-27T22:19:32+03:00",
+      "priorEvidence": "",
+      "priorTerms": [],
+      "priorStart": "",
+      "priorEnd": ""
+    },
+    {
+      "id": "910febd33283f048de53d8f0",
+      "operator": "Aksa Şarj",
+      "title": "Kırlangıç Vadi’de Hızlı Şarj Hizmeti Başladı!",
+      "url": "https://www.aksasarj.com.tr/tr/kampanyalar",
+      "evidence": "Aracınızı hızlı ve kolayca şarj ederken açılışa özel ilk ay boyunca %15 indirim fırsatından yararlanabilirsiniz. Kampanya Koşulları Geçerli İstasyonlar Kampanya, 24.09.2026 – 24.10.2026 tarihleri arasında…",
+      "start": "2026-09-24",
+      "end": "2026-10-24",
+      "terms": [
+        "%15"
+      ],
+      "fingerprint": "4a5c1f62777eea1fab7012aa999e99c9588cb096e50c25fdd89a7da7740e7784",
+      "status": "ended",
+      "changedAt": "2026-12-27T22:19:32+03:00",
+      "lastSeen": "2026-12-27T22:19:32+03:00",
+      "priorEvidence": "",
+      "priorTerms": [],
+      "priorStart": "",
+      "priorEnd": ""
+    },
+    {
+      "id": "6ac10544ce88b743686ed0f1",
+      "operator": "wat mobilite",
+      "title": "KoçAilem Kullanıcılarına Özel İndirim!",
+      "url": "https://www.watmobilite.com/kampanyalar/kocailem-kullanicilarina-ozel-indirim",
+      "evidence": "KoçAilem Kullanıcılarına Özel İndirim! Ana Sayfa Kampanyalar Ana Sayfa Kampanyalar 18 12.2026 18 12.2026 WAT Mobilite × KoçAilem Kampanya Şartları 1. KoçAilem mobil uygulamasından alınan…",
+      "start": "",
+      "end": "",
+      "terms": [
+        "%12",
+        "400 TL",
+        "435 TL"
+      ],
+      "fingerprint": "10595490ad597caa0f77e61a5c4d526b5ed78073b457254591b0816f2e6cb745",
+      "status": "new",
+      "changedAt": "2026-12-27T22:19:32+03:00",
+      "lastSeen": "2026-12-27T22:19:32+03:00",
+      "priorEvidence": "",
+      "priorTerms": [],
+      "priorStart": "",
+      "priorEnd": ""
+    },
+    {
+      "id": "be570fc565fa423bed04afde",
+      "operator": "Aksa Şarj",
+      "title": "Karaköprü Belediyesi’nde Şarj Hizmetimiz Başladı!",
+      "url": "https://www.aksasarj.com.tr/tr/kampanyalar",
+      "evidence": "Üstelik açılışa özel ilk ay boyunca %15 indirim fırsatı sizleri bekliyor! Kampanya Koşulları Geçerli İstasyonlar Kampanya, 26.10.2026 – 26.11.2026 tarihleri arasında Aksa Şarj Karaköprü Belediyesi…",
+      "start": "2026-10-26",
+      "end": "2026-11-26",
+      "terms": [
+        "%15"
+      ],
+      "fingerprint": "a73b4970c307c5392e29a17b5cefaff4f616f6400d6974260c61e6191181efbe",
+      "status": "ended",
+      "changedAt": "2026-12-27T22:19:32+03:00",
+      "lastSeen": "2026-12-27T22:19:32+03:00",
+      "priorEvidence": "",
+      "priorTerms": [],
+      "priorStart": "",
+      "priorEnd": ""
+    },
+    {
+      "id": "d78f0150986772da4b68a66a",
+      "operator": "wat mobilite",
+      "title": "Ford Kullanıcılarına Özel %4 İndirim",
+      "url": "https://www.watmobilite.com/kampanyalar/ford-kullanicilarina-ozel-4-indirim",
+      "evidence": "Ford Kullanıcılarına Özel %4 İndirim Ana Sayfa Kampanyalar Ana Sayfa Kampanyalar 03 11.2026 03 11.2026 Ford ve WAT Mobilite iş birliği ile Ford elektrikli araç…",
+      "start": "2026-11-03",
+      "end": "2026-12-31",
+      "terms": [
+        "%4",
+        "4%",
+        "400 TL",
+        "435 TL"
+      ],
+      "fingerprint": "5dab4af4481500402e7e9edf3d8f996af1f76c783d2205d71decfdb63008e8e4",
+      "status": "new",
+      "changedAt": "2026-12-27T22:19:32+03:00",
+      "lastSeen": "2026-12-27T22:19:32+03:00",
+      "priorEvidence": "",
+      "priorTerms": [],
+      "priorStart": "",
+      "priorEnd": ""
+    },
+    {
+      "id": "64b4e9bca45c0c5a9482291c",
+      "operator": "Oncharge",
+      "title": "Florentia Village",
+      "url": "https://oncharge.com.tr/fiyatlar",
+      "evidence": "Florentia Village Yeni yıl şarj indirimi · İstanbul 15 Aralık 2026 – 2 Ocak 2027 Sürüyor AC şarj 8,00 TL/kWh Genel fiyat 9,99 DC hızlı…",
+      "start": "2026-12-15",
+      "end": "2027-01-02",
+      "terms": [
+        "8,00 TL/kWh",
+        "11,00 TL/kWh"
+      ],
+      "fingerprint": "e083747f76681ae19f8c8f21c4bb64e81346beb7817e929496f26c1c7617760a",
+      "status": "new",
+      "changedAt": "2026-12-27T22:19:32+03:00",
+      "lastSeen": "2026-12-27T22:19:32+03:00",
+      "priorEvidence": "",
+      "priorTerms": [],
+      "priorStart": "",
+      "priorEnd": ""
+    },
+    {
+      "id": "9c8749253d77e0813b1b3450",
+      "operator": "Otopriz",
+      "title": "Favorini Seç, %10 İndirimin Keyfini Çıkar!",
+      "url": "https://otopriz.com.tr/kampanyalar/favori-istasyon-kampanyasi/kampanya-detaylari",
+      "evidence": "Mobil Şarj Aracı HAKKIMIZDA ÜYELİK VE TARİFELER ÇÖZÜMLER Sürücüler İşletmeler Filolar Sürücüler İşletmeler Filolar ÇÖZÜMLER Sürücüler İşletmeler Filolar İŞ ORTAĞIM KAMPANYALAR İLETİŞİM HAKKIMIZDA ÜYELİK VE…",
+      "start": "",
+      "end": "",
+      "terms": [
+        "%10"
+      ],
+      "fingerprint": "b7fccc9f9d8e1c88f20b04d9806649c038b86ebd0f382d24a7a7f8c3d91df552",
+      "status": "new",
+      "changedAt": "2026-12-27T22:19:32+03:00",
+      "lastSeen": "2026-12-27T22:19:32+03:00",
+      "priorEvidence": "",
+      "priorTerms": [],
+      "priorStart": "",
+      "priorEnd": ""
+    },
+    {
+      "id": "5b98beac36944f4eee9e2010",
+      "operator": "Aksa Şarj",
+      "title": "Duru Park Konutları’nda Şarj Hizmetimiz Başladı!",
+      "url": "https://www.aksasarj.com.tr/tr/kampanyalar",
+      "evidence": "Üstelik açılışa özel ilk ay boyunca %15 indirim fırsatı sizleri bekliyor! Kampanya Koşulları Geçerli İstasyonlar Kampanya, 12.11.2026 – 12.12.2026 tarihleri arasında Aksa Şarj DURU PARK…",
+      "start": "2026-11-12",
+      "end": "2026-12-12",
+      "terms": [
+        "%15"
+      ],
+      "fingerprint": "2fa068895127629eafaf224c0bfe49a14bc1ff60b28b257b19f127c86af59b23",
+      "status": "ended",
+      "changedAt": "2026-12-27T22:19:32+03:00",
+      "lastSeen": "2026-12-27T22:19:32+03:00",
+      "priorEvidence": "",
+      "priorTerms": [],
+      "priorStart": "",
+      "priorEnd": ""
+    },
+    {
+      "id": "80f013ff72b3854912f57e42",
+      "operator": "Aksa Şarj",
+      "title": "Bursa’da Yol Üstündeki Yeni Şarj Durağınız Biçen Plaza!",
+      "url": "https://www.aksasarj.com.tr/tr/kampanyalar",
+      "evidence": "Üstelik açılışa özel ilk ay boyunca %15 indirim fırsatı sizleri bekliyor! Kampanya Koşulları Geçerli İstasyonlar Kampanya, 21.12.2026 – 21.01.2027 tarihleri arasında Aksa Şarj Biçen Plaza…",
+      "start": "2026-12-21",
+      "end": "2027-01-21",
+      "terms": [
+        "%15"
+      ],
+      "fingerprint": "6a04161281e4911e8e6bcaef4c14f7187adebfbffb3c5fec0d89890f61a5cc9a",
+      "status": "new",
+      "changedAt": "2026-12-27T22:19:32+03:00",
+      "lastSeen": "2026-12-27T22:19:32+03:00",
+      "priorEvidence": "",
+      "priorTerms": [],
+      "priorStart": "",
+      "priorEnd": ""
+    },
+    {
+      "id": "9a978580b3a25df607299b1c",
+      "operator": "Otopriz",
+      "title": "Ayın Otopriz Günü: Son Gün, En Yüksek İndirim!",
+      "url": "https://otopriz.com.tr/kampanyalar/otopriz-gunu-kampanyasi/kampanya-detaylari",
+      "evidence": "Mobil Şarj Aracı HAKKIMIZDA ÜYELİK VE TARİFELER ÇÖZÜMLER Sürücüler İşletmeler Filolar Sürücüler İşletmeler Filolar ÇÖZÜMLER Sürücüler İşletmeler Filolar İŞ ORTAĞIM KAMPANYALAR İLETİŞİM HAKKIMIZDA ÜYELİK VE…",
+      "start": "",
+      "end": "",
+      "terms": [
+        "%30",
+        "%90"
+      ],
+      "fingerprint": "708e49bae3252d35cabe02ce9a69eb556a6ff563d4bad5e199b8ee3be2542f35",
+      "status": "new",
+      "changedAt": "2026-12-27T22:19:32+03:00",
+      "lastSeen": "2026-12-27T22:19:32+03:00",
+      "priorEvidence": "",
+      "priorTerms": [],
+      "priorStart": "",
+      "priorEnd": ""
+    },
+    {
+      "id": "d9ede116fa2de1f65bd352b3",
+      "operator": "wat mobilite",
+      "title": "Avantajlı Şarj Noktaları",
+      "url": "https://www.watmobilite.com/kampanyalar/avantajli-sarj-noktalari-yaz-donemi",
+      "evidence": "Avantajlı Şarj Noktaları Ana Sayfa Kampanyalar Ana Sayfa Kampanyalar 08 07.2026 08 07.2026 Yaz Dönemi boyunca, seçili lokasyonlarda avantajlı DC şarj tarifesi fiyatları ile şarj…",
+      "start": "",
+      "end": "",
+      "terms": [
+        "400 TL",
+        "435 TL"
+      ],
+      "fingerprint": "c5599fd02ac35d8dcd1b7565c6a43ddcfecbfb3c88baee6acaf8240921a57904",
+      "status": "new",
+      "changedAt": "2026-12-27T22:19:32+03:00",
+      "lastSeen": "2026-12-27T22:19:32+03:00",
+      "priorEvidence": "",
+      "priorTerms": [],
+      "priorStart": "",
+      "priorEnd": ""
+    },
+    {
+      "id": "6442d8a31b75e125478e230a",
+      "operator": "Aksa Şarj",
+      "title": "Aksa Şarj'da Dünya Çevre Günü'ne Özel %30 İndirim!",
+      "url": "https://www.aksasarj.com.tr/tr/kampanyalar",
+      "evidence": "Aksa Şarj'da Dünya Çevre Günü'ne Özel %30 İndirim! 5 Haziran Dünya Çevre Günü’ne özel, halka açık Aksa Şarj istasyonlarında şarj kullanımları %30 indirimli! Siz de…",
+      "start": "",
+      "end": "",
+      "terms": [
+        "%30"
+      ],
+      "fingerprint": "e4316c0a3c5224452b85aa485d830c7d047bc7fb73c45d7dca68719b0fb746ee",
+      "status": "new",
+      "changedAt": "2026-12-27T22:19:32+03:00",
+      "lastSeen": "2026-12-27T22:19:32+03:00",
+      "priorEvidence": "",
+      "priorTerms": [],
+      "priorStart": "",
+      "priorEnd": ""
+    }
+  ],
+  "tariffs": [
+    {
+      "operator": "Trugo",
+      "status": "unknown",
+      "observed": [],
+      "rates": {
+        "AC": {
+          "value": [
+            9.95,
+            9.95
+          ],
+          "checkedOn": "2026-12-27",
+          "previous": null,
+          "from": ""
+        },
+        "DC": {
+          "value": [
+            12,
+            14.98
+          ],
+          "checkedOn": "2026-12-27",
+          "previous": null,
+          "from": ""
+        }
+      }
+    },
+    {
+      "operator": "wat mobilite",
+      "status": "unknown",
+      "observed": [],
+      "rates": {
+        "AC": {
+          "value": [
+            9.99,
+            10.99
+          ],
+          "checkedOn": "2026-12-27",
+          "previous": null,
+          "from": "2026-10-08"
+        },
+        "DC": {
+          "value": [
+            11.99,
+            14.49
+          ],
+          "checkedOn": "2026-12-27",
+          "previous": null,
+          "from": "2026-10-08"
+        }
+      }
+    },
+    {
+      "operator": "Otopriz",
+      "status": "unknown",
+      "observed": [],
+      "rates": {}
+    },
+    {
+      "operator": "Zes",
+      "status": "error",
+      "observed": [],
+      "rates": {}
+    },
+    {
+      "operator": "Aksa Şarj",
+      "status": "ok",
+      "observed": [
+        "AC"
+      ],
+      "rates": {
+        "AC": {
+          "value": [
+            9.9,
+            10.9
+          ],
+          "checkedOn": "2026-12-27",
+          "previous": null,
+          "from": "2026-08-07"
+        },
+        "DC": {
+          "value": [
+            11.99,
+            13.99
+          ],
+          "checkedOn": "2026-12-27",
+          "previous": null,
+          "from": "2026-08-07"
+        }
+      }
+    },
+    {
+      "operator": "Lumicle",
+      "status": "unknown",
+      "observed": [],
+      "rates": {
+        "AC": {
+          "value": [
+            9.99,
+            9.99
+          ],
+          "checkedOn": "2026-12-27",
+          "previous": null,
+          "from": ""
+        },
+        "DC": {
+          "value": [
+            13.49,
+            13.49
+          ],
+          "checkedOn": "2026-12-27",
+          "previous": null,
+          "from": ""
+        }
+      }
+    },
+    {
+      "operator": "Oncharge",
+      "status": "ok",
+      "observed": [
+        "AC",
+        "DC"
+      ],
+      "rates": {
+        "AC": {
+          "value": [
+            9.99,
+            9.99
+          ],
+          "checkedOn": "2026-12-27",
+          "previous": null,
+          "from": "2026-10-30"
+        },
+        "DC": {
+          "value": [
+            13.5,
+            13.5
+          ],
+          "checkedOn": "2026-12-27",
+          "previous": null,
+          "from": "2026-10-30"
+        }
+      }
+    },
+    {
+      "operator": "GIOEV",
+      "status": "ok",
+      "observed": [
+        "DC"
+      ],
+      "rates": {
+        "AC": {
+          "value": [
+            9.99,
+            9.99
+          ],
+          "checkedOn": "2026-12-27",
+          "previous": null,
+          "from": ""
+        },
+        "DC": {
+          "value": [
+            13.73,
+            13.73
+          ],
+          "checkedOn": "2026-12-27",
+          "previous": null,
+          "from": ""
+        }
+      }
+    },
+    {
+      "operator": "POWERŞARJ",
+      "status": "unknown",
+      "observed": [],
+      "rates": {}
+    },
+    {
+      "operator": "Eşarj",
+      "status": "error",
+      "observed": [],
+      "rates": {}
+    },
+    {
+      "operator": "En Yakıt",
+      "status": "ok",
+      "observed": [
+        "DC"
+      ],
+      "rates": {
+        "DC": {
+          "value": [
+            14.9,
+            14.9
+          ],
+          "checkedOn": "2026-12-27",
+          "previous": null,
+          "from": ""
+        }
+      }
+    },
+    {
+      "operator": "Voltrun",
+      "status": "error",
+      "observed": [],
+      "rates": {
+        "AC": {
+          "value": [
+            9.9,
+            9.9
+          ],
+          "checkedOn": "2026-12-27",
+          "previous": null,
+          "from": "2026-01-14"
+        },
+        "DC": {
+          "value": [
+            12.9,
+            12.9
+          ],
+          "checkedOn": "2026-12-27",
+          "previous": null,
+          "from": "2026-01-14"
+        }
+      }
+    }
+  ]
+}
