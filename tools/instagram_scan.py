@@ -9,11 +9,13 @@ import re
 from urllib.error import HTTPError
 from urllib.parse import urlencode, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
+from instagram_ocr import analyze_post
 
 HANDLE = re.compile(r'[a-zA-Z0-9_.]{1,30}\Z')
 POST = re.compile(r'/(?:p|reel|tv)/[a-zA-Z0-9_-]{3,64}/?\Z')
 MARKET = re.compile(r'kampanya|indirim|tarife|fiyat|fırsat|kupon|avantaj|hediye|tl\s*/\s*kwh',re.I)
 ACCOUNT_FIELDS = 'id,caption,media_type,permalink,timestamp'
+IMAGE_FIELDS = ',media_url,children.limit(20){id,media_type,media_url}'
 WINDOW_DAYS = 35
 PAGE_SIZE = 25
 MAX_RESPONSE = 1_000_000
@@ -56,11 +58,12 @@ def configuration(env=None):
     return token,discovery_id,version
 
 
-def fetch_feed(handle, config):
+def fetch_feed(handle, config, images=False):
     token,discovery_id,version=config
     if not HANDLE.fullmatch(handle):
         raise ValueError('Geçersiz profil')
-    fields=f'business_discovery.username({handle}){{username,media.limit({PAGE_SIZE}){{{ACCOUNT_FIELDS}}}}}'
+    media_fields = ACCOUNT_FIELDS + (IMAGE_FIELDS if images else '')
+    fields=f'business_discovery.username({handle}){{username,media.limit({PAGE_SIZE}){{{media_fields}}}}}'
     url=f'https://graph.facebook.com/{version}/{discovery_id}?'+urlencode({'fields':fields})
     request=Request(url,headers={'Authorization':'Bearer '+token,'Accept':'application/json'})
     with build_opener(NoRedirect()).open(request,timeout=12) as response:
@@ -70,7 +73,7 @@ def fetch_feed(handle, config):
         return json.loads(data)
 
 
-def read_target(target, config, stamp, fetch, candidate):
+def read_target(target, config, stamp, fetch, candidate, dates=None, previous=None):
     handle=target.get('handle','')
     operator=target.get('operator','')
     category='operator' if operator else 'community'
@@ -125,6 +128,13 @@ def read_target(target, config, stamp, fetch, candidate):
         record['id']=fingerprint('instagram:'+link)[:24]
         record['fingerprint']=fingerprint(caption) # compare caption edits even for visual candidates
         record.update(handle=handle,category=category,postedAt=when.isoformat(),signal='text' if is_campaign else 'review')
+        if dates:
+            old_ocr = (previous or {}).get(record['id'], {}).get('visual')
+            visual = analyze_post(post, operator, dates, old_ocr)
+            if visual:
+                if not visual['rows'] and visual['status'] != 'ok' and old_ocr and old_ocr.get('rows'):
+                    visual['rows'] = old_ocr['rows']
+                record['visual'] = visual
         rows.append(record)
     more=isinstance(media.get('paging'),dict) and bool(media['paging'].get('next'))
     source['status']='partial' if malformed or len(posts)>PAGE_SIZE or (more and (not oldest or oldest>=cutoff)) else 'ok'
@@ -132,7 +142,7 @@ def read_target(target, config, stamp, fetch, candidate):
     return source,rows
 
 
-def sync_instagram(targets, previous, scan_time, candidate, configuration_value, fetch=fetch_feed):
+def sync_instagram(targets, previous, scan_time, candidate, configuration_value, fetch=fetch_feed, dates=None):
     recent=scan_time-timedelta(days=WINDOW_DAYS)
     stamp=scan_time.isoformat(timespec='seconds')
     permitted={t['handle'].casefold() for t in targets if HANDLE.fullmatch(t.get('handle',''))}
@@ -141,15 +151,31 @@ def sync_instagram(targets, previous, scan_time, candidate, configuration_value,
         posted=metadata_time(old.get('postedAt'))
         if posted and posted>=recent and old.get('handle','').casefold() in permitted:
             items[old['id']]=old
+    # A rejected media expansion must not interrupt the existing caption scan.
+    def fetch_target(handle, config):
+        if dates and fetch is fetch_feed:
+            try:
+                return fetch(handle, config, images=True)
+            except HTTPError as error:
+                if error.code != 400:
+                    raise
+                error.close()
+            except ValueError:
+                pass
+        return fetch(handle, config)
+
     with ThreadPoolExecutor(max_workers=4) as pool:
-        batches=list(pool.map(lambda t:read_target(t,configuration_value,scan_time,fetch,candidate),targets))
+        batches=list(pool.map(lambda t:read_target(t,configuration_value,scan_time,fetch_target,candidate,dates,items),targets))
     for _, rows in batches:
         for row in rows:
             old=items.get(row['id'])
             # Collaboration posts may be visible under both a brand and a community profile.
             if old and old['category']=='operator' and row['category']=='community':
                 continue
-            changed=bool(old and old['fingerprint']!=row['fingerprint'])
+            if old and old.get('visual') and not row.get('visual'):
+                row['visual'] = old['visual']
+            changed=bool(old and (old['fingerprint']!=row['fingerprint']
+                                 or (old.get('visual') or {}).get('rows',[]) != (row.get('visual') or {}).get('rows',[])))
             status='changed' if changed else (old['status'] if old else 'new')
             items[row['id']]={**row,'status':status,'lastSeen':stamp,
                 'changedAt':stamp if changed or not old else old['changedAt'],

@@ -20,29 +20,33 @@ function validateCommunity(raw) {
     throw Error('Derleme kaydını işletmecinin resmî duyuru bağlantısıyla doğrulayın.');
   }
 }
-function openReview(item) {
+function openReview(item, visual) {
   if (lock()) return;
-  const end = item.end ? new Date(Date.parse(item.end+'T00:00:00Z')+86400000).toISOString().slice(0,10) : '';
-  const provider = item.operator ? (R.canonical(registry(),item.operator)||item.operator) : '';
-  const community = item.category==='community';
+  const lastDay = visual ? visual.end : item.end;
+  const end = lastDay ? new Date(Date.parse(lastDay+'T00:00:00Z')+86400000).toISOString().slice(0,10) : '';
+  const operator = visual ? visual.operator : item.operator;
+  const provider = operator ? (R.canonical(registry(),operator)||operator) : '';
+  const community = item.category==='community' || Boolean(visual?.operator && visual.operator!==item.operator);
+  const note = [community ? 'Derleme duyurusu: '+item.url : '',
+    visual ? 'Görsel '+visual.slide+' · '+visual.evidence : '',visual?.conditions || ''].filter(Boolean).join('\n');
   fill('campaign',{
-    provider,name:item.title.slice(0,155),from:item.start,until:end,url:community?'':item.url,
+    provider,name:(visual?.evidence || item.title).slice(0,155),from:visual?visual.start:item.start,until:end,url:community?'':item.url,
     source:community?'':item.handle?'Instagram @'+item.handle:provider+' resmî duyurusu',
-    note:community?'Derleme duyurusu: '+item.url:'',
+    note,type:visual?.kind,method:visual?.method,value:visual?.method?visual.value:null,
   });
   const form = $('campaignForm');
   if (community) {
     communityReviewUrl=item.url;
     form.elements.url.required=true;
   }
-  form.elements.type.selectedIndex = -1;
-  form.elements.method.selectedIndex = -1;
+  if (!visual?.kind) form.elements.type.selectedIndex = -1;
+  if (!visual?.method) form.elements.method.selectedIndex = -1;
   $('campaignReviewExcel').hidden = false;
   live();
   showEditor('campaign');
-  msg('campaign',community
+  msg('campaign',(visual?'Görsel okuması taslağa işlendi. Okunan alanları ve varsa üyelik, araç, istasyon veya saat koşullarını kontrol et. ':'')+(community
     ? 'İşletmeciyi seç, resmî duyuru bağlantısını ekle ve koşulları doğrula.'
-    : 'Türü, fiyatı, geçerli saatleri, kapsamı ve kişisel koşulları resmî duyurudan doğrula. Tarihleri kontrol edip teyit kutusunu işaretle.');
+    : 'Türü, fiyatı, geçerli saatleri, kapsamı ve kişisel koşulları resmî duyurudan doğrula. Tarihleri kontrol edip teyit kutusunu işaretle.'));
 }
 $('campaignReviewExcel').onclick = () => {
   const form = $('campaignForm');

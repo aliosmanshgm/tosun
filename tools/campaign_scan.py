@@ -15,6 +15,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 from zoneinfo import ZoneInfo
 from tariff_scan import collect_rates
 from instagram_scan import apply_overrides, configuration, sync_instagram
+from instagram_ocr import image_ocr_available
 
 SOURCES = [
     ('Trugo', 'https://www.trugo.com.tr/', r'/individual/news/', None),
@@ -341,7 +342,8 @@ def main():
     catalog=json.loads((Path(__file__).resolve().parent.parent/'tariff-sources.json').read_text(encoding='utf-8'))
     report['tariffs']=collect_rates(catalog,previous.get('tariffs',[]),stamp,get,Page)
     ig_catalog=json.loads((Path(__file__).resolve().parent.parent/'instagram-sources.json').read_text(encoding='utf-8'))
-    report['instagram']=sync_instagram(apply_overrides(ig_catalog),previous.get('instagram',{}),scan_time,candidate,configuration())
+    report['instagram']=sync_instagram(apply_overrides(ig_catalog),previous.get('instagram',{}),scan_time,candidate,
+                                      configuration(),dates=dates if image_ocr_available() else None)
     temp=args.output.with_suffix('.tmp')
     temp.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     temp.replace(args.output)

@@ -42,6 +42,21 @@
   const validTerms = values => values === undefined || (Array.isArray(values) && values.length<=12 && values.every(value=>string(value,40)));
   const owns = (table,key) => typeof key === 'string' && Object.hasOwn(table,key);
 
+  function validVisual(visual) {
+    return visual && /^[0-9a-f]{64}$/.test(visual.key)
+      && ['ok','partial','unavailable'].includes(visual.status)
+      && Array.isArray(visual.rows) && visual.rows.length<=12 && visual.rows.every(row=>row
+        && (row.operator==='' || sourceHost.has(row.operator)) && ['', 'AC','DC'].includes(row.kind)
+        && ['', 'percent','amount','fixed'].includes(row.method) && ['', '%','TL/kWh'].includes(row.unit)
+        && (row.value===null ? row.unit==='' && row.method==='' : Number.isFinite(row.value)
+          && row.value>=0 && row.value<=(row.unit==='%'?100:1000) && row.unit!==''
+          && (!row.method || (row.unit==='%')===(row.method==='percent')))
+        && Number.isInteger(row.slide) && row.slide>=1 && row.slide<=20
+        && string(row.evidence,320) && row.evidence.trim() && string(row.conditions,320)
+        && [row.start,row.end].every(date=>typeof date==='string' && validDate(date))
+        && (!row.start || !row.end || row.start<=row.end));
+  }
+
   function readReport(text) {
     if (text.length > maxSize) throw Error('Tarama raporu boyut sınırını aşıyor.');
     const data = JSON.parse(text);
@@ -54,6 +69,7 @@
       const linkOK = item && (instagram
         ? postPattern.test(item.url) && (item.category==='operator' ? sourceHost.has(item.operator) : item.category==='community' && item.operator==='')
           && handlePattern.test(item.handle) && timestamp(item.postedAt) && ['text','review'].includes(item.signal)
+          && (item.visual===undefined || validVisual(item.visual))
         : validLink(item.url,item.operator));
       if (!linkOK || !/^[0-9a-f]{24}$/.test(item.id) || ids.has(item.id) || !owns(labels,item.status)
         || !timestamp(item.changedAt) || !timestamp(item.lastSeen)
@@ -122,6 +138,27 @@
     dateStyle:'medium',timeStyle:'short',timeZone:'Europe/Istanbul'
   }).format(new Date(value));
 
+  function renderVisual(card,item) {
+    if (!item.visual) return;
+    const {rows,status} = item.visual;
+    if (status!=='ok') add(card,'p',status==='partial'?'Görseller kısmen okundu.':'Görsel bu taramada okunamadı.','muted');
+    if (!rows.length) return;
+    add(card,'h4','Görselden bulunan kampanya adayları');
+    const list = add(card,'ol','');
+    for (const row of rows) {
+      const line = add(list,'li','');
+      const value = row.value===null?'':row.value.toLocaleString('tr-TR',{maximumFractionDigits:4});
+      const display = value && (row.unit==='%'?'%'+value:value+' '+row.unit);
+      add(line,'strong',[row.operator || 'İşletmeci belirsiz',row.kind,display].filter(Boolean).join(' · '));
+      const period = row.start || row.end ? ` · ${dateLabel(row.start)} – ${dateLabel(row.end)} (son gün)` : '';
+      add(line,'p',`Görsel ${row.slide}${period} · ${row.evidence}`,'muted');
+      if (row.conditions) add(line,'p',row.conditions);
+      const button = add(line,'button','Adayı incele','secondary');
+      button.type='button';
+      button.onclick=()=>window.TOSUNCampaignUI.openReview(item,row);
+    }
+  }
+
   function render() {
     const box = $('campaignWatchItems');
     box.replaceChildren();
@@ -144,12 +181,14 @@
     const query = TOSUNChargeTariffs.key($('campaignWatchSearch').value);
     const today = TOSUNChargeTariffs.localTime().date;
     const web = channel==='all'||channel==='web' ? report.items : [];
-    const instagram = (report.instagram?.items||[]).filter(item=>channel==='all'||channel===item.category);
+    const instagram = (report.instagram?.items||[]).filter(item=>channel==='all'||channel===item.category
+      || channel==='image' && item.visual?.rows.length);
     const items = [...web,...instagram].sort((a,b)=>(b.postedAt||b.changedAt).localeCompare(a.postedAt||a.changedAt))
       .map(item => item.end && item.end < today
       ? {...item,status:'ended'} : item);
     const matches = items.filter(item => (filter==='all'||item.status===filter)
-      && TOSUNChargeTariffs.key(item.operator+' '+item.title+' '+(item.handle||'')).includes(query));
+      && TOSUNChargeTariffs.key([item.operator,item.title,item.handle,
+        ...(item.visual?.rows||[]).map(row=>row.operator+' '+row.evidence)].filter(Boolean).join(' ')).includes(query));
     if (!matches.length) add(box,'p','Bu seçime uygun duyuru yok.','muted');
     const pages = Math.max(1,Math.ceil(matches.length/pageSize));
     page = Math.min(page,pages-1);
@@ -185,6 +224,7 @@
         add(detail,'h4','Son bulgu');
       }
       add(detail,'p',item.evidence);
+      renderVisual(card,item);
       const actions = add(card,'div','','ev-actions');
       sourceLink(actions,item.postedAt?'Instagram gönderisini aç':'Resmî kaynağı aç',item.url);
       if (['new','changed'].includes(item.status)) {
@@ -263,8 +303,10 @@
     report = readReport(text);
     page = 0;
     const issues = report.sources.filter(source=>source.status!=='ok').length;
+    const visualCount = (report.instagram?.items||[]).reduce((sum,item)=>sum+(item.visual?.rows.length||0),0);
     $('campaignWatchStatus').textContent = `Son tarama ${prettyTime(report.scannedAt)} · ${report.items.length} duyuru`
       + (report.instagram ? ` · ${report.instagram.items.length} Instagram gönderisi` : '')
+      + (visualCount ? ` · ${visualCount} görsel adayı` : '')
       + (issues ? ` · ${issues} kaynak eksik veya erişilemedi` : '');
     render();
     renderTariffs();

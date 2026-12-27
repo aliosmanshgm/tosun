@@ -249,6 +249,28 @@ with sync_playwright() as w, TemporaryDirectory() as td:
  assert page.evaluate('T10XApp.getData().tariffs.campaigns.length===4')
  page.locator('#campaignReset').click()
  assert campaign_form.locator('[name=url]').get_attribute('required') is None
+ def next_day(day):
+  return (date.fromisoformat(day)+timedelta(days=1)).isoformat()
+ social['visual']={'key':'4'*64,'status':'ok','rows':[
+     {'operator':'Trugo','kind':'DC','method':'fixed','unit':'TL/kWh','value':9.9,'slide':2,
+      'start':today,'end':next_day(today),'evidence':'Trugo DC 9,90 TL/kWh','conditions':'Yalnız üyelere özel'},
+     {'operator':'Zes','kind':'AC','method':'percent','unit':'%','value':20,'slide':2,
+      'start':'','end':'','evidence':'Zes AC %20 indirim','conditions':''}]}
+ file.set_input_files({'name':'visual.json','mimeType':'application/json','buffer':json.dumps(report).encode()})
+ page.locator('#campaignWatchChannel').select_option('image')
+ buttons=page.locator('#campaignWatchItems').get_by_role('button',name='Adayı incele')
+ buttons.first.wait_for()
+ assert buttons.count()==2
+ page.locator('#campaignWatchSearch').fill('Zes')
+ assert buttons.count()==2
+ page.locator('#campaignWatchSearch').fill('')
+ buttons.first.click()
+ for name,value in {'provider':'Trugo','type':'DC','method':'fixed','value':'9.9','from':today,
+                    'until':next_day(next_day(today)),'url':''}.items():
+  assert campaign_form.locator(f'[name={name}]').input_value()==value,(name,value)
+ assert 'Yalnız üyelere özel' in campaign_form.locator('[name=note]').input_value()
+ assert not campaign_form.locator('[name=confirmed]').is_checked()
+ assert page.evaluate('T10XApp.getData().tariffs.campaigns.length===4')
  for width in [390,768,1440]:
   page.set_viewport_size({'width':width,'height':900});page.wait_for_timeout(50)
   for tab in ['prices','campaigns','rights','tools']:
