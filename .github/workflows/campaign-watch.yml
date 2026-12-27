@@ -1,8 +1,5 @@
 name: TOSUN haftalık kampanya kontrolü
 on:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/campaign-watch.yml']
   schedule:
     - cron: '23 6 * * 1' # Pazartesi 09:23 Türkiye saati
   workflow_dispatch:
