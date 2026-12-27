@@ -7,6 +7,9 @@
 
   const labels = {new:'Yeni',changed:'Değişen',ended:'Biten',missing:'Kaynakta görülmedi'};
   const health = {ok:'Kontrol edildi',partial:'Kısmi kontrol',error:'Kaynak okunamadı'};
+  const instagramHealth = {...health,auth:'Meta yetkisini yenileyin',disabled:'Meta bağlantısı bekleniyor',handle:'Profil adı bekleniyor'};
+  const handlePattern = /^[a-zA-Z0-9_.]{1,30}$/;
+  const postPattern = /^https:\/\/www\.instagram\.com\/(p|reel|tv)\/[a-zA-Z0-9_-]{3,64}\/$/;
   const sourceHost = new Map([
     ['Trugo','trugo.com.tr'],['wat mobilite','watmobilite.com'],['Otopriz','otopriz.com.tr'],
     ['Zes','zes.net'],['Aksa Şarj','aksasarj.com.tr'],['Lumicle','lumicle.com.tr'],
@@ -47,14 +50,32 @@
       throw Error('TOSUN kampanya raporu biçimi tanınmadı.');
     }
     const ids = new Set();
-    for (const item of data.items) {
-      if (!item || !/^[0-9a-f]{24}$/.test(item.id) || ids.has(item.id) || !owns(labels,item.status)
-        || !timestamp(item.changedAt) || !timestamp(item.lastSeen) || !validLink(item.url,item.operator)
-        || !string(item.title,160) || !item.title.trim() || !string(item.evidence,2400)
-        || !validTerms(item.terms) || !validTerms(item.priorTerms) || !string(item.priorEvidence,2400) || ![item.start,item.end,item.priorStart,item.priorEnd].every(value=>typeof value==='string'&&validDate(value))) {
+    function validateItem(item, instagram) {
+      const linkOK = item && (instagram
+        ? postPattern.test(item.url) && (item.category==='operator' ? sourceHost.has(item.operator) : item.category==='community' && item.operator==='')
+          && handlePattern.test(item.handle) && timestamp(item.postedAt) && ['text','review'].includes(item.signal)
+        : validLink(item.url,item.operator));
+      if (!linkOK || !/^[0-9a-f]{24}$/.test(item.id) || ids.has(item.id) || !owns(labels,item.status)
+        || !timestamp(item.changedAt) || !timestamp(item.lastSeen)
+        || !string(item.title,instagram?320:160) || !item.title.trim() || !string(item.evidence,2400)
+        || !validTerms(item.terms) || !validTerms(item.priorTerms) || !string(item.priorEvidence,2400)
+        || ![item.start,item.end,item.priorStart,item.priorEnd].every(value=>typeof value==='string'&&validDate(value))) {
         throw Error('Rapor satırlarından biri geçersiz.');
       }
       ids.add(item.id);
+    }
+    for (const item of data.items) validateItem(item,false);
+    if (data.instagram !== undefined) {
+      const instagram = data.instagram;
+      if (!instagram || !Array.isArray(instagram.items) || instagram.items.length>400
+          || !Array.isArray(instagram.sources) || instagram.sources.length>14) throw Error('Instagram raporu geçersiz.');
+      for (const item of instagram.items) validateItem(item,true);
+      for (const source of instagram.sources) {
+        if (!source || !string(source.label,100) || !string(source.handle,30)
+            || (source.handle && !handlePattern.test(source.handle))
+            || !owns(instagramHealth,source.status) || !Number.isInteger(source.count)
+            || source.count<0 || source.count>25) throw Error('Instagram kaynak satırı geçersiz.');
+      }
     }
     for (const entry of data.sources) {
       if (!entry || !validLink(entry.url,entry.operator) || !owns(health,entry.status)
@@ -105,6 +126,7 @@
     const box = $('campaignWatchItems');
     box.replaceChildren();
     $('campaignWatchSources').replaceChildren();
+    $('campaignWatchInstagramSources').replaceChildren();
     $('campaignWatchPagination').hidden = true;
     if (!report) return;
     for (const entry of report.sources) {
@@ -112,13 +134,22 @@
       sourceLink(row,entry.operator,entry.url);
       row.append(' · '+health[entry.status]+(entry.status==='error'?'':` · ${entry.count} duyuru`));
     }
+    for (const entry of report.instagram?.sources||[]) {
+      const row = add($('campaignWatchInstagramSources'),'li',entry.label+' · ');
+      if (entry.handle) sourceLink(row,'@'+entry.handle,'https://www.instagram.com/'+entry.handle+'/');
+      row.append(' · '+instagramHealth[entry.status]+(entry.status==='ok'||entry.status==='partial'?' · '+entry.count+' gönderi':''));
+    }
     const filter = $('campaignWatchFilter').value;
+    const channel = $('campaignWatchChannel').value;
     const query = TOSUNChargeTariffs.key($('campaignWatchSearch').value);
     const today = TOSUNChargeTariffs.localTime().date;
-    const items = report.items.map(item => item.end && item.end < today
+    const web = channel==='all'||channel==='web' ? report.items : [];
+    const instagram = (report.instagram?.items||[]).filter(item=>channel==='all'||channel===item.category);
+    const items = [...web,...instagram].sort((a,b)=>(b.postedAt||b.changedAt).localeCompare(a.postedAt||a.changedAt))
+      .map(item => item.end && item.end < today
       ? {...item,status:'ended'} : item);
     const matches = items.filter(item => (filter==='all'||item.status===filter)
-      && TOSUNChargeTariffs.key(item.operator+' '+item.title).includes(query));
+      && TOSUNChargeTariffs.key(item.operator+' '+item.title+' '+(item.handle||'')).includes(query));
     if (!matches.length) add(box,'p','Bu seçime uygun duyuru yok.','muted');
     const pages = Math.max(1,Math.ceil(matches.length/pageSize));
     page = Math.min(page,pages-1);
@@ -131,7 +162,11 @@
       const heading = add(card,'h3',item.title);
       heading.id = 'campaign-watch-'+item.id;
       card.setAttribute('aria-labelledby',heading.id);
-      add(card,'p',`${item.operator} · ${labels[item.status]} · ${dateLabel(item.status==='ended' && item.end ? item.end : item.changedAt.slice(0,10))}`,'muted');
+      const author = item.category==='community'?'Instagram derlemesi @'+item.handle
+        : item.handle?item.operator+' · Instagram @'+item.handle:item.operator;
+      add(card,'p',`${author} · ${labels[item.status]} · ${dateLabel(item.status==='ended' && item.end ? item.end : item.changedAt.slice(0,10))}`,'muted');
+      if (item.postedAt) add(card,'p','Gönderi tarihi · '+prettyTime(item.postedAt),'muted');
+      if (item.signal==='review') add(card,'p','Kampanya bilgisi için gönderi görselini veya videosunu incele.','muted');
       if (item.start || item.end) {
         add(card,'p',`Algılanan dönem · ${dateLabel(item.start)} – ${dateLabel(item.end)} (son gün)`);
       }
@@ -151,7 +186,7 @@
       }
       add(detail,'p',item.evidence);
       const actions = add(card,'div','','ev-actions');
-      sourceLink(actions,'Resmî kaynağı aç',item.url);
+      sourceLink(actions,item.postedAt?'Instagram gönderisini aç':'Resmî kaynağı aç',item.url);
       if (['new','changed'].includes(item.status)) {
         const button = add(actions,'button','Aktarım taslağı aç','secondary');
         button.type='button';
@@ -229,6 +264,7 @@
     page = 0;
     const issues = report.sources.filter(source=>source.status!=='ok').length;
     $('campaignWatchStatus').textContent = `Son tarama ${prettyTime(report.scannedAt)} · ${report.items.length} duyuru`
+      + (report.instagram ? ` · ${report.instagram.items.length} Instagram gönderisi` : '')
       + (issues ? ` · ${issues} kaynak eksik veya erişilemedi` : '');
     render();
     renderTariffs();
@@ -295,7 +331,7 @@
       if (seq===request) $('campaignWatchStatus').textContent=error.message;
     } finally { event.target.value=''; }
   };
-  $('campaignWatchFilter').onchange = $('campaignWatchSearch').oninput = () => {page=0;render();};
+  $('campaignWatchChannel').onchange = $('campaignWatchFilter').onchange = $('campaignWatchSearch').oninput = () => {page=0;render();};
   $('campaignWatchPrevious').onclick = () => {page=Math.max(0,page-1);render();};
   $('campaignWatchNext').onclick = () => {page++;render();};
   $('campaignWatchStatus').textContent = 'Rapor, Kampanyalar sekmesi açıldığında yüklenir.';

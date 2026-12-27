@@ -14,6 +14,7 @@ from urllib.parse import urljoin, urlsplit, urlunsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 from zoneinfo import ZoneInfo
 from tariff_scan import collect_rates
+from instagram_scan import apply_overrides, configuration, sync_instagram
 
 SOURCES = [
     ('Trugo', 'https://www.trugo.com.tr/', r'/individual/news/', None),
@@ -334,15 +335,20 @@ def main():
     previous=json.loads(args.output.read_text(encoding='utf-8')) if args.output.exists() else {}
     with ThreadPoolExecutor(max_workers=5) as executor:
         outcomes=list(executor.map(collect,SOURCES))
-    stamp=datetime.now(ZoneInfo('Europe/Istanbul')).isoformat(timespec='seconds')
+    scan_time=datetime.now(ZoneInfo('Europe/Istanbul'))
+    stamp=scan_time.isoformat(timespec='seconds')
     report=reconcile(previous,outcomes,stamp)
     catalog=json.loads((Path(__file__).resolve().parent.parent/'tariff-sources.json').read_text(encoding='utf-8'))
     report['tariffs']=collect_rates(catalog,previous.get('tariffs',[]),stamp,get,Page)
+    ig_catalog=json.loads((Path(__file__).resolve().parent.parent/'instagram-sources.json').read_text(encoding='utf-8'))
+    report['instagram']=sync_instagram(apply_overrides(ig_catalog),previous.get('instagram',{}),scan_time,candidate,configuration())
     temp=args.output.with_suffix('.tmp')
     temp.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     temp.replace(args.output)
     for source in report['sources']:
         print(f"{source['operator']}: {source['status']} ({source['count']})")
+    for source in report['instagram']['sources']:
+        print(f"Instagram {source['label']}: {source['status']} ({source['count']})")
 
 
 if __name__=='__main__':

@@ -1,36 +1,55 @@
 /* Independent price benefits. Local user-confirmed conditions, no inferred entitlements. */
 (function(){'use strict';const T=window.TOSUNChargeTariffs,R=window.TOSUNChargeRegistry,W=window.TOSUNTariffWorkbook,app=window.T10XApp,$=id=>document.getElementById(id);if(!app||!$('campaignPanel'))return;
-const lock=()=>document.body.classList.contains('auth-locked')||$('appShell').hidden,registry=()=>window.TOSUNEpdkRegistryUI?.snapshot(),today=()=>T.localTime().date,esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const datePrev=s=>s&&Number.isFinite(Date.parse(s+'T00:00:00Z'))?new Date(Date.parse(s+'T00:00:00Z')-86400000).toISOString().slice(0,10):'';let wasLocked=null;
+const lock=()=>document.body.classList.contains('auth-locked')||$('appShell').hidden,registry=()=>window.TOSUNEpdkRegistryUI?.snapshot(),today=()=>T.localTime().date,esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const datePrev=s=>s&&Number.isFinite(Date.parse(s+'T00:00:00Z'))?new Date(Date.parse(s+'T00:00:00Z')-86400000).toISOString().slice(0,10):'';let wasLocked=null,communityReviewUrl='';
 const formFields={campaign:['provider','name','type','method','value','from','until','minPower','maxPower','stationId','socketId','right','vehicleBrand','vehicleModel','timeFrom','timeUntil','checkedOn','source','url','note','confirmed','zeroConfirmed'],right:['provider','name','from','until','checkedOn','source','confirmed']};
 function msg(k,s,err=false){const n=$(k+'Feedback');n.textContent=s;n.className=s?'oc-alert '+(err?'oc-danger':'oc-success'):'';}
 function read(k){const form=$(k+'Form');return Object.fromEntries(formFields[k].map(f=>{const n=form.elements.namedItem(f);return [f,n.type==='checkbox'?n.checked:n.value.trim()];}));}
-function fill(k,r={}){const form=$(k+'Form');form.reset();for(const f of formFields[k]){const n=form.elements.namedItem(f);if(n.type==='checkbox')n.checked=false;else if(r[f]!=null)n.value=r[f];}form.elements.checkedOn.value=today();if(k==='campaign'){$('campaignQuotePower').value='';$('campaignReviewExcel').hidden=true;live();}}
-function save(k){if(lock())return;try{const raw=read(k),snap=registry();raw.provider=R.canonical(snap,raw.provider);if(!raw.provider)throw Error('EPDK listesinden geçerli marka seçin.');if(k==='campaign')W.validateScope(raw,snap);const field=k==='campaign'?'campaigns':'entitlements';const data=T.normalize(app.getData().tariffs);const r=T.createBenefit(raw,k,data[field]||[],today());app.updateData(d=>{d.tariffs=T.normalize(d.tariffs);d.tariffs[field]=[...(d.tariffs[field]||[]),r];});fill(k);msg(k,'Kaydedildi. Genel tarife ve gerçekleşen şarj tutarları korunuyor.');render();}catch(e){msg(k,e.message,true);}}
+function fill(k,r={}){const form=$(k+'Form');form.reset();for(const f of formFields[k]){const n=form.elements.namedItem(f);if(n.type==='checkbox')n.checked=false;else if(r[f]!=null)n.value=r[f];}form.elements.checkedOn.value=today();if(k==='campaign'){communityReviewUrl='';form.elements.url.required=false;$('campaignQuotePower').value='';$('campaignReviewExcel').hidden=true;live();}}
+function save(k){if(lock())return;try{const raw=read(k),snap=registry();if(k==='campaign')validateCommunity(raw);raw.provider=R.canonical(snap,raw.provider);if(!raw.provider)throw Error('EPDK listesinden geçerli marka seçin.');if(k==='campaign')W.validateScope(raw,snap);const field=k==='campaign'?'campaigns':'entitlements';const data=T.normalize(app.getData().tariffs);const r=T.createBenefit(raw,k,data[field]||[],today());app.updateData(d=>{d.tariffs=T.normalize(d.tariffs);d.tariffs[field]=[...(d.tariffs[field]||[]),r];});fill(k);msg(k,'Kaydedildi. Genel tarife ve gerçekleşen şarj tutarları korunuyor.');render();}catch(e){msg(k,e.message,true);}}
 function showEditor(kind) {
   const input = $(kind+'Form').elements.provider;
   window.TOSUNTariffWorkspace.revealEditor(kind === 'right' ? 'rights' : 'campaigns',kind+'Editor',input);
 }
+function validateCommunity(raw) {
+  if (!communityReviewUrl) return;
+  const same = new URL(communityReviewUrl);
+  if (!raw.url || !T.safeUrl(raw.url)) throw Error('İşletmecinin resmî duyuru bağlantısını girin.');
+  const selected = new URL(raw.url);
+  if (same.hostname.replace(/^www\./,'')===selected.hostname.replace(/^www\./,'')
+      && same.pathname.replace(/\/$/,'')===selected.pathname.replace(/\/$/,'')) {
+    throw Error('Derleme kaydını işletmecinin resmî duyuru bağlantısıyla doğrulayın.');
+  }
+}
 function openReview(item) {
   if (lock()) return;
   const end = item.end ? new Date(Date.parse(item.end+'T00:00:00Z')+86400000).toISOString().slice(0,10) : '';
-  const provider = R.canonical(registry(),item.operator) || item.operator;
+  const provider = item.operator ? (R.canonical(registry(),item.operator)||item.operator) : '';
+  const community = item.category==='community';
   fill('campaign',{
-    provider,name:item.title,from:item.start,until:end,url:item.url,
-    source:provider+' resmî duyurusu',
+    provider,name:item.title.slice(0,155),from:item.start,until:end,url:community?'':item.url,
+    source:community?'':item.handle?'Instagram @'+item.handle:provider+' resmî duyurusu',
+    note:community?'Derleme duyurusu: '+item.url:'',
   });
   const form = $('campaignForm');
+  if (community) {
+    communityReviewUrl=item.url;
+    form.elements.url.required=true;
+  }
   form.elements.type.selectedIndex = -1;
   form.elements.method.selectedIndex = -1;
   $('campaignReviewExcel').hidden = false;
   live();
   showEditor('campaign');
-  msg('campaign','Türü, fiyatı, geçerli saatleri, kapsamı ve kişisel koşulları resmî duyurudan doğrula. Tarihleri kontrol edip teyit kutusunu işaretle.');
+  msg('campaign',community
+    ? 'İşletmeciyi seç, resmî duyuru bağlantısını ekle ve koşulları doğrula.'
+    : 'Türü, fiyatı, geçerli saatleri, kapsamı ve kişisel koşulları resmî duyurudan doğrula. Tarihleri kontrol edip teyit kutusunu işaretle.');
 }
 $('campaignReviewExcel').onclick = () => {
   const form = $('campaignForm');
   if (lock() || !form.reportValidity()) return;
   try {
     const raw = read('campaign');
+    validateCommunity(raw);
     const sheet = [W.CAMP_HEAD,W.CAMP_FIELDS.map(field=>raw[field]??'')];
     const options = {today:today(),confirmed:raw.confirmed,zeroConfirmed:raw.zeroConfirmed};
     const preview = W.preview([[W.HEAD],sheet],app.getData().tariffs,registry(),options);

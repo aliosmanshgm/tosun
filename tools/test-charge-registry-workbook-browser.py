@@ -217,6 +217,38 @@ with sync_playwright() as w, TemporaryDirectory() as td:
   const cost=TOSUNChargeTariffs.estimate(route,book,Date.parse(TOSUNChargeTariffs.localTime().date+'T10:00:00+03:00'));
   return Math.abs(cost.total-417)<0.01 && cost.unknownStops===0 && JSON.stringify(T10XApp.getData().charges)===_chargesBeforeExcel;
  }""")
+ # Instagram channel candidates do not activate a tariff; a community row starts without a provider.
+ social={**candidate,'id':'3'*24,'title':'Derlemedeki şarj fırsatı','operator':'','status':'new',
+         'url':'https://www.instagram.com/p/example123/','category':'community','handle':'sarj.kampanyasi',
+         'postedAt':stamp,'signal':'review'}
+ report['instagram']={'sources':[
+     {'label':'Şarj Kampanyası','handle':'sarj.kampanyasi','status':'ok','count':1},
+     {'label':'Eksik izin','handle':'sample','status':'auth','count':0}],
+     'items':[social]}
+ page.locator('#tariff-tab-campaigns').click()
+ file.set_input_files({'name':'instagram.json','mimeType':'application/json','buffer':json.dumps(report).encode()})
+ page.locator('#campaignWatchFilter').select_option('all')
+ page.locator('#campaignWatchChannel').select_option('community')
+ page.wait_for_function("document.getElementById('campaignWatchItems').textContent.includes('Derlemedeki')")
+ assert 'Haftalık tarama önerisi' not in page.locator('#campaignWatchItems').inner_text()
+ assert 'Meta yetkisini yenileyin' in page.locator('#campaignWatchInstagramSources').text_content()
+ page.locator('#campaignWatchItems').get_by_role('button',name='Aktarım taslağı aç').click()
+ assert campaign_form.locator('[name=provider]').input_value()==''
+ assert campaign_form.locator('[name=url]').input_value()==''
+ assert campaign_form.locator('[name=url]').get_attribute('required') is not None
+ assert not campaign_form.locator('[name=confirmed]').is_checked()
+ campaign_form.locator('[name=provider]').fill('Trugo')
+ campaign_form.locator('[name=type]').select_option('AC')
+ campaign_form.locator('[name=method]').select_option('percent')
+ campaign_form.locator('[name=value]').fill('8')
+ campaign_form.locator('[name=source]').fill('Derleme')
+ campaign_form.locator('[name=url]').fill(social['url'])
+ campaign_form.locator('[name=confirmed]').check()
+ campaign_form.get_by_role('button',name='Kampanyayı kaydet',exact=True).click()
+ assert 'resmî duyuru' in page.locator('#campaignFeedback').inner_text()
+ assert page.evaluate('T10XApp.getData().tariffs.campaigns.length===4')
+ page.locator('#campaignReset').click()
+ assert campaign_form.locator('[name=url]').get_attribute('required') is None
  for width in [390,768,1440]:
   page.set_viewport_size({'width':width,'height':900});page.wait_for_timeout(50)
   for tab in ['prices','campaigns','rights','tools']:

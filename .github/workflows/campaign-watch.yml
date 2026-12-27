@@ -16,8 +16,15 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Kampanya tarayıcısını doğrula
-        run: python3 -m unittest discover -s tools -p test_campaign_scan.py
+        run: python3 -m unittest discover -s tools -p 'test_*scan.py'
       - name: Resmî kaynakları tara
+        env:
+          META_IG_TOKEN: ${{ secrets.META_IG_TOKEN }}
+          META_IG_USER_ID: ${{ vars.META_IG_USER_ID }}
+          META_GRAPH_VERSION: ${{ vars.META_GRAPH_VERSION }}
+          META_IG_HANDLES_JSON: ${{ vars.META_IG_HANDLES_JSON }}
+          META_IG_COMMUNITY_1: ${{ vars.META_IG_COMMUNITY_1 }}
+          META_IG_COMMUNITY_2: ${{ vars.META_IG_COMMUNITY_2 }}
         run: python3 tools/campaign_scan.py
       - name: Tarama raporunu kaydet
         run: |

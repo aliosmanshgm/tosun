@@ -1,0 +1,16 @@
+[
+  {"slot":"trugo","operator":"Trugo","label":"Trugo","handle":"trugocharging"},
+  {"slot":"wat","operator":"wat mobilite","label":"WAT Mobilite","handle":"watmobilite"},
+  {"slot":"otopriz","operator":"Otopriz","label":"Otopriz","handle":"otopriz"},
+  {"slot":"zes","operator":"Zes","label":"Zes","handle":"zesturkiye"},
+  {"slot":"aksa","operator":"Aksa Şarj","label":"Aksa Şarj","handle":"aksasarj"},
+  {"slot":"lumicle","operator":"Lumicle","label":"Lumicle","handle":"lumicleofficial"},
+  {"slot":"oncharge","operator":"Oncharge","label":"Oncharge","handle":"oncharge_tr"},
+  {"slot":"gio","operator":"GIOEV","label":"GIO EV","handle":"gioevcharger"},
+  {"slot":"power","operator":"POWERŞARJ","label":"Powerşarj","handle":"powersarj.tr"},
+  {"slot":"esarj","operator":"Eşarj","label":"Eşarj","handle":"esarj_com"},
+  {"slot":"enyakit","operator":"En Yakıt","label":"En Yakıt","handle":"en_yakit"},
+  {"slot":"voltrun","operator":"Voltrun","label":"Voltrun","handle":"voltrunnet"},
+  {"slot":"community1","operator":"","label":"Şarj Kampanyası","handle":"sarj.kampanyasi"},
+  {"slot":"community2","operator":"","label":"Şarj Kampanyaları","handle":"sarjkampanyalari"}
+]
