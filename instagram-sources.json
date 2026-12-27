@@ -8,7 +8,7 @@
   {"slot":"oncharge","operator":"Oncharge","label":"Oncharge","handle":"oncharge_tr"},
   {"slot":"gio","operator":"GIOEV","label":"GIO EV","handle":"gioevcharger"},
   {"slot":"power","operator":"POWERŞARJ","label":"Powerşarj","handle":"powersarj.tr"},
-  {"slot":"esarj","operator":"Eşarj","label":"Eşarj","handle":"esarj_com"},
+  {"slot":"esarj","operator":"Eşarj","label":"Eşarj","handle":"esarj"},
   {"slot":"enyakit","operator":"En Yakıt","label":"En Yakıt","handle":"en_yakit"},
   {"slot":"voltrun","operator":"Voltrun","label":"Voltrun","handle":"voltrunnet"},
   {"slot":"community1","operator":"","label":"Şarj Kampanyası","handle":"sarj.kampanyasi"},
