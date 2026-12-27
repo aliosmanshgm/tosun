@@ -13,6 +13,7 @@ from urllib.error import HTTPError
 from urllib.parse import urljoin, urlsplit, urlunsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 from zoneinfo import ZoneInfo
+from tariff_scan import collect_rates
 
 SOURCES = [
     ('Trugo', 'https://www.trugo.com.tr/', r'/individual/news/', None),
@@ -24,6 +25,9 @@ SOURCES = [
     ('Oncharge', 'https://oncharge.com.tr/fiyatlar', None, r'florentia|özel fiyat|kampany|indirim'),
     ('GIOEV', 'https://gioev.com/fiyatlandirma', None, r'yılbaş|kampany|indirim'),
     ('POWERŞARJ', 'https://tr.linkedin.com/company/powersarj', None, r'yıl sonu|kampany|indirim'),
+    ('Eşarj', 'https://esarj.com/', r'/[^?]*kampanya', None),
+    ('En Yakıt', 'https://www.enyakit.com.tr/', r'^/(starbucks|milesandsmiles|shopandmiles|kampanyalar/[^/]+)', None),
+    ('Voltrun', 'https://www.voltrun.com/tr/kampanyalar', r'/tr/kampanyalar/', None),
 ]
 TERM = re.compile(r'indirim|kampanya|fırsat|avantaj|hediye|\bpuan\b|tl\s*/\s*kwh', re.I)
 TERMS = re.compile(r'%\s*\d+(?:[.,]\d+)?|\d+(?:[.,]\d+)*\s*(?:%|TL\s*/\s*kWh|TL|kWh|puan)(?![\w/])',re.I)
@@ -292,14 +296,35 @@ def reconcile(previous, outcomes, stamp):
             'items':sorted(items,key=lambda r:(r['changedAt'],r['lastSeen'],r['title']),reverse=True)[:600]}
 
 
+EXTRA_CAMPAIGNS = {
+    'Eşarj': ['https://www.allianz.com.tr/tr_TR/faaliyetlerimiz/kampanyalar/elektrikli-arac-sarj-kampanyasi.html'],
+    'En Yakıt': ['https://www.enyakit.com.tr/starbucks','https://www.enyakit.com.tr/milesandsmiles'],
+    'Voltrun': ['https://www.voltrun.com/tr/kampanyalar/evim-isyerim-indirimi-kampanyamiz-yenilendi'],
+}
+
 def collect(source):
     operator,url,*_=source
     try:
         entries,partial=scan(source)
-        return operator,url,'partial' if partial else 'ok',entries
     except (OSError,ValueError,HTTPException) as error:
         print(f'{operator}: {error}')
-        return operator,url,'error',[]
+        entries,partial=[],True
+    known_paths={urlsplit(row['url']).path.rstrip('/') for row in entries}
+    for target in EXTRA_CAMPAIGNS.get(operator,[]):
+        path=urlsplit(target).path.rstrip('/')
+        if path in known_paths:
+            continue
+        try:
+            detail=Page(get(target,urlsplit(target).hostname.removeprefix('www.')))
+            title=next(v for tag,v in detail.blocks if tag=='h1')
+            evidence=evidence_text(detail.blocks)
+            if not (TERM.search(evidence) or VALUE.search(evidence)):
+                partial=True
+                continue
+            entries.append(candidate(operator,target,path,title,evidence))
+        except (OSError,ValueError,HTTPException,StopIteration):
+            partial=True
+    return operator,url,('partial' if partial else 'ok') if entries else ('error' if partial else 'ok'),entries
 
 
 def main():
@@ -311,6 +336,8 @@ def main():
         outcomes=list(executor.map(collect,SOURCES))
     stamp=datetime.now(ZoneInfo('Europe/Istanbul')).isoformat(timespec='seconds')
     report=reconcile(previous,outcomes,stamp)
+    catalog=json.loads((Path(__file__).resolve().parent.parent/'tariff-sources.json').read_text(encoding='utf-8'))
+    report['tariffs']=collect_rates(catalog,previous.get('tariffs',[]),stamp,get,Page)
     temp=args.output.with_suffix('.tmp')
     temp.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     temp.replace(args.output)

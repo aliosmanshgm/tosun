@@ -11,16 +11,19 @@
     ['Trugo','trugo.com.tr'],['wat mobilite','watmobilite.com'],['Otopriz','otopriz.com.tr'],
     ['Zes','zes.net'],['Aksa Şarj','aksasarj.com.tr'],['Lumicle','lumicle.com.tr'],
     ['Oncharge','oncharge.com.tr'],['GIOEV','gioev.com'],['POWERŞARJ','tr.linkedin.com'],
+    ['Eşarj','esarj.com'],['En Yakıt','enyakit.com.tr'],['Voltrun','voltrun.com'],
   ]);
   const maxSize = 7_000_000;
   const pageSize = 12;
-  let report = null, page = 0, request = 0, attempted = false;
+  let report = null, catalog = null, catalogLoad = null, page = 0, request = 0, attempted = false;
 
   function validLink(raw, operator) {
     try {
       const url = new URL(raw);
       return url.protocol === 'https:' && !url.username && !url.password && !url.port
-        && sourceHost.get(operator) === url.hostname.replace(/^www\./,'')
+        && (sourceHost.get(operator) === url.hostname.replace(/^www\./,'')
+          || operator==='Eşarj' && url.hostname==='www.allianz.com.tr'
+            && url.pathname==='/tr_TR/faaliyetlerimiz/kampanyalar/elektrikli-arac-sarj-kampanyasi.html')
         && (operator !== 'POWERŞARJ' || /^\/company\/powersarj(?:\/|$)/.test(url.pathname));
     } catch { return false; }
   }
@@ -57,6 +60,21 @@
       if (!entry || !validLink(entry.url,entry.operator) || !owns(health,entry.status)
           || !Number.isInteger(entry.count) || entry.count < 0 || entry.count > 100) {
         throw Error('Raporun kaynak listesi geçersiz.');
+      }
+    }
+    if (data.tariffs !== undefined) {
+      if (!Array.isArray(data.tariffs) || data.tariffs.length>sourceHost.size) throw Error('Tarife listesi geçersiz.');
+      const operators = new Set();
+      for (const item of data.tariffs) {
+        if (!item || operators.has(item.operator) || !sourceHost.has(item.operator)
+            || !['ok','unknown','error'].includes(item.status) || !Array.isArray(item.observed)
+            || item.observed.some(kind=>!['AC','DC'].includes(kind))
+            || !item.rates || typeof item.rates!=='object' || Array.isArray(item.rates)) throw Error('Tarife satırı geçersiz.');
+        operators.add(item.operator);
+        for (const [kind, entry] of Object.entries(item.rates)) {
+          if (!['AC','DC'].includes(kind)||!entry||!pair(entry.value)||!validDate(entry.checkedOn)||!entry.checkedOn
+              || !validDate(entry.from)||entry.previous!==null&&!pair(entry.previous)) throw Error('Tarife değeri geçersiz.');
+        }
       }
     }
     return data;
@@ -142,6 +160,70 @@
     }
   }
 
+  const pair = value => Array.isArray(value) && value.length===2
+    && value.every(n=>Number.isFinite(n)&&n>0&&n<=1000) && value[0]<=value[1];
+  const displayPrice = value => value.map(n=>n.toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:4}))
+    .filter((n,i,numbers)=>!i||n!==numbers[0]).join('–')+' TL/kWh';
+
+  function renderTariffs() {
+    const box = $('tariffWatchItems');
+    box.replaceChildren();
+    if (!catalog) return;
+    $('tariffWatchStatus').textContent = report?.tariffs
+      ? 'Haftalık kontrol · '+prettyTime(report.scannedAt)
+      : 'İlk kaynak kontrolü · '+dateLabel(catalog.checkedOn)+'. Haftalık rapor geldiğinde karşılaştırılır.';
+    const search = TOSUNChargeTariffs.key($('tariffWatchSearch').value);
+    const filter = $('tariffWatchFilter').value;
+    for (const config of catalog.operators) {
+      if (!TOSUNChargeTariffs.key(config.operator).includes(search)) continue;
+      const live = report?.tariffs?.find(entry=>entry.operator===config.operator);
+      const rates = live?.rates ?? Object.fromEntries(Object.entries(config.rates).map(([kind,value])=>
+        [kind,{value,checkedOn:catalog.checkedOn,previous:null,from:config.from||''}]));
+      if (filter==='changed' && !Object.values(rates).some(entry=>entry.previous && String(entry.previous)!==String(entry.value))) continue;
+      if (filter==='unknown' && !live && Object.keys(rates).length===2) continue;
+      if (filter==='unknown' && live?.status==='ok' && live.observed.length===2) continue;
+      const card = add(box,'article','','campaign-watch-item');
+      add(card,'h3',config.operator);
+      if (live?.status==='error') add(card,'p','Kaynak okunamadı. Varsa son gözlem gösteriliyor.','muted');
+      if (live?.status==='unknown') add(card,'p','Bu kontrolde standart bedel ayrıştırılamadı.','muted');
+      for (const kind of ['AC','DC']) {
+        const entry = rates[kind];
+        const line = add(card,'p',kind+' · '+(entry?displayPrice(entry.value):'Doğrulanmış fiyat yok'));
+        if (!entry) continue;
+        line.append(' · '+dateLabel(entry.checkedOn));
+        if (live && !live.observed.includes(kind)) line.append(' · Bu turda teyit edilemedi');
+        if (entry.previous && String(entry.previous)!==String(entry.value)) line.append(' · Önceki '+displayPrice(entry.previous));
+        const reference = config.reference?.includes(kind) || entry.value[0]!==entry.value[1];
+        if (reference) line.append(' · Soket fiyatı için referans');
+        const age = (Date.parse(TOSUNChargeTariffs.localTime().date)-Date.parse(entry.checkedOn))/86400000;
+        if (!reference && age>=0 && age<=30 && (!live || live.observed.includes(kind))) {
+          const button=add(card,'button',kind+' taslağı aç','secondary');
+          button.type='button';
+          button.onclick=()=>window.TOSUNTariffUI.openTariffReview(config,kind,entry);
+        }
+      }
+      add(card,'p',config.note,'muted');
+      sourceLink(card,'Resmî tarifeyi aç',config.url);
+    }
+    if (!box.children.length) add(box,'p','Bu seçime uygun tarife yok.','muted');
+  }
+
+  function loadCatalog() {
+    if (catalogLoad) return catalogLoad;
+    catalogLoad = (async()=>{
+      try {
+        const response = await fetch(new URL('./tariff-sources.json',document.baseURI),{credentials:'omit'});
+        if (!response.ok) throw Error('Kaynak listesi okunamadı.');
+        catalog=await response.json();
+        renderTariffs();
+      } catch {
+        $('tariffWatchStatus').textContent='Tarife kaynak listesi yüklenemedi.';
+        catalogLoad=null;
+      }
+    })();
+    return catalogLoad;
+  }
+
   function setReport(text) {
     report = readReport(text);
     page = 0;
@@ -149,6 +231,7 @@
     $('campaignWatchStatus').textContent = `Son tarama ${prettyTime(report.scannedAt)} · ${report.items.length} duyuru`
       + (issues ? ` · ${issues} kaynak eksik veya erişilemedi` : '');
     render();
+    renderTariffs();
   }
 
   function reportUrls() {
@@ -192,6 +275,13 @@
     panel.scrollIntoView({block:'start'});
   };
   $('campaignWatchRefresh').onclick = refresh;
+  $('tariffWatchRefresh').onclick = () => {loadCatalog();refresh();};
+  $('tariffWatchSearch').oninput = $('tariffWatchFilter').onchange = renderTariffs;
+  $('tariffWatch').addEventListener('toggle', () => {
+    if (!$('tariffWatch').open) return;
+    loadCatalog();
+    if (!attempted) refresh();
+  });
   $('campaignWatchFile').onchange = async event => {
     const file = event.target.files?.[0];
     if (!file) return;

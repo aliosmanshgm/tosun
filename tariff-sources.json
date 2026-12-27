@@ -1,0 +1,17 @@
+{
+  "checkedOn": "2026-12-27",
+  "operators": [
+    {"operator":"Trugo","url":"https://www.trugo.com.tr/price","note":"DC fiyatı lokasyona göre değişir.","rates":{"AC":[9.95,9.95],"DC":[12,14.98]}},
+    {"operator":"wat mobilite","reference":["AC","DC"],"url":"https://www.watmobilite.com/cozumler/kamusal-alanlar","note":"Lokasyon ve sokete göre farklı tarifeler var.","from":"2026-10-08","rates":{"AC":[9.99,10.99],"DC":[11.99,14.49]}},
+    {"operator":"Otopriz","reference":["AC","DC"],"url":"https://otopriz.com.tr/","note":"Ağ geneli kesin tutar doğrulanamadı. Seçilen istasyonun tarife ekranını kontrol edin.","rates":{}},
+    {"operator":"Zes","reference":["AC","DC"],"url":"https://zes.net/tr/fiyatlandirma","note":"Fiyat lokasyona göre değişebilir. Soket tarifesini ayrıca kontrol edin.","rates":{}},
+    {"operator":"Aksa Şarj","reference":["AC","DC"],"url":"https://www.aksasarj.com.tr/ucretler","note":"İstasyon, soket türü ve şarjın başladığı saat belirleyici.","from":"2026-08-07","rates":{"AC":[9.90,10.90],"DC":[11.99,13.99]}},
+    {"operator":"Lumicle","url":"https://lumicle.com.tr/tarifelerimiz/","note":"Resmî tarife sayfasındaki AC ve DC genel fiyatları.","rates":{"AC":[9.99,9.99],"DC":[13.49,13.49]}},
+    {"operator":"Oncharge","url":"https://oncharge.com.tr/fiyatlar","note":"Genel AC 22 kW’a kadar; DC 40–320 kW. Özel lokasyon fiyatlarını ayrıca kontrol edin.","from":"2026-10-30","rates":{"AC":[9.99,9.99],"DC":[13.50,13.50]}},
+    {"operator":"GIOEV","url":"https://gioev.com/fiyatlandirma","note":"Açıkça standart olarak belirtilen ücretler. Soket ve kampanya istisnaları olabilir.","rates":{"AC":[9.99,9.99],"DC":[13.73,13.73]}},
+    {"operator":"POWERŞARJ","url":"https://powersarj.com/fiyatlandirma/","note":"Dönemsel fiyat ile standart tarife birbirinden ayrıştırılabildiğinde fiyat önerilir.","rates":{}},
+    {"operator":"Eşarj","reference":["AC","DC"],"url":"https://esarj.com/","note":"Ağ geneli güncel fiyat resmî web sayfasından doğrulanamadı. Eşarj uygulamasında veya Şarj@TR’de seçilen soketi kontrol edin.","rates":{}},
+    {"operator":"En Yakıt","url":"https://www.enyakit.com.tr/ucretlendirme","note":"Şirketin sayfasında yalnızca DC şarj ağı belirtiliyor. Seçili istasyon kampanyaları ayrı.","rates":{"DC":[14.90,14.90]}},
+    {"operator":"Voltrun","url":"https://www.voltrun.com/tr/tarifeler","note":"AC gösterge fiyatı ünite ve tesis koşullarına göre değişebilir. Kampanya örnek fiyatları bu listeye alınmaz.","from":"2026-01-14","reference":["AC"],"rates":{"AC":[9.90,9.90],"DC":[12.90,12.90]}}
+  ]
+}

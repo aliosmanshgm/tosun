@@ -1,7 +1,8 @@
 from datetime import datetime
 import unittest
 
-from campaign_scan import candidate, dates, reconcile, scan, safe_url
+from campaign_scan import Page, SOURCES, candidate, dates, reconcile, scan, safe_url
+from tariff_scan import collect_rates, rates_for
 
 TODAY = '2026-12-27T09:23:00+03:00'
 NEXT = '2027-01-03T09:23:00+03:00'
@@ -69,6 +70,34 @@ class CampaignScanTest(unittest.TestCase):
         self.assertEqual({r['status'] for r in ended['items']},{'ended','missing'})
         self.assertEqual({r['lastSeen'] for r in ended['items']},{TODAY,'2026-12-29T09:23:00+03:00'})
         datetime.fromisoformat(ended['scannedAt'])
+
+    def test_regular_and_campaign_prices_stay_separate(self):
+        self.assertEqual(len(SOURCES),12)
+        self.assertEqual(rates_for('Oncharge','AC şarj 9,99TL/kWh DC hızlı şarj 13,50TL/kWh Özel Fiyatlar AC 8,00 TL/kWh'),
+                         {'AC':[9.99,9.99], 'DC':[13.50,13.50]})
+        self.assertEqual(rates_for('Voltrun','AC 9.90 TL / kWh DC 12.90 TL / kWh İşgaliye bedeli AC 1.50 TL / dk'), 
+                         {'AC':[9.90,9.90], 'DC':[12.90,12.90]})
+        self.assertEqual(rates_for('En Yakıt','Tamamı DC hızlı şarj cihazlarından oluşan ağımızda, 14,90 TL/kWh fiyatla kampanyalı fiyat 10,90 TL/kWh.'),
+                         {'DC':[14.90,14.90]})
+        self.assertEqual(rates_for('Trugo','For DC chargers Cost per kWh 12.00 TRY - 14.98 TRY For AC chargers Cost per kWh 9.95 TRY'),
+                         {'AC':[9.95,9.95], 'DC':[12,14.98]})
+        self.assertEqual(rates_for('GIOEV','DC Hızlı şarj 10,99 TL/kWh Standart tarife 13,73 TL/kWh AC Normal şarj Fiyat aralığı 7,99 – 9,99 TL/kWh Standart tarife 9,99 TL/kWh'),
+                         {'AC':[9.99,9.99], 'DC':[13.73,13.73]})
+        self.assertEqual(rates_for('POWERŞARJ','AC şarj 9,90 TL/kWh DC şarj 10,90 TL/kWh'),{})
+
+    def test_weekly_rate_change_and_source_outage(self):
+        catalog={'checkedOn':'2026-12-26','operators':[
+            {'operator':'Voltrun','url':'https://www.voltrun.com/tr/tarifeler','rates':{'DC':[12.90,12.90]}}
+        ]}
+        weekly=collect_rates(catalog,[],TODAY,lambda url,host:'<h3>DC</h3><p>13.90 TL / kWh</p>',Page)
+        rate=weekly[0]['rates']['DC']
+        self.assertEqual(rate['value'],[13.90,13.90])
+        self.assertEqual(rate['previous'],[12.90,12.90])
+        def unavailable(url,host):
+            raise OSError('synthetic')
+        outage=collect_rates(catalog,weekly,NEXT,unavailable,Page)
+        self.assertEqual(outage[0]['status'],'error')
+        self.assertEqual(outage[0]['rates']['DC'],rate)
 
 if __name__=='__main__':
     unittest.main()

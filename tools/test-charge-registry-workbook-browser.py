@@ -174,6 +174,49 @@ with sync_playwright() as w, TemporaryDirectory() as td:
  page.wait_for_function("!document.getElementById('tariffExcelApply').disabled")
  page.locator('#tariffExcelApply').click()
  assert page.evaluate("T10XApp.getData().tariffs.campaigns.length===4 && JSON.stringify(T10XApp.getData().charges)===_chargesBeforeExcel")
+ # Official tariff candidates remain outside the price book until explicitly confirmed.
+ page.evaluate("""catalog=>{
+  const base=document.createElement('base');base.href='https://example.test/';document.head.append(base);
+  const previous=window.fetch;
+  window.fetch=async (url,...args)=>String(url).endsWith('/tariff-sources.json')
+    ? new Response(JSON.stringify(catalog),{headers:{'Content-Type':'application/json'}}) : previous(url,...args);
+  _registry.rows.push({id:'ŞRJ/6',brand:'Voltrun',name:'Demo Voltrun',registrySource:'epdk-rest'});
+  window.dispatchEvent(new Event('tosun-epvys-changed'));
+ }""",{'checkedOn':today,'operators':[
+     {'operator':'Voltrun','url':'https://www.voltrun.com/tr/tarifeler','note':'AC lokasyona bağlı','reference':['AC'],
+      'rates':{'AC':[9.90,9.90],'DC':[12.90,12.90]}},
+     {'operator':'Eşarj','url':'https://esarj.com/','note':'Kaynak teyidi gerekli','rates':{}}
+ ]})
+ report['tariffs']=[
+     {'operator':'Voltrun','status':'ok','observed':['AC','DC'],'rates':{
+        'AC':{'value':[9.90,9.90],'previous':None,'checkedOn':today,'from':''},
+        'DC':{'value':[13.90,13.90],'previous':[12.90,12.90],'checkedOn':today,'from':''}}}
+ ]
+ page.locator('#tariff-tab-campaigns').click()
+ file.set_input_files({'name':'tariffs.json','mimeType':'application/json','buffer':json.dumps(report).encode()})
+ page.wait_for_function("document.getElementById('campaignWatchStatus').textContent.includes('2 duyuru')")
+ page.locator('#tariff-tab-prices').click()
+ page.locator('#tariffWatch > summary').click()
+ page.wait_for_function("document.getElementById('tariffWatchItems').textContent.includes('13,90')")
+ assert '12,90' in page.locator('#tariffWatchItems').inner_text()
+ assert page.get_by_role('button',name='AC taslağı aç',exact=True).count()==0
+ assert page.evaluate("T10XApp.getData().tariffs.records.length===1")
+ page.locator('#tariffWatchFilter').select_option('changed')
+ assert 'Eşarj' not in page.locator('#tariffWatchItems').inner_text()
+ page.get_by_role('button',name='DC taslağı aç',exact=True).click()
+ assert page.locator('#tariffProvider').input_value()=='Voltrun'
+ assert page.locator('#tariffPrice').input_value()=='13.9'
+ assert page.locator('#tariffFrom').input_value()==''
+ assert not page.locator('#tariffConfirm').is_checked()
+ page.locator('#tariffFrom').fill(today)
+ page.locator('#tariffConfirm').check()
+ page.locator('#tariffSave').click()
+ assert page.evaluate("""()=>{
+  const book=T10XApp.getData().tariffs;
+  const route={feasible:true,stops:[{gridKwh:30,arrivalMinute:0,chargeMin:20,station:{brand:'Voltrun',power:120,connections:[{type:'DC_CCS',currentType:'DC',powerKw:120,socketId:'SKT/6'}]}}]};
+  const cost=TOSUNChargeTariffs.estimate(route,book,Date.parse(TOSUNChargeTariffs.localTime().date+'T10:00:00+03:00'));
+  return Math.abs(cost.total-417)<0.01 && cost.unknownStops===0 && JSON.stringify(T10XApp.getData().charges)===_chargesBeforeExcel;
+ }""")
  for width in [390,768,1440]:
   page.set_viewport_size({'width':width,'height':900});page.wait_for_timeout(50)
   for tab in ['prices','campaigns','rights','tools']:

@@ -65,4 +65,24 @@ $('tariffAliasForm').addEventListener('submit',e=>{e.preventDefault();if(locked(
 $('tariffAliasRows').onclick=e=>{const b=e.target.closest('[data-tariff-alias-delete]');if(!b||locked()||!confirm('Yalnız sağlayıcı adı eşleştirmesi kaldırılsın mı?'))return;try{update(d=>{d.aliases=d.aliases.filter(a=>a.id!==b.dataset.tariffAliasDelete);});render();}catch(e){message('tariffAliasFeedback',e.message,true);}};
 for(const field of ['tariffAsOf','tariffFilter','tariffShow'])$(field).addEventListener('input',()=>{page=0;render();});for(const field of ['tariffHistoryFilter','tariffHistoryType','tariffHistoryStatus'])$(field).addEventListener('input',render);for(const field of ['tariffObsFilter','tariffObsType'])$(field).addEventListener('input',()=>{obsPage=0;render();});$('tariffPrev').onclick=()=>{page--;render();};$('tariffNext').onclick=()=>{page++;render();};$('tariffObsPrev').onclick=()=>{obsPage--;render();};$('tariffObsNext').onclick=()=>{obsPage++;render();};
 function gate(){const x=locked();if(x===wasLocked)return;wasLocked=x;if(x){data=null;observed=[];page=obsPage=0;reset();$('tariffAliasForm').reset();for(const id of ['tariffSummary','tariffProviderRows','tariffHistoryRows','tariffObsRows','tariffAliasRows','tariffNames','tariffFeedback','tariffAliasFeedback','tariffProviderCount','tariffHistoryCount','tariffObsCount','tariffPage','tariffObsPage'])$(id).replaceChildren();for(const id of ['tariffFilter','tariffHistoryFilter','tariffObsFilter'])$(id).value='';}else{$('tariffAsOf').value=today();reset();render();}}
-window.TOSUNTariffUI={render,openForProvider(provider,type="DC"){if(locked())return;document.querySelector('.tab[data-tab="tariffs"]')?.click();if(provider)openForm({provider,type});else render();}};window.addEventListener('tosun-epvys-changed',render);new MutationObserver(gate).observe(document.body,{attributes:true,attributeFilter:['class']});new MutationObserver(gate).observe($('appShell'),{attributes:true,attributeFilter:['hidden']});gate();})();
+function openTariffReview(config, kind, entry) {
+  if (locked()) return;
+  const provider = R.canonical(window.TOSUNEpdkRegistryUI?.snapshot(),config.operator) || config.operator;
+  const date = today();
+  const existing = T.generalRates(T.normalize(app.getData().tariffs).records,provider,kind,date)
+    .filter(r=>r.minPower===null && r.maxPower===null && !r.timeFrom);
+  const same = existing.find(r=>r.price===entry.value[0]);
+  if (same) {
+    showView('prices');
+    reset({provider,type:kind});
+    $('tariffEditor').open = true;
+    message('tariffFeedback','Bu tutarda etkin genel tarife zaten kayıtlı. Yeni sürüm için kapsam ve yürürlük başlangıcını kontrol edin.');
+    $('tariffEditor').scrollIntoView({block:'start'});
+    return;
+  }
+  const from = entry.from && (!existing.length || existing.every(r=>r.from<entry.from)) ? entry.from : '';
+  openForm({provider,type:kind,price:entry.value[0],from,checkedOn:date,
+    source:config.operator+' resmî tarife sayfası',url:config.url,note:config.note});
+  message('tariffFeedback','KDV dahil fiyatı, geçerli soket kapsamını ve gerçek başlangıç tarihini kontrol edip kaydedin.');
+}
+window.TOSUNTariffUI={render,openTariffReview,openForProvider(provider,type="DC"){if(locked())return;document.querySelector('.tab[data-tab="tariffs"]')?.click();if(provider)openForm({provider,type});else render();}};window.addEventListener('tosun-epvys-changed',render);new MutationObserver(gate).observe(document.body,{attributes:true,attributeFilter:['class']});new MutationObserver(gate).observe($('appShell'),{attributes:true,attributeFilter:['hidden']});gate();})();
