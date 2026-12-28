@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "scannedAt": "2026-12-27T23:50:51+03:00",
+  "scannedAt": "2026-12-28T19:59:48+03:00",
   "sources": [
     {
       "operator": "Trugo",
@@ -91,7 +91,7 @@
       "fingerprint": "3073e95e2f0dd1bd547a3411caf4822e1382dd28fe9ebf66e19c15d0c02f4d12",
       "status": "new",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2026-12-27T23:50:51+03:00",
+      "lastSeen": "2026-12-28T19:59:48+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -112,7 +112,7 @@
       "fingerprint": "49935c5de6cb3e9ec43569982bcba1cf63fffe892e7e5b163ab36efbb4292968",
       "status": "new",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2026-12-27T23:50:51+03:00",
+      "lastSeen": "2026-12-28T19:59:48+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -134,7 +134,7 @@
       "fingerprint": "c7547e5c06e873493afc7b38a64fcec4a6e54571b3c47284ca13b6738891648c",
       "status": "new",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2026-12-27T23:50:51+03:00",
+      "lastSeen": "2026-12-28T19:59:48+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -156,7 +156,7 @@
       "fingerprint": "43f8985d289c33d736dd39afe72093c1c5ab5d37bb9d89c8de3b46e9deb1dfbc",
       "status": "new",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2026-12-27T23:50:51+03:00",
+      "lastSeen": "2026-12-28T19:59:48+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -178,7 +178,7 @@
       "fingerprint": "aaaca93a10f35d09ed7b8cd57622e5a736f9c087d6adfb7947ea51fe00c2eba6",
       "status": "new",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2026-12-27T23:50:51+03:00",
+      "lastSeen": "2026-12-28T19:59:48+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -199,7 +199,7 @@
       "fingerprint": "ddde3b6db3755c97ae08a8d7e6bd8d52dae2e137230bb2ab5d48123e864032f4",
       "status": "new",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2026-12-27T23:50:51+03:00",
+      "lastSeen": "2026-12-28T19:59:48+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -220,7 +220,7 @@
       "fingerprint": "df212c3681cb1030db13a4009db67d51fea594538f8aa13e87fac634482e0046",
       "status": "new",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2026-12-27T23:50:51+03:00",
+      "lastSeen": "2026-12-28T19:59:48+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -240,7 +240,7 @@
       "fingerprint": "0540244bd37375571c45a7fc7549f8349d2a3772db98027e9b6fa187980adfb4",
       "status": "new",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2026-12-27T23:50:51+03:00",
+      "lastSeen": "2026-12-28T19:59:48+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -263,7 +263,7 @@
       "fingerprint": "72749ef7b2ebcd03aa557a8f61b5d11c3615248647b3ee7991c66503203a6a6b",
       "status": "new",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2026-12-27T23:50:51+03:00",
+      "lastSeen": "2026-12-28T19:59:48+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -283,7 +283,7 @@
       "fingerprint": "bfaaf4ff25a1a8e6db798902dc03175340eb1553d08e9d20dd6f793a82117a16",
       "status": "ended",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2026-12-27T23:50:51+03:00",
+      "lastSeen": "2026-12-28T19:59:48+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -314,7 +314,7 @@
       "fingerprint": "53086d7918a730eb6cd0d3d86207f9bd1dc2fa6ab51ccd95dbdeead800a57d2f",
       "status": "new",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2026-12-27T23:50:51+03:00",
+      "lastSeen": "2026-12-28T19:59:48+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -334,7 +334,7 @@
       "fingerprint": "c8a681a1db4ce7de89360bb3fb04d599958a969e7bd62603200adfd5151d78d5",
       "status": "new",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2026-12-27T23:50:51+03:00",
+      "lastSeen": "2026-12-28T19:59:48+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -354,7 +354,7 @@
       "fingerprint": "4a5c1f62777eea1fab7012aa999e99c9588cb096e50c25fdd89a7da7740e7784",
       "status": "ended",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2026-12-27T23:50:51+03:00",
+      "lastSeen": "2026-12-28T19:59:48+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -376,7 +376,7 @@
       "fingerprint": "10595490ad597caa0f77e61a5c4d526b5ed78073b457254591b0816f2e6cb745",
       "status": "new",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2026-12-27T23:50:51+03:00",
+      "lastSeen": "2026-12-28T19:59:48+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -396,7 +396,7 @@
       "fingerprint": "a73b4970c307c5392e29a17b5cefaff4f616f6400d6974260c61e6191181efbe",
       "status": "ended",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2026-12-27T23:50:51+03:00",
+      "lastSeen": "2026-12-28T19:59:48+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -419,7 +419,7 @@
       "fingerprint": "5dab4af4481500402e7e9edf3d8f996af1f76c783d2205d71decfdb63008e8e4",
       "status": "new",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2026-12-27T23:50:51+03:00",
+      "lastSeen": "2026-12-28T19:59:48+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -440,7 +440,7 @@
       "fingerprint": "e083747f76681ae19f8c8f21c4bb64e81346beb7817e929496f26c1c7617760a",
       "status": "new",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2026-12-27T23:50:51+03:00",
+      "lastSeen": "2026-12-28T19:59:48+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -460,7 +460,7 @@
       "fingerprint": "b7fccc9f9d8e1c88f20b04d9806649c038b86ebd0f382d24a7a7f8c3d91df552",
       "status": "new",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2026-12-27T23:50:51+03:00",
+      "lastSeen": "2026-12-28T19:59:48+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -480,7 +480,7 @@
       "fingerprint": "2fa068895127629eafaf224c0bfe49a14bc1ff60b28b257b19f127c86af59b23",
       "status": "ended",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2026-12-27T23:50:51+03:00",
+      "lastSeen": "2026-12-28T19:59:48+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -500,7 +500,7 @@
       "fingerprint": "6a04161281e4911e8e6bcaef4c14f7187adebfbffb3c5fec0d89890f61a5cc9a",
       "status": "new",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2026-12-27T23:50:51+03:00",
+      "lastSeen": "2026-12-28T19:59:48+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -521,7 +521,7 @@
       "fingerprint": "708e49bae3252d35cabe02ce9a69eb556a6ff563d4bad5e199b8ee3be2542f35",
       "status": "new",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2026-12-27T23:50:51+03:00",
+      "lastSeen": "2026-12-28T19:59:48+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -542,7 +542,7 @@
       "fingerprint": "c5599fd02ac35d8dcd1b7565c6a43ddcfecbfb3c88baee6acaf8240921a57904",
       "status": "new",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2026-12-27T23:50:51+03:00",
+      "lastSeen": "2026-12-28T19:59:48+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -562,7 +562,7 @@
       "fingerprint": "e4316c0a3c5224452b85aa485d830c7d047bc7fb73c45d7dca68719b0fb746ee",
       "status": "new",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2026-12-27T23:50:51+03:00",
+      "lastSeen": "2026-12-28T19:59:48+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -638,7 +638,7 @@
             10.99,
             10.99
           ],
-          "checkedOn": "2026-12-27",
+          "checkedOn": "2026-12-28",
           "previous": null,
           "from": ""
         }
@@ -656,7 +656,7 @@
             9.9,
             10.9
           ],
-          "checkedOn": "2026-12-27",
+          "checkedOn": "2026-12-28",
           "previous": null,
           "from": "2026-08-07"
         },
@@ -673,7 +673,7 @@
     },
     {
       "operator": "Lumicle",
-      "status": "unknown",
+      "status": "error",
       "observed": [],
       "rates": {
         "AC": {
@@ -709,7 +709,7 @@
             9.99,
             9.99
           ],
-          "checkedOn": "2026-12-27",
+          "checkedOn": "2026-12-28",
           "previous": null,
           "from": "2026-10-30"
         },
@@ -718,7 +718,7 @@
             13.5,
             13.5
           ],
-          "checkedOn": "2026-12-27",
+          "checkedOn": "2026-12-28",
           "previous": null,
           "from": "2026-10-30"
         }
@@ -745,7 +745,7 @@
             13.73,
             13.73
           ],
-          "checkedOn": "2026-12-27",
+          "checkedOn": "2026-12-28",
           "previous": null,
           "from": ""
         }
@@ -775,7 +775,7 @@
             14.9,
             14.9
           ],
-          "checkedOn": "2026-12-27",
+          "checkedOn": "2026-12-28",
           "previous": null,
           "from": ""
         }
@@ -814,112 +814,112 @@
         "handle": "trugocharging",
         "operator": "Trugo",
         "category": "operator",
-        "status": "ok",
-        "count": 4
+        "status": "auth",
+        "count": 0
       },
       {
         "label": "WAT Mobilite",
         "handle": "watmobilite",
         "operator": "wat mobilite",
         "category": "operator",
-        "status": "ok",
-        "count": 10
+        "status": "auth",
+        "count": 0
       },
       {
         "label": "Otopriz",
         "handle": "otopriz",
         "operator": "Otopriz",
         "category": "operator",
-        "status": "ok",
-        "count": 11
+        "status": "auth",
+        "count": 0
       },
       {
         "label": "Zes",
         "handle": "zesturkiye",
         "operator": "Zes",
         "category": "operator",
-        "status": "ok",
-        "count": 14
+        "status": "auth",
+        "count": 0
       },
       {
         "label": "Aksa Şarj",
         "handle": "aksasarj",
         "operator": "Aksa Şarj",
         "category": "operator",
-        "status": "ok",
-        "count": 14
+        "status": "auth",
+        "count": 0
       },
       {
         "label": "Lumicle",
         "handle": "lumicleofficial",
         "operator": "Lumicle",
         "category": "operator",
-        "status": "ok",
-        "count": 16
+        "status": "auth",
+        "count": 0
       },
       {
         "label": "Oncharge",
         "handle": "oncharge_tr",
         "operator": "Oncharge",
         "category": "operator",
-        "status": "ok",
-        "count": 10
+        "status": "auth",
+        "count": 0
       },
       {
         "label": "GIO EV",
         "handle": "gioevcharger",
         "operator": "GIOEV",
         "category": "operator",
-        "status": "ok",
-        "count": 6
+        "status": "auth",
+        "count": 0
       },
       {
         "label": "Powerşarj",
         "handle": "powersarj.tr",
         "operator": "POWERŞARJ",
         "category": "operator",
-        "status": "ok",
-        "count": 11
+        "status": "auth",
+        "count": 0
       },
       {
         "label": "Eşarj",
         "handle": "esarj",
         "operator": "Eşarj",
         "category": "operator",
-        "status": "ok",
-        "count": 13
+        "status": "auth",
+        "count": 0
       },
       {
         "label": "En Yakıt",
         "handle": "en_yakit",
         "operator": "En Yakıt",
         "category": "operator",
-        "status": "ok",
-        "count": 16
+        "status": "auth",
+        "count": 0
       },
       {
         "label": "Voltrun",
         "handle": "voltrunnet",
         "operator": "Voltrun",
         "category": "operator",
-        "status": "ok",
-        "count": 13
+        "status": "auth",
+        "count": 0
       },
       {
         "label": "Şarj Kampanyası",
         "handle": "sarj.kampanyasi",
         "operator": "",
         "category": "community",
-        "status": "ok",
-        "count": 25
+        "status": "auth",
+        "count": 0
       },
       {
         "label": "Şarj Kampanyaları",
         "handle": "sarjkampanyalari",
         "operator": "",
         "category": "community",
-        "status": "ok",
-        "count": 25
+        "status": "auth",
+        "count": 0
       }
     ],
     "items": [
@@ -8212,226 +8212,6 @@
             {
               "slide": 1,
               "text": "Geleceğe ışık tuta öğretmenlerimizin e |\neo . ‘ .\nÖğretmenler Günü\nkutlu olsun.\nVOLT2UN"
-            }
-          ]
-        },
-        "status": "new",
-        "lastSeen": "2026-12-27T23:50:51+03:00",
-        "changedAt": "2026-12-27T22:26:19+03:00",
-        "priorEvidence": "",
-        "priorTerms": [],
-        "priorStart": "",
-        "priorEnd": ""
-      },
-      {
-        "id": "5929d1355e20157a495c6f2b",
-        "operator": "Oncharge",
-        "title": "Oncharge Instagram gönderisi",
-        "url": "https://www.instagram.com/p/DgFwmVLiYOL/",
-        "evidence": "",
-        "start": "",
-        "end": "",
-        "terms": [],
-        "fingerprint": "419042b1effe65bca10808359df064ddd07d842ec1d45ad38142be209941de61",
-        "handle": "oncharge_tr",
-        "category": "operator",
-        "postedAt": "2026-11-23T16:00:13+00:00",
-        "signal": "review",
-        "visual": {
-          "key": "0279d8efe902477dc067792e42884f03f0437d5770e9fc06d0cb4869a5baa831",
-          "status": "ok",
-          "rows": [],
-          "pages": [
-            {
-              "slide": 1,
-              "text": "OTANA DEĞER\nk RAE Pe |\nOncharge Mardin Kızıltepe Hyundai Bayii İstasyonuna\n/ yaklasik 17,1 km uzaklikta\n‘Se 2 V Ğ ~~ °\n<oncharge RAT Soe"
-            }
-          ]
-        },
-        "status": "new",
-        "lastSeen": "2026-12-27T23:50:51+03:00",
-        "changedAt": "2026-12-27T22:26:19+03:00",
-        "priorEvidence": "",
-        "priorTerms": [],
-        "priorStart": "",
-        "priorEnd": ""
-      },
-      {
-        "id": "77371cc530be023d0acbf801",
-        "operator": "Otopriz",
-        "title": "Otopriz Instagram gönderisi",
-        "url": "https://www.instagram.com/p/DgFmtfSxFu5/",
-        "evidence": "",
-        "start": "",
-        "end": "",
-        "terms": [],
-        "fingerprint": "6678cdacf4696f491b0abacc4c7aa4c7001103a1af3c23704faf05c80df794bd",
-        "handle": "otopriz",
-        "category": "operator",
-        "postedAt": "2026-11-23T14:35:00+00:00",
-        "signal": "review",
-        "visual": {
-          "key": "f6f51ff94db15910816b96831a1458dcbca52d081c87156c1f666fa1fe3d8ad0",
-          "status": "ok",
-          "rows": [],
-          "pages": [
-            {
-              "slide": 1,
-              "text": "5 ty Ge ‘ i a . eed 2 3\nzi { thn. { ; # rag ra\nGr ate eet ç “a Ta Se es 4\nDİN \\ gn hee wi a Se | eğ yl\n2 : ğ *- as ps, 1 oe lk ae 3 vs =\n| : ; be. a ww ae.\n| a may eee Ra : x, |\nE — + ae ‘ - AD Ta eS eee\n» bee, Pere 5 he ie A Le Oe =\n: “ , m, ews J ata Pn #\nVe % = a: ws eN yal —\n| aryl Bitenlere de\na a ai “\n\\ “ be ‘ >\ne . e :8- | z malin a Z\n< : *, j - gi ae <3 ts ty = eee me ee a 14 ’\n: : e Ee a3 ii = a e = = 3 3 i a 3 N Mi ; ve e ; Se gö\nxs = e vi ye ig ye va vg\n= oe © YT as Ni .. = 5 , eği =a © ya” si İri vi iş a v4 bir, = i gy “a\nio > Se = = one eg Mİ İİ, > + 5 SN eee OS -\nNake ” { — A & ae pe 5\nii in a | > m7 es a 7\n3 # E pa © KEN © dile = 33 y 4 5 ;\n| F z a a “A >” m a 4 ft\nye | d e = A 3 (ere cay\n| a 4 \\ ae | Ys) F —\nLy emt ei aris = Fe 242.4247 Mi.\n= fl Li ERE Swi rane i ie | || —XxS> ei e ae i Ni j . q\n<—_ ———$ $< of F 2 = = z i "
-            }
-          ]
-        },
-        "status": "new",
-        "lastSeen": "2026-12-27T23:50:51+03:00",
-        "changedAt": "2026-12-27T22:26:19+03:00",
-        "priorEvidence": "",
-        "priorTerms": [],
-        "priorStart": "",
-        "priorEnd": ""
-      },
-      {
-        "id": "ee47719589dea623c5d4d7bd",
-        "operator": "Voltrun",
-        "title": "Voltrun kullanıcılarına Memolax’ta %15 indirim! 🎁 Tüm Memolax araç",
-        "url": "https://www.instagram.com/p/DgFmu_hoK0A/",
-        "evidence": "Voltrun kullanıcılarına Memolax’ta %15 indirim! 🎁 Tüm Memolax araç bakım ürünlerinde %15 indirim fırsatı Voltrun kullanıcılarını bekliyor! Üstelik 1.000 TL üzerindeki alışverişlerde ücretsiz kargo avantajı…",
-        "start": "",
-        "end": "",
-        "terms": [
-          "%15",
-          "1.000 TL"
-        ],
-        "fingerprint": "60b9b3a27d97713f09d59bcc4101ffe1bebfa962ece2d81412a91d5ad3c81096",
-        "handle": "voltrunnet",
-        "category": "operator",
-        "postedAt": "2026-11-23T14:34:40+00:00",
-        "signal": "text",
-        "visual": {
-          "key": "0432fca8356d6cd263fe95d5a94479977d30fc2681c6e7f94c4b213c79d23ae3",
-          "status": "ok",
-          "rows": [
-            {
-              "operator": "Voltrun",
-              "kind": "",
-              "method": "percent",
-              "unit": "%",
-              "value": 15.0,
-              "start": "",
-              "end": "",
-              "slide": 1,
-              "evidence": "%15 indirim",
-              "conditions": ""
-            }
-          ],
-          "pages": [
-            {
-              "slide": 1,
-              "text": "VOLTPUN\nkullanıcılarına\nmemotlaxs'ta\n%15 indirim"
-            }
-          ]
-        },
-        "status": "changed",
-        "lastSeen": "2026-12-27T23:50:51+03:00",
-        "changedAt": "2026-12-27T22:57:31+03:00",
-        "priorEvidence": "Voltrun kullanıcılarına Memolax’ta %15 indirim! 🎁 Tüm Memolax araç bakım ürünlerinde %15 indirim fırsatı Voltrun kullanıcılarını bekliyor! Üstelik 1.000 TL üzerindeki alışverişlerde ücretsiz kargo avantajı…",
-        "priorTerms": [
-          "%15",
-          "1.000 TL"
-        ],
-        "priorStart": "",
-        "priorEnd": ""
-      },
-      {
-        "id": "2d45f4bc87f790d775330bdf",
-        "operator": "En Yakıt",
-        "title": "En Yakıt Instagram gönderisi",
-        "url": "https://www.instagram.com/p/DgFcsf_oONh/",
-        "evidence": "",
-        "start": "",
-        "end": "",
-        "terms": [],
-        "fingerprint": "8fea1909f6973d84bea3ed6ba951b015bae640ffdad5fa2bb8f20f2fa6ce7123",
-        "handle": "en_yakit",
-        "category": "operator",
-        "postedAt": "2026-11-23T13:06:20+00:00",
-        "signal": "review",
-        "visual": {
-          "key": "e00e4731bf156aee3a8b1972c56a09b47bf223501082c12dc5d188fbb52f1ca0",
-          "status": "ok",
-          "rows": [],
-          "pages": [
-            {
-              "slide": 1,
-              "text": "en :\np yakıb\nOnlarca Araç. Tek Bir Ekran.\ne ee oo e e e Me\nFilonuzun enerji tüketimini 7 ~ Geli\ntek noktadan yönetin. Mz:\n| a IŞ |"
-            }
-          ]
-        },
-        "status": "new",
-        "lastSeen": "2026-12-27T23:50:51+03:00",
-        "changedAt": "2026-12-27T22:26:19+03:00",
-        "priorEvidence": "",
-        "priorTerms": [],
-        "priorStart": "",
-        "priorEnd": ""
-      },
-      {
-        "id": "a53d6f318d070b86ff9a4008",
-        "operator": "Zes",
-        "title": "Zes ile Metro alışverişleriniz şarj avantajına dönüşüyor! ⚡ 31",
-        "url": "https://www.instagram.com/p/DgFcRjsiNVF/",
-        "evidence": "Zes ile Metro alışverişleriniz şarj avantajına dönüşüyor! ⚡ 31 Aralık 2026 tarihine kadar Metro’nun Nilüfer, Kepez, Mersin, Kozyatağı ve Güneşli mağazalarında yapacağınız 5.000 TL’lik alışverişe…",
-        "start": "",
-        "end": "",
-        "terms": [
-          "5.000 TL",
-          "30 kWh"
-        ],
-        "fingerprint": "5dfe219617aad8e6c3d3de8d42ab396f6e3ce672004d3b38806217aab223a3c2",
-        "handle": "zesturkiye",
-        "category": "operator",
-        "postedAt": "2026-11-23T13:02:56+00:00",
-        "signal": "text",
-        "visual": {
-          "key": "41f84fbc46fb79d58388e8b56f65756229bfe9775162eeb77cd083069ee3444a",
-          "status": "ok",
-          "rows": [],
-          "pages": [
-            {
-              "slide": 1,
-              "text": "i Al i\nMetro'dan isverise,\nt j Hediyesi!*\nZes'ten Şarj Hediyesi!\nGi ma ge\n31 Aralık 2026 tarihine kadar\n| Nilüfer,Kepez,Mersin,Kozyatağı ve Güneşli şubelerinde\n5.000 TL'lik alışverişinize\nZes'ten 30 kWh şarj hediye.\nMi\nz a İs 7/ a ~ ~ A a id\n=f zes LA 5 P | Lu _| ‘il bal hs\nPy Ye a gy Mu. .\n; = Coa | eS NA\nat = RP”.\n*Kampanya alkol ve tütün ürünleri hariç 5.000 tl harcamalarda geçerlidir.\n*Kampanyadan yalnızca Metro Kart sahibi müşterilerimiz yararlanabilir."
-            }
-          ]
-        },
-        "status": "new",
-        "lastSeen": "2026-12-27T23:50:51+03:00",
-        "changedAt": "2026-12-27T22:26:19+03:00",
-        "priorEvidence": "",
-        "priorTerms": [],
-        "priorStart": "",
-        "priorEnd": ""
-      },
-      {
-        "id": "102db63df22c7fa7169d7de8",
-        "operator": "Lumicle",
-        "title": "Doğru lokasyon, güçlü bir yatırım fırsatına dönüşebilir! Ana yollar,",
-        "url": "https://www.instagram.com/p/DgFNkb4Kq9q/",
-        "evidence": "Doğru lokasyon, güçlü bir yatırım fırsatına dönüşebilir! 🚗 Artan elektrikli araç kullanımı, yeni şarj ihtiyaçlarını ve ticari fırsatları beraberinde getiriyor. #Lumicle #LumicleİşOrtağım #ŞarjAğı #ElektrikliMobilite #YatırımFırsatı…",
-        "start": "",
-        "end": "",
-        "terms": [],
-        "fingerprint": "59de8cc041a6028100281497c292efe9e38e8cb043c3898837a407462bdf95ab",
-        "handle": "lumicleofficial",
-        "category": "operator",
-        "postedAt": "2026-11-23T10:54:07+00:00",
-        "signal": "text",
-        "visual": {
-          "key": "61b3ffe953b64154bab859fa66085c52036eb8853b21e8b8c278136bddcf5942",
-          "status": "ok",
-          "rows": [],
-          "pages": [
-            {
-              "slide": 1,
-              "text": ". © j\nAlanınızı Şarj Yatırımına >\nDönüştürün ye\nArsanız, otoparkınız veyaişletme (| /-—.:... -—<\nalanınız Lumicle İŞ Ortağım mod | m ii\nMİ Tage) eee ee Pl ee ae\nSe gs SS e Lay Bank\nA 5 Ses HERALAN NEZ\nNİ ee ği GELECEĞİN a\nSe) va = ENERO a\na ae ee ZEA\nEl İokbsyonunuze bait d lendireli > ASS ie\nloKasyonunuzu birlikte legerlendirelim. ‘ > Tih Wei."
             }
           ]
         },
