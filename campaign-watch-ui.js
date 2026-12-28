@@ -192,8 +192,10 @@
       const energy = quantity && (/kwh\b/i.test(quantity) ? quantity : `${quantity} · birim teyidi gerekli`);
       const enwin = /\ben\s*win\b/i.test(packageEvidence);
       const purchase = writtenPeriod(pageDetails?.text || '') || writtenPeriod(caption);
+      const trNumber = text=>Number(text?.match(/[\d.,]+/)?.[0].replace(/\.(?=\d{3}(?:\D|$))/g,'').replace(',','.'));
       return [{...terms,...purchase,slide:pageDetails?.slide || 0,operator:operator || (enwin && operators.length===0?'En Yakıt':''),
         mode:'package',title:enwin?'EnWin enerji paketi':'Enerji paketi',
+        purchaseKwh:quantity&&/kwh\b/i.test(quantity)?trNumber(quantity):null,purchasePaid:price?trNumber(price):null,
         benefit:[price && `${price} paket bedeli`,energy].filter(Boolean).join(' · '),
         conditions:packageConditions(packageEvidence),evidence:pageDetails?.text || caption || packageText}];
     }
@@ -276,6 +278,15 @@
     }
     const actions = add(body,'div','','ev-actions');
     sourceLink(actions,'Instagram gönderisini aç',item.url);
+    if (row.mode==='package' && window.TOSUNEnergyPackages) {
+      const purchase=add(actions,'button','Satın aldığım paketi kaydet','secondary');
+      purchase.type='button';
+      purchase.onclick=()=>{
+        dialog.close();
+        window.TOSUNEnergyPackages.openPurchase({name:row.title,provider:row.operator,
+          kwh:row.purchaseKwh,paid:row.purchasePaid,note:[row.conditions,item.url].filter(Boolean).join(' · ')});
+      };
+    }
     if (row.mode!=='package' && row.mode!=='reward') {
       const draft=add(actions,'button','Kampanya taslağı aç','secondary');
       draft.type='button';

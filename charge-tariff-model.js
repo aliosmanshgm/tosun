@@ -14,7 +14,70 @@ function localTime(ms=Date.now()){if(!Number.isFinite(ms))return null;const p=Ob
 function dateOf(value){const s=text(value);if(dateOk(s))return s;if(!/^\d{4}-\d{2}-\d{2}T/.test(s)||!dateOk(s.slice(0,10)))return '';if(/(?:Z|[+-]\d{2}:?\d{2})$/i.test(s))return localTime(Date.parse(s))?.date||'';return /^\d{4}-\d{2}-\d{2}T([01]\d|2[0-3]):[0-5]\d/.test(s)?s.slice(0,10):'';}
 function clean(r={}){return {id:text(r.id),provider:text(r.provider),type:text(r.type),stationId:text(r.stationId),socketId:text(r.socketId),minPower:num(r.minPower),maxPower:num(r.maxPower),membership:text(r.membership),from:text(r.from),until:text(r.until),timeFrom:text(r.timeFrom),timeUntil:text(r.timeUntil),price:num(r.price),checkedOn:text(r.checkedOn),source:text(r.source),url:text(r.url),note:text(r.note),confirmed:r.confirmed===true,zeroConfirmed:r.zeroConfirmed===true,sourceChargeId:text(r.sourceChargeId),createdAt:text(r.createdAt),voidedAt:text(r.voidedAt),voidReason:text(r.voidReason)};}
 function defaultData(){return {records:[],aliases:[]};}
-function normalize(raw){return {records:arr(raw?.records).filter(r=>r&&typeof r==='object').map(clean),aliases:arr(raw?.aliases).filter(a=>a&&typeof a==='object').map(a=>({id:text(a.id),alias:text(a.alias),provider:text(a.provider)})),...(arr(raw?.campaigns).length?{campaigns:arr(raw.campaigns).filter(r=>r&&typeof r==='object').map(cleanCampaign)}:{}),...(arr(raw?.entitlements).length?{entitlements:arr(raw.entitlements).filter(r=>r&&typeof r==='object').map(cleanRight)}:{})};}
+function normalize(raw){return {records:arr(raw?.records).filter(r=>r&&typeof r==='object').map(clean),aliases:arr(raw?.aliases).filter(a=>a&&typeof a==='object').map(a=>({id:text(a.id),alias:text(a.alias),provider:text(a.provider)})),...(arr(raw?.campaigns).length?{campaigns:arr(raw.campaigns).filter(r=>r&&typeof r==='object').map(cleanCampaign)}:{}),...(arr(raw?.entitlements).length?{entitlements:arr(raw.entitlements).filter(r=>r&&typeof r==='object').map(cleanRight)}:{}),...(arr(raw?.energyPackages).length?{energyPackages:arr(raw.energyPackages).filter(p=>p&&typeof p==='object').map(cleanPackage)}:{})};}
+const PACKAGE_EPS=1e-8;
+function cleanPackage(p){
+  const uses=arr(p.uses).filter(x=>x&&typeof x==='object').map(x=>({
+    id:text(x.id),date:text(x.date),kwh:num(x.kwh),note:text(x.note),chargeId:text(x.chargeId),voided:x.voided===true
+  }));
+  return {id:text(p.id),name:text(p.name),provider:text(p.provider),boughtOn:text(p.boughtOn),
+    lastDay:text(p.lastDay),kwh:num(p.kwh),paid:num(p.paid),kind:text(p.kind),scope:text(p.scope),
+    stationIds:[...new Set(arr(p.stationIds).map(String).map(text).filter(Boolean))],
+    split:p.split===true,archived:p.archived===true,note:text(p.note),uses};
+}
+function packageBalance(p){
+  const used=arr(p.uses).filter(x=>!x.voided&&x.kwh>0).reduce((n,x)=>n+x.kwh,0);
+  return {used,remaining:Math.max(0,(p.kwh||0)-used),unit:p.kwh>0&&p.paid!==null?p.paid/p.kwh:null};
+}
+function savePackage(raw,previous,today=localTime().date){
+  const p=cleanPackage({...raw,id:previous?.id||id(),uses:previous?.uses,archived:previous?.archived});
+  if(!p.name||!p.provider||p.name.length>160||p.provider.length>160||p.note.length>600)throw Error('Paket adını, operatörü ve notu kontrol edin.');
+  if(!(p.kwh>0&&p.kwh<=1000000&&p.paid!==null&&p.paid>=0&&p.paid<=100000000))throw Error('Satın alınan kWh ve ödenen TL tutarını kontrol edin.');
+  if(!dateOk(p.boughtOn)||p.boughtOn>today||p.lastDay&&(!dateOk(p.lastDay)||p.lastDay<p.boughtOn))throw Error('Satın alma ve son kullanım tarihlerini kontrol edin.');
+  if(!['unknown','network','stations'].includes(p.scope)||p.scope!=='unknown'&&!['AC','DC','both'].includes(p.kind)
+     ||p.scope==='stations'&&!p.stationIds.length||p.stationIds.length>100||p.stationIds.some(s=>s.length>160))throw Error('Şarj türünü ve doğruladığınız istasyon kapsamını seçin.');
+  if(packageBalance(p).used>p.kwh+PACKAGE_EPS||p.uses.some(x=>!x.voided&&(x.date<p.boughtOn||p.lastDay&&x.date>p.lastDay)))throw Error('Paket bilgileri kayıtlı kullanımlarla uyuşmuyor.');
+  return p;
+}
+function recordPackageUse(p,raw,today=localTime().date){
+  const date=text(raw.date),kwh=num(raw.kwh),note=text(raw.note),chargeId=text(raw.chargeId);
+  if(!dateOk(date)||date<p.boughtOn||date>today||p.lastDay&&date>p.lastDay)throw Error('Kullanım tarihi paket döneminde ve bugün ya da geçmişte olmalı.');
+  if(!(kwh>0&&kwh<=packageBalance(p).remaining+PACKAGE_EPS)||note.length>320)throw Error('Kullanılan kWh kalan paket bakiyesini aşamaz.');
+  if(chargeId&&p.uses.some(x=>x.chargeId===chargeId&&!x.voided))throw Error('Bu şarj zaten pakete işlendi.');
+  return {...p,uses:[...p.uses,{id:id(),date,kwh,note,chargeId,voided:false}]};
+}
+function packageInventory(data){
+  return arr(data?.energyPackages).filter(p=>p.id&&!p.archived&&p.provider&&dateOk(p.boughtOn)
+    &&(!p.lastDay||dateOk(p.lastDay))&&['DC','both'].includes(p.kind)
+    &&(p.scope==='network'||p.scope==='stations'&&p.stationIds.length))
+    .map(p=>({p,...packageBalance(p)})).filter(x=>x.remaining>PACKAGE_EPS&&Number.isFinite(x.unit)&&x.unit>=0);
+}
+function packageEligible(entry,station,when,end=when){
+  const p=entry.p;
+  return entry.remaining>PACKAGE_EPS&&when&&end&&p.boughtOn<=when.date&&(!p.lastDay||p.lastDay>=end.date)
+    &&key(p.provider)===key(providerOf(station))&&(p.scope==='network'||p.stationIds.includes(String(station?.id??'')));
+}
+function packageSearchRate(inventory,station,when){
+  return inventory.filter(e=>packageEligible(e,station,when))
+    .reduce((min,e)=>min===null?e.unit:Math.min(min,e.unit),null);
+}
+function allocatePackage(inventory,station,when,end,kwh,price){
+  let best=null;
+  for(const e of inventory){
+    if(!packageEligible(e,station,when,end)||price!==null&&e.unit>price||!e.p.split&&e.remaining+PACKAGE_EPS<kwh)continue;
+    const amount=Math.min(kwh,e.remaining), cost=amount*e.unit, extra=kwh-amount;
+    const rank=price===null?[extra,cost]:[cost+extra*price,extra];
+    const expiry=e.p.lastDay||'9999';
+    if(!best||rank[0]<best.rank[0]-PACKAGE_EPS||Math.abs(rank[0]-best.rank[0])<=PACKAGE_EPS
+      &&(rank[1]<best.rank[1]-PACKAGE_EPS||Math.abs(rank[1]-best.rank[1])<=PACKAGE_EPS&&expiry<best.expiry)){
+      best={e,amount,cost,extra,rank,expiry};
+    }
+  }
+  if(!best)return null;
+  const {e,amount,cost,extra}=best;
+  e.remaining=Math.max(0,e.remaining-amount);
+  return {id:e.p.id,name:e.p.name,kwh:amount,cost,extra,unit:e.unit,remaining:e.remaining};
+}
 function safeUrl(v){if(!v)return true;try{const u=new URL(v);return u.protocol==='https:'&&!u.username&&!u.password;}catch{return false;}}
 function selector(r){return JSON.stringify([key(r.provider),r.type,key(r.stationId),key(r.socketId),r.minPower,r.maxPower,key(r.membership),r.timeFrom,r.timeUntil]);}
 function errors(raw,records=[],today=localTime().date){const r=clean(raw),e=[];
@@ -80,16 +143,60 @@ const options=[normal,...legacy.filter(r=>r.price!==null)];for(const c of candid
 function benefitReminders(data,today=localTime().date,{includeUpcoming=false}={}){const b=benefits(data),out=[];for(const [kind,rows] of [['campaign',b.campaigns],['right',b.entitlements]])for(const r of rows){if(!r.until||(!includeUpcoming&&r.from>today))continue;const end=new Date(Date.parse(r.until+'T00:00:00Z')-86400000).toISOString().slice(0,10),left=(Date.parse(end)-Date.parse(today))/86400000;if(left>7||left< -7)continue;const signature=x=>kind==='campaign'?JSON.stringify([selector({...x,membership:''}),key(x.name),key(x.right),key(x.vehicleBrand),key(x.vehicleModel)]):JSON.stringify([key(x.provider),key(x.name)]);if(rows.some(x=>x.id!==r.id&&signature(x)===signature(r)&&x.from<=r.until&&(!x.until||x.until>r.until)))continue;out.push({id:'tariff-'+kind+'-'+r.id,title:r.provider+' · '+r.name+' · '+(kind==='campaign'?'kampanya':'indirim hakkı')+' son gün',date:end});}return out;}
 function providerOf(station){return text(station?.brand)||text(station?.operator);}
 function stopRate(records,station,when,membership,active,benefitBook,vehicle={}){const provider=providerOf(station),power=num(station?.power);const sockets=arr(station?.connections).filter(c=>c.currentType==='DC'&&['DC_CCS','DC_CCS2'].includes(c.type)&&num(c.powerKw)===power);const ids=[...new Set(sockets.map(s=>text(s.socketId)))];if(!ids.length)ids.push('');const rates=ids.map(socketId=>effective(records,{...vehicle,provider,type:'DC',stationId:station?.id,socketId,power,membership,...when},active,benefitBook));if(rates.some(r=>r.price===null))return unknown(rates.find(r=>r.price===null).reason);if(rates.some(r=>r.price!==rates[0].price))return unknown('Aynı nominal güçteki CCS soketlerinin fiyatları farklı.');return {...rates[0],price:rates[0].price,reason:rates[0].reason,records:[...new Map(rates.flatMap(r=>r.records).map(r=>[r.id,r])).values()],stale:rates.some(r=>r.stale)};}
-function estimate(plan,data,departure,settings={}){if(!plan?.feasible)return null;const records=normalize(data).records,benefitBook=benefits(data),vehicle={vehicleBrand:settings.vehicleBrand,vehicleModel:settings.vehicleModel},mode=['tariffs','manual','fallback'].includes(settings.mode)?settings.mode:'tariffs',manual=num(settings.manual),manualOk=manual!==null&&manual>=0&&manual<=MAX_PRICE,membership=text(settings.membership),activeCache=new Map(),getActive=date=>{if(!activeCache.has(date))activeCache.set(date,activeVersions(records,date));return activeCache.get(date);};
- let knownCost=0,knownKwh=0,missingKwh=0,unknownStops=0,fallbackStops=0,staleStops=0,changedStops=0;const stops=arr(plan.stops).map(s=>{const kwh=num(s.gridKwh);if(kwh===null||kwh<0){unknownStops++;return {...unknown('Şarj enerjisi bilinmiyor.'),kwh:null,cost:null,basis:'unknown'};}if(kwh===0)return {price:null,cost:0,kwh:0,basis:'none',reason:'Enerji alınmıyor.',records:[],stale:false};const start=Number.isFinite(departure)&&Number.isFinite(s.arrivalMinute)?departure+s.arrivalMinute*60000:NaN,when=localTime(start);let rate=mode==='manual'?unknown('Manuel tek fiyat'):when?stopRate(records,s.station,when,membership,getActive(when.date),benefitBook,vehicle):unknown('Tahmini şarj zamanı bilinmiyor.');let basis='tariff',changedDuring=false;
- if(mode==='manual'||mode==='fallback'&&rate.price===null){if(manualOk){basis=mode==='manual'?'manual':'fallback';rate={price:manual,reason:mode==='manual'?'Manuel tek fiyat':`Manuel yedek: ${rate.reason}`,records:[],stale:false};if(basis==='fallback')fallbackStops++;}}
- if(rate.price===null){basis='unknown';unknownStops++;missingKwh+=kwh;}else{knownKwh+=kwh;knownCost+=rate.price*kwh;if(rate.stale)staleStops++;if(basis==='tariff'&&Number.isFinite(s.chargeMin)&&s.chargeMin>0){const end=localTime(start+Math.max(0,s.chargeMin*60000-1));if(end){const last=stopRate(records,s.station,end,membership,getActive(end.date),benefitBook,vehicle);changedDuring=last.price!==rate.price;if(changedDuring)changedStops++;}}}
- return {...rate,basis,kwh,cost:rate.price===null?null:kwh*rate.price,when,changedDuring};});return {mode,stops,knownCost,knownKwh,missingKwh,unknownStops,fallbackStops,staleStops,changedStops,total:unknownStops?null:knownCost};}
+function estimate(plan,data,departure,settings={}){
+  if(!plan?.feasible)return null;
+  const normalized=normalize(data),records=normalized.records,benefitBook=benefits(data);
+  const vehicle={vehicleBrand:settings.vehicleBrand,vehicleModel:settings.vehicleModel};
+  const mode=['tariffs','manual','fallback'].includes(settings.mode)?settings.mode:'tariffs';
+  const manual=num(settings.manual),manualOk=manual!==null&&manual>=0&&manual<=MAX_PRICE;
+  const membership=text(settings.membership),activeCache=new Map();
+  const inventory=mode==='manual'?[]:packageInventory(normalized);
+  const getActive=date=>{
+    if(!activeCache.has(date))activeCache.set(date,activeVersions(records,date));
+    return activeCache.get(date);
+  };
+  let knownCost=0,knownKwh=0,missingKwh=0,unknownStops=0,fallbackStops=0,staleStops=0,changedStops=0;
+  let packageKwh=0,packageCost=0;
+  const stops=arr(plan.stops).map(s=>{
+    const kwh=num(s.gridKwh);
+    if(kwh===null||kwh<0){unknownStops++;return {...unknown('Şarj enerjisi bilinmiyor.'),kwh:null,cost:null,basis:'unknown'};}
+    if(kwh===0)return {price:null,cost:0,kwh:0,basis:'none',reason:'Enerji alınmıyor.',records:[],stale:false};
+    const start=Number.isFinite(departure)&&Number.isFinite(s.arrivalMinute)?departure+s.arrivalMinute*60000:NaN;
+    const when=localTime(start),duration=Number.isFinite(s.chargeMin)&&s.chargeMin>0;
+    const end=duration?localTime(start+Math.max(0,s.chargeMin*60000-1)):when;
+    let rate=mode==='manual'?unknown('Manuel tek fiyat'):when?stopRate(records,s.station,when,membership,getActive(when.date),benefitBook,vehicle):unknown('Tahmini şarj zamanı bilinmiyor.');
+    let basis='tariff',changedDuring=false;
+    if((mode==='manual'||mode==='fallback'&&rate.price===null)&&manualOk){
+      basis=mode==='manual'?'manual':'fallback';
+      rate={price:manual,reason:mode==='manual'?'Manuel tek fiyat':'Manuel yedek: '+rate.reason,records:[],stale:false};
+    }
+    const pack=allocatePackage(inventory,s.station,when,end,kwh,rate.price);
+    if(pack){packageKwh+=pack.kwh;packageCost+=pack.cost;knownCost+=pack.cost;knownKwh+=pack.kwh;}
+    const extra=pack?pack.extra:kwh,hasExtra=extra>PACKAGE_EPS;
+    let cash=0;
+    if(hasExtra&&rate.price===null){basis='unknown';unknownStops++;missingKwh+=extra;cash=null;}
+    if(hasExtra&&rate.price!==null){
+      knownKwh+=extra;cash=rate.price*extra;knownCost+=cash;
+      if(rate.stale)staleStops++;
+      if(basis==='fallback')fallbackStops++;
+      if(basis==='tariff'&&duration&&end){
+        changedDuring=stopRate(records,s.station,end,membership,getActive(end.date),benefitBook,vehicle).price!==rate.price;
+        if(changedDuring)changedStops++;
+      }
+    }
+    const cost=cash===null?null:(pack?.cost||0)+cash;
+    if(!pack)return {...rate,basis,kwh,cost,when,changedDuring};
+    return {...rate,basis:'package',kwh,cost,price:cost===null?null:cost/kwh,when,changedDuring,
+      stale:hasExtra&&rate.stale,packageUses:[pack],packageKwh:pack.kwh,packageCost:pack.cost,cashKwh:extra,cashCost:cash,cashRate:hasExtra?rate.price:null};
+  });
+  return {mode,stops,knownCost,knownKwh,missingKwh,unknownStops,fallbackStops,staleStops,changedStops,total:unknownStops?null:knownCost,
+    ...(packageKwh>PACKAGE_EPS?{packageKwh,packageCost,cashKnownCost:Math.max(0,knownCost-packageCost)}:{})};
+}
 function providers(data,registry){const names=new Map();const put=(v,official=false)=>{const name=text(v),k=key(name);if(k&&(!names.has(k)||official))names.set(k,{name,official:official||names.get(k)?.official===true});};for(const p of arr(data?.providers))put(p);for(const c of arr(data?.charges))put(c.provider);for(const r of normalize(data?.tariffs).records)put(r.provider);for(const s of arr(registry?.rows))if(!s.missing&&s.registrySource==='epdk-rest')put(s.brand||s.operator,true);return [...names.values()].sort((a,b)=>a.name.localeCompare(b.name,'tr'));}
 function aliasTarget(aliases,name){const matches=arr(aliases).filter(a=>key(a.alias)===key(name));return matches.length===1?matches[0].provider:text(name);}
 function createAlias(raw,aliases=[]){const alias=text(raw.alias),provider=text(raw.provider);if(!alias||!provider||alias.length>160||provider.length>160||key(alias)===key(provider))throw Error('Farklı, geçerli iki sağlayıcı adı girin.');if(arr(aliases).some(a=>key(a.alias)===key(alias)))throw Error('Bu kayıt adı zaten eşleştirilmiş; önce mevcut eşleştirmeyi kaldırın.');return {id:id(),alias,provider};}
 // Observations are never automatically valid tariffs. Peak observed kW is not nominal socket power.
 function observations(data){const d=normalize(data?.tariffs),out=[],seen=new Set(),today=localTime().date;for(const c of arr(data?.charges)){const energy=num(c.energy),cost=num(c.cost),date=dateOf(c.date);if(c.scope==='previous_owner'||!text(c.id)||seen.has(c.id)||!date||date>today||!text(c.provider)||!['AC','DC'].includes(c.type)||energy===null||energy<=0||cost===null||cost<0||cost/energy>MAX_PRICE)continue;seen.add(c.id);const provider=c.providerSource==='epdk'?text(c.provider):aliasTarget(d.aliases,c.provider);out.push({id:c.id,date,provider,recordProvider:c.provider,type:c.type,energy,cost,price:cost/energy,observedPower:num(c.power),location:text(c.location),stationId:text(c.stationId),stationName:text(c.stationName)});}return out.sort((a,b)=>b.date.localeCompare(a.date)||a.provider.localeCompare(b.provider,'tr'));}
 function generalRates(records,provider,type,date){return activeVersions(records,date).filter(r=>key(r.provider)===key(provider)&&r.type===type&&!r.stationId&&!r.socketId&&!r.membership);}
-return {TZ,STALE_DAYS,key,num,localTime,dateOf,defaultData,normalize,selector,errors,create,invalidate,recordState,recordStates,activeVersions,resolve,estimate,providers,createAlias,observations,generalRates,providerOf,stopRate,stale,safeUrl,cleanCampaign,cleanRight,campaignErrors,rightErrors,createBenefit,benefitSignature,benefits,effective,benefitReminders};
+return {TZ,STALE_DAYS,key,num,localTime,dateOf,defaultData,normalize,selector,errors,create,invalidate,recordState,recordStates,activeVersions,resolve,estimate,providers,createAlias,observations,generalRates,providerOf,stopRate,stale,safeUrl,cleanCampaign,cleanRight,campaignErrors,rightErrors,createBenefit,benefitSignature,benefits,effective,benefitReminders,packageBalance,savePackage,recordPackageUse,packageInventory,packageSearchRate};
 });
