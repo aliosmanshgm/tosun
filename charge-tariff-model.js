@@ -145,7 +145,7 @@ function providerOf(station){return text(station?.brand)||text(station?.operator
 function stopRate(records,station,when,membership,active,benefitBook,vehicle={}){const provider=providerOf(station),power=num(station?.power);const sockets=arr(station?.connections).filter(c=>c.currentType==='DC'&&['DC_CCS','DC_CCS2'].includes(c.type)&&num(c.powerKw)===power);const ids=[...new Set(sockets.map(s=>text(s.socketId)))];if(!ids.length)ids.push('');const rates=ids.map(socketId=>effective(records,{...vehicle,provider,type:'DC',stationId:station?.id,socketId,power,membership,...when},active,benefitBook));if(rates.some(r=>r.price===null))return unknown(rates.find(r=>r.price===null).reason);if(rates.some(r=>r.price!==rates[0].price))return unknown('Aynı nominal güçteki CCS soketlerinin fiyatları farklı.');return {...rates[0],price:rates[0].price,reason:rates[0].reason,records:[...new Map(rates.flatMap(r=>r.records).map(r=>[r.id,r])).values()],stale:rates.some(r=>r.stale)};}
 function estimate(plan,data,departure,settings={}){
   if(!plan?.feasible)return null;
-  const normalized=normalize(data),records=normalized.records,benefitBook=benefits(data);
+  const normalized=normalize(data),records=normalized.records,benefitBook=settings.useCampaigns===false?null:benefits(data);
   const vehicle={vehicleBrand:settings.vehicleBrand,vehicleModel:settings.vehicleModel};
   const mode=['tariffs','manual','fallback'].includes(settings.mode)?settings.mode:'tariffs';
   const manual=num(settings.manual),manualOk=manual!==null&&manual>=0&&manual<=MAX_PRICE;

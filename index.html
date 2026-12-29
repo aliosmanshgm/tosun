@@ -12,7 +12,7 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
-  <title>TOSUN · Bütünleşik Akıllı Araç Yönetim Merkezi v0.56.6</title>
+  <title>TOSUN · Bütünleşik Akıllı Araç Yönetim Merkezi v0.56.7</title>
   <script>(function(){try{var p=localStorage.getItem("t10xTheme");var d=p==="dark"||(p!=="light"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-theme",d?"dark":"light")}catch(e){}})()</script>
   <link rel="stylesheet" href="app.css" />
   <link rel="stylesheet" href="system-care.css">
@@ -28,6 +28,7 @@
   <link rel="stylesheet" href="dashboard-v26.css" />
   <link rel="stylesheet" href="vehicle-timeline.css" />
   <link rel="stylesheet" href="quick-menu.css" />
+  <link rel="stylesheet" href="phone-ui.css">
 </head>
 <body>
   <section id="authGate" class="auth-gate" aria-live="polite">
@@ -77,11 +78,51 @@
     <div id="results41"></div>
     <span id="status41" role="status"></span>
   </dialog>
-  <nav class="appnav d26-nav" aria-label="Ana bölümler"><div class="d26-nav-brand"><span>T</span><div><strong>TOSUN</strong><small>Akıllı araç yönetimi</small></div></div><button type="button" class="tab active" data-tab="dashboard"><span class="d26-nav-icon" data-icon="home"></span><span>Ana ekran</span></button><div class="nav-group" data-group="vehicle"><button type="button" class="nav-trigger" aria-haspopup="true" aria-expanded="false"><span class="d26-nav-icon" data-icon="car"></span><span>Aracım</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-menu"><button type="button" class="tab" data-tab="vehicleFile">Dijital araç dosyam</button><button type="button" class="tab" data-tab="vehicleTimeline">Araç geçmişi / Zaman çizelgesi</button><button type="button" class="tab" data-tab="maintenance">Periyodik Bakım</button><button type="button" class="tab" data-tab="tires">Lastikler & Lastik Oteli</button><button type="button" class="tab" data-tab="service">Servis & Arızalar</button><button type="button" class="tab" data-tab="inspection">Araç Muayenesi</button><button type="button" class="tab" data-tab="warranty">Garantiler & Uzatmalar</button><button type="button" class="tab" data-tab="insurance">Sigorta & Kasko</button><button type="button" class="tab" data-tab="documents">Belgeler</button><button type="button" class="tab" data-tab="reports">Araç ve Servis Raporları</button></div></div><div class="nav-group" data-group="energy"><button type="button" class="nav-trigger" aria-haspopup="true" aria-expanded="false"><span class="d26-nav-icon" data-icon="battery"></span><span>Enerji</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-menu"><button type="button" class="tab" data-tab="charges">Şarj Kayıtları</button><button type="button" class="tab" data-tab="tariffs">Şarj Tarifeleri</button><button type="button" class="tab" data-tab="trips">Sürüş ve SOC Kayıtları</button><button type="button" class="tab" data-tab="soh">SOH Testleri</button><button type="button" class="tab" data-tab="crate">C-rate Simülatörü</button><button type="button" class="tab" data-tab="analytics">Analizler</button><button type="button" class="tab" data-tab="stress">Stres Analizi</button><button type="button" class="tab" data-tab="technical-report">Teknik Rapor</button></div></div><div class="nav-group" data-group="journey"><button type="button" class="nav-trigger" aria-haspopup="true" aria-expanded="false"><span class="d26-nav-icon" data-icon="route"></span><span>Yolculuk</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-menu"><button type="button" class="tab" data-tab="evRoute">Akıllı EV Seyahat Asistanı</button><button type="button" class="tab" data-tab="journeys">Yolculuk Karşılaştırması</button><button type="button" class="tab" data-tab="stationCenter">Türkiye Şarj İstasyonları</button></div></div><div class="nav-group" data-group="other"><button type="button" class="nav-trigger" aria-haspopup="true" aria-expanded="false"><span class="d26-nav-icon" data-icon="menu"></span><span>Diğer</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-menu"><button type="button" class="tab" data-tab="reminders">Akıllı Görev Merkezi</button><button type="button" class="tab" data-tab="costs">Sahiplik Maliyetleri</button><button type="button" class="tab" data-tab="glossary">Terimler & Kısaltmalar</button><button type="button" class="tab" data-tab="knowledge">Bilgi / Bilimsel Dayanak</button><button type="button" class="tab" data-tab="settings">Ayarlar</button></div></div><div class="d26-nav-version">v0.56.6 · Bütünleşik araç yönetimi</div></nav>
+  <nav class="appnav d26-nav" aria-label="Ana bölümler"><div class="d26-nav-brand"><span>T</span><div><strong>TOSUN</strong><small>Akıllı araç yönetimi</small></div></div><button type="button" class="tab active" data-tab="dashboard"><span class="d26-nav-icon" data-icon="home"></span><span>Ana ekran</span></button><div class="nav-group" data-group="vehicle"><button type="button" class="nav-trigger" aria-haspopup="true" aria-expanded="false"><span class="d26-nav-icon" data-icon="car"></span><span>Aracım</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-menu"><button type="button" class="tab" data-tab="vehicleFile">Dijital araç dosyam</button><button type="button" class="tab" data-tab="vehicleTimeline">Araç geçmişi / Zaman çizelgesi</button><button type="button" class="tab" data-tab="maintenance">Periyodik Bakım</button><button type="button" class="tab" data-tab="tires">Lastikler & Lastik Oteli</button><button type="button" class="tab" data-tab="service">Servis & Arızalar</button><button type="button" class="tab" data-tab="inspection">Araç Muayenesi</button><button type="button" class="tab" data-tab="warranty">Garantiler & Uzatmalar</button><button type="button" class="tab" data-tab="insurance">Sigorta & Kasko</button><button type="button" class="tab" data-tab="documents">Belgeler</button><button type="button" class="tab" data-tab="reports">Araç ve Servis Raporları</button></div></div><div class="nav-group" data-group="energy"><button type="button" class="nav-trigger" aria-haspopup="true" aria-expanded="false"><span class="d26-nav-icon" data-icon="battery"></span><span>Enerji</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-menu"><button type="button" class="tab" data-tab="charges">Şarj Kayıtları</button><button type="button" class="tab" data-tab="tariffs">Şarj Tarifeleri</button><button type="button" class="tab" data-tab="trips">Sürüş ve SOC Kayıtları</button><button type="button" class="tab" data-tab="soh">SOH Testleri</button><button type="button" class="tab" data-tab="crate">C-rate Simülatörü</button><button type="button" class="tab" data-tab="analytics">Analizler</button><button type="button" class="tab" data-tab="stress">Stres Analizi</button><button type="button" class="tab" data-tab="technical-report">Teknik Rapor</button></div></div><div class="nav-group" data-group="journey"><button type="button" class="nav-trigger" aria-haspopup="true" aria-expanded="false"><span class="d26-nav-icon" data-icon="route"></span><span>Yolculuk</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-menu"><button type="button" class="tab" data-tab="evRoute">Akıllı EV Seyahat Asistanı</button><button type="button" class="tab" data-tab="journeys">Yolculuk Karşılaştırması</button><button type="button" class="tab" data-tab="stationCenter">Türkiye Şarj İstasyonları</button></div></div><div class="nav-group" data-group="other"><button type="button" class="nav-trigger" aria-haspopup="true" aria-expanded="false"><span class="d26-nav-icon" data-icon="menu"></span><span>Diğer</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-menu"><button type="button" class="tab" data-tab="reminders">Akıllı Görev Merkezi</button><button type="button" class="tab" data-tab="costs">Sahiplik Maliyetleri</button><button type="button" class="tab" data-tab="glossary">Terimler & Kısaltmalar</button><button type="button" class="tab" data-tab="knowledge">Bilgi / Bilimsel Dayanak</button><button type="button" class="tab" data-tab="settings">Ayarlar</button></div></div><div class="d26-nav-version">v0.56.7 · Bütünleşik araç yönetimi</div></nav>
+  <nav class="phone-only phone-nav" aria-label="Telefon ana menüsü">
+    <button type="button" data-phone-go="dashboard"><span data-daily-icon="home" aria-hidden="true"></span>Ana sayfa</button>
+    <button type="button" data-phone-go="stationCenter"><span data-daily-icon="pin" aria-hidden="true"></span>Harita</button>
+    <button type="button" data-phone-go="evRoute"><span data-daily-icon="route" aria-hidden="true"></span>Rota</button>
+    <button type="button" data-phone-go="tariffs" data-phone-tariff="prices"><span class="phone-nav-symbol" aria-hidden="true">₺</span>Tarifeler</button>
+    <button type="button" id="phoneMore" aria-haspopup="dialog"><span class="phone-nav-symbol" aria-hidden="true">•••</span>Diğer</button>
+  </nav>
+  <dialog id="phoneMenu" class="phone-dialog" aria-labelledby="phoneMenuTitle">
+    <header class="phone-dialog-head"><h2 id="phoneMenuTitle">TOSUN menüsü</h2><button type="button" data-phone-close class="secondary">Kapat</button></header>
+    <button type="button" class="phone-account" data-phone-go="vehicleFile"><span data-daily-icon="car" aria-hidden="true"></span><strong id="phoneGarageName">Aracım</strong><small id="phoneGarageSoc"></small></button>
+    <div class="phone-menu-grid">
+      <button type="button" data-phone-go="charges">Şarjlarım</button>
+      <button type="button" data-phone-go="journeys">Yolculuklarım</button>
+      <button type="button" data-phone-go="stationCenter" data-phone-favorites>Favori istasyonlar</button>
+      <button type="button" data-phone-go="reminders">Görevler ve hatırlatmalar</button>
+      <button type="button" data-phone-go="settings">Ayarlar</button>
+      <button type="button" data-phone-go="trips">Sürüş ve SOC</button>
+    </div>
+    <div class="phone-menu-list">
+      <button type="button" data-phone-go="tariffs" data-phone-tariff="campaigns">Şarj kampanyaları</button>
+      <button type="button" data-phone-go="tariffs" data-phone-tariff="packages">Enerji paketleri</button>
+      <button type="button" data-phone-go="stationCenter" data-phone-anchor="scList">İstasyon rehberi</button>
+      <button type="button" data-phone-go="evRoute" data-phone-action="templates">Rota şablonları</button>
+    </div>
+    <details class="phone-full-menu"><summary>Tüm TOSUN bölümleri</summary><div id="phoneMenuAll"></div></details>
+  </dialog>
   <div id="navScrim" class="nav-scrim" aria-hidden="true"></div>
 
   <main>
     <section id="dashboard" class="panel active">
+      <div class="phone-only phone-home">
+        <section class="phone-hero" aria-labelledby="phoneHomeTitle">
+          <div><h1 id="phoneHomeTitle">Şarj nerede?</h1><p>İstasyon ara, tarifeyi incele veya rotanı planla.</p></div>
+          <form id="phoneHomeSearch" class="phone-search"><input type="search" aria-label="İstasyon, şehir veya adres" placeholder="İstasyon, şehir veya adres" autocomplete="off"><button type="submit">Ara</button></form>
+          <div class="phone-hero-links"><button type="button" class="secondary" data-phone-go="stationCenter">Haritada aç</button><button type="button" class="secondary" data-phone-go="evRoute">Rota planla</button></div>
+        </section>
+        <dl id="phoneStationMetrics" class="phone-stats" aria-label="EPDK kayıt özeti"></dl>
+        <section aria-labelledby="phoneNearTitle">
+          <div class="phone-section-head"><h2 id="phoneNearTitle">Yakındaki istasyonlar</h2><button type="button" id="phoneLocate" class="secondary">Konumumu kullan</button></div>
+          <p id="phoneNearStatus" class="muted" role="status">Yakın istasyonları sıralamak için konumunu kullan.</p>
+          <div id="phoneNearby" class="phone-card-stack"></div>
+          <button type="button" class="secondary phone-more-stations" data-phone-go="stationCenter" data-phone-anchor="scList">Tüm istasyonları göster</button>
+        </section>
+      </div>
       <div class="d26-heading"><div><h1>Bugün</h1><p>Kayıtlı araç verileri · canlı bağlantı yok</p></div><div class="d26-heading-actions"><button type="button" id="edit42" aria-haspopup="dialog">Kartları düzenle</button><button type="button" class="secondary" data-d26-tab="reminders">Görev merkezi</button><button type="button" class="secondary" id="d26DisplayEdit">Görünümü düzenle</button></div></div>
       <div id="layoutNotice42" role="status"></div>
       <p id="d26RenderStatus" class="d26-render-error" role="alert" hidden>Yeni özet oluşturulamadı. Mevcut kayıt ekranları ve aşağıdaki ayrıntılı göstergeler kullanılabilir. Ayarlar ve yedekler korunur.</p>
@@ -1410,13 +1451,15 @@
         <div id="p5ReportBody" aria-live="polite"></div></article>
     </section>
 
+
     <section id="evRoute" class="panel ev-route-panel">
-      <article class="card guided-mode" id="guidedModeCard"><div><span class="cockpit-eyebrow">TOSUN · v0.56.6</span><h2>Bütünleşik Akıllı Yolculuk Asistanı</h2><p class="muted">Duraklar, yol seçimi, EV planı, son kontrol ve GEZ aktarımı tek akışta. Teknik ayarlar Gelişmiş modda korunur.</p></div><div class="ev-actions"><button type="button" id="guidedStandard" aria-pressed="true">Standart</button><button type="button" id="guidedAdvanced" class="secondary" aria-pressed="false">Gelişmiş</button></div></article>
+      <header class="phone-only phone-section-head phone-route-head"><div><h1>Yolculuk planla</h1><p class="muted">Başlangıç, varış ve şarj tercihleri</p></div><button type="button" class="secondary" data-phone-go="journeys">Rotalarım</button></header>
+      <article class="card guided-mode" id="guidedModeCard"><div><span class="cockpit-eyebrow">TOSUN · v0.56.7</span><h2>Bütünleşik Akıllı Yolculuk Asistanı</h2><p class="muted">Duraklar, yol seçimi, EV planı, son kontrol ve GEZ aktarımı tek akışta. Teknik ayarlar Gelişmiş modda korunur.</p></div><div class="ev-actions"><button type="button" id="guidedStandard" aria-pressed="true">Standart</button><button type="button" id="guidedAdvanced" class="secondary" aria-pressed="false">Gelişmiş</button></div></article>
       <article id="live49" class="card" aria-label="Yolculuk takibi"></article>
 <section id="journeyFlow" class="card guided-only" hidden aria-label="Bütünleşik yolculuk akışı"><div class="journey-flow-head"><div><h3>Yolculuk akışı</h3><p id="journeyFlowRoute" class="muted"></p></div></div><nav class="journey-flow-steps" aria-label="Yolculuk aşamaları"><button type="button" id="flowStep-itinerary" class="secondary"><strong>1 · Duraklar</strong><small>Bekliyor</small></button><button type="button" id="flowStep-alternatives" class="secondary"><strong>2 · Yol seçimi</strong><small>Bekliyor</small></button><button type="button" id="flowStep-energy" class="secondary"><strong>3 · EV planı</strong><small>Bekliyor</small></button><button type="button" id="flowStep-verify" class="secondary"><strong>4 · Son kontrol</strong><small>Bekliyor</small></button><button type="button" id="flowStep-transfer" class="secondary"><strong>5 · GEZ / aktarım</strong><small>Bekliyor</small></button></nav><div class="journey-flow-body"><div role="status" aria-live="polite"><p id="journeyFlowMessage"></p><p id="journeyFlowDetail" class="muted"></p><p id="journeyFlowMetrics" class="muted" hidden></p></div><div class="journey-flow-actions"><button id="journeyFlowNext" type="button" disabled>Bekliyor</button><button id="journeyFlowReturn" type="button" class="secondary" hidden>Mevcut plana dön</button><button id="journeyFlowFailure" type="button" class="secondary" hidden>Teknik hata ayrıntısını aç</button></div></div></section>
       <section class="card" id="navigationHub" hidden aria-label="Ortak navigasyon merkezi"><h3>Ortak navigasyon merkezi</h3><p class="muted" id="hubServices"></p><p id="hubPlan" role="status"></p><p id="hubSoc" class="muted"></p><p id="hubEVStatus" class="muted"></p><p id="hubTransfer" class="muted"></p><div class="ev-actions"><button type="button" class="secondary" id="hubSettings">Rota / API ayarları</button><button type="button" class="secondary" id="hubPlanJump">TOSUN planı</button><button type="button" class="secondary" id="hubCompare">TomTom EV karşılaştırması</button><button type="button" id="hubExport" disabled>Navigasyon aktarımı</button><button type="button" id="bridgeOpen" class="secondary" hidden>Bağımsız aktarım köprüsü</button></div><p class="muted">Arama, yol ve rakım sağlayıcıları bağımsızdır; otomatik sağlayıcı geçişi yoktur. Dış EV tahmini aktif planı değiştirmez. Pilot aktarım kısıtları ve nihai güvenlik kontrolleri korunur.</p>
       <details id="hubStationCoordinates" hidden><summary>TomTom planındaki DC durak koordinatları</summary><p class="muted">Enlem, boylam sırasındaki koordinatlar EPDK istasyon kaydındandır.</p><div id="hubStationCoordinateRows"></div></details></section>
-      <article class="card travel-assistant" id="travelAssistant"><div class="card-head"><div><span class="cockpit-eyebrow">TOSUN · v0.56.6</span><h2>Akıllı EV Seyahat Asistanı</h2></div></div><p class="muted">Tek çalışma alanında güzergâh, hava, tüketim, şarj stratejileri, maliyet ve yolculuk defteri. Adımlar mevcut modülleri kullanır; her harici istek sizin seçiminizle başlar. TomTom etkinse trafik tahmini sunulur; anlık soket doluluğu yoktur.</p>
+      <article class="card travel-assistant" id="travelAssistant"><div class="card-head"><div><span class="cockpit-eyebrow">TOSUN · v0.56.7</span><h2>Akıllı EV Seyahat Asistanı</h2></div></div><p class="muted">Tek çalışma alanında güzergâh, hava, tüketim, şarj stratejileri, maliyet ve yolculuk defteri. Adımlar mevcut modülleri kullanır; her harici istek sizin seçiminizle başlar. TomTom etkinse trafik tahmini sunulur; anlık soket doluluğu yoktur.</p>
 <section class="info-box travel-templates"><h3>Kayıtlı yolculuk şablonları</h3><p class="muted">Sık kullanılan başlangıç, ara durak ve varışı, seçili kalıcı tercihleri saklayın. Eski rota, hareket SOC ve saat, hava, tarife, üyelik, sağlayıcı filtresi, kişisel model onayı veya bütçe taşınmaz. Zorunlu DC noktaları güncel EPDK verisinden yeniden kontrol edilir.</p><div class="ev-input-grid"><label>Şablon<select id="travelTemplates"></select></label><label>Şablon adı<input id="travelTemplateName" maxlength="120" placeholder="Örn. Ankara – Aydın"></label></div><p id="travelTemplateCount" class="muted"></p><div class="ev-actions"><button type="button" id="travelLoad" disabled>Şablonu yükle</button><button type="button" id="travelSave" class="secondary">Mevcut rotayı yeni şablon olarak kaydet</button><button type="button" id="travelReplace" class="secondary" disabled>Seçili şablonu güncelle</button><button type="button" id="travelDelete" class="secondary" disabled>Şablonu sil</button></div><p id="travelFeedback" role="status" aria-live="polite"></p></section>
 <h3>Seyahat hazırlığı</h3><div class="travel-steps"><article class="travel-step"><span class="travel-step-number">1</span><div><h3>Güzergâh</h3><p class="muted" id="travelRouteState">Bekliyor</p><div class="ev-actions"><button type="button" class="secondary" id="travelJumpRoute">Ayar / ayrıntı</button><button type="button" id="travelRouteAction" disabled>Rota hesapla</button></div></div></article><article class="travel-step"><span class="travel-step-number">2</span><div><h3>Meteoroloji</h3><p class="muted" id="travelWeatherState">Bekliyor</p><div class="ev-actions"><button type="button" class="secondary" id="travelJumpWeather">Ayar / ayrıntı</button><button type="button" id="travelWeatherAction" disabled>Hava tahmini al</button></div></div></article><article class="travel-step"><span class="travel-step-number">3</span><div><h3>Enerji / SOC</h3><p class="muted" id="travelEnergyState">Bekliyor</p><div class="ev-actions"><button type="button" class="secondary" id="travelJumpEnergy">Ayar / ayrıntı</button><button type="button" id="travelEnergyAction" disabled>Enerji hesapla</button></div></div></article><article class="travel-step"><span class="travel-step-number">4</span><div><h3>Şarj planı</h3><p class="muted" id="travelOptState">Bekliyor</p><div class="ev-actions"><button type="button" class="secondary" id="travelJumpOpt">Ayar / ayrıntı</button><button type="button" id="travelOptAction" disabled>Optimize et</button></div></div></article><article class="travel-step"><span class="travel-step-number">5</span><div><h3>Yol ve hava kontrolü</h3><p class="muted" id="travelVerifyState">Bekliyor</p><div class="ev-actions"><button type="button" class="secondary" id="travelJumpVerify">Ayar / ayrıntı</button><button type="button" id="travelVerifyAction" disabled>Seçili planı doğrula</button></div></div></article><article class="travel-step"><span class="travel-step-number">6</span><div><h3>Yolculuk defteri</h3><p class="muted" id="travelSaveState">Bekliyor</p><div class="ev-actions"><button type="button" class="secondary" id="travelJumpSave">Ayar / ayrıntı</button><button type="button" id="travelSaveAction" disabled>Planı kaydet</button></div></div></article></div><h3>Seçili plan özeti</h3><label>Şarj stratejisi / alternatif<select id="travelPlanChoice" disabled><option>Önce optimize edin</option></select></label><div id="travelSummary" class="ev-energy-grid"></div><p id="travelPlanTiming" class="muted"></p><div class="ev-actions"><button type="button" id="travelNavExport" disabled>Rotayı haritaya / araca aktar</button><a id="travelGoogle" target="_blank" rel="noopener noreferrer" hidden>Seçili planı Google Maps’e aktar</a><button type="button" id="travelMapPlan" class="secondary" disabled>Şarj istasyonlarını haritada seç</button><button id="travelNavigationDetails" type="button" class="secondary" disabled>Şarj durakları ve navigasyon ayrıntıları</button></div>
 <section class="info-box"><h3>Tahmini seyahat bütçesi</h3><p class="muted">Seçili planın yol üzeri DC bedeli otomatik gelir. Diğer kalemler tek yön / tüm plan için sizin tahmininizdir; boş bilinmiyor, 0 ücretsiz veya yok anlamına gelir. Başlangıç bataryasındaki enerji, araç sahiplik maliyeti ve canlı geçiş ücretleri hariç. Bütçe optimizasyonu değiştirmez.</p><div class="ev-input-grid"><label>Otoyol / köprü / feribot (TL)<input id="travel_tolls" type="number" min="0" max="1000000" step="0.01" placeholder="Bilinmiyor"></label><label>Otopark (TL)<input id="travel_parking" type="number" min="0" max="1000000" step="0.01" placeholder="Bilinmiyor"></label><label>Diğer yolculuk giderleri (TL)<input id="travel_other" type="number" min="0" max="1000000" step="0.01" placeholder="Bilinmiyor"></label></div><div id="travelBudgetResult" class="ev-energy-grid"></div><p id="travelBudgetNote" class="muted" role="status"></p><div class="ev-actions"><button id="travelBudgetClear" type="button" class="secondary">Ek giderleri temizle</button><button id="travelTariffs" type="button" class="secondary">Tarifeleri yönet</button><button id="travelDiary" type="button" class="secondary">Yolculuk defterini aç</button></div><p class="muted">Ek giderler bu oturum içindir; planı yolculuk defterine kaydettiğinizde bütçe tahmini de sabitlenir. Rotayı veya şarj planını değiştirirseniz ek giderleri yeniden kontrol edin.</p></section></article>
@@ -1452,6 +1495,16 @@
     <p id="evendSelected" class="muted route-selection55" aria-live="polite">Nokta seçilmedi.</p>
   </div>
 </div>
+<section class="phone-only phone-route-quick" aria-label="Hızlı rota tercihleri">
+  <div id="phoneQuickSoc" class="phone-sliders phone-quick-sliders"></div>
+  <label class="phone-confirm"><input type="checkbox" id="phoneSocConfirm"> Hareket şarjını doğruladım.</label>
+  <div class="phone-pair"><button type="button" id="phoneOperators" class="secondary">Operatörler</button><button type="button" id="phoneRouteSettings" class="secondary">Rota ayarları</button></div>
+  <div class="phone-route-action">
+    <div class="phone-pair" role="group" aria-label="Rota arama türü"><button type="button" class="secondary" id="phoneDirect" aria-pressed="true">Tek rota</button><button type="button" class="secondary" id="phoneExplore" aria-pressed="false">Güzergâh keşfi</button></div>
+    <button type="button" id="phoneCalculate">Rota hesapla</button>
+    <p id="phoneRouteStatus" class="muted" role="status" aria-live="polite"></p>
+  </div>
+</section>
 <details class="workspace-details" id="searchOptions55">
   <summary>Adres arama ayarları</summary>
   <label>Adres arama sağlayıcısı<select id="evSearchProvider"><option value="heigit">HeiGIT / Pelias</option><option value="tomtom">TomTom Search v2 (pilot)</option></select></label>
@@ -1694,8 +1747,31 @@
       </div>
     </details>
     </section>
+    <dialog id="phoneRouteDialog" class="phone-dialog" aria-labelledby="phoneRouteDialogTitle">
+      <header class="phone-dialog-head"><h2 id="phoneRouteDialogTitle">Rota ayarları</h2><div><button type="button" id="phoneSettingsReset" class="secondary">Şarj varsayılanları</button><button type="button" data-phone-close class="secondary">Kapat</button></div></header>
+      <details open><summary>Şarj ve mola</summary><div id="phoneSettingsSoc" class="phone-sliders"></div>
+        <div class="phone-pair" id="phoneStopBand"></div><p class="muted">Mola SOC aralığı varış tercihidir. Güvenlik rezervi korunur.</p>
+      </details>
+      <details open id="phoneOperatorGroup"><summary>Operatör ve istasyon</summary><div id="phoneOperatorSettings" class="phone-settings-fields"></div>
+        <label class="phone-switch"><span>Kayıtlı kampanyaları kullan</span><input type="checkbox" id="phoneCampaigns" checked></label>
+      </details>
+      <details><summary>Yol ve trafik</summary><div id="phoneRoadSettings" class="phone-settings-fields"></div>
+        <label class="phone-switch"><span>Ücretli yollardan kaçın</span><input type="checkbox" id="phoneAvoidTolls"></label>
+        <label class="phone-switch"><span>Otoyollardan kaçın</span><input type="checkbox" id="phoneAvoidHighways"></label>
+        <p id="phoneRoadHelp" class="muted">Yoldan kaçınma, HeiGIT veya TomTom ile Tek rota modunda uygulanır.</p>
+      </details>
+      <details><summary>Tüketim ve optimizasyon</summary><div id="phoneOptimizationSettings" class="phone-settings-fields"></div></details>
+      <button type="button" id="phoneAdvanced" class="secondary">Gelişmiş rota araçları</button>
+    </dialog>
         <section id="stationCenter" class="panel sc-panel">
       <div class="section-title"><div><h1>Türkiye Şarj İstasyonları</h1><p>EPDK istasyon atlası · Filtrelenebilir harita, istatistik ve veri kalite merkezi</p></div></div>
+      <section class="phone-only phone-map-intro">
+        <h1>İstasyon haritası</h1>
+        <form class="phone-search" id="phoneMapSearch"><input type="search" aria-label="İstasyon, şehir veya adres ara" placeholder="İstasyon, şehir veya adres" autocomplete="off"><button type="submit">Bul</button></form>
+        <div class="phone-chips" role="group" aria-label="Harita hızlı filtreleri">
+          <button type="button" data-phone-map-filter="all" aria-pressed="true">Tümü</button><button type="button" data-phone-map-filter="AC" aria-pressed="false">AC</button><button type="button" data-phone-map-filter="DC" aria-pressed="false">DC</button><button type="button" data-phone-map-filter="180" aria-pressed="false">180+ kW</button><button type="button" data-phone-map-filter="price" aria-pressed="false">Fiyatı kayıtlı</button><button type="button" id="phoneMapFilters">Filtreler</button>
+        </div>
+      </section>
       <article class="card" id="decision47"></article>
       <article class="card sc-overview">
         <div class="card-head"><h2>Veri seti ve kapsam</h2><button type="button" class="secondary" data-goto="evRoute">EPDK güncelleme / rota</button></div>
@@ -1743,7 +1819,7 @@
         <div class="ev-actions"><button type="button" id="scFast120">T10X · CCS ≥ 120 kW</button><button type="button" class="secondary" id="scFast180">CCS ≥ 180 kW</button><button type="button" class="secondary" id="scReset">Filtreleri sıfırla</button><button type="button" class="secondary" id="scCsv">Seçili kayıtları CSV indir</button></div>
         <div id="scKpis" class="sc-kpis" aria-live="polite"></div>
       </article>
-      <article class="card"><div class="card-head"><h2>İstasyon atlası</h2></div>
+      <article class="card phone-map-card"><div class="card-head"><h2>İstasyon atlası</h2></div>
         <div class="ev-actions"><button type="button" id="scOpenMap">Haritayı aç</button><button type="button" class="secondary" id="scFit" disabled>Seçili kapsama yakınlaş</button></div>
         <label class="sc-check"><input id="scShowReview" type="checkbox"> İnceleme bekleyen ve yardımcı konumları da göster (rota için teyit gerekir)</label>
         <div class="sc-legend"><span><i style="background:#176d83"></i>Küme</span><span><i style="background:#158a76"></i>EPDK resmî</span><span><i style="background:#2775c5"></i>Manuel teyit</span><span><i style="background:#d97706"></i>İnceleme</span><span><i style="background:#8b5cf6"></i>Yardımcı konum</span></div>
@@ -1800,6 +1876,15 @@
         <button type="button" class="secondary" id="tariff-tab-tools" role="tab" aria-selected="false" aria-controls="tariff-view-tools" tabindex="-1">Excel ve Araçlar</button>
       </div>
       <div class="tariff-view" role="tabpanel" id="tariff-view-prices" aria-labelledby="tariff-tab-prices">
+      <section class="phone-only phone-tariffs" aria-labelledby="phoneTariffTitle">
+        <div class="phone-section-head"><h2 id="phoneTariffTitle">Operatör fiyatları</h2><button type="button" id="phoneTariffSort" class="secondary" aria-pressed="false">Ada göre</button></div>
+        <div class="phone-search"><input id="phoneTariffSearch" type="search" aria-label="Operatör ara" placeholder="Operatör ara"></div>
+        <div class="phone-chips" id="phoneTariffTypes" role="group" aria-label="Tarife türü">
+          <button type="button" data-phone-rate="all" aria-pressed="true">Tümü</button><button type="button" data-phone-rate="AC" aria-pressed="false">AC</button><button type="button" data-phone-rate="DC" aria-pressed="false">DC</button><button type="button" data-phone-rate="ultra" aria-pressed="false">180+ kW</button>
+        </div>
+        <p id="phoneTariffCount" class="muted" role="status"></p><div id="phoneTariffList" class="phone-card-stack"></div>
+        <button type="button" id="phoneTariffMore" class="secondary" hidden>Daha fazla operatör</button>
+      </section>
       <details class="card tariff-disclosure" id="tariffWatch">
         <summary>Normal tarife takibi · AC/DC</summary>
         <div class="card-head"><p id="tariffWatchStatus" class="muted" role="status"></p><button type="button" class="secondary" id="tariffWatchRefresh">Raporu yenile</button></div>
@@ -2194,7 +2279,7 @@
     </section>
   </main>
 
-  <footer>TOSUN v0.56.6</footer>
+  <footer>TOSUN v0.56.7</footer>
   </div>
 
 <dialog id="viDialog" class="d26-dialog vi-dialog" aria-labelledby="viTitle"><div class="d26-title"><h2 id="viTitle">Araç kaydı</h2><button type="button" class="secondary" id="viCancel">Kapat / vazgeç</button></div><p class="muted">Yalnız doğrulanmış bilgileri girin. Boş alanlar bilinmiyor olarak kalır. Kimlik numaraları düzenleme sırasında görünür.</p><form id="viForm"><div id="viInputs" class="vi-inputs"></div><p id="viFeedback" role="alert"></p><button type="submit">Kaydet</button></form></dialog>
@@ -2368,6 +2453,7 @@
   <script src="tire-ui.js"></script>
   <script src="tire-units-ui.js"></script>
   <script src="task-center-ui.js"></script>
+  <script src="phone-ui.js"></script>
   <script type="module" src="firebase-sync.js"></script>
   <script>
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
