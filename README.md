@@ -1,3 +1,11 @@
+# TOSUN v0.56.1 — Bakım ve Sistem Yönetimi v1.0
+
+**Bakım ve servis → Periyodik bakım → Bakım ve Sistem Yönetimi** bölümünü açın veya hızlı erişimde DTC/ECU arayın. Rehber, sürüm/kilometre, uyarı ve işlem sonucu ile taslak ve bitmiş kayıtları saklar. Yazılım güncelleme kaydı DTC/ECU sıfırlaması gerektirmez. Resmî ECU prosedürü ve doğrulanmamış DTC kullanıcı deneyimi ayrı gösterilir; DTC işlemi servis teyidi gerektirir.
+
+İşlem kayıtları mevcut Firebase Realtime Database ve yerel JSON yedekleme akışına dahildir. Yeni Firebase kuralı gerekmez. Önceden çevrimiçi açılıp servis çalışanı kurulmuş uygulamada, giriş ekranındaki **Bakım / DTC ve ECU rehberi (çevrimdışı)** bağlantısı kişisel veriler olmadan rehberi açar. Kayıt yönetimi mevcut oturum güvenliğiyle korunur.
+
+Kurulum, kaynaklar ve test kapsamı: [BAKIM_SISTEM_YONETIMI_V1_0.md](BAKIM_SISTEM_YONETIMI_V1_0.md).
+
 # TOSUN v0.55.2 — Parkta SOC düşüşleri
 
 Ana ekranda **Araç Durumunu Güncelle** ile kilometre ve SOC kaydetmeye devam edin. Belirli bir olayı izlemek için önce ve sonra aynı kilometrede SOC kaydı almak yeterli. **Parkta SOC düşüşleri** kısayolu ilgili filtreyi açar. Enerji → Sürüş ve SOC Kayıtları ekranında da aynı filtre bulunur.

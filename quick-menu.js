@@ -21,6 +21,7 @@ const tasks=[
  ['stationCenter','Yakınımdaki istasyonlar','scNearSection','yakın şarj konum'],
  ['stationCenter','Favori istasyonlar','station39','kişisel deneyimlerim'],
  ['maintenance','Bakım takvimi','maintenanceHub','garanti servis'],
+ ['maintenance','Bakım ve Sistem Yönetimi','systemCare','DTC ECU yazılım sıfırlama arıza kodu güncelleme'],
  ['stationCenter','İstasyon karşılaştır','decision47','karar sapma hızlı ekonomik dengeli'],
  ['evRoute','Rotada istasyon seç','auto48','otomatik sapma konum rezerv karşılaştır'],
  ['evRoute','Güzergâh deneyimi','model52','öğrenme katsayı güven kişisel tüketim mevsim'],
