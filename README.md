@@ -1,3 +1,15 @@
+# TOSUN v0.56.3 — DTC servis teyidi isteğe bağlı / Bakım ve Sistem Yönetimi v1.2
+
+DTC kontrol listesinde servis teyidi artık zorunlu bir adım değildir. 16 kontrol adımı, resmî olmayan kaynak uyarısı, kritik uyarıda işlem durdurma, sıralı kontrol, çevrimdışı rehber korunur. Eski tamamlanmış kayıtlar değişmez; açık taslaklar v1.2 ile devam eder.
+
+Ayrıntılar: [BAKIM_SISTEM_YONETIMI_V1_2.md](BAKIM_SISTEM_YONETIMI_V1_2.md).
+
+# TOSUN v0.56.2 — Ayrıntılı DTC rehberi / Bakım ve Sistem Yönetimi v1.1
+
+DTC kontrol listesi 17 ayrı adıma genişletildi. Menü geçişleri, düğmeler, onay ve son kontrol görünür. Kullanıcı deneyimi olarak etiketlenmiştir; üretici tarafından 2.2.0 sürümü için doğrulanmış değildir. Servis teyidi ve kritik uyarı engeli korunur. Çevrimdışı rehber güncellenmiştir. Eski v1.0 DTC kayıtları aynen korunur; yeni kayıtlar v1.1 kullanır.
+
+Ayrıntılar: [BAKIM_SISTEM_YONETIMI_V1_1.md](BAKIM_SISTEM_YONETIMI_V1_1.md).
+
 # TOSUN v0.56.1 — Bakım ve Sistem Yönetimi v1.0
 
 **Bakım ve servis → Periyodik bakım → Bakım ve Sistem Yönetimi** bölümünü açın veya hızlı erişimde DTC/ECU arayın. Rehber, sürüm/kilometre, uyarı ve işlem sonucu ile taslak ve bitmiş kayıtları saklar. Yazılım güncelleme kaydı DTC/ECU sıfırlaması gerektirmez. Resmî ECU prosedürü ve doğrulanmamış DTC kullanıcı deneyimi ayrı gösterilir; DTC işlemi servis teyidi gerektirir.
