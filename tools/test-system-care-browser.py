@@ -49,6 +49,59 @@ with sync_playwright() as w:
  assert p.evaluate("JSON.parse(_disk.get(T10XApp.storageKey)).systemCare.records.find(r=>r.kind==='update').checked.notes")
  p.evaluate("T10XApp.replaceData(JSON.parse(_disk.get(T10XApp.storageKey)))")
  assert p.locator('[data-step=notes]').is_checked()
+ # Cancel deletion, then confirm via history. All statuses have delete buttons.
+ before_count=p.evaluate("T10XApp.getData().systemCare.records.length")
+ draft_id=p.evaluate("T10XApp.getData().systemCare.records.find(r=>r.status==='draft').id")
+ history_delete=p.locator('#systemCareHistory [data-care-delete="'+draft_id+'"]')
+ assert p.locator('#systemCareHistory [data-care-delete]').count()==before_count
+ p.once('dialog',lambda d:d.dismiss())
+ history_delete.click()
+ assert p.evaluate("T10XApp.getData().systemCare.records.length")==before_count
+ p.once('dialog',lambda d:d.accept())
+ history_delete.click()
+ assert p.evaluate("T10XApp.getData().systemCare.records.length")==before_count-1
+ assert p.locator('#systemCareHistory [data-care-delete]').count()==before_count-1
+ assert p.locator('#systemCareForm').count()==0
+ assert p.evaluate("JSON.parse(_disk.get(T10XApp.storageKey)).systemCare.records.every(r=>r.status!=='draft')")
+ p.locator('[data-care-new=dtc]').click()
+ p.once('dialog',lambda d:d.accept())
+ p.locator('#systemCareEditor [data-care-delete]').click()
+ assert p.locator('#systemCareForm').count()==0
+ assert p.evaluate("T10XApp.getData().systemCare.records.length")==before_count-1
+ completed_id=p.evaluate("T10XApp.getData().systemCare.records.find(r=>r.status==='complete').id")
+ before_record=p.evaluate("T10XApp.getData().systemCare.records.find(r=>r.status==='complete')")
+ p.locator('#systemCareHistory [data-care-edit="'+completed_id+'"]').click()
+ p.locator('#systemCareForm [name=notes]').fill('Düzenleme iptal testi')
+ p.locator('#systemCareForm [name=notes]').press('Tab')
+ assert p.evaluate("T10XApp.getData().systemCare.records.find(r=>r.status==='complete').notes")==before_record['notes']
+ p.locator('#systemCareRevisionCancel').click()
+ assert p.locator('#systemCareRevisionSave').count()==0
+ p.locator('#systemCareHistory [data-care-edit="'+completed_id+'"]').click()
+ p.locator('#systemCareForm [name=notes]').fill('Düzeltilmiş ECU kaydı')
+ p.locator('#systemCareForm [name=version]').fill('2.2.1')
+ p.locator('#systemCareRevisionSave').click()
+ updated_record=p.evaluate("T10XApp.getData().systemCare.records.find(r=>r.status==='complete')")
+ assert updated_record['notes']=='Düzeltilmiş ECU kaydı' and updated_record['version']=='2.2.1'
+ assert updated_record['id']==before_record['id'] and updated_record['finishedAt']==before_record['finishedAt']
+ assert p.locator('#systemCareSummary').get_by_text('2.2.1',exact=True).count()==1
+ aborted_id=p.evaluate("T10XApp.getData().systemCare.records.find(r=>r.status==='aborted').id")
+ p.locator('#systemCareHistory [data-care-edit="'+aborted_id+'"]').click()
+ p.locator('#systemCareForm [name=notes]').fill('Durduruldu notu düzeltildi')
+ p.locator('#systemCareRevisionSave').click()
+ assert p.evaluate("T10XApp.getData().systemCare.records.find(r=>r.status==='aborted').notes")=='Durduruldu notu düzeltildi'
+ p.locator('#systemCareHistory [data-care-open="'+completed_id+'"]').click()
+ assert p.locator('#systemCareEditor [data-care-delete]').inner_text()=='Kaydı sil'
+ p.once('dialog',lambda d:d.dismiss())
+ p.locator('#systemCareEditor [data-care-delete]').click()
+ assert p.evaluate("T10XApp.getData().systemCare.records.some(r=>r.status==='complete')")
+ p.once('dialog',lambda d:d.accept())
+ p.locator('#systemCareEditor [data-care-delete]').click()
+ assert p.evaluate("T10XApp.getData().systemCare.records.every(r=>r.status!=='complete')")
+ assert p.locator('#systemCareSummary').get_by_text('Henüz yok',exact=True).count()==1
+ p.once('dialog',lambda d:d.accept())
+ p.locator('#systemCareHistory [data-care-delete]').click()
+ assert p.locator('#systemCareHistory').get_by_text('Henüz işlem kaydı yok.').is_visible()
+ assert p.evaluate("JSON.parse(_disk.get(T10XApp.storageKey)).systemCare.records.length")==0
  assert p.evaluate("JSON.stringify(before.charges)===JSON.stringify(T10XApp.getData().charges)&&JSON.stringify(before.maintenance)===JSON.stringify(T10XApp.getData().maintenance)&&JSON.stringify(before.settings)===JSON.stringify(T10XApp.getData().settings)&&_changes>0")
  assert p.locator('#systemCare').evaluate('(el)=>el.scrollWidth<=el.clientWidth+2')
  p.locator('#systemCare').scroll_into_view_if_needed()

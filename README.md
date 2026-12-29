@@ -1,3 +1,21 @@
+# TOSUN v0.56.6 — Tamamlanmış ve durdurulmuş kayıtları düzenleme
+
+Bakım ve Sistem Yönetimi geçmişinde sonlandırılmış kayıtlar ayrıca düzenlenebilir; manuel Kaydet/İptal kullanılır. Orijinal işlem tarihleri, kimlik ve rehber sürümü korunur. Sonuç ve durum tutarlı kalır; eşzamanlı değişikliklerin üzerine sessizce yazılmaz.
+
+Ayrıntılar: [BAKIM_KAYIT_DUZENLEME_V0566.md](BAKIM_KAYIT_DUZENLEME_V0566.md).
+
+# TOSUN v0.56.5 — Tüm işlem kayıtlarını silme
+
+Bakım ve Sistem Yönetimi'nde taslak, tamamlanmış ve durdurulmuş DTC/ECU/yazılım güncelleme kayıtları ayrı ayrı, onaylı silinebilir. Özet ve geçmiş kalan kayıtlara göre güncellenir; otomatik kayıt ve bulut eşitlemesi korunur.
+
+Ayrıntılar: [BAKIM_KAYIT_SILME_V0565.md](BAKIM_KAYIT_SILME_V0565.md).
+
+# TOSUN v0.56.4 — Bakım ve Sistem Yönetimi taslak silme
+
+İşlem geçmişi ve açık taslak ekranından DTC, ECU veya yazılım güncelleme taslakları onayla silinebilir. Tamamlanmış ve durdurulmuş kayıtlar korunur; otomatik kayıt ve mevcut bulut eşitlemesi devam eder.
+
+Ayrıntılar: [BAKIM_TASLAK_SILME_V0564.md](BAKIM_TASLAK_SILME_V0564.md).
+
 # TOSUN v0.56.3 — DTC servis teyidi isteğe bağlı / Bakım ve Sistem Yönetimi v1.2
 
 DTC kontrol listesinde servis teyidi artık zorunlu bir adım değildir. 16 kontrol adımı, resmî olmayan kaynak uyarısı, kritik uyarıda işlem durdurma, sıralı kontrol, çevrimdışı rehber korunur. Eski tamamlanmış kayıtlar değişmez; açık taslaklar v1.2 ile devam eder.

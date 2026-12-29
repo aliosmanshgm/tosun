@@ -61,8 +61,10 @@ function stepEnabled(r,id,checked=r.checked||{}){
 }
 function progress(r){const s=guideFor(r)?.steps||[];return {done:s.filter(([id])=>r.checked?.[id]===true).length,total:s.length}}
 function edit(r,values,now=new Date().toISOString()){
- if(r.status!=='draft')throw Error('Sonlandırılan kayıt değiştirilemez.');
- r=upgradeDraft(r);
+ if(r.status!=='draft')throw Error('Sonlandırılan kayıt için düzenleme modu kullanılmalıdır.');
+ return editFields(upgradeDraft(r),values,now);
+}
+function editFields(r,values,now=new Date().toISOString()){
  const critical=r.kind!=='update'&&values.critical===true;
  const checked={};
  // Validate each step in order; removing an earlier prerequisite clears later marks.
@@ -81,7 +83,36 @@ function finish(r,now=new Date().toISOString()){
  if(!Object.hasOwn(results,r.result))throw Error('İşlem sonucunu seçin.');
  return {...r,status:'complete',updatedAt:now,finishedAt:now};
 }
+// Historical corrections preserve the original guide, ID and operation timestamps.
+function previewRevision(r,values,now=r.updatedAt){
+ if(!['complete','aborted'].includes(r.status))throw Error('Sonlandırılmış kayıt bulunamadı.');
+ return editFields(r,values,now);
+}
+function revise(r,values,now=new Date().toISOString()){
+ const next=previewRevision(r,values,now);
+ if(!next.version?.trim())throw Error('Araç yazılım sürümü gerekli.');
+ if(!Object.hasOwn(results,next.result))throw Error('İşlem sonucunu seçin.');
+ const status=next.result==='stopped'?'aborted':'complete';
+ if(status==='complete'){
+  if(next.critical)throw Error('Kritik güvenlik uyarısı varken tamamlandı olarak kaydedilemez.');
+  const p=progress(next);if(p.done!==p.total)throw Error('Tamamlandı olarak kaydetmek için tüm kontrol adımlarını tamamlayın veya durduruldu sonucunu seçin.');
+ }
+ return {...next,status,updatedAt:now};
+}
+function reviseRecord(data,id,expected,values,now=new Date().toISOString()){
+ const rows=Array.isArray(data?.records)?data.records:[];
+ const matches=rows.filter(x=>x?.id===id);
+ if(matches.length!==1||JSON.stringify(matches[0])!==JSON.stringify(expected))throw Error('Kayıt bu sırada değişti veya silindi. Yeniden açıp düzenleyin.');
+ const next=revise(matches[0],values,now);
+ return {...data,records:rows.map(x=>x?.id===id?next:x)};
+}
 function put(data,r){const rows=Array.isArray(data?.records)?data.records:[];return {...(data||{}),records:[...rows.filter(x=>x?.id!==r.id),r]}}
+function removeRecord(data,id){
+ const rows=Array.isArray(data?.records)?data.records:[];
+ const matches=rows.filter(x=>x?.id===id);
+ if(matches.length!==1||!Object.hasOwn(guides,matches[0].kind))throw Error('Benzersiz işlem kaydı bulunamadı. Başka kayıtlar silinmedi.');
+ return {...(data||{}),records:rows.filter(x=>x?.id!==id)};
+}
 function latestVersion(data){return read(data).find(r=>r.status==='complete'&&r.version)?.version||''}
-return {VERSION,OFFICIAL,MANUAL,guides,guideFor,stepEnabled,results,read,readHistory,upgradeDraft,newRecord,progress,edit,finish,put,latestVersion};
+return {VERSION,OFFICIAL,MANUAL,guides,guideFor,stepEnabled,results,read,readHistory,upgradeDraft,newRecord,progress,edit,finish,previewRevision,revise,reviseRecord,put,removeRecord,latestVersion};
 });

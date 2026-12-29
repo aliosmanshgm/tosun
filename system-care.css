@@ -13,3 +13,6 @@
 #systemCareWarning{color:var(--danger,#c85e42);font-weight:600}
 #systemCareEditor textarea{width:100%;resize:vertical}
 @media(max-width:560px){.system-care-fields{grid-template-columns:1fr}.system-care-row{align-items:flex-start;flex-direction:column}.system-care-row button{width:100%}#systemCareActions button{width:100%}}
+
+.system-care-row-actions{display:flex;gap:8px;align-items:center;flex-shrink:0}.system-care-delete{color:var(--c-bad-fg,#b42318)!important}
+@media(max-width:560px){.system-care-row-actions{width:100%}.system-care-row-actions button{width:auto;flex:1}}
