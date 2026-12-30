@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "scannedAt": "2026-12-28T19:59:48+03:00",
+  "scannedAt": "2026-12-31T00:18:13+03:00",
   "sources": [
     {
       "operator": "Trugo",
@@ -47,8 +47,8 @@
     {
       "operator": "GIOEV",
       "url": "https://gioev.com/fiyatlandirma",
-      "status": "ok",
-      "count": 1
+      "status": "error",
+      "count": 0
     },
     {
       "operator": "POWERŞARJ",
@@ -77,23 +77,48 @@
   ],
   "items": [
     {
-      "id": "283dd44db2d9e36ab802b750",
-      "operator": "GIOEV",
-      "title": "Yılbaşında tüm DC şarjlar 10,99 TL/kWh.",
-      "url": "https://gioev.com/fiyatlandirma",
-      "evidence": "Yılbaşında tüm DC şarjlar 10,99 TL/kWh. Kampanya 24–31 Aralık 2026 tarihleri arasında tüm GIO EV istasyonlarındaki DC soketlerde geçerlidir. Yılbaşı Kampanyası Standarttan 2,74 TL/kWh uygun…",
-      "start": "2026-12-24",
-      "end": "2026-12-31",
+      "id": "3ffbf0fc107f465e8ac40983",
+      "operator": "wat mobilite",
+      "title": "WAT’la Avantajı KATLA! Salı Mode ON!",
+      "url": "https://www.watmobilite.com/kampanyalar/watla-avantaji-katla-sali-mode-on",
+      "evidence": "WAT’la Avantajı KATLA! Ana Sayfa Kampanyalar Ana Sayfa Kampanyalar 15 11.2026 15 11.2026 Salı Mode ON! %10 İndirim Her Salı Seni Bekliyor! Kampanya Koşulları Kampanya,…",
+      "start": "2026-11-17",
+      "end": "2026-12-29",
       "terms": [
-        "10,99 TL/kWh",
-        "2,74 TL/kWh"
+        "%10",
+        "400 TL",
+        "435 TL"
       ],
-      "fingerprint": "3073e95e2f0dd1bd547a3411caf4822e1382dd28fe9ebf66e19c15d0c02f4d12",
-      "status": "new",
-      "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2026-12-28T19:59:48+03:00",
+      "fingerprint": "c7547e5c06e873493afc7b38a64fcec4a6e54571b3c47284ca13b6738891648c",
+      "status": "ended",
+      "changedAt": "2026-12-31T00:18:13+03:00",
+      "lastSeen": "2026-12-31T00:18:13+03:00",
       "priorEvidence": "",
       "priorTerms": [],
+      "priorStart": "",
+      "priorEnd": ""
+    },
+    {
+      "id": "aa00d8faf53571b14804ca0e",
+      "operator": "Trugo",
+      "title": "Togg Sahiplerine Özel: Trugo DC Şarj İstasyonları'nda %20 İndirim",
+      "url": "https://www.trugo.com.tr/individual/news/togg-sahiplerine-ozel-trugo-dc-sarj-istasyonlarinda-percent20-indirim",
+      "evidence": "Bireysel corporate Kurumsal logo corporate TR language language language user Giriş Yap language language user logo corporate language language user Ana Sayfa Şarj Ağı Mobil…",
+      "start": "",
+      "end": "",
+      "terms": [
+        "%20",
+        "%100"
+      ],
+      "fingerprint": "6ae3a6b04977784648164badf88d894438d29d2b71b5cfc0169943365d04aaf6",
+      "status": "changed",
+      "changedAt": "2026-12-31T00:18:13+03:00",
+      "lastSeen": "2026-12-31T00:18:13+03:00",
+      "priorEvidence": "Bireysel corporate Kurumsal logo corporate TR language language language logo corporate language language Ana Sayfa Şarj Ağı Mobil Uygulama Sürdürülebilirlik SSS İletişim logo corporate language…",
+      "priorTerms": [
+        "%20",
+        "%100"
+      ],
       "priorStart": "",
       "priorEnd": ""
     },
@@ -112,29 +137,7 @@
       "fingerprint": "49935c5de6cb3e9ec43569982bcba1cf63fffe892e7e5b163ab36efbb4292968",
       "status": "new",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2026-12-28T19:59:48+03:00",
-      "priorEvidence": "",
-      "priorTerms": [],
-      "priorStart": "",
-      "priorEnd": ""
-    },
-    {
-      "id": "3ffbf0fc107f465e8ac40983",
-      "operator": "wat mobilite",
-      "title": "WAT’la Avantajı KATLA! Salı Mode ON!",
-      "url": "https://www.watmobilite.com/kampanyalar/watla-avantaji-katla-sali-mode-on",
-      "evidence": "WAT’la Avantajı KATLA! Ana Sayfa Kampanyalar Ana Sayfa Kampanyalar 15 11.2026 15 11.2026 Salı Mode ON! %10 İndirim Her Salı Seni Bekliyor! Kampanya Koşulları Kampanya,…",
-      "start": "2026-11-17",
-      "end": "2026-12-29",
-      "terms": [
-        "%10",
-        "400 TL",
-        "435 TL"
-      ],
-      "fingerprint": "c7547e5c06e873493afc7b38a64fcec4a6e54571b3c47284ca13b6738891648c",
-      "status": "new",
-      "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2026-12-28T19:59:48+03:00",
+      "lastSeen": "2026-12-31T00:18:13+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -156,7 +159,7 @@
       "fingerprint": "43f8985d289c33d736dd39afe72093c1c5ab5d37bb9d89c8de3b46e9deb1dfbc",
       "status": "new",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2026-12-28T19:59:48+03:00",
+      "lastSeen": "2026-12-31T00:18:13+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -178,28 +181,7 @@
       "fingerprint": "aaaca93a10f35d09ed7b8cd57622e5a736f9c087d6adfb7947ea51fe00c2eba6",
       "status": "new",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2026-12-28T19:59:48+03:00",
-      "priorEvidence": "",
-      "priorTerms": [],
-      "priorStart": "",
-      "priorEnd": ""
-    },
-    {
-      "id": "aa00d8faf53571b14804ca0e",
-      "operator": "Trugo",
-      "title": "Togg Sahiplerine Özel: Trugo DC Şarj İstasyonları'nda %20 İndirim",
-      "url": "https://www.trugo.com.tr/individual/news/togg-sahiplerine-ozel-trugo-dc-sarj-istasyonlarinda-percent20-indirim",
-      "evidence": "Bireysel corporate Kurumsal logo corporate TR language language language logo corporate language language Ana Sayfa Şarj Ağı Mobil Uygulama Sürdürülebilirlik SSS İletişim logo corporate language…",
-      "start": "",
-      "end": "",
-      "terms": [
-        "%20",
-        "%100"
-      ],
-      "fingerprint": "ddde3b6db3755c97ae08a8d7e6bd8d52dae2e137230bb2ab5d48123e864032f4",
-      "status": "new",
-      "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2026-12-28T19:59:48+03:00",
+      "lastSeen": "2026-12-31T00:18:13+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -220,7 +202,7 @@
       "fingerprint": "df212c3681cb1030db13a4009db67d51fea594538f8aa13e87fac634482e0046",
       "status": "new",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2026-12-28T19:59:48+03:00",
+      "lastSeen": "2026-12-31T00:18:13+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -240,7 +222,7 @@
       "fingerprint": "0540244bd37375571c45a7fc7549f8349d2a3772db98027e9b6fa187980adfb4",
       "status": "new",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2026-12-28T19:59:48+03:00",
+      "lastSeen": "2026-12-31T00:18:13+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -263,7 +245,7 @@
       "fingerprint": "72749ef7b2ebcd03aa557a8f61b5d11c3615248647b3ee7991c66503203a6a6b",
       "status": "new",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2026-12-28T19:59:48+03:00",
+      "lastSeen": "2026-12-31T00:18:13+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -283,7 +265,7 @@
       "fingerprint": "bfaaf4ff25a1a8e6db798902dc03175340eb1553d08e9d20dd6f793a82117a16",
       "status": "ended",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2026-12-28T19:59:48+03:00",
+      "lastSeen": "2026-12-31T00:18:13+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -314,7 +296,7 @@
       "fingerprint": "53086d7918a730eb6cd0d3d86207f9bd1dc2fa6ab51ccd95dbdeead800a57d2f",
       "status": "new",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2026-12-28T19:59:48+03:00",
+      "lastSeen": "2026-12-31T00:18:13+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -334,7 +316,7 @@
       "fingerprint": "c8a681a1db4ce7de89360bb3fb04d599958a969e7bd62603200adfd5151d78d5",
       "status": "new",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2026-12-28T19:59:48+03:00",
+      "lastSeen": "2026-12-31T00:18:13+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -354,7 +336,7 @@
       "fingerprint": "4a5c1f62777eea1fab7012aa999e99c9588cb096e50c25fdd89a7da7740e7784",
       "status": "ended",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2026-12-28T19:59:48+03:00",
+      "lastSeen": "2026-12-31T00:18:13+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -376,7 +358,7 @@
       "fingerprint": "10595490ad597caa0f77e61a5c4d526b5ed78073b457254591b0816f2e6cb745",
       "status": "new",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2026-12-28T19:59:48+03:00",
+      "lastSeen": "2026-12-31T00:18:13+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -396,7 +378,7 @@
       "fingerprint": "a73b4970c307c5392e29a17b5cefaff4f616f6400d6974260c61e6191181efbe",
       "status": "ended",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2026-12-28T19:59:48+03:00",
+      "lastSeen": "2026-12-31T00:18:13+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -419,7 +401,7 @@
       "fingerprint": "5dab4af4481500402e7e9edf3d8f996af1f76c783d2205d71decfdb63008e8e4",
       "status": "new",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2026-12-28T19:59:48+03:00",
+      "lastSeen": "2026-12-31T00:18:13+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -440,7 +422,7 @@
       "fingerprint": "e083747f76681ae19f8c8f21c4bb64e81346beb7817e929496f26c1c7617760a",
       "status": "new",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2026-12-28T19:59:48+03:00",
+      "lastSeen": "2026-12-31T00:18:13+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -460,7 +442,7 @@
       "fingerprint": "b7fccc9f9d8e1c88f20b04d9806649c038b86ebd0f382d24a7a7f8c3d91df552",
       "status": "new",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2026-12-28T19:59:48+03:00",
+      "lastSeen": "2026-12-31T00:18:13+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -480,7 +462,7 @@
       "fingerprint": "2fa068895127629eafaf224c0bfe49a14bc1ff60b28b257b19f127c86af59b23",
       "status": "ended",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2026-12-28T19:59:48+03:00",
+      "lastSeen": "2026-12-31T00:18:13+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -500,7 +482,7 @@
       "fingerprint": "6a04161281e4911e8e6bcaef4c14f7187adebfbffb3c5fec0d89890f61a5cc9a",
       "status": "new",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2026-12-28T19:59:48+03:00",
+      "lastSeen": "2026-12-31T00:18:13+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -521,7 +503,7 @@
       "fingerprint": "708e49bae3252d35cabe02ce9a69eb556a6ff563d4bad5e199b8ee3be2542f35",
       "status": "new",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2026-12-28T19:59:48+03:00",
+      "lastSeen": "2026-12-31T00:18:13+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -542,7 +524,7 @@
       "fingerprint": "c5599fd02ac35d8dcd1b7565c6a43ddcfecbfb3c88baee6acaf8240921a57904",
       "status": "new",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2026-12-28T19:59:48+03:00",
+      "lastSeen": "2026-12-31T00:18:13+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -560,6 +542,27 @@
         "%30"
       ],
       "fingerprint": "e4316c0a3c5224452b85aa485d830c7d047bc7fb73c45d7dca68719b0fb746ee",
+      "status": "new",
+      "changedAt": "2026-12-27T22:19:32+03:00",
+      "lastSeen": "2026-12-31T00:18:13+03:00",
+      "priorEvidence": "",
+      "priorTerms": [],
+      "priorStart": "",
+      "priorEnd": ""
+    },
+    {
+      "id": "283dd44db2d9e36ab802b750",
+      "operator": "GIOEV",
+      "title": "Yılbaşında tüm DC şarjlar 10,99 TL/kWh.",
+      "url": "https://gioev.com/fiyatlandirma",
+      "evidence": "Yılbaşında tüm DC şarjlar 10,99 TL/kWh. Kampanya 24–31 Aralık 2026 tarihleri arasında tüm GIO EV istasyonlarındaki DC soketlerde geçerlidir. Yılbaşı Kampanyası Standarttan 2,74 TL/kWh uygun…",
+      "start": "2026-12-24",
+      "end": "2026-12-31",
+      "terms": [
+        "10,99 TL/kWh",
+        "2,74 TL/kWh"
+      ],
+      "fingerprint": "3073e95e2f0dd1bd547a3411caf4822e1382dd28fe9ebf66e19c15d0c02f4d12",
       "status": "new",
       "changedAt": "2026-12-27T22:19:32+03:00",
       "lastSeen": "2026-12-28T19:59:48+03:00",
@@ -638,7 +641,7 @@
             10.99,
             10.99
           ],
-          "checkedOn": "2026-12-28",
+          "checkedOn": "2026-12-31",
           "previous": null,
           "from": ""
         }
@@ -656,7 +659,7 @@
             9.9,
             10.9
           ],
-          "checkedOn": "2026-12-28",
+          "checkedOn": "2026-12-31",
           "previous": null,
           "from": "2026-08-07"
         },
@@ -673,7 +676,7 @@
     },
     {
       "operator": "Lumicle",
-      "status": "error",
+      "status": "unknown",
       "observed": [],
       "rates": {
         "AC": {
@@ -709,7 +712,7 @@
             9.99,
             9.99
           ],
-          "checkedOn": "2026-12-28",
+          "checkedOn": "2026-12-31",
           "previous": null,
           "from": "2026-10-30"
         },
@@ -718,7 +721,7 @@
             13.5,
             13.5
           ],
-          "checkedOn": "2026-12-28",
+          "checkedOn": "2026-12-31",
           "previous": null,
           "from": "2026-10-30"
         }
@@ -726,10 +729,8 @@
     },
     {
       "operator": "GIOEV",
-      "status": "ok",
-      "observed": [
-        "DC"
-      ],
+      "status": "error",
+      "observed": [],
       "rates": {
         "AC": {
           "value": [
@@ -775,7 +776,7 @@
             14.9,
             14.9
           ],
-          "checkedOn": "2026-12-28",
+          "checkedOn": "2026-12-31",
           "previous": null,
           "from": ""
         }
@@ -7968,250 +7969,6 @@
             {
               "slide": 1,
               "text": "en\nyakıt\nbi Her Yolculuk,\n2 .\nii Bir Adım.\n> <<. , 26 Kasım Dünya Sürdürülebilir Ulaşım Günü ; ;\nSile nal ki Elektrikli mobiliteyle daha temiz ~~\ne ğe yarınlara birlikte ilerliyoruz. ~:\ncode ae: İl Re\n® aes Na Usd\nt= oe ———. Ve =z | a > Poe\n4 >\n= Fe > #"
-            }
-          ]
-        },
-        "status": "new",
-        "lastSeen": "2026-12-27T23:50:51+03:00",
-        "changedAt": "2026-12-27T22:26:19+03:00",
-        "priorEvidence": "",
-        "priorTerms": [],
-        "priorStart": "",
-        "priorEnd": ""
-      },
-      {
-        "id": "4f07afabecacdceecf0edf74",
-        "operator": "POWERŞARJ",
-        "title": "Powerşarj Instagram gönderisi",
-        "url": "https://www.instagram.com/p/DgKs-zPoYYt/",
-        "evidence": "",
-        "start": "",
-        "end": "",
-        "terms": [],
-        "fingerprint": "a0acb38a841a6baccb29f98e2e4f0efef12f9c6b7291943a0cab1222b58d53fe",
-        "handle": "powersarj.tr",
-        "category": "operator",
-        "postedAt": "2026-11-25T14:04:46+00:00",
-        "signal": "review",
-        "visual": {
-          "key": "e6ad9a18d47730c13408cd5d4e506dad10554f63df15264e24ec0d4d26cafc73",
-          "status": "ok",
-          "rows": [],
-          "pages": [
-            {
-              "slide": 1,
-              "text": "MENZİL *1 | #12\nSOGUK HAVALARDA\nTERCİH EDİN\nNig NN me\ni; Qa: =\nHo: * — ae\n| Pes) m Gİ j ed\nSoğuk havalarda mümkünse aracınızı\nkapalı otoparka park edin.\nPowerşarj ile p 0 W E ROARS"
-            }
-          ]
-        },
-        "status": "new",
-        "lastSeen": "2026-12-27T23:50:51+03:00",
-        "changedAt": "2026-12-27T22:26:19+03:00",
-        "priorEvidence": "",
-        "priorTerms": [],
-        "priorStart": "",
-        "priorEnd": ""
-      },
-      {
-        "id": "8234620769a11881644e433f",
-        "operator": "Voltrun",
-        "title": "Elektrikli mobilitenin geleceğini birlikte şekillendirmek ve yeni iş birlikleri",
-        "url": "https://www.instagram.com/p/DgJ_F6ePWEC/",
-        "evidence": "⚡ Voltrun olarak sektörün paydaşlarıyla bir araya gelmeye, yeni iş fırsatlarını değerlendirmeye ve sürdürülebilir mobilite alanında ortak değer yaratacak iş birlikleri geliştirmeye hazırız. Siz de…",
-        "start": "",
-        "end": "",
-        "terms": [],
-        "fingerprint": "27b1ac45f2864ce5bdc02ea0ce367dfdebe83133a5a5c4d65bca170b13344516",
-        "handle": "voltrunnet",
-        "category": "operator",
-        "postedAt": "2026-11-25T07:24:44+00:00",
-        "signal": "text",
-        "visual": {
-          "key": "b55d656e804c458ddd2c5e97e5c422648414898a709313ee00efed76e63014de",
-          "status": "ok",
-          "rows": [],
-          "pages": [
-            {
-              "slide": 1,
-              "text": "VOLTRUN\nİş birliği fırsatları için davetlisiniz.\nEV Charge Show'dayız.\n© He 1 Stand No F2\n26-27-28 Kasım 2026\nVOLTRUN | EVŞWE"
-            }
-          ]
-        },
-        "status": "new",
-        "lastSeen": "2026-12-27T23:50:51+03:00",
-        "changedAt": "2026-12-27T22:26:19+03:00",
-        "priorEvidence": "",
-        "priorTerms": [],
-        "priorStart": "",
-        "priorEnd": ""
-      },
-      {
-        "id": "08a32b7680d4e040ed508993",
-        "operator": "wat mobilite",
-        "title": "WAT Mobilite Instagram gönderisi",
-        "url": "https://www.instagram.com/p/DgIPhzLgGHp/",
-        "evidence": "",
-        "start": "",
-        "end": "",
-        "terms": [],
-        "fingerprint": "1e42d50018fa2c4c913551198d2762682cfe67f636cfbab3f6068c9a7cbf1688",
-        "handle": "watmobilite",
-        "category": "operator",
-        "postedAt": "2026-11-24T15:08:55+00:00",
-        "signal": "review",
-        "visual": {
-          "key": "ef4354388e01da9dc222b77af342ff309b0023c61f645cb39462e9d9d642be3e",
-          "status": "ok",
-          "rows": [],
-          "pages": [
-            {
-              "slide": 1,
-              "text": "Bu ay istasyonlarımızdan\nalınan enerjiyle\nneler yapılabilirdi?\n3.946 ww\nCS hey\n; | 2 ğ"
-            },
-            {
-              "slide": 2,
-              "text": "Yaklaşık\n805 bin\nhanenin günlük elektrik ihtiyacını\nkarşılayabilirdi."
-            },
-            {
-              "slide": 3,
-              "text": "op y\n4\n49 O kez\nDünya'nın çevresini dolaşmak\nz19,7 milyon km elektrikli sürüş"
-            },
-            {
-              "slide": 4,
-              "text": "Yaklaşık\n263 milyon\ncep telefonunu\ntamamen sarj edebilirdi."
-            },
-            {
-              "slide": 5,
-              "text": "a”\nbe\nYİ ak\n/ 8 milyon\npaket patlamış mısır\nTürkiye'de neredeyse herkese birer paket"
-            },
-            {
-              "slide": 6,
-              "text": "45 bin yıl\ntek bir LED ampulü yakmak\nGöbeklitepe'nin yaşının neredeyse 4 katı"
-            },
-            {
-              "slide": 7,
-              "text": "é—9°\ncm 9-8\nWAT ile yola çıktığınız için\nteşekkür ederiz!\nte loo SARIET"
-            }
-          ]
-        },
-        "status": "new",
-        "lastSeen": "2026-12-27T23:50:51+03:00",
-        "changedAt": "2026-12-27T22:26:19+03:00",
-        "priorEvidence": "",
-        "priorTerms": [],
-        "priorStart": "",
-        "priorEnd": ""
-      },
-      {
-        "id": "1681205b16a78d166b34b3cf",
-        "operator": "Eşarj",
-        "title": "Eşarj Instagram gönderisi",
-        "url": "https://www.instagram.com/reel/DgHbkhJI4dg/",
-        "evidence": "",
-        "start": "",
-        "end": "",
-        "terms": [],
-        "fingerprint": "31252fdbc77eb697bf8f2680b870f0a5387bc4403c051748d5c4b0db1c6ac9f9",
-        "handle": "esarj",
-        "category": "operator",
-        "postedAt": "2026-11-24T07:35:17+00:00",
-        "signal": "review",
-        "status": "new",
-        "lastSeen": "2026-12-27T23:50:51+03:00",
-        "changedAt": "2026-12-27T22:57:31+03:00",
-        "priorEvidence": "",
-        "priorTerms": [],
-        "priorStart": "",
-        "priorEnd": ""
-      },
-      {
-        "id": "8965aada60842172a7eef792",
-        "operator": "POWERŞARJ",
-        "title": "Powerşarj Instagram gönderisi",
-        "url": "https://www.instagram.com/p/DgHX7cDimK9/",
-        "evidence": "",
-        "start": "",
-        "end": "",
-        "terms": [],
-        "fingerprint": "37810f4fd5abcfa1463c6ad86f72fd186e4d7238c2ddb285d252203d85d687d8",
-        "handle": "powersarj.tr",
-        "category": "operator",
-        "postedAt": "2026-11-24T07:03:07+00:00",
-        "signal": "review",
-        "visual": {
-          "key": "fc51e76516bb917d828c784eafb5999b8740526e18b33cf2e6b337ed9c99615d",
-          "status": "ok",
-          "rows": [],
-          "pages": [
-            {
-              "slide": 1,
-              "text": "— 24 KASIM / NOVEMBER 24 —\neo\nOğretmenler Günü\n= Happy Teachers’ Day\ne AMD\nEE AM NO\npe) ESS e \\ SS / A >\nPOWERMARS"
-            }
-          ]
-        },
-        "status": "new",
-        "lastSeen": "2026-12-27T23:50:51+03:00",
-        "changedAt": "2026-12-27T22:26:19+03:00",
-        "priorEvidence": "",
-        "priorTerms": [],
-        "priorStart": "",
-        "priorEnd": ""
-      },
-      {
-        "id": "aa8cf508c774b087b912fed9",
-        "operator": "En Yakıt",
-        "title": "En Yakıt Instagram gönderisi",
-        "url": "https://www.instagram.com/p/DgHRrX8gw74/",
-        "evidence": "",
-        "start": "",
-        "end": "",
-        "terms": [],
-        "fingerprint": "862fd25071712b6265ab1a6d887eb8ff1dbd2d1a1a83e262a871e946cecc26d0",
-        "handle": "en_yakit",
-        "category": "operator",
-        "postedAt": "2026-11-24T06:08:35+00:00",
-        "signal": "review",
-        "visual": {
-          "key": "5d24f405334f3fb40908686b708e65b8cbe97d5e6b0dd4ef7440f627d08900d2",
-          "status": "ok",
-          "rows": [],
-          "pages": [
-            {
-              "slide": 1,
-              "text": "iy\nww. g8 Qe a\nsa } .—¢ 4 e\nee. Sabir ge > e — Ilham\nmm! Emek Deger\nİY; | a\nWw 4\n(ere | ae\npe"
-            }
-          ]
-        },
-        "status": "new",
-        "lastSeen": "2026-12-27T23:50:51+03:00",
-        "changedAt": "2026-12-27T22:26:19+03:00",
-        "priorEvidence": "",
-        "priorTerms": [],
-        "priorStart": "",
-        "priorEnd": ""
-      },
-      {
-        "id": "abda86675b35d61a8543d955",
-        "operator": "Voltrun",
-        "title": "Voltrun Instagram gönderisi",
-        "url": "https://www.instagram.com/p/DgHPY9Attgo/",
-        "evidence": "",
-        "start": "",
-        "end": "",
-        "terms": [],
-        "fingerprint": "fcfdbd1d7f74e54308c84b0f73ce06ecaefdb56a9601537fa4a2ae0c03217b51",
-        "handle": "voltrunnet",
-        "category": "operator",
-        "postedAt": "2026-11-24T05:48:31+00:00",
-        "signal": "review",
-        "visual": {
-          "key": "50a6fe7fc278adbf6f8f067953e3cbf2ac59d07422b53f6e89d59ffb534e4373",
-          "status": "ok",
-          "rows": [],
-          "pages": [
-            {
-              "slide": 1,
-              "text": "Geleceğe ışık tuta öğretmenlerimizin e |\neo . ‘ .\nÖğretmenler Günü\nkutlu olsun.\nVOLT2UN"
             }
           ]
         },
