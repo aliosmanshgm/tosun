@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "scannedAt": "2027-01-02T23:25:55+03:00",
+  "scannedAt": "2027-01-02T23:36:24+03:00",
   "sources": [
     {
       "operator": "Trugo",
@@ -8,8 +8,8 @@
       "status": "ok",
       "count": 1,
       "kind": "network",
-      "lastSuccessAt": "2027-01-02T23:17:48+03:00",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "lastSuccessAt": "2027-01-02T23:36:24+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": []
     },
     {
@@ -18,8 +18,8 @@
       "status": "ok",
       "count": 2,
       "kind": "network",
-      "lastSuccessAt": "2027-01-02T23:17:48+03:00",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "lastSuccessAt": "2027-01-02T23:36:24+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": []
     },
     {
@@ -28,8 +28,8 @@
       "status": "ok",
       "count": 2,
       "kind": "bank",
-      "lastSuccessAt": "2027-01-02T23:17:48+03:00",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "lastSuccessAt": "2027-01-02T23:36:24+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": []
     },
     {
@@ -38,8 +38,8 @@
       "status": "ok",
       "count": 1,
       "kind": "bank",
-      "lastSuccessAt": "2027-01-02T23:17:48+03:00",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "lastSuccessAt": "2027-01-02T23:36:24+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": []
     },
     {
@@ -48,8 +48,8 @@
       "status": "ok",
       "count": 7,
       "kind": "network",
-      "lastSuccessAt": "2027-01-02T23:17:48+03:00",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "lastSuccessAt": "2027-01-02T23:36:24+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": []
     },
     {
@@ -59,21 +59,21 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
-        "javascript"
+        "no-offer"
       ]
     },
     {
       "operator": "Eşarj",
       "url": "https://esarj.com/",
-      "status": "partial",
-      "count": 1,
+      "status": "error",
+      "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
-        "parse"
+        "denied"
       ]
     },
     {
@@ -83,7 +83,7 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:24:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
         "app-only"
       ]
@@ -95,7 +95,7 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
         "no-offer"
       ]
@@ -106,8 +106,8 @@
       "status": "ok",
       "count": 4,
       "kind": "network",
-      "lastSuccessAt": "2027-01-02T23:17:48+03:00",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "lastSuccessAt": "2027-01-02T23:36:24+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": []
     },
     {
@@ -117,7 +117,7 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
         "no-offer"
       ]
@@ -129,7 +129,7 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
         "no-offer"
       ]
@@ -141,7 +141,7 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
         "no-offer"
       ]
@@ -152,8 +152,8 @@
       "status": "ok",
       "count": 1,
       "kind": "network",
-      "lastSuccessAt": "2027-01-02T23:17:48+03:00",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "lastSuccessAt": "2027-01-02T23:36:24+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": []
     },
     {
@@ -163,7 +163,7 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
         "javascript"
       ]
@@ -174,8 +174,8 @@
       "status": "ok",
       "count": 1,
       "kind": "network",
-      "lastSuccessAt": "2027-01-02T23:17:48+03:00",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "lastSuccessAt": "2027-01-02T23:36:24+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": []
     },
     {
@@ -185,7 +185,7 @@
       "count": 2,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
         "parse"
       ]
@@ -193,14 +193,12 @@
     {
       "operator": "wat mobilite",
       "url": "https://www.watmobilite.com/kampanyalar.html",
-      "status": "partial",
-      "count": 7,
+      "status": "ok",
+      "count": 11,
       "kind": "network",
-      "lastSuccessAt": "2027-01-02T22:59:56+03:00",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
-      "issues": [
-        "detail"
-      ]
+      "lastSuccessAt": "2027-01-02T23:36:24+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
+      "issues": []
     },
     {
       "operator": "Voltrun",
@@ -209,7 +207,7 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
         "rate-limited"
       ]
@@ -221,7 +219,7 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
         "no-offer"
       ]
@@ -233,9 +231,9 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
-        "unavailable"
+        "network"
       ]
     },
     {
@@ -245,9 +243,9 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
-        "javascript"
+        "no-offer"
       ]
     },
     {
@@ -257,7 +255,7 @@
       "count": 7,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
         "limited"
       ]
@@ -269,7 +267,7 @@
       "count": 3,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
         "limited"
       ]
@@ -277,13 +275,13 @@
     {
       "operator": "Sky World Solar Enerji",
       "url": "https://skyworldsolar.com/",
-      "status": "error",
+      "status": "partial",
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
-        "unavailable"
+        "no-offer"
       ]
     },
     {
@@ -292,8 +290,8 @@
       "status": "ok",
       "count": 3,
       "kind": "network",
-      "lastSuccessAt": "2027-01-02T23:17:48+03:00",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "lastSuccessAt": "2027-01-02T23:36:24+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": []
     },
     {
@@ -303,7 +301,7 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
         "no-offer"
       ]
@@ -315,7 +313,7 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
         "no-offer"
       ]
@@ -327,7 +325,7 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
         "no-offer"
       ]
@@ -335,13 +333,13 @@
     {
       "operator": "5 Şarj",
       "url": "https://5sarj.com/tr",
-      "status": "partial",
+      "status": "error",
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
-        "javascript"
+        "denied"
       ]
     },
     {
@@ -351,7 +349,7 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
         "no-offer"
       ]
@@ -363,7 +361,7 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
         "no-offer"
       ]
@@ -374,8 +372,8 @@
       "status": "ok",
       "count": 2,
       "kind": "network",
-      "lastSuccessAt": "2027-01-02T23:17:48+03:00",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "lastSuccessAt": "2027-01-02T23:36:24+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": []
     },
     {
@@ -385,7 +383,7 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
         "no-offer"
       ]
@@ -393,13 +391,13 @@
     {
       "operator": "MYCHARGE",
       "url": "https://mycharge.com.tr/",
-      "status": "error",
+      "status": "partial",
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
-        "unavailable"
+        "no-offer"
       ]
     },
     {
@@ -409,7 +407,7 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
         "no-offer"
       ]
@@ -421,7 +419,7 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
         "javascript"
       ]
@@ -433,7 +431,7 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
         "no-offer"
       ]
@@ -445,9 +443,9 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
-        "unavailable"
+        "network"
       ]
     },
     {
@@ -457,7 +455,7 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
         "no-offer"
       ]
@@ -469,7 +467,7 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
         "no-offer"
       ]
@@ -481,7 +479,7 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
         "no-offer"
       ]
@@ -493,7 +491,7 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
         "no-offer"
       ]
@@ -505,7 +503,7 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
         "no-offer"
       ]
@@ -517,7 +515,7 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
         "no-offer"
       ]
@@ -529,7 +527,7 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
         "no-offer"
       ]
@@ -541,7 +539,7 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
         "no-offer"
       ]
@@ -553,7 +551,7 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
         "no-offer"
       ]
@@ -565,7 +563,7 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:24:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
         "no-offer"
       ]
@@ -577,7 +575,7 @@
       "count": 2,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
         "limited"
       ]
@@ -589,7 +587,7 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
         "no-offer"
       ]
@@ -601,7 +599,7 @@
       "count": 1,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
         "no-offer"
       ]
@@ -613,7 +611,7 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
         "no-offer"
       ]
@@ -625,7 +623,7 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
         "no-offer"
       ]
@@ -637,7 +635,7 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
         "no-offer"
       ]
@@ -649,7 +647,7 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
         "no-offer"
       ]
@@ -660,8 +658,8 @@
       "status": "ok",
       "count": 10,
       "kind": "network",
-      "lastSuccessAt": "2027-01-02T23:17:48+03:00",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "lastSuccessAt": "2027-01-02T23:36:24+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": []
     },
     {
@@ -671,7 +669,7 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
         "no-offer"
       ]
@@ -682,8 +680,8 @@
       "status": "ok",
       "count": 1,
       "kind": "network",
-      "lastSuccessAt": "2027-01-02T23:17:48+03:00",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "lastSuccessAt": "2027-01-02T23:36:24+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": []
     },
     {
@@ -693,7 +691,7 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
         "no-offer"
       ]
@@ -705,9 +703,9 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
-        "unavailable"
+        "network"
       ]
     },
     {
@@ -717,7 +715,7 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
         "no-offer"
       ]
@@ -729,9 +727,9 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
-        "unavailable"
+        "network"
       ]
     },
     {
@@ -741,10 +739,9 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
-        "no-offer",
-        "timeout"
+        "no-offer"
       ]
     },
     {
@@ -754,7 +751,7 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
         "denied"
       ]
@@ -766,9 +763,10 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
-        "javascript"
+        "limited",
+        "no-offer"
       ]
     },
     {
@@ -778,7 +776,7 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
         "no-offer"
       ]
@@ -790,7 +788,7 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
         "javascript"
       ]
@@ -802,7 +800,7 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
         "limited",
         "no-offer"
@@ -815,7 +813,7 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
         "no-offer"
       ]
@@ -827,7 +825,7 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
         "no-offer"
       ]
@@ -839,7 +837,7 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
         "no-offer"
       ]
@@ -851,7 +849,7 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
         "no-offer"
       ]
@@ -863,7 +861,7 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
         "no-offer"
       ]
@@ -875,7 +873,7 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
         "no-offer"
       ]
@@ -887,7 +885,7 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
         "no-offer"
       ]
@@ -899,7 +897,7 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:24:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
         "no-offer"
       ]
@@ -911,7 +909,7 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
         "no-offer"
       ]
@@ -923,7 +921,7 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
         "no-offer"
       ]
@@ -935,7 +933,7 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
         "no-offer"
       ]
@@ -943,27 +941,25 @@
     {
       "operator": "TÜVTURK",
       "url": "https://www.tuvturk.com.tr/",
-      "status": "partial",
+      "status": "error",
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
-        "http",
-        "limited",
-        "no-offer"
+        "timeout"
       ]
     },
     {
       "operator": "ŞARJEN",
       "url": "https://sarjen.com.tr/",
-      "status": "error",
+      "status": "partial",
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
-        "unavailable"
+        "no-offer"
       ]
     },
     {
@@ -973,7 +969,7 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
         "javascript"
       ]
@@ -985,7 +981,7 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
         "no-offer"
       ]
@@ -993,13 +989,13 @@
     {
       "operator": "ECOCONNECT",
       "url": "https://fullcharger.com.tr/",
-      "status": "error",
+      "status": "partial",
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:24:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
-        "unavailable"
+        "no-offer"
       ]
     },
     {
@@ -1009,7 +1005,7 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
         "no-offer"
       ]
@@ -1021,7 +1017,7 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
         "no-offer"
       ]
@@ -1033,7 +1029,7 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
         "no-offer"
       ]
@@ -1045,7 +1041,7 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
         "no-offer"
       ]
@@ -1057,7 +1053,7 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
         "no-offer"
       ]
@@ -1069,7 +1065,7 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
         "no-offer"
       ]
@@ -1081,21 +1077,21 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
-        "javascript"
+        "no-offer"
       ]
     },
     {
       "operator": "Obişarj",
       "url": "https://obisarj.com/",
-      "status": "error",
+      "status": "partial",
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
-        "unavailable"
+        "no-offer"
       ]
     },
     {
@@ -1105,7 +1101,7 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
         "no-offer"
       ]
@@ -1117,7 +1113,7 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
         "no-offer"
       ]
@@ -1129,7 +1125,7 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
         "no-offer"
       ]
@@ -1141,7 +1137,7 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
         "no-offer"
       ]
@@ -1152,8 +1148,8 @@
       "status": "ok",
       "count": 1,
       "kind": "network",
-      "lastSuccessAt": "2027-01-02T23:24:48+03:00",
-      "checkedAt": "2027-01-02T23:24:48+03:00",
+      "lastSuccessAt": "2027-01-02T23:36:24+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": []
     },
     {
@@ -1163,9 +1159,9 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
-        "unavailable"
+        "network"
       ]
     },
     {
@@ -1175,9 +1171,9 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
-        "javascript"
+        "no-offer"
       ]
     },
     {
@@ -1187,7 +1183,7 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:25:55+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
         "no-offer"
       ]
@@ -1199,7 +1195,7 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
         "no-offer"
       ]
@@ -1211,9 +1207,9 @@
       "count": 0,
       "kind": "network",
       "lastSuccessAt": "",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": [
-        "unavailable"
+        "network"
       ]
     },
     {
@@ -1222,8 +1218,8 @@
       "status": "ok",
       "count": 1,
       "kind": "network",
-      "lastSuccessAt": "2027-01-02T23:17:48+03:00",
-      "checkedAt": "2027-01-02T23:17:48+03:00",
+      "lastSuccessAt": "2027-01-02T23:36:24+03:00",
+      "checkedAt": "2027-01-02T23:36:24+03:00",
       "issues": []
     }
   ],
@@ -1248,7 +1244,7 @@
       "signatureVersion": 2,
       "status": "new",
       "changedAt": "2027-01-02T23:24:48+03:00",
-      "lastSeen": "2027-01-02T23:24:48+03:00",
+      "lastSeen": "2027-01-02T23:36:24+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -1276,7 +1272,7 @@
       "signatureVersion": 2,
       "status": "new",
       "changedAt": "2027-01-02T23:17:48+03:00",
-      "lastSeen": "2027-01-02T23:17:48+03:00",
+      "lastSeen": "2027-01-02T23:36:24+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -1304,7 +1300,7 @@
       "signatureVersion": 2,
       "status": "ended",
       "changedAt": "2027-01-02T23:17:48+03:00",
-      "lastSeen": "2027-01-02T23:17:48+03:00",
+      "lastSeen": "2027-01-02T23:36:24+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -1334,7 +1330,7 @@
       "signatureVersion": 2,
       "status": "new",
       "changedAt": "2027-01-02T23:17:48+03:00",
-      "lastSeen": "2027-01-02T23:17:48+03:00",
+      "lastSeen": "2027-01-02T23:36:24+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -1362,7 +1358,7 @@
       "signatureVersion": 2,
       "status": "ended",
       "changedAt": "2027-01-02T23:17:48+03:00",
-      "lastSeen": "2027-01-02T23:17:48+03:00",
+      "lastSeen": "2027-01-02T23:36:24+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -1390,7 +1386,7 @@
       "signatureVersion": 2,
       "status": "ended",
       "changedAt": "2027-01-02T23:17:48+03:00",
-      "lastSeen": "2027-01-02T23:17:48+03:00",
+      "lastSeen": "2027-01-02T23:36:24+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -1418,7 +1414,7 @@
       "signatureVersion": 2,
       "status": "new",
       "changedAt": "2027-01-02T23:17:48+03:00",
-      "lastSeen": "2027-01-02T23:17:48+03:00",
+      "lastSeen": "2027-01-02T23:36:24+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -1448,7 +1444,7 @@
       "signatureVersion": 2,
       "status": "changed",
       "changedAt": "2027-01-02T23:17:48+03:00",
-      "lastSeen": "2027-01-02T23:17:48+03:00",
+      "lastSeen": "2027-01-02T23:36:24+03:00",
       "priorEvidence": "Kredi Kartı Kampanyaları Ovolt'ta 350 TL ve üzeri alışverişe 75 TL bonus! İlk harcamadan önce, BonusFlaş'tan \"HEMEN KATIL\"ın tıklanması gerekmektedir. Ovolt'ta tek seferde gerçekleştirilen, 350 TL ve üzeri harcamaya 75 TL bonus verilecektir. Kampanya dahilindeki işlemlerin mutlaka Garanti BBVA POS'u kullanılarak gerçekleştirilmiş olması gerekmektedir. Kampanyaya sadece Garanti BBVA Bonus kredi kartları, Bonus Genç, Money Bonus, Bonus Business, Paracard, sanal ve ek kartlar dahildir. Altın Bonus ve Bonus Flexi dahil değildir. Kampanyaya Ovolt şarj istasyonlarından ve Ovolt mobil uygulaması üzerinden yapılan dolum işlemleri dahildir. Kampanya kapsamında bir müşteri, bir takvim gününde yapmış olduğu şarj işlemlerinde sadece 350 TL ve üzerindeki ilk harcamasında 75 TL bonus, toplam 750 TL bonus kazanabilir. Kampanya kapsamında aynı gün yapılan işlemlerden sadece 1 kez bonus kazanabilir. Kampanya müşteri bazında olup kampanya süresince bir müşteri en fazla 750 TL bonus kazanabilir. Kullanılmayan bonuslar 6 Mart 2027 tarihinde geri alınacaktır. BonusFlaş katılımı haricindeki alışverişler kampanyaya dahil değildir. Sadece şahıs şirketi sahibi müşteriler ticari kartları ile BonusFlaş'tan kampanyaya katılım sağlayabilmektedir. Tüzel müşteriler kampanyaya dahil değildir. Ödül kullanımları kampanyaya dahil değildir. Kampanya kapsamındaki ödül kazanımlarınızda iade ve iptal işlemleri dikkate alınacaktır. Ovolt ve Garanti BBVA kampanya koşullarında değişiklik yapma hakkını saklı tutar. KAMPANYA BAŞLANGIÇ VE BİTİŞ BONUS GEÇERLİLİK TARİHİ",
       "priorTerms": [
         "350 TL",
@@ -1480,7 +1476,7 @@
       "signatureVersion": 2,
       "status": "new",
       "changedAt": "2027-01-02T23:17:48+03:00",
-      "lastSeen": "2027-01-02T23:17:48+03:00",
+      "lastSeen": "2027-01-02T23:36:24+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -1508,7 +1504,7 @@
       "signatureVersion": 2,
       "status": "new",
       "changedAt": "2027-01-02T23:17:48+03:00",
-      "lastSeen": "2027-01-02T23:17:48+03:00",
+      "lastSeen": "2027-01-02T23:36:24+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -1536,7 +1532,7 @@
       "signatureVersion": 2,
       "status": "new",
       "changedAt": "2027-01-02T23:17:48+03:00",
-      "lastSeen": "2027-01-02T23:17:48+03:00",
+      "lastSeen": "2027-01-02T23:36:24+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -1566,7 +1562,7 @@
       "signatureVersion": 2,
       "status": "new",
       "changedAt": "2027-01-02T23:17:48+03:00",
-      "lastSeen": "2027-01-02T23:17:48+03:00",
+      "lastSeen": "2027-01-02T23:36:24+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -1594,7 +1590,7 @@
       "signatureVersion": 2,
       "status": "ended",
       "changedAt": "2027-01-02T23:17:48+03:00",
-      "lastSeen": "2027-01-02T23:17:48+03:00",
+      "lastSeen": "2027-01-02T23:36:24+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -1623,7 +1619,7 @@
       "signatureVersion": 2,
       "status": "new",
       "changedAt": "2027-01-02T23:17:48+03:00",
-      "lastSeen": "2027-01-02T23:17:48+03:00",
+      "lastSeen": "2027-01-02T23:36:24+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -1652,7 +1648,7 @@
       "signatureVersion": 2,
       "status": "new",
       "changedAt": "2027-01-02T23:17:48+03:00",
-      "lastSeen": "2027-01-02T23:17:48+03:00",
+      "lastSeen": "2027-01-02T23:36:24+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -1681,7 +1677,7 @@
       "signatureVersion": 2,
       "status": "new",
       "changedAt": "2027-01-02T23:17:48+03:00",
-      "lastSeen": "2027-01-02T23:17:48+03:00",
+      "lastSeen": "2027-01-02T23:36:24+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -1710,7 +1706,7 @@
       "signatureVersion": 2,
       "status": "new",
       "changedAt": "2027-01-02T23:17:48+03:00",
-      "lastSeen": "2027-01-02T23:17:48+03:00",
+      "lastSeen": "2027-01-02T23:36:24+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -1739,7 +1735,7 @@
       "signatureVersion": 2,
       "status": "ended",
       "changedAt": "2027-01-02T22:59:56+03:00",
-      "lastSeen": "2027-01-02T23:17:48+03:00",
+      "lastSeen": "2027-01-02T23:36:24+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -1767,7 +1763,7 @@
       "signatureVersion": 2,
       "status": "ended",
       "changedAt": "2027-01-02T22:59:56+03:00",
-      "lastSeen": "2027-01-02T23:17:48+03:00",
+      "lastSeen": "2027-01-02T23:36:24+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -1798,9 +1794,41 @@
       "signatureVersion": 2,
       "status": "new",
       "changedAt": "2027-01-02T22:59:56+03:00",
-      "lastSeen": "2027-01-02T23:17:48+03:00",
+      "lastSeen": "2027-01-02T23:36:24+03:00",
       "priorEvidence": "",
       "priorTerms": [],
+      "priorStart": "",
+      "priorEnd": ""
+    },
+    {
+      "id": "2f68abf1149ba78c84672fcc",
+      "operator": "wat mobilite",
+      "title": "WAT Şarj HUB’ta Uçuran Fırsat",
+      "url": "https://www.watmobilite.com/kampanyalar/wat-sarj-hubta-ucuran-firsat",
+      "evidence": "WAT kullanıcılarının yalnızca araçlarını değil hayatını da şarj ediyoruz. WAT Şarj HUB tesisinde yapacağınız tek seferde en az 29 kWh tutarında şarj işleminize yurt içi uçak bileti hediye! 28 ve 29 Ekim 2025 tarihine özel tüm şarj istasyonlarımızda geçerli olacak indirimli şarj tarifeleri: DC (120 kW altı): 7,45 ₺/kWh DC (120 kW ve üzeri): 8,37 ₺/kWh WAT Şarj HUB Pegasus Kampanya Şartları Bu kampanya, WAT Mobilite Çözümleri Teknoloji ve Ticaret A.Ş. (“ WAT Mobilite ”) ile Pegasus Hava Taşımacılığı A.Ş. (“ Pegasus ”) iş birliği ile düzenlenmektedir. Kampanya, 28 Ekim ve 29 Ekim 2025 tarihlerinde geçerli olacaktır. Kampanya, WAT Şarj HUB’ta tek seferde en az 29 kWh değerinde şarj tüketimi gerçekleştiren Pegasus BolBol üyeleri ve WAT Mobilite kullanıcıları için geçerlidir. Kampanyadan yararlanacak kullanıcılarımızın, WAT Mobilite ve Pegasus BolBol hesap üyeliklerinde aynı cep telefonu numarasının kayıtlı olması gerekmektedir. Bu şartı sağlamayan kullanıcılarımız kampanyadan faydalanamaz. Kampanyaya hak kazanan kullanıcıların Pegasus BolBol hesaplarına 10.000 BolPuan tanımlanacaktır. 10.000 BolPuan kış dönemi seyahatlerinde 1 adet yurt içi biletine karşılık gelmektedir. Pegasus BolPuan denklikleri Pegasus tarafından belirlenmekte olup daha fazla bilgi için Pegasus web sitesini ziyaret edebilirsiniz. BolPuanlar, kampanya kapsamındaki şarj işlemini takip eden 7 (yedi) iş günü içerisinde ilgili Pegasus BolBol hesabına tanımlanacaktır. Kampanya, diğer kampanya, indirim ve promosyonlarla birleştirilemez. Kampanya 2.000.000 BolPuan ile sınırlıdır. Bu limitin dolması ile kendiliğinden sona erecektir.",
+      "start": "",
+      "end": "",
+      "terms": [
+        "29 kWh"
+      ],
+      "fingerprint": "022f12a93ce684ab2baf78934f4c5c571e1b7b38ccafe841619717d011af896b",
+      "kind": "network",
+      "benefit": "direct",
+      "minimum": "",
+      "coupon": "",
+      "networks": [
+        "wat mobilite"
+      ],
+      "signatureVersion": 2,
+      "status": "changed",
+      "changedAt": "2027-01-02T22:59:56+03:00",
+      "lastSeen": "2027-01-02T23:36:24+03:00",
+      "priorEvidence": "WAT Şarj HUB’ta Uçuran Fırsat Ana Sayfa Kampanyalar Ana Sayfa Kampanyalar 24 10.2025 24 10.2025 29 Ekim Kampanyası WAT Mobilite Pegasus İş Birliği ile WAT…",
+      "priorTerms": [
+        "29 kWh",
+        "400 TL",
+        "435 TL"
+      ],
       "priorStart": "",
       "priorEnd": ""
     },
@@ -1826,7 +1854,7 @@
       "signatureVersion": 2,
       "status": "changed",
       "changedAt": "2027-01-02T22:59:56+03:00",
-      "lastSeen": "2027-01-02T23:17:48+03:00",
+      "lastSeen": "2027-01-02T23:36:24+03:00",
       "priorEvidence": "TokenFlex Kullanıcılarına Özel İndirim! Ana Sayfa Kampanyalar Ana Sayfa Kampanyalar 15 12.2026 15 12.2026 WAT Mobilite × TokenFlex Kampanya Şartları Kampanya, 15.12.2026–31.01.2027 tarihleri arasında geçerlidir.…",
       "priorTerms": [
         "%5",
@@ -1860,7 +1888,7 @@
       "signatureVersion": 2,
       "status": "changed",
       "changedAt": "2027-01-02T22:59:56+03:00",
-      "lastSeen": "2027-01-02T23:17:48+03:00",
+      "lastSeen": "2027-01-02T23:36:24+03:00",
       "priorEvidence": "Kredi Kartı Kampanyaları Shell Recharge'da 600 TL ve üzeri alışverişe %50 bonus! İlk harcamadan önce, BonusFlaş'tan \"HEMEN KATIL\"ın tıklanması gerekmektedir. Shell Recharge mobil uygulamasında tek seferde gerçekleştirilen, 600 TL ve üzeri harcamaya %50 bonus verilecektir. Kampanya dahilindeki işlemlerin mutlaka Garanti BBVA POS'u kullanılarak gerçekleştirilmiş olması gerekmektedir. Kampanyaya sadece Garanti BBVA Bonus kredi kartları, Bonus Genç, Money Bonus, Bonus Business, sanal ve ek kartlar dahildir. Altın Bonus dahil değildir. Bonus Paracard'lar ve Bonus Flexi dahil değildir. Kampanya Shell Recharge mobil uygulaması üzerinden yapılan şarj işlemleri dahildir. Kampanya kapsamında bir müşteri, bir takvim gününde yapmış olduğu şarj işlemlerinde sadece 600 TL ve üzerindeki harcamasında %50 bonus, toplam 500 TL bonus kazanabilir. Kampanya kapsamında aynı gün yapılan işlemlerden sadece 1 kez bonus kazanabilir. Kampanya müşteri bazında olup kampanya süresince bir müşteri en fazla 500 TL bonus kazanabilir. Kampanyadan yararlanabilmek için Shell Recharge Türkiye uygulamasına kayıt olunması gerekmektedir. Kullanılmayan bonuslar 6 Mart 2027 tarihinde geri alınacaktır. BonusFlaş katılımı haricindeki alışverişler kampanyaya dahil değildir. Sadece şahıs şirketi sahibi müşteriler ticari kartları ile BonusFlaş'tan kampanyaya katılım sağlayabilmektedir. Tüzel müşteriler kampanyaya dahil değildir. Ödül kullanımları kampanyaya dahil değildir. Kampanya kapsamındaki ödül kazanımlarınızda iade ve iptal işlemleri dikkate alınacaktır. Shell & Turcas A.Ş. ve Garanti BBVA kampanya koşullarında değişiklik yapma hakkını saklı tutar. KAMPANYA BAŞLANGIÇ VE BİTİŞ BONUS GEÇERLİLİK TARİHİ",
       "priorTerms": [
         "600 TL",
@@ -1869,6 +1897,35 @@
       ],
       "priorStart": "2027-01-01",
       "priorEnd": "2027-01-31"
+    },
+    {
+      "id": "6fa0c621e36e6f550a9580b9",
+      "operator": "wat mobilite",
+      "title": "Pegasus & WAT BolPuan Kampanyası",
+      "url": "https://www.watmobilite.com/kampanyalar/pegasus-wat-bolpuan-kampanyasi",
+      "evidence": "WAT Mobilite ve Pegasus iş birliği ile elektrikli araç kullanıcıları şarj işlemleri sonunda BolPuan kazanıyor. Her ay minimum 100 kWh şarj işlemi gerçekleştiren kullanıcılar her 100 kWh’lik şarj işlemlerinde 150 BolPuan kazanıyor. 100 kWh'lik eşiğe ulaşılması için şarj işlemlerinin tek seferde tamamlanması zorunlu olmayıp birden fazla şarj işlemi kümülatif olarak değerlendirilecektir. Sadece elektrikli aracınızı değil hayatın her alanında kullanıcılarımıza enerji veriyoruz! Kampanyadan Yararlanabilecek Kişiler: WAT Mobilite üyelik sistemine ve Pegasus BolBol üyelik sistemine kayıtlı kullanıcılarımız kampanyadan yararlanacaktır. Kampanyanın Geçerli Olduğu Tarihler: Kampanya 1 Mart 2026 ile 30 Haziran 2026 tarihleri arasında (ay bazında) geçerlidir. Kampanya Kapsamında Kazanılacak BolPuan Miktarı: Aylık bazda her 100 kWh kullanım için 150 BolPuan, üyenin Pegasus BolBol hesabına, kullanımın gerçekleştirildiği ayı takip eden ayın ilk iki haftası içinde tanımlanacaktır. BolPuan hesaplaması yapılırken hesaba esas alınacak şarj tüketim (kWh) değeri bir sonraki aya aktarılmamakta, her ay yapılan şarj tüketimi ilgili ay bazında hesaplanmakta ve tanımlamada yalnızca tüketimin yapıldığı ay içindeki değerler esas alınmaktadır. Kampanya süresi boyunca (1 Mart – 31 Aralık 2026) şarj tüketimi doğrultusunda kullanıcılar her ay için BolPuan kazanma imkanına sahip olacaktır. Kampanya kapsamında Pegasus BolBollu katılımcılar aylık en fazla 5.000 BolPuan kazanabilecektir. Kampanya Kullanım ve Katılım Adımları: Kampanya, WAT Mobilite üyeliği bulunan Pegasus BolBol üyelerinin, WAT Mobilite mobil uygulaması ve WAT Mobilite şarj kart aracılığıyla gerçekleştirdiği yukarıda detayları belirtilen şarj işlemleri kapsamında geçerlidir. Kampanyadan faydalanabilmek için, WAT Mobilite mobil uygulamasına ve Pegasus BolBol üyelik hesabına aynı cep telefon numarası ile üye olunması gerekmektedir. Üye olan kişi isim ve soyisim bilgisini wat mobilite mobil uygulaması ve BolBol üyelik hesabında aynı şekilde yazmalıdır. Şarj tüketimleri Pegasus BolBol hesabındaki cep telefon numarası ile uyumlu WAT Mobilite hesabı üzerinden yapılmalıdır. Bu kampanya, WAT Mobilite Çözümleri Teknoloji ve Ticaret A.Ş. (“",
+      "start": "2026-03-01",
+      "end": "2026-12-31",
+      "terms": [
+        "100 kWh",
+        "200 kWh"
+      ],
+      "fingerprint": "56068b4a875b4fd1da7e8639fe81067af63b923eb6c770029a207ecdc68bbcb2",
+      "kind": "network",
+      "benefit": "reward",
+      "minimum": "",
+      "coupon": "",
+      "networks": [
+        "wat mobilite"
+      ],
+      "signatureVersion": 2,
+      "status": "ended",
+      "changedAt": "2027-01-02T22:59:56+03:00",
+      "lastSeen": "2027-01-02T23:36:24+03:00",
+      "priorEvidence": "",
+      "priorTerms": [],
+      "priorStart": "",
+      "priorEnd": ""
     },
     {
       "id": "56a7e6bbe42a528219ec4e54",
@@ -1893,7 +1950,7 @@
       "signatureVersion": 2,
       "status": "new",
       "changedAt": "2027-01-02T22:59:56+03:00",
-      "lastSeen": "2027-01-02T23:17:48+03:00",
+      "lastSeen": "2027-01-02T23:36:24+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -1922,7 +1979,7 @@
       "signatureVersion": 2,
       "status": "ended",
       "changedAt": "2027-01-02T22:59:56+03:00",
-      "lastSeen": "2027-01-02T23:17:48+03:00",
+      "lastSeen": "2027-01-02T23:36:24+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -1952,7 +2009,7 @@
       "signatureVersion": 2,
       "status": "new",
       "changedAt": "2027-01-02T22:59:56+03:00",
-      "lastSeen": "2027-01-02T23:17:48+03:00",
+      "lastSeen": "2027-01-02T23:36:24+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -1980,7 +2037,7 @@
       "signatureVersion": 2,
       "status": "changed",
       "changedAt": "2027-01-02T22:59:56+03:00",
-      "lastSeen": "2027-01-02T23:17:48+03:00",
+      "lastSeen": "2027-01-02T23:36:24+03:00",
       "priorEvidence": "KoçAilem Kullanıcılarına Özel İndirim! Ana Sayfa Kampanyalar Ana Sayfa Kampanyalar 18 12.2026 18 12.2026 WAT Mobilite × KoçAilem Kampanya Şartları 1. KoçAilem mobil uygulamasından alınan…",
       "priorTerms": [
         "%12",
@@ -2013,7 +2070,7 @@
       "signatureVersion": 2,
       "status": "ended",
       "changedAt": "2027-01-02T22:59:56+03:00",
-      "lastSeen": "2027-01-02T23:17:48+03:00",
+      "lastSeen": "2027-01-02T23:36:24+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -2039,7 +2096,7 @@
       "signatureVersion": 2,
       "status": "changed",
       "changedAt": "2027-01-02T22:59:56+03:00",
-      "lastSeen": "2027-01-02T23:17:48+03:00",
+      "lastSeen": "2027-01-02T23:36:24+03:00",
       "priorEvidence": "Florentia Village Yeni yıl şarj indirimi · İstanbul 15 Aralık 2026 – 2 Ocak 2027 Sürüyor AC şarj 8,00 TL/kWh Genel fiyat 9,99 DC hızlı…",
       "priorTerms": [
         "8,00 TL/kWh",
@@ -2070,7 +2127,7 @@
       "signatureVersion": 2,
       "status": "new",
       "changedAt": "2027-01-02T22:59:56+03:00",
-      "lastSeen": "2027-01-02T23:17:48+03:00",
+      "lastSeen": "2027-01-02T23:36:24+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -2097,36 +2154,7 @@
       "signatureVersion": 2,
       "status": "new",
       "changedAt": "2027-01-02T22:59:56+03:00",
-      "lastSeen": "2027-01-02T23:17:48+03:00",
-      "priorEvidence": "",
-      "priorTerms": [],
-      "priorStart": "",
-      "priorEnd": ""
-    },
-    {
-      "id": "590e38f52a8c3ac5f1e2886d",
-      "operator": "Eşarj",
-      "title": "Elektrikli Araç Sarj Kampanyası",
-      "url": "https://www.allianz.com.tr/tr_TR/faaliyetlerimiz/kampanyalar/elektrikli-arac-sarj-kampanyasi.html",
-      "evidence": "Allianz Elektrikli Araç Kasko Poliçesi Sahipleri 28 Temmuz – 31 Aralık tarihleri arasında tek seferde yapacağı 400 TL ve üzeri her şarj işleminin %10’u tutarında Eşarj Puan kazanıyor. Kampanyanın Öne Çıkan Faydaları Her Şarjda Net Kazanç: Eşarj istasyonlarında 400 TL ve üzeri şarj işlemi yapın. Anında %10 Eşarj Puan kazanın. Uzmanlarımızın verilerine göre bu düzenli kazanç bütçenizi büyük ölçüde rahatlatıyor. Hızlı ve Dijital Katılım: Karmaşık onay süreçleri veya formlar yok. Allianz'ım uygulamasından şifrenizi hemen alın. Eşarj mobil uygulamasında anında aktif edin. Zamanınız tamamen size ve sevdiklerinize kalsın. Yıl Boyu Süren Fırsat: Bu avantaj tek seferlik değil. 31 Aralık 2026'ya kadar her ay yeni kod alabilirsiniz. Dönem boyunca toplam 500 Eşarj Puan limitine ulaşabilirsiniz. Yarının teknolojisini bugünden bütçe dostu kullanın. Eşarj Puan kampanyasını seçin ve \"Kampanya Kodu Al\" butonuna tıklayarak size özel şifrenizi kopyalayın. Aşama 2: Kampanyayı aktif edip kazanmaya başlayın Eşarj mobil üzerinden “Kampanya” sekmesinden “Kampanya Kodu ekle” adımlarıyla kampanya kodunu aktif etmeniz yeterli. Kampanya 01.07.2026-31.12.2026 tarihleri arasında geçerlidir. İndirim kodları Allianz tarafından müşterilerine dağıtılacaktır. Kampanyadan yararlanabilmek için kampanya kodunun kampanya süresi içerisinde Eşarj mobil uygulamasına tanımlanmış olması gerekmektedir. Kampanya, yalnızca Allianz tarafından iletilen kampanya kodunu Eşarj Mobil uygulamasına tanımlayarak aktif eden bireysel Eşarj üyeleri için geçerlidir. Şarj hizmeti almak için kullanıcı hesabına kredi kartı, sanal kart veya banka kartı eklenmesi gerekmektedir. Kampanya kapsamında müşteriler, Eşarj istasyonlarında gerçekleştirecekleri 400 TL ve üzeri şarj işlemlerinde geçerli %10 Eşarj Puan kazanacaklardır. Kampanya dönemi içerisinde kazanılabilecek maksimum puan 500 Eşarj Puan’dır. Kazanılan Eşarj Puanlar, kampanya koşullarını sağlayan işlemin ardından 24 saat içerisinde kullanıcının aktif üyelik hesabına yüklenecektir. Kampanyadan kazanılan puanlar, kazanıldığı ayı ve takip eden ayı kapsar. Sonraki aylarda geçerlilik tarihi sona erecektir. Kampanyadan her müşteri sadece 1 kez yararlanabilir. Alınan kodlar, ",
-      "start": "2026-07-01",
-      "end": "2026-12-31",
-      "terms": [
-        "400 TL",
-        "%10"
-      ],
-      "fingerprint": "11804e3659439557513435f18abf2308ae6e558aaf492309e34a2cd07639ee0a",
-      "kind": "network",
-      "benefit": "reward",
-      "minimum": "400 TL",
-      "coupon": "",
-      "networks": [
-        "Eşarj"
-      ],
-      "signatureVersion": 2,
-      "status": "ended",
-      "changedAt": "2027-01-02T22:59:56+03:00",
-      "lastSeen": "2027-01-02T23:17:48+03:00",
+      "lastSeen": "2027-01-02T23:36:24+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -2154,7 +2182,7 @@
       "signatureVersion": 2,
       "status": "new",
       "changedAt": "2027-01-02T22:59:56+03:00",
-      "lastSeen": "2027-01-02T23:17:48+03:00",
+      "lastSeen": "2027-01-02T23:36:24+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -2180,7 +2208,7 @@
       "signatureVersion": 2,
       "status": "changed",
       "changedAt": "2027-01-02T22:59:56+03:00",
-      "lastSeen": "2027-01-02T23:17:48+03:00",
+      "lastSeen": "2027-01-02T23:36:24+03:00",
       "priorEvidence": "Avantajlı Şarj Noktaları Ana Sayfa Kampanyalar Ana Sayfa Kampanyalar 08 07.2026 08 07.2026 Yaz Dönemi boyunca, seçili lokasyonlarda avantajlı DC şarj tarifesi fiyatları ile şarj…",
       "priorTerms": [
         "400 TL",
@@ -2190,61 +2218,29 @@
       "priorEnd": ""
     },
     {
-      "id": "2f68abf1149ba78c84672fcc",
-      "operator": "wat mobilite",
-      "title": "WAT Şarj HUB’ta Uçuran Fırsat",
-      "url": "https://www.watmobilite.com/kampanyalar/wat-sarj-hubta-ucuran-firsat",
-      "evidence": "WAT kullanıcılarının yalnızca araçlarını değil hayatını da şarj ediyoruz. WAT Şarj HUB tesisinde yapacağınız tek seferde en az 29 kWh tutarında şarj işleminize yurt içi uçak bileti hediye! 28 ve 29 Ekim 2025 tarihine özel tüm şarj istasyonlarımızda geçerli olacak indirimli şarj tarifeleri: DC (120 kW altı): 7,45 ₺/kWh DC (120 kW ve üzeri): 8,37 ₺/kWh WAT Şarj HUB Pegasus Kampanya Şartları Bu kampanya, WAT Mobilite Çözümleri Teknoloji ve Ticaret A.Ş. (“ WAT Mobilite ”) ile Pegasus Hava Taşımacılığı A.Ş. (“ Pegasus ”) iş birliği ile düzenlenmektedir. Kampanya, 28 Ekim ve 29 Ekim 2025 tarihlerinde geçerli olacaktır. Kampanya, WAT Şarj HUB’ta tek seferde en az 29 kWh değerinde şarj tüketimi gerçekleştiren Pegasus BolBol üyeleri ve WAT Mobilite kullanıcıları için geçerlidir. Kampanyadan yararlanacak kullanıcılarımızın, WAT Mobilite ve Pegasus BolBol hesap üyeliklerinde aynı cep telefonu numarasının kayıtlı olması gerekmektedir. Bu şartı sağlamayan kullanıcılarımız kampanyadan faydalanamaz. Kampanyaya hak kazanan kullanıcıların Pegasus BolBol hesaplarına 10.000 BolPuan tanımlanacaktır. 10.000 BolPuan kış dönemi seyahatlerinde 1 adet yurt içi biletine karşılık gelmektedir. Pegasus BolPuan denklikleri Pegasus tarafından belirlenmekte olup daha fazla bilgi için Pegasus web sitesini ziyaret edebilirsiniz. BolPuanlar, kampanya kapsamındaki şarj işlemini takip eden 7 (yedi) iş günü içerisinde ilgili Pegasus BolBol hesabına tanımlanacaktır. Kampanya, diğer kampanya, indirim ve promosyonlarla birleştirilemez. Kampanya 2.000.000 BolPuan ile sınırlıdır. Bu limitin dolması ile kendiliğinden sona erecektir.",
-      "start": "",
-      "end": "",
-      "terms": [
-        "29 kWh"
-      ],
-      "fingerprint": "022f12a93ce684ab2baf78934f4c5c571e1b7b38ccafe841619717d011af896b",
-      "kind": "network",
-      "benefit": "direct",
-      "minimum": "",
-      "coupon": "",
-      "networks": [
-        "wat mobilite"
-      ],
-      "signatureVersion": 2,
-      "status": "changed",
-      "changedAt": "2027-01-02T22:59:56+03:00",
-      "lastSeen": "2027-01-02T22:59:56+03:00",
-      "priorEvidence": "WAT Şarj HUB’ta Uçuran Fırsat Ana Sayfa Kampanyalar Ana Sayfa Kampanyalar 24 10.2025 24 10.2025 29 Ekim Kampanyası WAT Mobilite Pegasus İş Birliği ile WAT…",
-      "priorTerms": [
-        "29 kWh",
-        "400 TL",
-        "435 TL"
-      ],
-      "priorStart": "",
-      "priorEnd": ""
-    },
-    {
-      "id": "6fa0c621e36e6f550a9580b9",
-      "operator": "wat mobilite",
-      "title": "Pegasus & WAT BolPuan Kampanyası",
-      "url": "https://www.watmobilite.com/kampanyalar/pegasus-wat-bolpuan-kampanyasi",
-      "evidence": "WAT Mobilite ve Pegasus iş birliği ile elektrikli araç kullanıcıları şarj işlemleri sonunda BolPuan kazanıyor. Her ay minimum 100 kWh şarj işlemi gerçekleştiren kullanıcılar her 100 kWh’lik şarj işlemlerinde 150 BolPuan kazanıyor. 100 kWh'lik eşiğe ulaşılması için şarj işlemlerinin tek seferde tamamlanması zorunlu olmayıp birden fazla şarj işlemi kümülatif olarak değerlendirilecektir. Sadece elektrikli aracınızı değil hayatın her alanında kullanıcılarımıza enerji veriyoruz! Kampanyadan Yararlanabilecek Kişiler: WAT Mobilite üyelik sistemine ve Pegasus BolBol üyelik sistemine kayıtlı kullanıcılarımız kampanyadan yararlanacaktır. Kampanyanın Geçerli Olduğu Tarihler: Kampanya 1 Mart 2026 ile 30 Haziran 2026 tarihleri arasında (ay bazında) geçerlidir. Kampanya Kapsamında Kazanılacak BolPuan Miktarı: Aylık bazda her 100 kWh kullanım için 150 BolPuan, üyenin Pegasus BolBol hesabına, kullanımın gerçekleştirildiği ayı takip eden ayın ilk iki haftası içinde tanımlanacaktır. BolPuan hesaplaması yapılırken hesaba esas alınacak şarj tüketim (kWh) değeri bir sonraki aya aktarılmamakta, her ay yapılan şarj tüketimi ilgili ay bazında hesaplanmakta ve tanımlamada yalnızca tüketimin yapıldığı ay içindeki değerler esas alınmaktadır. Kampanya süresi boyunca (1 Mart – 31 Aralık 2026) şarj tüketimi doğrultusunda kullanıcılar her ay için BolPuan kazanma imkanına sahip olacaktır. Kampanya kapsamında Pegasus BolBollu katılımcılar aylık en fazla 5.000 BolPuan kazanabilecektir. Kampanya Kullanım ve Katılım Adımları: Kampanya, WAT Mobilite üyeliği bulunan Pegasus BolBol üyelerinin, WAT Mobilite mobil uygulaması ve WAT Mobilite şarj kart aracılığıyla gerçekleştirdiği yukarıda detayları belirtilen şarj işlemleri kapsamında geçerlidir. Kampanyadan faydalanabilmek için, WAT Mobilite mobil uygulamasına ve Pegasus BolBol üyelik hesabına aynı cep telefon numarası ile üye olunması gerekmektedir. Üye olan kişi isim ve soyisim bilgisini wat mobilite mobil uygulaması ve BolBol üyelik hesabında aynı şekilde yazmalıdır. Şarj tüketimleri Pegasus BolBol hesabındaki cep telefon numarası ile uyumlu WAT Mobilite hesabı üzerinden yapılmalıdır. Bu kampanya, WAT Mobilite Çözümleri Teknoloji ve Ticaret A.Ş. (“",
-      "start": "2026-03-01",
+      "id": "590e38f52a8c3ac5f1e2886d",
+      "operator": "Eşarj",
+      "title": "Elektrikli Araç Sarj Kampanyası",
+      "url": "https://www.allianz.com.tr/tr_TR/faaliyetlerimiz/kampanyalar/elektrikli-arac-sarj-kampanyasi.html",
+      "evidence": "Allianz Elektrikli Araç Kasko Poliçesi Sahipleri 28 Temmuz – 31 Aralık tarihleri arasında tek seferde yapacağı 400 TL ve üzeri her şarj işleminin %10’u tutarında Eşarj Puan kazanıyor. Kampanyanın Öne Çıkan Faydaları Her Şarjda Net Kazanç: Eşarj istasyonlarında 400 TL ve üzeri şarj işlemi yapın. Anında %10 Eşarj Puan kazanın. Uzmanlarımızın verilerine göre bu düzenli kazanç bütçenizi büyük ölçüde rahatlatıyor. Hızlı ve Dijital Katılım: Karmaşık onay süreçleri veya formlar yok. Allianz'ım uygulamasından şifrenizi hemen alın. Eşarj mobil uygulamasında anında aktif edin. Zamanınız tamamen size ve sevdiklerinize kalsın. Yıl Boyu Süren Fırsat: Bu avantaj tek seferlik değil. 31 Aralık 2026'ya kadar her ay yeni kod alabilirsiniz. Dönem boyunca toplam 500 Eşarj Puan limitine ulaşabilirsiniz. Yarının teknolojisini bugünden bütçe dostu kullanın. Eşarj Puan kampanyasını seçin ve \"Kampanya Kodu Al\" butonuna tıklayarak size özel şifrenizi kopyalayın. Aşama 2: Kampanyayı aktif edip kazanmaya başlayın Eşarj mobil üzerinden “Kampanya” sekmesinden “Kampanya Kodu ekle” adımlarıyla kampanya kodunu aktif etmeniz yeterli. Kampanya 01.07.2026-31.12.2026 tarihleri arasında geçerlidir. İndirim kodları Allianz tarafından müşterilerine dağıtılacaktır. Kampanyadan yararlanabilmek için kampanya kodunun kampanya süresi içerisinde Eşarj mobil uygulamasına tanımlanmış olması gerekmektedir. Kampanya, yalnızca Allianz tarafından iletilen kampanya kodunu Eşarj Mobil uygulamasına tanımlayarak aktif eden bireysel Eşarj üyeleri için geçerlidir. Şarj hizmeti almak için kullanıcı hesabına kredi kartı, sanal kart veya banka kartı eklenmesi gerekmektedir. Kampanya kapsamında müşteriler, Eşarj istasyonlarında gerçekleştirecekleri 400 TL ve üzeri şarj işlemlerinde geçerli %10 Eşarj Puan kazanacaklardır. Kampanya dönemi içerisinde kazanılabilecek maksimum puan 500 Eşarj Puan’dır. Kazanılan Eşarj Puanlar, kampanya koşullarını sağlayan işlemin ardından 24 saat içerisinde kullanıcının aktif üyelik hesabına yüklenecektir. Kampanyadan kazanılan puanlar, kazanıldığı ayı ve takip eden ayı kapsar. Sonraki aylarda geçerlilik tarihi sona erecektir. Kampanyadan her müşteri sadece 1 kez yararlanabilir. Alınan kodlar, ",
+      "start": "2026-07-01",
       "end": "2026-12-31",
       "terms": [
-        "100 kWh",
-        "200 kWh"
+        "400 TL",
+        "%10"
       ],
-      "fingerprint": "56068b4a875b4fd1da7e8639fe81067af63b923eb6c770029a207ecdc68bbcb2",
+      "fingerprint": "11804e3659439557513435f18abf2308ae6e558aaf492309e34a2cd07639ee0a",
       "kind": "network",
       "benefit": "reward",
-      "minimum": "",
+      "minimum": "400 TL",
       "coupon": "",
       "networks": [
-        "wat mobilite"
+        "Eşarj"
       ],
       "signatureVersion": 2,
       "status": "ended",
       "changedAt": "2027-01-02T22:59:56+03:00",
-      "lastSeen": "2027-01-02T22:59:56+03:00",
+      "lastSeen": "2027-01-02T23:17:48+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -2293,7 +2289,7 @@
       "signatureVersion": 2,
       "status": "ended",
       "changedAt": "2026-12-31T00:18:13+03:00",
-      "lastSeen": "2027-01-02T23:17:48+03:00",
+      "lastSeen": "2027-01-02T23:36:24+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -2322,7 +2318,7 @@
       "signatureVersion": 2,
       "status": "changed",
       "changedAt": "2026-12-31T00:18:13+03:00",
-      "lastSeen": "2027-01-02T23:17:48+03:00",
+      "lastSeen": "2027-01-02T23:36:24+03:00",
       "priorEvidence": "Bireysel corporate Kurumsal logo corporate TR language language language logo corporate language language Ana Sayfa Şarj Ağı Mobil Uygulama Sürdürülebilirlik SSS İletişim logo corporate language…",
       "priorTerms": [
         "%20",
@@ -2354,7 +2350,7 @@
       "signatureVersion": 2,
       "status": "new",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2027-01-02T23:17:48+03:00",
+      "lastSeen": "2027-01-02T23:36:24+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -2382,7 +2378,7 @@
       "signatureVersion": 2,
       "status": "new",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2027-01-02T23:17:48+03:00",
+      "lastSeen": "2027-01-02T23:36:24+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -2410,7 +2406,7 @@
       "signatureVersion": 2,
       "status": "ended",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2027-01-02T23:17:48+03:00",
+      "lastSeen": "2027-01-02T23:36:24+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -2438,7 +2434,7 @@
       "signatureVersion": 2,
       "status": "new",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2027-01-02T23:17:48+03:00",
+      "lastSeen": "2027-01-02T23:36:24+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -2466,7 +2462,7 @@
       "signatureVersion": 2,
       "status": "ended",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2027-01-02T23:17:48+03:00",
+      "lastSeen": "2027-01-02T23:36:24+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -2494,7 +2490,7 @@
       "signatureVersion": 2,
       "status": "ended",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2027-01-02T23:17:48+03:00",
+      "lastSeen": "2027-01-02T23:36:24+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -2522,7 +2518,7 @@
       "signatureVersion": 2,
       "status": "new",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2027-01-02T23:17:48+03:00",
+      "lastSeen": "2027-01-02T23:36:24+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -2550,7 +2546,7 @@
       "signatureVersion": 2,
       "status": "ended",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2027-01-02T23:17:48+03:00",
+      "lastSeen": "2027-01-02T23:36:24+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -2578,7 +2574,7 @@
       "signatureVersion": 2,
       "status": "new",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2027-01-02T23:17:48+03:00",
+      "lastSeen": "2027-01-02T23:36:24+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -2607,7 +2603,7 @@
       "signatureVersion": 2,
       "status": "new",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2027-01-02T23:17:48+03:00",
+      "lastSeen": "2027-01-02T23:36:24+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -2635,7 +2631,7 @@
       "signatureVersion": 2,
       "status": "new",
       "changedAt": "2026-12-27T22:19:32+03:00",
-      "lastSeen": "2027-01-02T23:17:48+03:00",
+      "lastSeen": "2027-01-02T23:36:24+03:00",
       "priorEvidence": "",
       "priorTerms": [],
       "priorStart": "",
@@ -4576,7 +4572,7 @@
     },
     {
       "operator": "wat mobilite",
-      "status": "error",
+      "status": "unknown",
       "observed": [],
       "rates": {
         "AC": {
@@ -4738,7 +4734,7 @@
     },
     {
       "operator": "Eşarj",
-      "status": "unknown",
+      "status": "error",
       "observed": [],
       "rates": {}
     },
