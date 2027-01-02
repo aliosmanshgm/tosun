@@ -1,0 +1,691 @@
+{
+  "sources": [
+    {
+      "operator": "Trugo",
+      "kind": "network",
+      "priority": true,
+      "url": "https://www.trugo.com.tr/",
+      "links": "/individual/news/",
+      "extras": [
+        "https://www.togg.com.tr/trugo"
+      ],
+      "hosts": [
+        "trugo.com.tr",
+        "togg.com.tr"
+      ]
+    },
+    {
+      "operator": "wat mobilite",
+      "kind": "network",
+      "url": "https://www.watmobilite.com/kampanyalar.html",
+      "links": "/kampanyalar/"
+    },
+    {
+      "operator": "Otopriz",
+      "kind": "network",
+      "url": "https://otopriz.com.tr/kampanyalar",
+      "links": "/kampanyalar/[^/]+/kampanya-detay"
+    },
+    {
+      "operator": "Zes",
+      "kind": "network",
+      "url": "https://zes.net/tr/kampanyalar",
+      "links": "^/tr/(?:kampanyalar|kampanya)/[^/]+",
+      "feed": "zes-active"
+    },
+    {
+      "operator": "Aksa Şarj",
+      "kind": "network",
+      "url": "https://www.aksasarj.com.tr/tr/kampanyalar",
+      "inline": "kampany|indirim|durağ|başladı"
+    },
+    {
+      "operator": "Lumicle",
+      "kind": "network",
+      "url": "https://lumicle.com.tr/kampanyalar/",
+      "inline": "tak.başlat|kampany|indirim"
+    },
+    {
+      "operator": "Oncharge",
+      "kind": "network",
+      "url": "https://oncharge.com.tr/fiyatlar",
+      "inline": "florentia|özel fiyat|kampany|indirim"
+    },
+    {
+      "operator": "GIOEV",
+      "kind": "network",
+      "url": "https://gioev.com/fiyatlandirma",
+      "inline": "yılbaş|kampany|indirim",
+      "aliases": [
+        "GIO EV"
+      ]
+    },
+    {
+      "operator": "POWERŞARJ",
+      "kind": "network",
+      "url": "https://powersarj.com/",
+      "discover": true,
+      "legacyHosts": [
+        "tr.linkedin.com"
+      ],
+      "extras": [
+        "https://powersarj.com/anket-indirimi/"
+      ]
+    },
+    {
+      "operator": "Eşarj",
+      "kind": "network",
+      "url": "https://esarj.com/",
+      "links": "/[^?]*kampanya",
+      "extras": [
+        "https://www.allianz.com.tr/tr_TR/faaliyetlerimiz/kampanyalar/elektrikli-arac-sarj-kampanyasi.html"
+      ]
+    },
+    {
+      "operator": "En Yakıt",
+      "kind": "network",
+      "url": "https://www.enyakit.com.tr/",
+      "links": "^/(starbucks|milesandsmiles|shopandmiles|kampanyalar/[^/]+)",
+      "extras": [
+        "https://www.enyakit.com.tr/starbucks",
+        "https://www.enyakit.com.tr/milesandsmiles"
+      ]
+    },
+    {
+      "operator": "Voltrun",
+      "kind": "network",
+      "url": "https://www.voltrun.com/tr/kampanyalar",
+      "links": "/tr/kampanyalar/",
+      "extras": [
+        "https://www.voltrun.com/tr/kampanyalar/evim-isyerim-indirimi-kampanyamiz-yenilendi"
+      ]
+    },
+    {
+      "operator": "Ovolt",
+      "kind": "network",
+      "priority": true,
+      "url": "https://ovolt.com.tr/",
+      "inline": "volt[ ]*puan|kampany|yeni yıla özel",
+      "alternate": "https://ovolt.com.tr/duyurular"
+    },
+    {
+      "operator": "NEVA ŞARJ",
+      "kind": "network",
+      "url": "https://www.nevasarj.com/",
+      "discover": true
+    },
+    {
+      "operator": "ASTORŞARJ",
+      "kind": "network",
+      "url": "https://astorsarj.com.tr/",
+      "discover": true,
+      "aliases": [
+        "Astor Şarj"
+      ]
+    },
+    {
+      "operator": "solinved",
+      "kind": "network",
+      "url": "https://solinvedcharge.com/",
+      "discover": true
+    },
+    {
+      "operator": "Önizşarj",
+      "kind": "network",
+      "url": "https://onizsarj.com/tr",
+      "discover": true
+    },
+    {
+      "operator": "ŞARJTAK",
+      "kind": "network",
+      "url": "https://sarjtak.com/bizden-haberler",
+      "discover": true
+    },
+    {
+      "operator": "ECOBOX",
+      "kind": "network",
+      "url": "https://www.ecoboxsarj.com/haberler",
+      "discover": true
+    },
+    {
+      "operator": "EPSIS",
+      "kind": "network",
+      "url": "https://www.epsis.net/",
+      "discover": true
+    },
+    {
+      "operator": "ERC SİSTEM",
+      "kind": "network",
+      "url": "https://sarj.ercsistem.com.tr/",
+      "discover": true
+    },
+    {
+      "operator": "EVC CHARGE",
+      "kind": "network",
+      "url": "https://evccharge.com/",
+      "discover": true
+    },
+    {
+      "operator": "Fast-Go",
+      "kind": "network",
+      "url": "https://fast-go.com.tr/",
+      "discover": true
+    },
+    {
+      "operator": "Varr",
+      "kind": "network",
+      "url": "https://varr.com.tr/kampanya-ve-duyurular-8",
+      "discover": true,
+      "aliases": [
+        "varr TM"
+      ],
+      "links": "^/(?:tr/)?kampanyaniz-varr-\\d+$",
+      "inline": "kampanyanız varr"
+    },
+    {
+      "operator": "Beefull",
+      "kind": "network",
+      "url": "https://beefull.com/kampanyalar/",
+      "discover": true,
+      "links": "^/blog/[^/]+/?$"
+    },
+    {
+      "operator": "Otojet",
+      "kind": "network",
+      "url": "https://oto-jet.com.tr/",
+      "discover": true
+    },
+    {
+      "operator": "5 Şarj",
+      "kind": "network",
+      "url": "https://5sarj.com/tr",
+      "discover": true
+    },
+    {
+      "operator": "Shell Recharge",
+      "kind": "network",
+      "url": "https://www.shell.com.tr/suruculer/shellden-avantajli-kampanyalar.html",
+      "discover": true,
+      "aliases": [
+        "SHELL"
+      ],
+      "extras": [
+        "https://www.shell.com.tr/suruculer/shellden-avantajli-kampanyalar/shell-recharge-kullanicilarina-arac-yikama-firsati.html"
+      ],
+      "feed": "shell-promotions",
+      "links": "^/suruculer/shellden-avantajli-kampanyalar/[^/]+\\.html$"
+    },
+    {
+      "operator": "Garanti BBVA",
+      "kind": "bank",
+      "priority": true,
+      "url": "https://www.bonus.com.tr/kampanyalar/sektor/akaryakit",
+      "links": "^/kampanyalar/[^/]+$",
+      "extras": [
+        "https://www.bonus.com.tr/kampanyalar/ovolt-akaryakit-bonus-kampanyalari",
+        "https://www.bonus.com.tr/kampanyalar/shell-recharge-bonus-kampanyalari"
+      ],
+      "alternate": "https://www.bonus.com.tr/kampanyalar/marka/shell-recharge"
+    },
+    {
+      "operator": "Ziraat Bankası",
+      "kind": "bank",
+      "priority": true,
+      "url": "https://www.bankkart.com.tr/kampanyalar/akaryakit",
+      "links": "^/kampanyalar/akaryakit/[^/]+$",
+      "extras": [
+        "https://kkb.bankkart.com.tr/kampanyalar/akaryakit/elektrikli-sarj-istasyonlarinda-750-tl-jest-lira"
+      ],
+      "alternate": "https://kkb.bankkart.com.tr/kampanyalar/akaryakit",
+      "hosts": [
+        "bankkart.com.tr",
+        "kkb.bankkart.com.tr"
+      ]
+    },
+    {
+      "operator": "oğultürk PANO",
+      "kind": "network",
+      "url": "https://www.ogulturkpano.com/tr-charge/",
+      "discover": true
+    },
+    {
+      "operator": "ZEPLİN CAR rental",
+      "kind": "network",
+      "url": "https://www.zeplincar.com/",
+      "discover": true
+    },
+    {
+      "operator": "Sky World Solar Enerji",
+      "kind": "network",
+      "url": "https://skyworldsolar.com/",
+      "discover": true
+    },
+    {
+      "operator": "Tripy",
+      "kind": "network",
+      "url": "https://tripy.mobi/",
+      "discover": true
+    },
+    {
+      "operator": "INTERENERGY electric charging unit",
+      "kind": "network",
+      "url": "https://www.interenergy.com.tr/",
+      "discover": true
+    },
+    {
+      "operator": "getacharge",
+      "kind": "network",
+      "url": "https://getacharge.com.tr/",
+      "discover": true
+    },
+    {
+      "operator": "ACROPOL",
+      "kind": "network",
+      "url": "https://acropolsarj.com/Default.aspx",
+      "discover": true
+    },
+    {
+      "operator": "CheckPoint",
+      "kind": "network",
+      "url": "https://checkpoint.com.tr/",
+      "discover": true
+    },
+    {
+      "operator": "e-POwer",
+      "kind": "network",
+      "url": "https://www.epower.com.tr/",
+      "discover": true
+    },
+    {
+      "operator": "MYCHARGE",
+      "kind": "network",
+      "url": "https://mycharge.com.tr/",
+      "discover": true
+    },
+    {
+      "operator": "MULTI FORCE",
+      "kind": "network",
+      "url": "https://multiforce.com.tr/",
+      "discover": true
+    },
+    {
+      "operator": "ÇELİKLER ENERJİ",
+      "kind": "network",
+      "url": "https://www.celiklerenerji.com/hakkimizda",
+      "discover": true
+    },
+    {
+      "operator": "E4 ŞARJ",
+      "kind": "network",
+      "url": "https://www.e4sarj.com.tr/",
+      "discover": true
+    },
+    {
+      "operator": "powerpay by metropolcard",
+      "kind": "network",
+      "url": "https://www.powerpay.com.tr/",
+      "discover": true
+    },
+    {
+      "operator": "vilampo",
+      "kind": "network",
+      "url": "https://www.vilampo.com/tr",
+      "discover": true
+    },
+    {
+      "operator": "MİGGO",
+      "kind": "network",
+      "url": "https://www.mig-go.com/",
+      "discover": true
+    },
+    {
+      "operator": "Greendrive",
+      "kind": "network",
+      "url": "https://greendrive.com.tr/",
+      "discover": true
+    },
+    {
+      "operator": "evbee",
+      "kind": "network",
+      "url": "https://www.ev-bee.com/tr",
+      "discover": true
+    },
+    {
+      "operator": "i-şarj",
+      "kind": "network",
+      "url": "https://www.isarj.com/",
+      "discover": true
+    },
+    {
+      "operator": "U-ŞARJ",
+      "kind": "network",
+      "url": "https://usarj.com.tr/",
+      "discover": true
+    },
+    {
+      "operator": "D-Charge",
+      "kind": "network",
+      "url": "https://dcharge.com.tr/",
+      "discover": true
+    },
+    {
+      "operator": "otoWATT",
+      "kind": "network",
+      "url": "https://www.otowatt.com.tr/",
+      "discover": true
+    },
+    {
+      "operator": "solarşarj",
+      "kind": "network",
+      "url": "https://solarsarj.org/",
+      "discover": true
+    },
+    {
+      "operator": "Wattarya",
+      "kind": "network",
+      "url": "https://www.wattarya.com/",
+      "discover": true
+    },
+    {
+      "operator": "EKA ENERJİ",
+      "kind": "network",
+      "url": "https://ekaenerjiteknoloji.com.tr/sarj",
+      "discover": true
+    },
+    {
+      "operator": "SOLARGIZE",
+      "kind": "network",
+      "url": "https://solargize.com.tr/",
+      "discover": true
+    },
+    {
+      "operator": "CTG ELEKTRİK ANONİM ŞİRKETİ",
+      "kind": "network",
+      "url": "https://ctgelektrik.com/",
+      "discover": true
+    },
+    {
+      "operator": "Teknus",
+      "kind": "network",
+      "url": "https://www.teknus.com.tr/",
+      "discover": true
+    },
+    {
+      "operator": "PLECO advertise.charge.",
+      "kind": "network",
+      "url": "https://pleco.com.tr/tr",
+      "discover": true
+    },
+    {
+      "operator": "B-FORCE",
+      "kind": "network",
+      "url": "https://basergrup.com.tr/baser-bforce.html",
+      "discover": true
+    },
+    {
+      "operator": "tunçmatik",
+      "kind": "network",
+      "url": "https://tuncmatik.com/sarj-istasyonu/",
+      "discover": true
+    },
+    {
+      "operator": "CHARGING VEHICLES CV",
+      "kind": "network",
+      "url": "https://cv-charging.com/tr/biz-kimiz",
+      "discover": true
+    },
+    {
+      "operator": "VOLTGO",
+      "kind": "network",
+      "url": "https://voltgo.com.tr/",
+      "discover": true
+    },
+    {
+      "operator": "TORA",
+      "kind": "network",
+      "url": "https://torasarj.com/",
+      "discover": true
+    },
+    {
+      "operator": "TESLA",
+      "kind": "network",
+      "url": "https://www.tesla.com/tr_TR/supercharger",
+      "discover": true
+    },
+    {
+      "operator": "Plug&drive",
+      "kind": "network",
+      "url": "https://pgdenerji.com/",
+      "discover": true
+    },
+    {
+      "operator": "MITHRA POD",
+      "kind": "network",
+      "url": "https://www.mithrapod.com/",
+      "discover": true
+    },
+    {
+      "operator": "TAMŞARJ",
+      "kind": "network",
+      "url": "https://tam-sarj.com/",
+      "discover": true
+    },
+    {
+      "operator": "MAGIC LINE",
+      "kind": "network",
+      "url": "https://magiclineapp.com/",
+      "discover": true
+    },
+    {
+      "operator": "spectrum girişimcilik",
+      "kind": "network",
+      "url": "https://spectrumsarj.com/",
+      "discover": true
+    },
+    {
+      "operator": "TÜVTURK",
+      "kind": "network",
+      "url": "https://www.tuvturk.com.tr/",
+      "discover": true
+    },
+    {
+      "operator": "AARCONA",
+      "kind": "network",
+      "url": "https://arconasarj.com/",
+      "discover": true
+    },
+    {
+      "operator": "Electrise",
+      "kind": "network",
+      "url": "https://www.electrise.com.tr/",
+      "discover": true
+    },
+    {
+      "operator": "Monokon elektrik",
+      "kind": "network",
+      "url": "https://www.monokonev.com/",
+      "discover": true
+    },
+    {
+      "operator": "QC QUIKŞARJ",
+      "kind": "network",
+      "url": "https://chargemahal.com/",
+      "discover": true
+    },
+    {
+      "operator": "ENH ŞARJ",
+      "kind": "network",
+      "url": "https://enhsarj.com/",
+      "discover": true
+    },
+    {
+      "operator": "pluginn",
+      "kind": "network",
+      "url": "https://pluginn.co/",
+      "discover": true
+    },
+    {
+      "operator": "ŞARJEN",
+      "kind": "network",
+      "url": "https://sarjen.com.tr/",
+      "discover": true
+    },
+    {
+      "operator": "ekoşarj en ekonomik, en ekolojik şekil",
+      "kind": "network",
+      "url": "https://ekosarj.com/",
+      "discover": true
+    },
+    {
+      "operator": "MYZCO",
+      "kind": "network",
+      "url": "https://myzco.com/",
+      "discover": true
+    },
+    {
+      "operator": "FZYENERGY",
+      "kind": "network",
+      "url": "https://fzyenergy.com/",
+      "discover": true
+    },
+    {
+      "operator": "Cavalier",
+      "kind": "network",
+      "url": "https://foksenerji.com/index.html",
+      "discover": true
+    },
+    {
+      "operator": "TR CHARGE",
+      "kind": "network",
+      "url": "https://www.trcharge.com.tr/",
+      "discover": true
+    },
+    {
+      "operator": "ŞarjMatik",
+      "kind": "network",
+      "url": "https://smartsarj.com.tr/tr/",
+      "discover": true
+    },
+    {
+      "operator": "ŞARJON",
+      "kind": "network",
+      "url": "https://sarjon.com.tr/",
+      "discover": true
+    },
+    {
+      "operator": "ŞS ŞARJSTOP Güvenli Şarj Noktası",
+      "kind": "network",
+      "url": "https://www.sarjstop.net/",
+      "discover": true
+    },
+    {
+      "operator": "Sepaş Akıllı Çözümler Anonim Şirketi",
+      "kind": "network",
+      "url": "https://www.sepascharge.com/",
+      "discover": true
+    },
+    {
+      "operator": "volti",
+      "kind": "network",
+      "url": "https://volti.com/",
+      "discover": true
+    },
+    {
+      "operator": "Elaris Elektrikli Araç Şarj Hizmetleri",
+      "kind": "network",
+      "url": "https://elaris.com.tr/",
+      "discover": true
+    },
+    {
+      "operator": "Q Charge",
+      "kind": "network",
+      "url": "https://www.qcharge.io/",
+      "discover": true
+    },
+    {
+      "operator": "KES",
+      "kind": "network",
+      "url": "https://kessarj.com/",
+      "discover": true
+    },
+    {
+      "operator": "MYPOWER",
+      "kind": "network",
+      "url": "https://www.mypower.net.tr/kurumsal.html",
+      "discover": true
+    },
+    {
+      "operator": "POWER ELEKTRONİK SANAYİ VE TİCARET LİMİTED ŞİRKETİ",
+      "kind": "network",
+      "url": "https://www.powerelektronik.com.tr/",
+      "discover": true
+    },
+    {
+      "operator": "MINUS ENERGY",
+      "kind": "network",
+      "url": "https://minusenergy.net/",
+      "discover": true
+    },
+    {
+      "operator": "ar armaksis ar verdepunto",
+      "kind": "network",
+      "url": "https://verdepuntoenerji.com/",
+      "discover": true
+    },
+    {
+      "operator": "G-Charge",
+      "kind": "network",
+      "url": "https://gersan.com.tr/yerli-akilli-uyumlu-sarj-sistemleri-online-alisveris-imkani-ile/",
+      "discover": true
+    },
+    {
+      "operator": "WATTREISE",
+      "kind": "network",
+      "url": "https://www.wattreise.com/tr/",
+      "discover": true
+    },
+    {
+      "operator": "KÖFTECİ YUSUF",
+      "kind": "network",
+      "url": "https://www.kofteciyusufsarj.com/",
+      "discover": true
+    },
+    {
+      "operator": "MERCURY",
+      "kind": "network",
+      "url": "https://mercurysarj.com.tr/",
+      "discover": true
+    },
+    {
+      "operator": "Obişarj",
+      "kind": "network",
+      "url": "https://obisarj.com/",
+      "discover": true
+    },
+    {
+      "operator": "RÖNESANS CHARGER",
+      "kind": "network",
+      "url": "https://www.ronesanscharger.com/tr/kampanyalar",
+      "discover": true,
+      "links": "^/tr/kampanyalar/[^/]+"
+    },
+    {
+      "operator": "AKTİF ŞARJ",
+      "kind": "network",
+      "url": "https://aktifsarj.com/",
+      "discover": true
+    },
+    {
+      "operator": "ORKOŞARJ",
+      "kind": "network",
+      "url": "https://orkosarj.com/",
+      "discover": true
+    },
+    {
+      "operator": "ECOCONNECT",
+      "kind": "network",
+      "url": "https://fullcharger.com.tr/",
+      "discover": true
+    }
+  ]
+}

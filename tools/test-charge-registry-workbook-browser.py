@@ -138,9 +138,16 @@ with sync_playwright() as w, TemporaryDirectory() as td:
         'end':str(day-timedelta(days=1))}
  report={'version':1,'scannedAt':stamp,'sources':[{'operator':'Trugo','status':'ok','url':'https://www.trugo.com.tr/','count':2}],
          'items':[candidate,ended]}
- page.locator('#campaignWatch > details > summary').click()
+ page.evaluate("""sourceCatalog=>{
+  const base=document.createElement('base');base.href='https://example.test/';document.head.append(base);
+  const previous=window.fetch;
+  window.fetch=async (url,...args)=>String(url).endsWith('/campaign-web-sources.json')
+    ? new Response(JSON.stringify(sourceCatalog),{headers:{'Content-Type':'application/json'}}) : previous(url,...args);
+ }""",json.loads((root/'campaign-web-sources.json').read_text()))
+ page.locator('#campaignWatchSourceDetails > summary').click()
  file=page.locator('#campaignWatchFile')
  file.set_input_files({'name':'report.json','mimeType':'application/json','buffer':json.dumps(report).encode()})
+ page.wait_for_function("document.getElementById('campaignWatchStatus').textContent.includes('2 duyuru')")
  page.locator('#campaignWatchFilter').select_option('ended')
  assert 'Süresi biten duyuru' in page.locator('#campaignWatchItems').inner_text()
  assert page.locator('#campaignWatchItems button').count()==0
@@ -217,94 +224,38 @@ with sync_playwright() as w, TemporaryDirectory() as td:
   const cost=TOSUNChargeTariffs.estimate(route,book,Date.parse(TOSUNChargeTariffs.localTime().date+'T10:00:00+03:00'));
   return Math.abs(cost.total-417)<0.01 && cost.unknownStops===0 && JSON.stringify(T10XApp.getData().charges)===_chargesBeforeExcel;
  }""")
- # Instagram channel candidates do not activate a tariff; a community row starts without a provider.
- social={**candidate,'id':'3'*24,'title':'Derlemedeki şarj fırsatı','operator':'','status':'new',
-         'url':'https://www.instagram.com/p/example123/','category':'community','handle':'sarj.kampanyasi',
-         'postedAt':stamp,'signal':'text','evidence':'Bu kampanya şarjda %8 fırsatı duyurur.'}
- report['instagram']={'sources':[
-     {'label':'Şarj Kampanyası','handle':'sarj.kampanyasi','status':'ok','count':1},
-     {'label':'Eksik izin','handle':'sample','status':'auth','count':0}],
-     'items':[social]}
+ # Daily web report shows bank rewards without creating route-price discounts.
+ reward={**candidate,'id':'3'*24,'title':'Ovolt şarjına 75 TL Bonus','operator':'Garanti BBVA',
+         'url':'https://www.bonus.com.tr/kampanyalar/ovolt-bonus','status':'new',
+         'kind':'bank','benefit':'reward','minimum':'350 TL','networks':['Ovolt']}
+ report['items'].append(reward)
+ report['epdk']={'status':'ok','checkedAt':stamp,'attemptedAt':stamp,'operators':[
+     {'brand':'Trugo','national':130,'ankara':15,'source':'Trugo'},
+     {'brand':'Ovolt','national':50,'ankara':3,'source':'Ovolt'},
+     {'brand':'Test ağı','national':8,'ankara':2,'source':''}]}
  page.locator('#tariff-tab-campaigns').click()
- file.set_input_files({'name':'instagram.json','mimeType':'application/json','buffer':json.dumps(report).encode()})
+ file.set_input_files({'name':'daily-web.json','mimeType':'application/json','buffer':json.dumps(report).encode()})
+ page.wait_for_function("document.getElementById('campaignWatchStatus').textContent.includes('3 duyuru')")
  page.locator('#campaignWatchFilter').select_option('all')
- page.locator('#campaignWatchChannel').select_option('community')
- page.wait_for_function("document.getElementById('campaignWatchItems').textContent.includes('Derlemedeki')")
- assert 'Haftalık tarama önerisi' not in page.locator('#campaignWatchItems').inner_text()
- assert 'Meta yetkisini yenileyin' in page.locator('#campaignWatchInstagramSources').text_content()
- page.locator('#campaignWatchItems').get_by_role('button',name='Derlemedeki şarj fırsatı').click()
- page.locator('#campaignWatchDetail').get_by_role('button',name='Kampanya taslağı aç').click()
- assert campaign_form.locator('[name=provider]').input_value()==''
- assert campaign_form.locator('[name=url]').input_value()==''
- assert campaign_form.locator('[name=url]').get_attribute('required') is not None
- assert not campaign_form.locator('[name=confirmed]').is_checked()
- campaign_form.locator('[name=provider]').fill('Trugo')
- campaign_form.locator('[name=type]').select_option('AC')
- campaign_form.locator('[name=method]').select_option('percent')
- campaign_form.locator('[name=value]').fill('8')
- campaign_form.locator('[name=source]').fill('Derleme')
- campaign_form.locator('[name=url]').fill(social['url'])
- campaign_form.locator('[name=confirmed]').check()
- campaign_form.get_by_role('button',name='Kampanyayı kaydet',exact=True).click()
- assert 'resmî duyuru' in page.locator('#campaignFeedback').inner_text()
+ page.locator('#campaignWatchChannel').select_option('bank')
+ page.get_by_role('heading',name=reward['title']).wait_for()
+ assert '350 TL' in page.locator('#campaignWatchItems').inner_text()
+ assert page.locator('#campaignWatchItems button').count()==0
  assert page.evaluate('T10XApp.getData().tariffs.campaigns.length===4')
- page.locator('#campaignReset').click()
- assert campaign_form.locator('[name=url]').get_attribute('required') is None
- def next_day(day):
-  return (date.fromisoformat(day)+timedelta(days=1)).isoformat()
- social['visual']={'key':'4'*64,'status':'ok','pages':[{'slide':2,'text':'Trugo DC 9,90 TL/kWh'}],'rows':[
-     {'operator':'Trugo','kind':'DC','method':'fixed','unit':'TL/kWh','value':9.9,'slide':2,
-      'start':today,'end':next_day(today),'evidence':'Trugo DC 9,90 TL/kWh','conditions':'Yalnız üyelere özel'},
-     {'operator':'Zes','kind':'AC','method':'percent','unit':'%','value':20,'slide':2,
-      'start':'','end':'','evidence':'Zes AC %20 indirim','conditions':''}]}
- file.set_input_files({'name':'visual.json','mimeType':'application/json','buffer':json.dumps(report).encode()})
- page.locator('#campaignWatchChannel').select_option('image')
- rows=page.locator('.campaign-instagram-table tbody tr')
- rows.first.wait_for()
- assert rows.count()==2
- page.locator('#campaignWatchSearch').fill('Zes')
- assert rows.count()==1
- page.locator('#campaignWatchSearch').fill('')
- rows.first.get_by_role('button').click()
- detail=page.locator('#campaignWatchDetail')
- assert detail.get_by_text('Görsel 2 · OCR metni').count()==1
- detail.get_by_role('button',name='Kampanya taslağı aç').click()
- for name,value in {'provider':'Trugo','type':'DC','method':'fixed','value':'9.9','from':today,
-                    'until':next_day(next_day(today)),'url':''}.items():
-  assert campaign_form.locator(f'[name={name}]').input_value()==value,(name,value)
- assert 'Yalnız üyelere özel' in campaign_form.locator('[name=note]').input_value()
- assert not campaign_form.locator('[name=confirmed]').is_checked()
- assert page.evaluate('T10XApp.getData().tariffs.campaigns.length===4')
- package={**social,'id':'5'*24,'title':'En Yakıt EnWin','url':'https://www.instagram.com/p/DhXp64QDU6T/',
-          'evidence':'En yakıttan toplu enerji paketi. EnWin Yeni Yıl Enerjisi: 850 kW enerjiyi 9.990 TL’ye alın.',
-          'visual':{'key':'6'*64,'status':'ok','rows':[]}}
- report['instagram']['items'].append(package)
- file.set_input_files({'name':'package.json','mimeType':'application/json','buffer':json.dumps(report).encode()})
- page.locator('#campaignWatchChannel').select_option('instagram')
- package_button=page.get_by_role('button',name='EnWin enerji paketi')
- package_button.wait_for()
- assert '9.990 TL paket bedeli' in package_button.locator('../..').inner_text()
- package_button.click()
- assert detail.get_by_text('En Yakıt',exact=True).count()==1
- assert '850 kW · birim teyidi gerekli' in detail.inner_text()
- assert detail.get_by_role('button',name='Kampanya taslağı aç').count()==0
- detail.get_by_role('button',name='Kapat').click()
- package['visual']['pages']=[{'slide':2,'text':'Yeni Yıl Enerjisi - 9.990TL\n850 kWh enerji\n'
-     '25.12.2026-15.01.2027 tarihleri arasında\nEnWin Kullanım Koşulları\n'
-     'Paketlerinin kullanım süresi sınırsızdır. Satın alınan paketler iade edilemez.'}]
- file.set_input_files({'name':'package-ocr.json','mimeType':'application/json','buffer':json.dumps(report).encode()})
- page.locator('.campaign-instagram-table').get_by_text('9.990 TL paket bedeli · 850 kWh',exact=True).wait_for()
- package_button.click()
- assert '25.12.2026 – 15.01.2027' in detail.inner_text()
- assert 'Paket enerjisinin kullanım süresi sınırsız' in detail.inner_text()
- assert 'İade yok' in detail.inner_text()
- assert detail.get_by_role('button',name='Kampanya taslağı aç').count()==0
- detail.get_by_role('button',name='Kapat').click()
+ page.locator('#campaignWatchChannel').select_option('ankara')
+ assert page.get_by_role('heading',name=reward['title']).count()==1
+ page.locator('#campaignWatchChannel').select_option('trugo')
+ assert page.get_by_role('heading',name=reward['title']).count()==0
+ assert page.get_by_role('heading',name=candidate['title']).count()==1
+ page.locator('#campaignWatchEpdkRows').locator('..').locator('summary').click()
+ page.locator('#campaignWatchEpdkFilter').select_option('pending')
+ assert page.locator('#campaignWatchEpdkRows li').count()==1
+ assert 'Test ağı' in page.locator('#campaignWatchEpdkRows').inner_text()
  for width in [390,768,1440]:
   page.set_viewport_size({'width':width,'height':900});page.wait_for_timeout(50)
   for tab in ['prices','campaigns','rights','tools']:
    page.locator('#tariff-tab-'+tab).click()
    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),(width,tab)
  assert not errors,errors
- print('PASS v0.27.3: EPDK-only list, bulk migration, exact station picker and metadata-only save, private choice, real XLSX export/openpyxl edit/import, idempotency, formula rejection, responsive layout.')
+ print('PASS: EPDK mapping, XLSX round-trip, daily web filters, bank reward safety and responsive tariff workspace.')
  b.close()

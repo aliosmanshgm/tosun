@@ -72,7 +72,7 @@ class CampaignScanTest(unittest.TestCase):
         datetime.fromisoformat(ended['scannedAt'])
 
     def test_regular_and_campaign_prices_stay_separate(self):
-        self.assertEqual(len(SOURCES),12)
+        self.assertTrue({'Trugo','Ovolt','Garanti BBVA','Ziraat Bankası'}.issubset({row[0] for row in SOURCES}))
         self.assertEqual(rates_for('Oncharge','AC şarj 9,99TL/kWh DC hızlı şarj 13,50TL/kWh Özel Fiyatlar AC 8,00 TL/kWh'),
                          {'AC':[9.99,9.99], 'DC':[13.50,13.50]})
         self.assertEqual(rates_for('Voltrun','AC 9.90 TL / kWh DC 12.90 TL / kWh İşgaliye bedeli AC 1.50 TL / dk'), 

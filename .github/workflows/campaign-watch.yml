@@ -1,7 +1,7 @@
-name: TOSUN haftalık kampanya kontrolü
+name: TOSUN günlük resmî kampanya kontrolü
 on:
   schedule:
-    - cron: '23 6 * * 1' # Pazartesi 09:23 Türkiye saati
+    - cron: '23 6 * * *' # Her gün 09:23 Türkiye saati (UTC+3)
   workflow_dispatch:
 permissions:
   contents: write
@@ -12,22 +12,12 @@ jobs:
   scan:
     if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Türkçe görsel okuma motorunu hazırla
-        continue-on-error: true
-        run: sudo apt-get install -y tesseract-ocr tesseract-ocr-tur tesseract-ocr-eng
       - name: Kampanya tarayıcısını doğrula
-        run: python3 -m unittest discover -s tools -p 'test_*scan.py'
-      - name: Resmî kaynakları tara
-        env:
-          META_IG_TOKEN: ${{ secrets.META_IG_TOKEN }}
-          META_IG_USER_ID: ${{ vars.META_IG_USER_ID }}
-          META_GRAPH_VERSION: ${{ vars.META_GRAPH_VERSION }}
-          META_IG_HANDLES_JSON: ${{ vars.META_IG_HANDLES_JSON }}
-          META_IG_COMMUNITY_1: ${{ vars.META_IG_COMMUNITY_1 }}
-          META_IG_COMMUNITY_2: ${{ vars.META_IG_COMMUNITY_2 }}
+        run: python3 -m unittest discover -s tools -p 'test_campaign*scan.py'
+      - name: Resmî web kaynaklarını tara
         run: python3 tools/campaign_scan.py
       - name: Tarama raporunu kaydet
         run: |
@@ -37,6 +27,27 @@ jobs:
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Kampanya tarama raporunu güncelle"
           git push
-      - name: Kaynağa erişim durumunu kontrol et
+      - name: Kaynak erişim özetini yayımla
         run: |
-          python3 -c 'import json; sources=json.load(open("campaign-scan.json"))["sources"]; raise SystemExit(0 if any(s["status"] != "error" for s in sources) else "Bu turda hiçbir kaynak okunamadı. Ayrıntılar tarama raporunda.")'
+          python3 - <<'PY'
+          import json, os
+          with open('campaign-scan.json', encoding='utf-8') as handle:
+              report = json.load(handle)
+          groups = ('ok', 'partial', 'error')
+          counts = {status: 0 for status in groups}
+          for source in report['sources']:
+              counts[source['status']] += 1
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as out:
+              print('## Resmî web kaynakları', file=out)
+              print(f"Tam: {counts['ok']} · Kısmi: {counts['partial']} · Erişilemedi: {counts['error']}", file=out)
+              for source in report['sources']:
+                  if source['status'] != 'ok':
+                      print(f"- {source['operator']}: {source['status']} · {', '.join(source['issues'])}", file=out)
+              print(f"EPDK kaynak dizini: {report['epdk']['status']}", file=out)
+          if counts['ok'] + counts['partial'] < len(report['sources']) or counts['partial']:
+              print('::warning::Tarama kısmi kaldı. Kaynak erişim özeti ve raporu kontrol edin.')
+          if report['epdk']['status'] == 'error':
+              print('::warning::EPDK dizini bu turda yenilenemedi.')
+          if not any(source['status'] == 'ok' or source['count'] > 0 for source in report['sources']):
+              raise SystemExit('Bu turda hiçbir kampanya kaynağı yeterli biçimde okunamadı.')
+          PY
